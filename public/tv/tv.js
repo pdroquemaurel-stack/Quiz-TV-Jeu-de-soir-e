@@ -75,10 +75,14 @@ function sonner(nom, options) {
   jouerSon(nom, options);
 }
 
-socket.on('salle:etat', (salle) => {
+socket.on('salle:etat', afficherEtat);
+
+function afficherEtat(salle) {
   sessionStorage.setItem('codeSalle', salle.code);
   sessionStorage.setItem('jetonTv', salle.jetonTv);
-  const { phase = '', numero = '' } = salle.etatMode;
+  const { phase = '', numero = '' } = salle.etat === 'annonce'
+    ? { phase: salle.annonceVue.etape, numero: salle.annonceVue.numero }
+    : salle.etatMode;
   const etape = `${salle.etat}:${phase}:${numero}`;
   const nouvelleEtape = etape !== etapeAffichee;
   const etatPrecedent = etapeAffichee.split(':')[0];
@@ -103,15 +107,18 @@ socket.on('salle:etat', (salle) => {
     afficherTableau(salle);
   } else if (salle.etat === 'grandGagnant') {
     afficherEcran('grandGagnant');
-    afficherGrandGagnant(salle);
+    afficherCeremonie(salle);
+  } else if (salle.etat === 'annonce') {
+    afficherAnnonce(salle);
   } else {
     afficherEcran('lobby');
     afficherLobby(salle);
+    animerLobby(salle);
   }
   if (nouvelleEtape) lancerCompteursDeScore();
   premierEtatRecu = false;
   garderEcranAllume();
-});
+}
 
 // Les animations (barres de temps…) s'arrêtent sous l'écran « Pause » et reprennent ensuite
 // là où elles en étaient : le serveur a décalé ses chronos d'autant.
@@ -363,8 +370,13 @@ function afficherPodium(salle) {
   // Un mode peut ajouter une ligne au podium commun (« Le plus désigné »…) ou ses prix.
   document.getElementById('plus-designe').hidden = true;
   document.getElementById('prix-podium').hidden = true;
+  faireParler('barnabe-podium', salle, 'podium', `${salle.code}:${salle.numeroPartie}`);
+  document.querySelector('main[data-ecran="podium"] .attente').hidden = salle.animateur === 'bavard';
   const { completerPodium } = modesTv[salle.mode];
   if (completerPodium) completerPodium(salle);
+  // Écran plein (10 joueurs et une ligne du mode) : Barnabé laisse la place.
+  const bulle = document.getElementById('barnabe-podium');
+  if (bulle.offsetTop + bulle.offsetHeight > 1080) bulle.hidden = true;
 }
 
 function afficherTableau(salle) {
@@ -376,12 +388,7 @@ function afficherTableau(salle) {
   document.getElementById('departage').hidden = !salle.departage;
   remplirTableau(document.getElementById('tableau-global'), salle.tableau, format.type === 'aventure');
   document.getElementById('prochain-mode').textContent = salle.modeChoisi.nom;
-}
-
-function afficherGrandGagnant(salle) {
-  const gagnant = salle.tableau.find((ligne) => ligne.id === salle.grandGagnantId);
-  document.getElementById('grand-gagnant').replaceChildren(pastille(gagnant.couleur), gagnant.pseudo);
-  remplirTableau(document.getElementById('tableau-final'), salle.tableau, false);
+  completerTableau(salle);
 }
 
 // Une ligne par joueur : rang, pseudo, médailles obtenues, points globaux, écart au leader.
@@ -420,7 +427,9 @@ function ligneClassement(ligne, avecGain) {
   score.dataset.arrivee = ligne.score;
   const gain = texte('gain', ligne.points > 0 ? `+${ligne.points}` : '✗');
   if (ligne.points === 0) gain.classList.add('zero');
-  element.append(rang, flecheRang(ligne), pastille(ligne.couleur), pseudo, score, gain);
+  const tete = pastille(ligne.couleur);
+  tete.classList.add(ligne.points > 0 ? 'ravi' : 'depite');
+  element.append(rang, flecheRang(ligne), tete, pseudo, score, gain);
   griserSiDeconnecte(element, ligne);
   return element;
 }

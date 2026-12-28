@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="/commun/theme.css">
   <link rel="stylesheet" href="/commun/commun.css">
   <link rel="stylesheet" href="/joueur/joueur.css">
+  <link rel="stylesheet" href="/joueur/aventure.css">
   <!-- Carte du GéoQuiz. Si le CDN ne répond pas, seul le GéoQuiz est touché. -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
     integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw=="
@@ -19,9 +20,11 @@
   <header id="entete" class="entete" hidden>
     <span id="ma-pastille" class="pastille"></span>
     <span id="mon-pseudo-entete" class="pseudo-entete"></span>
+    <strong id="mon-score" class="score-entete"></strong>
     <button id="bouton-pause" class="bouton-terminer" hidden>Pause</button>
     <button id="bouton-terminer" class="bouton-terminer" hidden>Terminer</button>
   </header>
+  <p id="consigne" class="consigne" hidden></p>
 
   <main data-ecran="rejoindre">
     <h1 class="titre rebond">Quiz TV</h1>
@@ -38,15 +41,25 @@
   </main>
 
   <main data-ecran="attente" hidden>
-    <p>Tu es dans la salle. C'était l'étape facile.</p>
-    <span id="grande-pastille" class="pastille grande-pastille rebond"></span>
+    <span id="grande-pastille" class="pastille grande-pastille rebond" hidden></span>
+    <button id="coucou" class="coucou-animal rebond" aria-label="Saluer sur la TV"></button>
     <p id="mon-pseudo" class="gros-texte"></p>
     <p id="est-hote" hidden><span class="forme couronne"></span> Tu es l'hôte. Tout repose sur toi. Courage.</p>
     <p id="attente-hote" class="discret">L'hôte va lancer la partie. Un jour.</p>
     <p class="mode-choisi discret"></p>
     <p id="format-choisi" class="discret"></p>
     <p class="reglages-choisis discret" hidden></p>
-    <!-- Hôte, étape 1 : le format seul, puis « Démarrer ». -->
+    <p id="mon-animal" class="discret"></p>
+    <div id="animaux" class="choix-animaux outils-manette"></div>
+    <!-- Hôte, étape 1 : la soirée en un bouton, ou les réglages détaillés. -->
+    <div id="soiree" class="soiree en-bas" hidden>
+      <p class="titre-etape">La soirée en un bouton</p>
+      <button class="bouton" data-soiree="courte">Courte · 5 cases</button>
+      <button class="bouton" data-soiree="normale">Normale · 9 cases</button>
+      <button class="bouton" data-soiree="longue">Longue · 15 cases</button>
+      <button id="personnaliser" class="bouton secondaire">Personnaliser</button>
+    </div>
+    <!-- Hôte, étape 1 personnalisée : le format seul, puis « Démarrer ». -->
     <div id="reglage-format" class="reglage-format en-bas" hidden>
       <p class="titre-etape">Format</p>
       <div class="choix-format">
@@ -60,6 +73,20 @@
       </div>
     </div>
     <button id="bouton-demarrer" class="bouton en-bas" hidden>Démarrer</button>
+    <button id="retour-soiree" class="bouton secondaire en-bas" hidden>Retour à la soirée en un bouton</button>
+    <div id="outils-roue-attente" class="outils-roue outils-manette en-bas" hidden>
+      <button class="bouton tourner">🎡 Tourner la roue</button>
+      <details>
+        <summary>Jeux de la roue et animateur</summary>
+        <div class="liste-roue"></div>
+        <p class="titre-onglet">Barnabé</p>
+        <div class="choix-animateur">
+          <button class="bouton-mode" data-animateur="bavard">Bavard</button>
+          <button class="bouton-mode" data-animateur="discret">Discret</button>
+          <button class="bouton-mode" data-animateur="muet">Muet</button>
+        </div>
+      </details>
+    </div>
     <!-- Hôte, étape 2 : le mode, ses options, puis « Lancer la partie ». -->
     <div id="etape-mode" class="etape-mode en-bas" hidden>
       <p class="titre-etape">Mode de jeu</p>
@@ -83,6 +110,14 @@
       <button class="choix choix-2 fond-choix-2" data-choix="2" aria-label="Rond jaune"><span class="forme"></span></button>
       <button class="choix choix-3 fond-choix-3" data-choix="3" aria-label="Carré vert"><span class="forme"></span></button>
     </div>
+  </main>
+
+  <main data-ecran="avant_jeu" hidden>
+    <p id="annonce-titre" class="carte-resultat rebond"></p>
+    <p id="annonce-texte" class="discret"></p>
+    <button id="bouton-pret" class="bouton bouton-pret en-bas">Prêt !</button>
+    <button id="bouton-passer" class="bouton secondaire en-bas" hidden>Passer</button>
+    <button id="bouton-refuser" class="bouton secondaire en-bas" hidden>Autre jeu (une fois)</button>
   </main>
 
   <main data-ecran="attente_question" hidden>
@@ -771,6 +806,19 @@
     <p class="gros-texte">Points globaux</p>
     <p id="rang-tableau" class="rang-fin rebond"></p>
     <p><strong id="points-tableau"></strong></p>
+    <div id="outils-roue-tableau" class="outils-roue outils-manette en-bas" hidden>
+      <button class="bouton tourner">🎡 Tourner la roue</button>
+      <details>
+        <summary>Jeux de la roue et animateur</summary>
+        <div class="liste-roue"></div>
+        <p class="titre-onglet">Barnabé</p>
+        <div class="choix-animateur">
+          <button class="bouton-mode" data-animateur="bavard">Bavard</button>
+          <button class="bouton-mode" data-animateur="discret">Discret</button>
+          <button class="bouton-mode" data-animateur="muet">Muet</button>
+        </div>
+      </details>
+    </div>
     <p class="mode-choisi discret"></p>
     <p class="reglages-choisis discret" hidden></p>
     <!-- Hôte : prochain mode et ses options, comme en salle d'attente. -->
@@ -785,6 +833,7 @@
       </div>
     </div>
     <button id="bouton-rejouer" class="bouton en-bas" hidden></button>
+    <button id="bouton-ceremonie" class="bouton secondaire en-bas" hidden>Finir la soirée</button>
     <button class="bouton secondaire en-bas bouton-changer-format" hidden>Changer de format</button>
   </main>
 
@@ -792,6 +841,9 @@
     <p id="titre-grand-gagnant" class="gros-texte rebond"></p>
     <p id="rang-grand-gagnant" class="rang-fin"></p>
     <p><strong id="points-grand-gagnant"></strong></p>
+    <p class="discret">Ton titre de la soirée</p>
+    <p id="mon-titre" class="mon-titre rebond"></p>
+    <p id="raison-titre" class="discret"></p>
     <button id="bouton-nouvelle-aventure" class="bouton en-bas" hidden>Nouvelle aventure</button>
     <button class="bouton secondaire en-bas bouton-changer-format" hidden>Changer de format</button>
   </main>
@@ -899,7 +951,9 @@
   </div>
 
   <script src="/socket.io/socket.io.js"></script>
+  <script src="/commun/animaux.js"></script>
   <script src="/joueur/joueur.js"></script>
+  <script src="/joueur/aventure.js"></script>
   <script src="/joueur/modes/quiz.js"></script>
   <script src="/joueur/modes/estimation.js"></script>
   <script src="/joueur/modes/qui-de-nous.js"></script>

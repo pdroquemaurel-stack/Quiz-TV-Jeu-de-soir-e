@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="/tv/modes/wiki-course.css">
   <link rel="stylesheet" href="/tv/modes/chapeau.css">
   <link rel="stylesheet" href="/tv/modes/cherche-trouve.css">
+  <link rel="stylesheet" href="/tv/aventure.css">
   <!-- Carte du GéoQuiz. Si le CDN ne répond pas, seul le GéoQuiz est touché. -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
     integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw=="
@@ -56,6 +57,7 @@
           <p class="regle-mode" id="reglages-tv" hidden></p>
         </div>
         <p class="attente">L'hôte va lancer la partie. Un jour.</p>
+        <div class="barnabe" id="barnabe-lobby" hidden></div>
       </section>
     </main>
 
@@ -640,6 +642,26 @@
       </div>
     </main>
 
+    <main data-ecran="roue" hidden>
+      <div class="roue-zone">
+        <svg id="roue" viewBox="-410 -410 820 820" role="img" aria-label="Roue des jeux"></svg>
+      </div>
+      <div class="roue-texte">
+        <h1 class="titre">La roue des jeux</h1>
+        <p id="roue-jeu"></p>
+        <div class="barnabe" id="barnabe-roue" hidden></div>
+      </div>
+    </main>
+
+    <main data-ecran="explication" hidden>
+      <h1 id="explication-titre"></h1>
+      <ol class="explication-cartes" id="explication-cartes"></ol>
+      <div class="explication-bas">
+        <ul class="etiquettes" id="explication-prets"></ul>
+        <p class="chrono" id="explication-chrono"></p>
+      </div>
+    </main>
+
     <main data-ecran="podium" hidden>
       <h1 class="titre">Partie terminée. Enfin.</h1>
       <p class="plus-designe" id="plus-designe" hidden></p>
@@ -654,6 +676,7 @@
         <ol class="classement" id="classement-podium"></ol>
       </div>
       <p class="attente">Voici le classement. Certains devraient s'asseoir. Points globaux ensuite.</p>
+      <div class="barnabe" id="barnabe-podium" hidden></div>
     </main>
 
     <main data-ecran="tableau" hidden>
@@ -663,14 +686,24 @@
         <span class="departage rebond" id="departage" hidden>Départage. Enfin du suspense.</span>
       </p>
       <ol class="classement tableau-global" id="tableau-global"></ol>
+      <div class="carte" id="carte" hidden>
+        <svg id="carte-cases" viewBox="0 0 1760 500" width="1760" height="500" role="img" aria-label="Carte de l'expédition"></svg>
+        <div id="carte-pions"></div>
+      </div>
+      <ul class="carte-joueurs" id="carte-joueurs" hidden></ul>
+      <div class="barnabe" id="barnabe-tableau" hidden></div>
       <p class="prochain-mode">Prochain mode : <strong id="prochain-mode"></strong></p>
       <p class="attente">L'hôte peut relancer. Il le fera, je le connais.</p>
     </main>
 
     <main data-ecran="grandGagnant" hidden>
-      <h1 class="titre">Victoire finale</h1>
-      <p class="grand-gagnant rebond" id="grand-gagnant"></p>
-      <ol class="classement tableau-global" id="tableau-final"></ol>
+      <div class="ceremonie-tete">
+        <div id="ceremonie-champion" class="rebond"></div>
+        <h1 class="titre">Victoire finale</h1>
+        <p class="grand-gagnant rebond" id="grand-gagnant"></p>
+      </div>
+      <ul class="titres" id="titres"></ul>
+      <div class="barnabe" id="barnabe-ceremonie" hidden></div>
       <p class="attente">L'hôte peut lancer une nouvelle aventure. Personne ne l'en empêchera.</p>
     </main>
 
@@ -803,7 +836,9 @@
   <script src="/tv/extraits.js"></script>
   <script src="/commun/nuancier.js"></script>
   <script src="/tv/planche-nuancier.js"></script>
+  <script src="/commun/animaux.js"></script>
   <script src="/tv/tv.js"></script>
+  <script src="/tv/aventure.js"></script>
   <script src="/tv/modes/quiz.js"></script>
   <script src="/tv/modes/estimation.js"></script>
   <script src="/tv/modes/qui-de-nous.js"></script>
@@ -830,5 +865,6 @@
     crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="/commun/cherche-trouve.js"></script>
   <script src="/tv/modes/cherche-trouve.js"></script>
+  <script src="/tv/demo.js"></script>
 </body>
 </html>

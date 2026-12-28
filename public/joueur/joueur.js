@@ -143,7 +143,7 @@ if (modeDev) {
 }
 
 document.getElementById('bouton-lancer').addEventListener('click', () => {
-  socket.emit('hote:lancer');
+  socket.emit('hote:lancer', { annonce: true });
 });
 
 document.getElementById('bouton-demarrer').addEventListener('click', () => {
@@ -151,11 +151,11 @@ document.getElementById('bouton-demarrer').addEventListener('click', () => {
 });
 
 document.getElementById('bouton-rejouer').addEventListener('click', () => {
-  socket.emit('hote:rejouer');
+  socket.emit('hote:rejouer', { annonce: true });
 });
 
 document.getElementById('bouton-nouvelle-aventure').addEventListener('click', () => {
-  socket.emit('hote:rejouer');
+  socket.emit('hote:rejouer', { annonce: true });
 });
 
 document.getElementById('bouton-suivant-fin').addEventListener('click', envoyerSuivant);

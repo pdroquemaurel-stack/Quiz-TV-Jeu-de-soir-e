@@ -1,0 +1,360 @@
+/* La grande expédition (docs/aventure.md). Déplacements, rotations et opacité seulement,
+   pour le stick. Texte de 40 px au moins. */
+
+/* ---------- Barnabé ---------- */
+
+.barnabe {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  animation: rebondir 450ms cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+
+.barnabe svg {
+  flex: none;
+  width: 120px;
+  height: 130px;
+}
+
+.barnabe p {
+  flex: 1;
+  margin: 0;
+  padding: 16px 32px;
+  font-size: 40px;
+  line-height: 1.2;
+  background: var(--panneau);
+  border: 6px solid var(--contour);
+  border-radius: 36px;
+}
+
+/* La lettre reste lisible sur la tête de l'animal. */
+.pastille.initiale {
+  align-items: flex-end;
+  text-shadow: -3px -3px 0 var(--contour), 3px -3px 0 var(--contour), -3px 3px 0 var(--contour), 3px 3px 0 var(--contour);
+  color: #fff;
+}
+
+/* Au podium, la place est comptée : Barnabé se fait petit. */
+main[data-ecran="podium"] .barnabe svg {
+  width: 72px;
+  height: 78px;
+}
+
+main[data-ecran="podium"] .barnabe p {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+/* ---------- Salle d'attente ---------- */
+
+/* À partir de 5 joueurs, la colonne se resserre pour que Barnabé tienne. */
+main[data-ecran="lobby"].charge .joueurs {
+  gap: 12px;
+}
+
+main[data-ecran="lobby"].charge .joueurs > .titre {
+  display: none;
+}
+
+main[data-ecran="lobby"].charge .etiquettes {
+  gap: 10px;
+  font-size: 44px;
+}
+
+main[data-ecran="lobby"].charge .etiquettes li {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+main[data-ecran="lobby"].charge .nom-mode {
+  font-size: 44px;
+}
+
+.coucou {
+  animation: coucou 700ms ease-in-out;
+}
+
+@keyframes coucou {
+  25% { transform: translateY(-40px) rotate(-6deg); }
+  50% { transform: translateY(0); }
+  75% { transform: translateY(-20px) rotate(6deg); }
+}
+
+/* ---------- Roue ---------- */
+
+main[data-ecran="roue"] {
+  flex-direction: row;
+  align-items: center;
+  gap: 80px;
+}
+
+.roue-zone {
+  position: relative;
+  width: 860px;
+  height: 900px;
+}
+
+.roue-zone::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 390px;
+  z-index: 1;
+  border: 40px solid transparent;
+  border-top: 80px solid var(--contour);
+}
+
+#roue {
+  position: absolute;
+  top: 40px;
+  left: 20px;
+  width: 820px;
+  height: 820px;
+  transition: transform 3.6s cubic-bezier(0.15, 0.75, 0.15, 1);
+}
+
+.nom-quartier {
+  font-size: 40px;
+  text-anchor: middle;
+  fill: var(--contour);
+}
+
+.roue-texte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.roue-texte > * {
+  margin: 0;
+}
+
+#roue-jeu {
+  font-size: 110px;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+#roue-jeu.reveler {
+  animation: apparaitre 400ms 3.6s both;
+}
+
+/* ---------- Explication ---------- */
+
+main[data-ecran="explication"] {
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+}
+
+#explication-titre {
+  font-size: 100px;
+  color: var(--accent);
+}
+
+.explication-cartes {
+  display: flex;
+  gap: 40px;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+}
+
+.explication-cartes li {
+  counter-increment: etape;
+  width: 520px;
+  min-height: 300px;
+  padding: 40px;
+  text-align: center;
+  font-size: 52px;
+  line-height: 1.2;
+  background: var(--panneau);
+  border: 6px solid var(--contour);
+  border-bottom-width: 14px;
+  border-radius: 40px;
+  animation: rebondir 500ms both;
+}
+
+.explication-cartes li:nth-child(2) { animation-delay: 700ms; }
+.explication-cartes li:nth-child(3) { animation-delay: 1400ms; }
+
+.explication-cartes li::before {
+  content: counter(etape);
+  display: block;
+  margin-bottom: 20px;
+  font-size: 90px;
+  color: var(--accent);
+}
+
+.explication-bas {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.explication-bas .etiquettes {
+  max-width: 1300px;
+  justify-content: center;
+}
+
+/* En répétition générale, les boutons restent en bas et il n'y a pas de salle à rejoindre. */
+.scene.demo .planche-sons {
+  top: auto;
+  bottom: 0;
+  opacity: 0.5;
+}
+
+.scene.demo .qr-coin,
+.scene.demo .carte-rejoindre .qr {
+  visibility: hidden;
+}
+
+/* ---------- Carte ---------- */
+
+main[data-ecran="tableau"].avec-carte {
+  gap: 16px;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.carte {
+  position: relative;
+  width: 1760px;
+  height: 500px;
+}
+
+.carte svg {
+  display: block;
+}
+
+.numero-case {
+  font-size: 44px;
+  text-anchor: middle;
+  fill: var(--contour);
+}
+
+.carte .pion {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 80px;
+  transition: transform 1.8s cubic-bezier(0.4, 0, 0.3, 1.2);
+}
+
+.pion svg {
+  width: 100%;
+  height: 100%;
+}
+
+.pion.deconnecte::after {
+  content: none;
+}
+
+/* À côté du petit QR code, en bas à droite. */
+.carte-joueurs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  width: 1480px;
+  padding: 0;
+  list-style: none;
+}
+
+.carte-joueurs li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 20px;
+  font-size: 40px;
+  background: var(--panneau);
+  border: 4px solid var(--contour);
+  border-radius: 40px;
+}
+
+.carte-joueurs .score {
+  color: var(--accent);
+}
+
+main[data-ecran="tableau"].avec-carte .barnabe {
+  width: 1480px;
+}
+
+/* ---------- Cérémonie ---------- */
+
+main[data-ecran="grandGagnant"] {
+  gap: 20px;
+  padding-top: 24px;
+}
+
+.ceremonie-tete {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.ceremonie-tete > * {
+  margin: 0;
+}
+
+#ceremonie-champion {
+  width: 150px;
+  height: 150px;
+}
+
+#ceremonie-champion svg,
+.titres svg {
+  width: 100%;
+  height: 100%;
+}
+
+.titres {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.titres li {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 126px;
+  padding: 4px 20px;
+  background: var(--panneau);
+  border: 5px solid var(--contour);
+  border-radius: 28px;
+  animation: rebondir 500ms both;
+}
+
+.titres li > div:first-child {
+  flex: none;
+  width: 100px;
+  height: 100px;
+}
+
+.titres li > div:last-child {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 20px;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.titres span {
+  font-size: 40px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.titres .titre-decerne {
+  grid-column: 1 / -1;
+  color: var(--accent);
+}
+
+.titres .raison {
+  display: none;
+}

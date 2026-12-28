@@ -1,0 +1,69 @@
+{
+  "moments": {
+    "salleVide": [
+      "Personne. L'aventure la plus courte de l'histoire.",
+      "J'attends des aventuriers. J'ai apporté un livre.",
+      "Le camp est prêt. Il ne manque que vous. Comme souvent."
+    ],
+    "arrivee": [
+      "Voici {pseudo}, {animal}. Ne le nourrissez pas.",
+      "{pseudo} rejoint le camp. Le niveau monte. Ou descend.",
+      "Un {animal} nommé {pseudo}. Ça ne s'invente pas.",
+      "{pseudo} est là. On peut presque commencer à s'inquiéter.",
+      "Bienvenue, {pseudo}. Les réclamations, c'est à la fin."
+    ],
+    "roue": [
+      "La roue ne triche pas. Elle n'a pas de mains.",
+      "Retenez votre souffle. Pas trop longtemps.",
+      "Qu'importe le jeu, quelqu'un va râler.",
+      "La roue tourne. Comme la chance, mais plus visiblement.",
+      "Je n'ai aucune influence là-dessus. Malheureusement."
+    ],
+    "podium": [
+      "Bravo aux premiers. Courage aux autres.",
+      "Voilà un podium. Je n'ai rien vu venir.",
+      "Certains vont dire que c'était facile. Ne les écoutez pas.",
+      "Des héros, et des spectateurs très impliqués."
+    ],
+    "carte": [
+      "{pseudo} mène l'expédition. Surveillez son sac.",
+      "{pseudo} est devant. Personne n'aime ça, sauf {pseudo}.",
+      "En tête : {pseudo}. La jalousie est autorisée.",
+      "{pseudo} ouvre la marche. Pour l'instant."
+    ],
+    "dernier": [
+      "{pseudo} ferme la marche. Quelqu'un doit le faire.",
+      "{pseudo} prend son temps. Un sage, sans doute.",
+      "{pseudo}, derrière : tout reste possible. Théoriquement."
+    ],
+    "deconnexion": [
+      "{pseudo} fait une sieste réseau. On chuchote.",
+      "{pseudo} a disparu dans la jungle du Wi-Fi."
+    ],
+    "ceremonie": [
+      "L'heure des honneurs. J'ai mis mon plus beau nœud papillon.",
+      "Voici les titres. Aucun recours possible.",
+      "Une soirée mémorable. Prenez la photo avant de contester."
+    ]
+  },
+  "regles": {
+    "quiz": ["Lis la question sur la TV", "Touche la bonne forme sur ton téléphone", "Plus tu es rapide, plus tu marques"],
+    "estimation": ["La réponse est un nombre", "Saisis ton estimation", "Les 3 plus proches marquent"],
+    "qui-de-nous": ["Une question sur vous tous", "Vote pour un joueur, toi compris", "On découvre ce que le groupe pense"],
+    "undercover": ["Regarde ton mot en secret", "Décris-le à voix haute sans le dire", "Votez pour démasquer les intrus"],
+    "meme-reponse": ["Une consigne : « Cite un… »", "Écris une réponse", "Marque en pensant comme les autres"],
+    "bluff": ["Invente une fausse réponse crédible", "Cherche la vraie parmi toutes", "Piéger les autres rapporte des points"],
+    "legende": ["Regarde le GIF", "Invente-lui un titre", "Vote pour le meilleur, jamais le tien"],
+    "blind-test": ["Écoutez et criez titre et artiste", "Le maître du jeu désigne qui a trouvé", "Chacun devient maître à son tour"],
+    "geoquiz": ["Une photo d'un lieu du monde", "Pose ton épingle sur la carte", "Plus tu es près, plus tu marques"],
+    "mot-le-plus-long": ["9 lettres sont tirées", "Forme un mot en touchant les lettres", "Le plus long marque"],
+    "le-compte-est-bon": ["6 plaques et un nombre à atteindre", "Construis ton calcul pas à pas", "Exact ou le plus proche : tu marques"],
+    "petit-bac": ["Une lettre, 6 catégories", "Remplis tout, puis crie STOP", "L'hôte tranche les réponses douteuses"],
+    "nuancier": ["Un logo a perdu sa couleur", "Règle les deux curseurs", "Plus c'est ressemblant, plus tu marques"],
+    "defi-encheres": ["Un défi à la voix", "Surenchéris avec « +1 »", "Le dernier enchérisseur doit tenir parole"],
+    "qui-suis-je": ["Un joueur tourne le dos à la TV", "Il pose des questions oui ou non", "Trouver vite, et le plus possible"],
+    "wiki-course": ["Un article de départ, une cible", "Avance de lien en lien", "Arrive avant les autres"],
+    "chapeau": ["Faites deviner les mots à votre équipe", "Manche 1 décrire, manche 2 un mot, manche 3 mimer", "Chaque mot trouvé compte"],
+    "cherche-trouve": ["Une grande scène fourmille de détails", "Zoome et touche le détail demandé", "Vite et sans te tromper"]
+  }
+}

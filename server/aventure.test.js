@@ -1,0 +1,176 @@
+import { afterEach, beforeEach, mock, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { attribuerTitres } from './aventure.js';
+import {
+  basculerExclusion, candidatsRoue, lancerAvecAnnonce, lancerSoiree, marquerPret,
+  relancerRoue, tournerRoue, DUREE_ROUE_MS,
+} from './annonce.js';
+import {
+  ajouterJoueur, choisirAnimal, configurerFormat, creerSalle, demarrerPartie, fermerSalle, nouvelleAventure,
+  ouvrirCeremonie, passerApresPodium, salles, synchroniserMinuteur, terminerPartie, validerFormat,
+} from './salles.js';
+import { passerAuPodium } from './medailles.js';
+import { modes } from './modes/index.js';
+import { etapeCourante, vueJoueur, vueTv } from './vues.js';
+
+beforeEach(() => mock.timers.enable({ apis: ['setTimeout', 'Date'] }));
+afterEach(() => {
+  for (const salle of Object.values(salles)) fermerSalle(salle);
+  mock.timers.reset();
+});
+
+function sallePrete(nombre = 4) {
+  const salle = creerSalle('tv');
+  const joueurs = Array.from({ length: nombre }, (_, i) => ajouterJoueur(salle, `J${i + 1}`, `s${i}`).joueur);
+  return { salle, joueurs };
+}
+
+test('une médaille vaut toujours le même nombre de points, où que l\'on soit sur la carte', () => {
+  const { salle, joueurs: [a, b, c] } = sallePrete(3);
+  salle.format = { type: 'aventure', objectif: 10 };
+  Object.assign(a, { score: 30 });
+  Object.assign(b, { score: 20 });
+  Object.assign(c, { score: 0 });
+  for (let partie = 1; partie <= 3; partie++) {
+    passerAuPodium(salle);
+    assert.deepEqual([a.pointsGlobaux, b.pointsGlobaux, c.pointsGlobaux], [3 * partie, 2 * partie, 0]);
+  }
+});
+
+test('la roue tire un jeu jouable, pas décoché, et sans répétition', () => {
+  const { salle } = sallePrete(2);
+  assert.equal(tournerRoue(salle), false, 'format pas encore validé');
+  validerFormat(salle);
+  const tous = candidatsRoue(salle);
+  assert.ok(!tous.includes('undercover'), '4 joueurs minimum');
+  basculerExclusion(salle, 'quiz');
+  assert.ok(!candidatsRoue(salle).includes('quiz'));
+  assert.ok(tournerRoue(salle));
+  assert.equal(salle.etat, 'annonce');
+  assert.notEqual(salle.mode, 'quiz');
+  assert.ok(salle.annonce.quartiers.includes(salle.mode));
+  assert.equal(salle.annonce.quartiers.length, 6);
+  assert.equal(new Set(salle.annonce.quartiers).size, 6);
+});
+
+test('quand tous les jeux ont été joués, la roue repart pour un tour', () => {
+  const { salle } = sallePrete(2);
+  salle.roue.joues = candidatsRoue(salle);
+  assert.ok(candidatsRoue(salle).length > 0);
+  assert.deepEqual(salle.roue.joues, []);
+});
+
+test('« Autre jeu » : une seule fois', () => {
+  const { salle } = sallePrete();
+  validerFormat(salle);
+  tournerRoue(salle);
+  const premier = salle.mode;
+  assert.ok(relancerRoue(salle));
+  assert.notEqual(salle.mode, premier);
+  assert.equal(salle.annonce.retour, 'lobby');
+  assert.equal(relancerRoue(salle), false);
+});
+
+test('roue, explication puis jeu, au rythme du serveur', () => {
+  const { salle } = sallePrete();
+  validerFormat(salle);
+  tournerRoue(salle);
+  const etapeRoue = etapeCourante(salle);
+  synchroniserMinuteur(salle, (s) => synchroniserMinuteur(s, () => {}));
+  mock.timers.tick(DUREE_ROUE_MS);
+  assert.equal(salle.annonce.etape, 'explication');
+  assert.notEqual(etapeCourante(salle), etapeRoue);
+  mock.timers.tick(20000);
+  assert.equal(salle.etat, 'partie');
+  assert.equal(salle.annonce, null);
+});
+
+test('« Prêt ! » de tous les connectés démarre le jeu ; un jeu déjà expliqué démarre tout de suite', () => {
+  const { salle, joueurs: [a, b] } = sallePrete(2);
+  validerFormat(salle);
+  assert.ok(lancerAvecAnnonce(salle));
+  assert.equal(salle.etat, 'annonce');
+  assert.equal(vueJoueur(salle, a).ecran, 'avant_jeu');
+  assert.ok(marquerPret(salle, a.id));
+  assert.equal(marquerPret(salle, a.id), false);
+  assert.ok(marquerPret(salle, b.id));
+  assert.equal(salle.etat, 'partie');
+
+  salle.etat = 'tableau';
+  assert.ok(lancerAvecAnnonce(salle));
+  assert.equal(salle.etat, 'partie');
+});
+
+test('s\'il n\'y a plus assez de joueurs à la fin de l\'annonce, on revient en arrière', () => {
+  const { salle, joueurs: [, b] } = sallePrete(2);
+  validerFormat(salle);
+  lancerAvecAnnonce(salle);
+  b.connecte = false;
+  synchroniserMinuteur(salle, () => {});
+  mock.timers.tick(20000);
+  assert.equal(salle.etat, 'lobby');
+  assert.equal(salle.annonce, null);
+});
+
+test('soirée en un bouton : format, longueurs courtes et roue', () => {
+  const { salle } = sallePrete();
+  assert.equal(lancerSoiree(salle, { duree: 'eternelle' }), false);
+  assert.equal(lancerSoiree(salle, null), false);
+  assert.ok(lancerSoiree(salle, { duree: 'courte' }));
+  assert.deepEqual(salle.format, { type: 'aventure', objectif: 5 });
+  assert.equal(salle.reglagesMode.quiz.longueur, 5);
+  assert.equal(salle.etat, 'annonce');
+});
+
+test('animal : un libre seulement, en salle d\'attente', () => {
+  const { salle, joueurs: [a, b] } = sallePrete(2);
+  assert.equal(choisirAnimal(salle, a, b.couleur), false);
+  assert.equal(choisirAnimal(salle, a, 11), false);
+  assert.ok(choisirAnimal(salle, a, 8));
+  assert.equal(a.couleur, 8);
+  salle.etat = 'partie';
+  assert.equal(choisirAnimal(salle, a, 9), false);
+});
+
+test('cérémonie : un titre différent pour chacun, puis tout repart de zéro', () => {
+  const { salle, joueurs } = sallePrete(10);
+  salle.etat = 'tableau';
+  assert.equal(ouvrirCeremonie(salle), false, 'personne n\'a de point');
+  joueurs.forEach((joueur, i) => { joueur.score = i; });
+  passerAuPodium(salle);
+  salle.etat = 'tableau';
+  assert.ok(ouvrirCeremonie(salle));
+  assert.equal(salle.grandGagnantId, joueurs[9].id);
+  const titres = vueTv(salle).titres;
+  assert.equal(new Set(Object.values(titres).map((t) => t.titre)).size, 10);
+  assert.deepEqual(vueJoueur(salle, joueurs[0]).titre, titres[joueurs[0].id]);
+  assert.deepEqual(attribuerTitres([]), {});
+
+  nouvelleAventure(salle);
+  assert.ok(joueurs.every((j) => j.stats === undefined && j.pointsGlobaux === 0));
+});
+
+test('après n\'importe quel jeu, la roue peut en tirer un autre : les vues tiennent', () => {
+  for (const joue of Object.keys(modes)) {
+    const { salle, joueurs } = sallePrete();
+    validerFormat(salle);
+    salle.mode = joue;
+    demarrerPartie(salle);
+    terminerPartie(salle);
+    vueTv(salle);
+    passerApresPodium(salle);
+    for (const suivant of Object.keys(modes)) {
+      salle.mode = suivant;
+      assert.doesNotThrow(() => [vueTv(salle), ...joueurs.map((j) => vueJoueur(salle, j))], `${joue} puis ${suivant}`);
+    }
+    fermerSalle(salle);
+  }
+});
+
+test('la vue de la TV n\'emporte pas la clé des joueurs pendant l\'annonce', () => {
+  const { salle } = sallePrete();
+  configurerFormat(salle, { type: 'aventure', objectif: 5 });
+  validerFormat(salle);
+  tournerRoue(salle);
+  assert.ok(!JSON.stringify(vueTv(salle)).includes('"cle"'));
+});

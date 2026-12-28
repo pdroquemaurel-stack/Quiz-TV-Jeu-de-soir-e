@@ -51,7 +51,7 @@ function suite(t, notes, options) {
   for (const [numero, decalage, duree] of notes) note(midi(numero), t + decalage, duree, options);
 }
 
-// Les 9 sons. Chacun reçoit l'heure de départ `t` sur l'horloge audio.
+// Les 11 sons. Chacun reçoit l'heure de départ `t` sur l'horloge audio.
 const SONS = {
   arrivee(t) {
     note(midi(72), t, 0.15, { forme: 'sine', glisseVers: midi(86) });
@@ -80,6 +80,18 @@ const SONS = {
   rate(t) {
     note(midi(67), t, 0.3, { forme: 'sawtooth', volume: 0.3, glisseVers: midi(66) });
     note(midi(65), t + 0.3, 0.7, { forme: 'sawtooth', volume: 0.3, glisseVers: midi(60) });
+  },
+  // Barnabé babille : quelques syllabes graves, jamais tout à fait les mêmes.
+  blabla(t) {
+    for (let i = 0; i < 6; i++) {
+      note(midi(57 + Math.floor(Math.random() * 9)), t + i * 0.09, 0.07, { forme: 'triangle', volume: 0.35 });
+    }
+  },
+  // La roue : des crans de plus en plus espacés pendant 3,6 s.
+  roue(t) {
+    for (let heure = 0, pas = 0.06; heure < 3.4; heure += pas, pas *= 1.07) {
+      note(midi(91), t + heure, 0.03, { volume: 0.25 });
+    }
   },
   podium(t) {
     suite(t, [[67, 0, 0.1], [67, 0.13, 0.1], [67, 0.26, 0.1], [72, 0.4, 0.4], [67, 0.85, 0.15],

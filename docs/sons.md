@@ -209,3 +209,11 @@ Sur Render, TV dans un onglet du PC en 1920×1080 avec le son du PC allumé, jou
 6. **Rechargement.** Recharger la TV en pleine partie (hors 5 dernières secondes) : aucun son, le jeu reprend. Recharger en salle d'attente : la musique reprend (après un clic si le bandeau revient).
 7. **Terminer la partie.** L'hôte termine en cours de partie : fanfare du podium.
 8. **Téléphones.** Aucun téléphone ne fait de bruit.
+
+## La grande expédition (tranche 43)
+
+| Son | Quand |
+|---|---|
+| `blabla` | Barnabé dit une nouvelle réplique |
+| `roue` | La roue des jeux tourne |
+| `arrivee` | Un joueur salue depuis son téléphone (`tv:coucou`) |

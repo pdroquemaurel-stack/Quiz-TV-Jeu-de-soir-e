@@ -2,6 +2,7 @@
 // Le contenu propre à un mode vient de son vueTv / vueJoueur.
 import { POINTS_MEDAILLE, classementGlobal, estDepartage } from './medailles.js';
 import { rangDe } from './modes/commun.js';
+import { attribuerTitres } from './aventure.js';
 import { modes, modesAVenir } from './modes/index.js';
 import { assezDeJoueurs, modeDe, modeDisponible } from './salles.js';
 
@@ -28,14 +29,21 @@ function vueReglages(salle) {
 // L'étape affichée, même chaîne que celle de la TV (« partie:revelation:10 »).
 // Construite depuis la vue publique du mode, sans lire etatMode.
 export function etapeCourante(salle) {
-  const { phase = '', numero = '' } = modeDe(salle).vueTv(salle) ?? {};
+  if (salle.etat === 'annonce') return `annonce:${salle.annonce.etape}:${salle.annonce.numero}`;
+  const { phase = '', numero = '' } = vueDuMode(salle);
   return `${salle.etat}:${phase}:${numero}`;
+}
+
+// Hors partie et podium, le mode choisi peut ne pas être celui qui vient d'être joué : son
+// vueTv n'a rien à lire dans etatMode, on ne l'appelle pas.
+function vueDuMode(salle) {
+  return salle.etat === 'partie' || salle.etat === 'podium' ? modeDe(salle).vueTv(salle) ?? {} : {};
 }
 
 export function vueTv(salle) {
   // La clé de chaque joueur ne part jamais vers la TV.
   const joueurs = salle.joueurs.map(({ cle, ...joueur }) => joueur);
-  const vue = { ...salle, joueurs, etatMode: modeDe(salle).vueTv(salle) };
+  const vue = { ...salle, joueurs, etatMode: vueDuMode(salle) };
   if (salle.etat === 'partie') return vue;
   const { id, nom, regleCourte, joueursMin } = modeDe(salle);
   return {
@@ -44,6 +52,8 @@ export function vueTv(salle) {
     reglages: vueReglages(salle),
     pointsMedaille: POINTS_MEDAILLE,
     tableau: classementGlobal(salle.joueurs),
+    titres: salle.etat === 'grandGagnant' ? attribuerTitres(salle.joueurs) : null,
+    annonceVue: salle.etat === 'annonce' ? vueAnnonce(salle) : null,
     departage: salle.format.type === 'aventure' && estDepartage(salle.joueurs, salle.format.objectif),
   };
 }
@@ -77,13 +87,41 @@ export function vueJoueur(salle, joueur) {
     formatValide: salle.formatValide,
     reglages: vueReglages(salle),
     pointsGlobaux: joueur.pointsGlobaux,
+    animauxPris: salle.joueurs.filter((autre) => autre !== joueur).map((autre) => autre.couleur),
   };
-  if (estHote) horsPartie.modes = listeModes(salle);
+  if (estHote) {
+    horsPartie.modes = listeModes(salle);
+    horsPartie.exclus = salle.roue.exclus;
+    horsPartie.animateur = salle.animateur;
+  }
+  if (salle.etat === 'annonce') {
+    return {
+      ...horsPartie,
+      ecran: 'avant_jeu',
+      annonce: vueAnnonce(salle),
+      pret: salle.annonce.prets.includes(joueur.id),
+    };
+  }
   if (salle.etat === 'podium') return { ...horsPartie, ...vueFin(salle, joueur) };
   if (salle.etat === 'tableau' || salle.etat === 'grandGagnant') {
     return { ...horsPartie, ...vueTableau(salle, joueur) };
   }
   return horsPartie;
+}
+
+function vueAnnonce(salle) {
+  const { etape, numero, quartiers, parRoue, prets, finA } = salle.annonce;
+  const nom = (id) => ({ id, nom: modes[id].nom });
+  return {
+    etape,
+    numero,
+    parRoue,
+    prets,
+    jeu: nom(salle.mode),
+    quartiers: quartiers.map(nom),
+    peutRefuser: parRoue && !salle.roue.refusUtilise,
+    tempsRestantMs: Math.max(0, finA - Date.now()),
+  };
 }
 
 // Pour le menu pause de l'hôte : tous les joueurs de la partie, dans l'ordre d'arrivée.
@@ -97,7 +135,7 @@ function vueFin(salle, joueur) {
     ecran: 'fin',
     rang: rangDe(salle, joueur),
     medaille,
-    gain: medaille ? POINTS_MEDAILLE[medaille] : 0,
+    gain: medaille ? salle.gainsPartie?.[joueur.id] ?? POINTS_MEDAILLE[medaille] : 0,
   };
 }
 
@@ -110,5 +148,6 @@ function vueTableau(salle, joueur) {
     numeroPartie: salle.numeroPartie,
     grandGagnant: gagnant ? gagnant.pseudo : null,
     estGrandGagnant: salle.grandGagnantId === joueur.id,
+    titre: salle.etat === 'grandGagnant' ? attribuerTitres(salle.joueurs)[joueur.id] : null,
   };
 }

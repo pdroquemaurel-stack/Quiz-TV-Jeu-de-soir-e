@@ -10,13 +10,18 @@ import { banqueNuancier } from './modes/nuancier.js';
 import {
   ajouterJoueur, changerFormat, choisirMode, configurerFormat, creerSalle, deconnecterJoueur,
   deconnecterTv, demarrerPartie, erreur, mettreEnPause, modifierScore, nouvelleAventure, passerApresPodium, peutLancer,
-  peutRejouer, reconnecterJoueur, reglerMode, reconnecterTv, reprendrePartie, statistiques, synchroniserMinuteur, terminerPartie,
+  avancerAnnonce, choisirAnimal, ouvrirCeremonie, peutRejouer, reconnecterJoueur, reglerMode, reconnecterTv, reprendrePartie, statistiques, synchroniserMinuteur, terminerPartie,
   trouverHoteParSocket, trouverJoueurParSocket, trouverSalle, trouverSalleParTv, validerFormat,
 } from './salles.js';
+import {
+  basculerExclusion, lancerAvecAnnonce, lancerSoiree, marquerPret, relancerRoue,
+  tournerRoue, verifierPrets,
+} from './annonce.js';
 import { etapeCourante, vueJoueur, vueTv } from './vues.js';
 import { modes } from './modes/index.js';
 
 const dossierPublic = fileURLToPath(new URL('../public', import.meta.url));
+const dossierData = fileURLToPath(new URL('../data', import.meta.url));
 
 // Par défaut, l'IP du PC sur le Wi-Fi, pour que les téléphones puissent l'ouvrir.
 function urlPublique(port) {
@@ -46,6 +51,13 @@ export function demarrerServeur(port) {
     journaliser(salle.code, salle.etat === 'partie' ? `partie ${salle.mode} lancée` : salle.etat);
   }
 
+  function reglerAmbiance(salle, donnees) {
+    const animateur = donnees?.animateur;
+    if (!['bavard', 'discret', 'muet'].includes(animateur)) return false;
+    salle.animateur = animateur;
+    return true;
+  }
+
   function diffuser(salle) {
     journaliserEtat(salle);
     synchroniserMinuteur(salle, diffuser);
@@ -70,6 +82,17 @@ export function demarrerServeur(port) {
     diffuser(salle);
   }
 
+  // Le jeu a pu démarrer directement : on journalise alors ses tirages.
+  function apresAnnonce(salle) {
+    if (salle.etat === 'partie') journaliserTirages(salle);
+    diffuser(salle);
+  }
+
+  function journaliserTirages(salle) {
+    const choix = modes[salle.mode].vueReglages?.(salle).resume;
+    journaliser(salle.code, `tirages${choix ? ` [${choix}]` : ''} : ${salle.questionsVues.length} vus dans la salle`);
+  }
+
   // Le journal des tirages permet de vérifier à l'œil qu'aucun contenu ne se répète.
   // Il lit questionsVues, commune à tous les modes, et jamais etatMode.
   function lancerPartie(salle) {
@@ -83,6 +106,7 @@ export function demarrerServeur(port) {
 
   app.get('/tv',(req, res) => res.sendFile('tv/index.html', { root: dossierPublic }));
   app.get('/joueur', (req, res) => res.sendFile('joueur/index.html', { root: dossierPublic }));
+  app.get('/animateur.json', (req, res) => res.sendFile('animateur.json', { root: dossierData }));
   app.get('/sante', (req, res) => res.json({ ok: true, ...statistiques(), demarreA }));
   app.get('/qr/:code.svg', async (req, res) => {
     const salle = trouverSalle(req.params.code);
@@ -146,11 +170,47 @@ export function demarrerServeur(port) {
       diffuser(salle);
     });
 
-    surEvenement('hote:lancer', () => {
+    // « annonce » : passer par l'explication du jeu (le téléphone le demande toujours).
+    surEvenement('hote:lancer', (donnees) => {
       const trouve = trouverHoteParSocket(socket.id);
       if (!trouve) return;
       if (!peutLancer(trouve.salle)) return;
-      lancerPartie(trouve.salle);
+      if (!donnees?.annonce) return lancerPartie(trouve.salle);
+      if (lancerAvecAnnonce(trouve.salle)) apresAnnonce(trouve.salle);
+    });
+
+    // Actions de l'hôte qui ne demandent que de rediffuser l'état.
+    for (const [nom, action] of [
+      ['hote:roue', tournerRoue],
+      ['hote:relancerRoue', relancerRoue],
+      ['hote:exclureMode', basculerExclusion],
+      ['hote:soiree', lancerSoiree],
+      ['hote:ceremonie', ouvrirCeremonie],
+      ['hote:ambiance', reglerAmbiance],
+    ]) {
+      surEvenement(nom, (donnees) => {
+        const trouve = trouverHoteParSocket(socket.id);
+        if (trouve && action(trouve.salle, donnees)) diffuser(trouve.salle);
+      });
+    }
+
+    surEvenement('joueur:animal', (numero) => {
+      const trouve = trouverJoueurParSocket(socket.id);
+      if (trouve && choisirAnimal(trouve.salle, trouve.joueur, numero)) diffuser(trouve.salle);
+    });
+
+    surEvenement('joueur:pret', () => {
+      const trouve = trouverJoueurParSocket(socket.id);
+      if (trouve && marquerPret(trouve.salle, trouve.joueur.id)) apresAnnonce(trouve.salle);
+    });
+
+    // En salle d'attente, son animal saute sur la TV. Un par seconde au plus.
+    let dernierCoucou = 0;
+    surEvenement('joueur:coucou', () => {
+      const trouve = trouverJoueurParSocket(socket.id);
+      if (!trouve || trouve.salle.etat !== 'lobby' || Date.now() - dernierCoucou < 1000) return;
+      dernierCoucou = Date.now();
+      if (trouve.salle.tvSocketId) io.to(trouve.salle.tvSocketId).emit('tv:coucou', trouve.joueur.id);
     });
 
     surEvenement('hote:choisirMode', (id) => {
@@ -199,6 +259,10 @@ export function demarrerServeur(port) {
       if (!trouve) return;
       const { salle } = trouve;
       if (donnees?.etape !== etapeCourante(salle) || salle.pause) return;
+      if (salle.etat === 'annonce') {
+        avancerAnnonce(salle);
+        return apresAnnonce(salle);
+      }
       if (salle.etat === 'podium') passerApresPodium(salle);
       else if (salle.etat !== 'partie' || !modes[salle.mode].suivant(salle)) return;
       diffuser(salle);
@@ -229,9 +293,13 @@ export function demarrerServeur(port) {
     });
 
     // Depuis le tableau : partie suivante. Depuis le grand gagnant : nouvelle aventure.
-    surEvenement('hote:rejouer', () => {
+    surEvenement('hote:rejouer', (donnees) => {
       const trouve = trouverHoteParSocket(socket.id);
       if (!trouve || !peutRejouer(trouve.salle)) return;
+      if (donnees?.annonce) {
+        if (lancerAvecAnnonce(trouve.salle)) apresAnnonce(trouve.salle);
+        return;
+      }
       const { salle } = trouve;
       if (salle.etat === 'grandGagnant') nouvelleAventure(salle);
       lancerPartie(salle);
@@ -251,6 +319,8 @@ export function demarrerServeur(port) {
       if (!trouve) return;
       const { salle, joueur } = trouve;
       deconnecterJoueur(salle, joueur, diffuser);
+      // Il était peut-être le dernier à ne pas être « Prêt ».
+      verifierPrets(salle);
       // Le joueur parti ne doit pas bloquer la manche. Pendant une pause, c'est vérifié à la reprise.
       if (salle.etat === 'partie' && !salle.pause) modes[salle.mode].verifierFinAnticipee(salle);
       diffuser(salle);

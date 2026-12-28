@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Espace admin de Quiz TV : où ajouter du contenu, quelles commandes lancer, comment tester et mettre en ligne.
-     À ouvrir en double-cliquant dessus : ni serveur ni dépendance, la page n'exécute rien et n'est pas servie par Render.
+     À ouvrir en double-cliquant dessus : ni serveur ni dépendance, la page ne modifie aucun fichier et n'est pas servie par Render.
      Quand un jeu ou un script change, mets à jour la liste JEUX ci-dessous. -->
 <html lang="fr">
 <head>
@@ -91,6 +91,10 @@
 <body>
 <div class="page">
   <nav id="nav">
+    <div class="titre-nav">Tableau de bord</div>
+    <a href="#soiree">🎉 Avant la soirée</a>
+    <a href="#ajouter">➕ Ajouter sans écrire de JSON</a>
+    <a href="#repetition">🎬 Répétition générale</a>
     <div class="titre-nav">Commencer</div>
     <a href="#je-veux">🔎 Je veux…</a>
     <a href="#principe">📌 Le principe en 1 minute</a>
@@ -106,10 +110,44 @@
   </nav>
 
   <main>
+    <section id="soiree">
+      <h2>🎉 Avant la soirée</h2>
+      <p class="intro">Coche au fur et à mesure. Ce navigateur s'en souvient.</p>
+      <ul class="liste-cocher" id="liste-soiree">
+        <li><label><input type="checkbox" data-etape="contenu"> Les fichiers modifiés passent leur script de vérification</label></li>
+        <li><label><input type="checkbox" data-etape="enligne"> Tout est en ligne, et plus aucun envoi sur <code>main</code> jusqu'à la fin de la soirée</label></li>
+        <li><label><input type="checkbox" data-etape="reveil"> Le serveur est réveillé (ouvrir <code>/sante</code>)</label></li>
+        <li><label><input type="checkbox" data-etape="tv"> La TV affiche <code>/tv</code> avec son QR code</label></li>
+        <li><label><input type="checkbox" data-etape="son"> Le son marche (OK sur la télécommande)</label></li>
+        <li><label><input type="checkbox" data-etape="telephone"> Un téléphone rejoint la salle</label></li>
+      </ul>
+      <button type="button" id="decocher">Tout décocher pour la prochaine fois</button>
+    </section>
+
+    <section id="ajouter">
+      <h2>➕ Ajouter sans écrire de JSON</h2>
+      <p class="intro">Remplis le formulaire : la page signale les erreurs et prépare le bloc à coller dans le fichier.</p>
+      <p><label>Quoi ajouter ? <select id="type-ajout"></select></label></p>
+      <p><label>Le fichier actuel (facultatif : numéro suivant et doublons vérifiés) <input type="file" id="fichier-ajout" accept=".json"></label></p>
+      <form id="formulaire-ajout"></form>
+      <div id="erreurs-ajout" class="encadre attention" hidden></div>
+      <div id="resultat-ajout" hidden>
+        <p id="consigne-ajout"></p>
+        <pre id="bloc-ajout"></pre>
+        <button class="copie" type="button" id="copier-ajout">Copier</button>
+      </div>
+    </section>
+
+    <section id="repetition">
+      <h2>🎬 Répétition générale</h2>
+      <p>Les écrans de la TV (arrivée, roue, explication, carte, cérémonie) avec dix faux joueurs, sans téléphone. Lance d'abord le serveur (<a href="#tester">Tester en local</a>), ou remplace <code>localhost:3000</code> par ton adresse Render.</p>
+      <p><a href="http://localhost:3000/tv?demo" target="_blank" rel="noopener">Ouvrir /tv?demo</a> (flèches ← → pour changer d'écran)</p>
+    </section>
+
     <section>
       <h1>Quiz TV · Espace admin</h1>
       <p class="intro">Tout ce qu'il faut pour ajouter ou corriger le contenu des jeux, le tester et le mettre en ligne.
-        Cette page n'exécute rien : elle te dit quoi ouvrir, et les boutons « Copier » te donnent les commandes à coller dans PowerShell.</p>
+        Cette page ne modifie aucun fichier : elle te dit quoi ouvrir, et les boutons « Copier » te donnent les commandes à coller dans PowerShell.</p>
       <h3>Dossier du projet</h3>
       <div id="dossier-projet"></div>
       <p class="aide">Chaque commande de cette page se lance dans PowerShell, <strong>depuis ce dossier</strong>. Colle d'abord cette ligne, une fois par fenêtre PowerShell.</p>
@@ -648,8 +686,185 @@ const JEUX = [
   },
 ];
 
+// ---------- Formulaires d'ajout ----------
+
+const CATEGORIES = ['geographie', 'histoire', 'sciences', 'nature', 'art-litterature', 'cinema-tv', 'musique', 'sport', 'gastronomie', 'langue-divers', 'maths-logique'];
+const MOMENTS = ['salleVide', 'arrivee', 'roue', 'podium', 'carte', 'dernier', 'deconnexion', 'ceremonie'];
+
+const texteCourt = (nom, libelle, max, aide) => ({ nom, libelle, max, aide });
+const CHOIX_CATEGORIE = { nom: 'categorie', libelle: 'Catégorie', choix: CATEGORIES };
+const CHOIX_NIVEAU = { nom: 'difficulte', libelle: 'Difficulté', choix: ['1', '2', '3'] };
+
+const slug = (texte) => sansAccents(texte).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const listeDe = (texte) => texte.split(',').map((mot) => mot.trim()).filter(Boolean);
+const finitParQuestion = (texte) => (texte.endsWith('?') ? [] : ['La question doit finir par « ? ».']);
+
+// Chaque type : son fichier, ses champs, l'identifiant et le bloc produit.
+const AJOUTS = {
+  'Quiz': {
+    fichier: 'data/questions.json', verifier: 'questions', prefixe: 'q',
+    champs: [texteCourt('texte', 'Question', 110), texteCourt('r0', 'Bonne réponse', 30), texteCourt('r1', 'Fausse réponse 1', 30),
+      texteCourt('r2', 'Fausse réponse 2', 30), texteCourt('r3', 'Fausse réponse 3', 30), CHOIX_CATEGORIE, CHOIX_NIVEAU],
+    controles: (v) => [...finitParQuestion(v.texte), ...(new Set([v.r0, v.r1, v.r2, v.r3]).size < 4 ? ['Les quatre réponses doivent être différentes.'] : [])],
+    // La bonne réponse est placée au hasard parmi les quatre.
+    bloc: (v, id) => {
+      const reponses = [v.r1, v.r2, v.r3];
+      const bonne = Math.floor(Math.random() * 4);
+      reponses.splice(bonne, 0, v.r0);
+      return { id, texte: v.texte, reponses, bonneReponse: bonne, categorie: v.categorie, difficulte: Number(v.difficulte) };
+    },
+  },
+  'Estimation': {
+    fichier: 'data/estimation.json', verifier: 'estimation', prefixe: 'e',
+    champs: [texteCourt('texte', 'Question', 110), texteCourt('reponse', 'Réponse (nombre entier)', 12),
+      { ...texteCourt('unite', 'Unité (facultative)', 12), facultatif: true }, CHOIX_CATEGORIE, CHOIX_NIVEAU],
+    controles: (v) => [...finitParQuestion(v.texte), ...(/^\d+$/.test(v.reponse) ? [] : ['La réponse est un nombre entier, sans espace.'])],
+    bloc: (v, id) => ({ id, texte: v.texte, reponse: Number(v.reponse), unite: v.unite, categorie: v.categorie, difficulte: Number(v.difficulte) }),
+  },
+  'Qui de nous ?': {
+    fichier: 'data/qui-de-nous.json', verifier: 'qui-de-nous', prefixe: 'n',
+    champs: [texteCourt('texte', 'Question', 110, 'Qui de nous est le plus susceptible de… ?')],
+    controles: (v) => finitParQuestion(v.texte),
+    bloc: (v, id) => ({ id, texte: v.texte }),
+  },
+  'Le bluff': {
+    fichier: 'data/bluff.json', verifier: 'bluff', prefixe: 'b',
+    champs: [texteCourt('texte', 'Phrase avec ___ à la place de la réponse', 110), texteCourt('reponse', 'Vraie réponse', 40),
+      { ...texteCourt('variantes', 'Autres écritures, séparées par des virgules', 120), facultatif: true }],
+    controles: (v) => (v.texte.split('___').length === 2 ? [] : ['La phrase doit contenir ___ une seule fois.']),
+    bloc: (v, id) => ({ id, texte: v.texte, reponse: v.reponse, variantes: listeDe(v.variantes) }),
+  },
+  'Undercover': {
+    fichier: 'data/undercover.json', verifier: 'undercover', prefixe: 'u',
+    champs: [texteCourt('mot1', 'Premier mot', 20), texteCourt('mot2', 'Mot voisin', 20)],
+    controles: (v) => (slug(v.mot1) === slug(v.mot2) ? ['Les deux mots doivent être différents.'] : []),
+    bloc: (v, id) => ({ id, mots: [{ mot: v.mot1, variantes: [] }, { mot: v.mot2, variantes: [] }] }),
+  },
+  'Le chapeau': {
+    fichier: 'data/chapeau.json', verifier: 'chapeau', champs: [texteCourt('mot', 'Mot ou personnage', 30)],
+    idDe: (v) => `ch-${slug(v.mot)}`, bloc: (v, id) => ({ id, mot: v.mot }),
+  },
+  'Le défi des enchères': {
+    fichier: 'data/defi-encheres.json', verifier: 'defi-encheres',
+    champs: [texteCourt('sujet', 'Sujet', 60, 'au pluriel, sans article : « capitales européennes »')],
+    controles: (v) => (/^(les|des|le|la|l'|un|une|du|de)\s/i.test(v.sujet) ? ['Pas d\'article au début.'] : []),
+    idDe: (v) => `de-${slug(v.sujet)}`, bloc: (v, id) => ({ id, sujet: v.sujet }),
+  },
+  'Réplique de Barnabé': {
+    fichier: 'data/animateur.json', sansId: true,
+    champs: [{ nom: 'moment', libelle: 'Moment', choix: MOMENTS },
+      texteCourt('phrase', 'Réplique', 90, '{pseudo} et {animal} sont remplacés quand un joueur est concerné')],
+    bloc: (v) => v.phrase,
+    consigne: (v) => `Colle cette ligne dans la liste « ${v.moment} » de data/animateur.json (virgule entre deux répliques).`,
+  },
+};
+
+let contenuActuel = null;
+
+function champAjout({ nom, libelle, max, choix, aide, facultatif }) {
+  const zone = choix
+    ? `<select name="${nom}">${choix.map((valeur) => `<option>${valeur}</option>`).join('')}</select>`
+    : `<input name="${nom}" maxlength="${max}" autocomplete="off" ${facultatif ? '' : 'required'} style="width:100%">`;
+  return `<p><label>${libelle}<br>${zone}</label>${aide ? `<br><span class="aide">${echapper(aide)}</span>` : ''}</p>`;
+}
+
+function afficherFormulaire() {
+  const ajout = AJOUTS[document.getElementById('type-ajout').value];
+  const numero = ajout.prefixe
+    ? champAjout({ nom: 'numero', libelle: 'Numéro du dernier élément du fichier (ex. 300 pour q0300)', max: 4, facultatif: true })
+    : '';
+  document.getElementById('formulaire-ajout').innerHTML = ajout.champs.map(champAjout).join('') + numero
+    + '<button type="submit">Préparer le bloc</button>';
+  document.getElementById('resultat-ajout').hidden = true;
+  document.getElementById('erreurs-ajout').hidden = true;
+}
+
+// Numéro suivant : lu dans le fichier choisi, sinon dans le champ « dernier numéro ».
+function identifiant(ajout, valeurs) {
+  if (ajout.sansId) return null;
+  if (ajout.idDe) return ajout.idDe(valeurs);
+  const dernier = Array.isArray(contenuActuel)
+    ? Math.max(0, ...contenuActuel.filter((e) => String(e.id).startsWith(ajout.prefixe)).map((e) => Number(String(e.id).slice(1)) || 0))
+    : Number(valeurs.numero);
+  return dernier > 0 ? `${ajout.prefixe}${String(dernier + 1).padStart(4, '0')}` : null;
+}
+
+function preparerAjout(evenement) {
+  evenement.preventDefault();
+  const nomType = document.getElementById('type-ajout').value;
+  const ajout = AJOUTS[nomType];
+  const valeurs = Object.fromEntries([...new FormData(evenement.target)].map(([nom, valeur]) => [nom, valeur.trim()]));
+  const erreurs = ajout.champs.filter((champ) => !champ.facultatif && !valeurs[champ.nom]).map((champ) => `« ${champ.libelle} » est vide.`);
+  if (!erreurs.length && ajout.controles) erreurs.push(...ajout.controles(valeurs));
+  const id = identifiant(ajout, valeurs);
+  if (!ajout.sansId && !id) erreurs.push('Choisis le fichier actuel, ou indique le numéro du dernier élément.');
+  if (Array.isArray(contenuActuel)) {
+    const principal = valeurs.texte || valeurs.mot || valeurs.sujet;
+    if (contenuActuel.some((e) => e.id === id)) erreurs.push(`L'identifiant ${id} existe déjà.`);
+    if (principal && contenuActuel.some((e) => slug(e.texte || e.mot || e.sujet || '') === slug(principal))) erreurs.push('Cet élément est déjà dans le fichier.');
+  }
+  const zoneErreurs = document.getElementById('erreurs-ajout');
+  zoneErreurs.hidden = !erreurs.length;
+  zoneErreurs.innerHTML = erreurs.map((erreur) => `<p>⚠️ ${echapper(erreur)}</p>`).join('');
+  document.getElementById('resultat-ajout').hidden = erreurs.length > 0;
+  if (erreurs.length) return;
+  const bloc = JSON.stringify(ajout.bloc(valeurs, id));
+  document.getElementById('bloc-ajout').textContent = ajout.sansId ? bloc : `,\n  ${bloc}`;
+  document.getElementById('copier-ajout').dataset.texte = document.getElementById('bloc-ajout').textContent;
+  document.getElementById('consigne-ajout').textContent = ajout.consigne
+    ? ajout.consigne(valeurs)
+    : `Colle-le dans ${ajout.fichier}, juste après le dernier élément (avant le « ] » final), puis lance : node scripts/verifier-${ajout.verifier}.js`;
+}
+
+async function lireFichierAjout(evenement) {
+  const fichier = evenement.target.files[0];
+  try {
+    contenuActuel = fichier ? JSON.parse(await fichier.text()) : null;
+  } catch {
+    contenuActuel = null;
+    evenement.target.value = '';
+    alert('Ce fichier n\'est pas un JSON valide : corrige-le avant d\'ajouter un élément.');
+  }
+}
+
+function installerAjouts() {
+  const type = document.getElementById('type-ajout');
+  type.innerHTML = Object.keys(AJOUTS).map((nom) => `<option>${nom}</option>`).join('');
+  type.addEventListener('change', () => {
+    contenuActuel = null;
+    document.getElementById('fichier-ajout').value = '';
+    afficherFormulaire();
+  });
+  document.getElementById('fichier-ajout').addEventListener('change', lireFichierAjout);
+  document.getElementById('formulaire-ajout').addEventListener('submit', preparerAjout);
+  afficherFormulaire();
+}
+
+// ---------- Avant la soirée ----------
+
+function installerListeSoiree() {
+  const cases = [...document.querySelectorAll('#liste-soiree input')];
+  let cochees = [];
+  try { cochees = JSON.parse(localStorage.getItem('adminSoiree')) || []; } catch { /* rien de mémorisé */ }
+  const retenir = () => {
+    try { localStorage.setItem('adminSoiree', JSON.stringify(cases.filter((c) => c.checked).map((c) => c.dataset.etape))); } catch { /* navigation privée */ }
+  };
+  for (const caseACocher of cases) {
+    caseACocher.checked = cochees.includes(caseACocher.dataset.etape);
+    caseACocher.addEventListener('change', retenir);
+  }
+  document.getElementById('decocher').addEventListener('click', () => {
+    for (const caseACocher of cases) caseACocher.checked = false;
+    retenir();
+  });
+}
+
 // Tâches qui ne concernent pas un jeu en particulier.
 const TACHES_GENERALES = [
+  ['Préparer la soirée', 'soiree'],
+  ['Ajouter une question ou un mot avec un formulaire', 'ajouter'],
+  ['Ajouter une réplique à Barnabé', 'ajouter'],
+  ['Voir les écrans TV sans joueurs', 'repetition'],
   ['Tester mes changements sur mon ordinateur', 'tester'],
   ['Mettre en ligne sur GitHub (branche main)', 'publier'],
   ['Installer le projet sur un nouvel ordinateur', 'installation'],
@@ -782,6 +997,8 @@ function afficherLiensRender() {
     : '<span class="aide">Colle l\'adresse ci-dessus pour avoir les liens directs vers /sante et /tv.</span>';
 }
 
+installerListeSoiree();
+installerAjouts();
 afficherJeux();
 afficherDossier();
 afficherCommandesFixes();

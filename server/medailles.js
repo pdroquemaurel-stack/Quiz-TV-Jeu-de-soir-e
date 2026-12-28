@@ -1,5 +1,7 @@
 // Médailles de fin de partie et points globaux, communs à tous les modes.
 
+import { noterStatistiques } from './aventure.js';
+
 export const POINTS_MEDAILLE = { or: 3, argent: 2, bronze: 1 };
 const MEDAILLE_DU_RANG = { 1: 'or', 2: 'argent', 3: 'bronze' };
 
@@ -58,10 +60,15 @@ export function passerAuPodium(salle) {
   salle.etat = 'podium';
   salle.debutPodiumA = Date.now();
   salle.medaillesPartie = attribuerMedailles(salle.joueurs);
+  salle.gainsPartie = {};
+  const avant = Object.fromEntries(salle.joueurs.map((joueur) => [joueur.id, joueur.pointsGlobaux]));
   for (const joueur of salle.joueurs) {
+    joueur.casesAvant = joueur.pointsGlobaux;
     const medaille = salle.medaillesPartie[joueur.id];
     if (!medaille) continue;
-    joueur.pointsGlobaux += POINTS_MEDAILLE[medaille];
+    salle.gainsPartie[joueur.id] = POINTS_MEDAILLE[medaille];
+    joueur.pointsGlobaux += salle.gainsPartie[joueur.id];
     joueur.medailles[medaille]++;
   }
+  noterStatistiques(salle, avant);
 }

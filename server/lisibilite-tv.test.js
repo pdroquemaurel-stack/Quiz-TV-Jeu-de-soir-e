@@ -23,6 +23,7 @@ function cssDeLaTv() {
   const feuillesModes = readdirSync(dossierModes).filter((nom) => nom.endsWith('.css'));
   return [
     readFileSync(new URL('../public/tv/tv.css', import.meta.url), 'utf8'),
+    readFileSync(new URL('../public/tv/aventure.css', import.meta.url), 'utf8'),
     ...feuillesModes.map((nom) => readFileSync(new URL(nom, dossierModes), 'utf8')),
   ].join('\n');
 }

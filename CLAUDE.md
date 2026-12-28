@@ -21,6 +21,8 @@ server/
   salles.js         # création, recherche, fermeture des salles, joueurs, hôte
   vues.js           # ce que reçoivent la TV (salle:etat) et chaque téléphone (joueur:etat)
   medailles.js      # médailles de fin de partie, points globaux, grand gagnant
+  aventure.js       # statistiques de la soirée et titres de la cérémonie (docs/aventure.md)
+  annonce.js        # roue des jeux, explication et « Prêt ! », soirée en un bouton
   journal.js        # journal des événements et des erreurs (logs Render)
   extraits.js       # extraits Deezer du blind test : route /extrait/:id et son cache
   wikipedia.js      # Wiki course : résumé de la cible, vérification des clics, article au hasard (API de Wikipédia FR)
@@ -47,6 +49,10 @@ server/
 public/
   tv/               # page TV (1920x1080), tv/modes/<mode>.js et <mode>.css pour les écrans d'un mode
   joueur/           # page téléphone (portrait), joueur/modes/<mode>.js idem
+  tv/aventure.js    # Barnabé, roue, explication, carte et cérémonie (avec tv/aventure.css)
+  tv/demo.js        # répétition générale /tv?demo : ces écrans avec de faux joueurs
+  joueur/aventure.js # téléphone manette, choix de l'animal, roue, « Prêt ! » (avec joueur/aventure.css)
+  commun/animaux.js # les dix animaux, un par couleur, et leurs trois humeurs
   tv/sons.js        # sons et musique synthétisés par la TV (docs/sons.md)
   tv/extraits.js    # lecture des extraits Deezer, planche /tv?extraits
   tv/planche-nuancier.js # planche /tv?nuancier : les logos du Nuancier, masqués puis à la couleur cible
@@ -55,6 +61,7 @@ public/
   gifs/             # vidéos MP4 de La légende (<id Imgflip>.mp4, 1 Mo max)
   logos/nuancier/   # logos SVG du Nuancier (Wikimedia Commons), passés dans scripts/prep-nuancier.html
 data/questions.json
+data/animateur.json    # répliques de Barnabé par moment, et les trois cartes de règles de chaque mode
 data/estimation.json
 data/qui-de-nous.json
 data/undercover.json
@@ -98,6 +105,7 @@ scripts/verifier-chapeau.js
 scripts/construire-cherche-trouve.js # génère les scènes en emojis (graine fixe) et le catalogue
 scripts/verifier-cherche-trouve.js
 docs/spec.md
+docs/aventure.md   # la grande expédition (tranche 43)
 docs/modes/        # une mini-spec par mode de jeu
 docs/sons.md       # mini-spec des sons (tranche 16)
 ```
@@ -141,8 +149,9 @@ Après la mini-spec `docs/modes/<mode>.md` validée :
 3. TV : les écrans dans `public/tv/index.html`, `public/tv/modes/<mode>.js` (avec `afficherAttenteReponses` de `tv.js` pour les écrans d'attente) et `public/tv/modes/<mode>.css`, tous deux chargés par `tv/index.html`.
 4. Téléphone : les écrans dans `public/joueur/index.html`, `public/joueur/modes/<mode>.js`, et leurs styles dans `joueur.css`.
 5. Contenu : `data/<mode>.json` et `scripts/verifier-<mode>.js`, avec leurs tests.
-6. Sons : la table « Quand jouer quoi » de `docs/sons.md`.
-7. Doc : `docs/spec.md` (« Modes de jeu supplémentaires », tranches), ce fichier (structure, commandes) et la fiche du mode dans `admin.html` (liste `JEUX`).
+6. Barnabé : les trois cartes de règles du mode dans `data/animateur.json` (`regles`). Le téléphone ne doit avoir aucun écran `avant_jeu`.
+7. Sons : la table « Quand jouer quoi » de `docs/sons.md`.
+8. Doc : `docs/spec.md` (« Modes de jeu supplémentaires », tranches), ce fichier (structure, commandes) et la fiche du mode dans `admin.html` (liste `JEUX`).
 
 ## Règles d'architecture (non négociables)
 

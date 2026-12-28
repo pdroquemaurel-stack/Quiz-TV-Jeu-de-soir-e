@@ -1,0 +1,126 @@
+/* La grande expédition sur le téléphone (docs/aventure.md). */
+
+.score-entete {
+  margin-right: auto;
+  padding: 2px 12px;
+  white-space: nowrap;
+  background: var(--panneau);
+  border: 3px solid var(--contour);
+  border-radius: 20px;
+}
+
+#ma-pastille {
+  width: 44px;
+  height: 44px;
+}
+
+/* Le pseudo est déjà en haut de la manette : la place sert aux boutons. */
+#mon-pseudo {
+  display: none;
+}
+
+.consigne {
+  margin: 8px 20px 0;
+  padding: 4px 12px;
+  text-align: center;
+  color: var(--texte-doux);
+}
+
+.consigne.a-toi {
+  color: #fff;
+  background: var(--texte);
+  border-radius: 20px;
+}
+
+.coucou-animal {
+  width: 120px;
+  height: 120px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.coucou-animal:active {
+  transform: translateY(-12px);
+}
+
+.coucou-animal svg,
+.bouton-animal svg {
+  width: 100%;
+  height: 100%;
+}
+
+.choix-animaux {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.bouton-animal {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 4px;
+  background: var(--panneau);
+  border: 3px solid var(--contour);
+  border-bottom-width: 6px;
+  border-radius: 16px;
+}
+
+.bouton-animal.choisi {
+  background: var(--piste);
+  border-color: var(--accent);
+}
+
+.bouton-animal:disabled {
+  opacity: 0.25;
+}
+
+.soiree,
+.outils-roue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.outils-roue details {
+  width: 100%;
+}
+
+.outils-roue summary {
+  padding: 10px;
+  text-align: center;
+  color: var(--texte-doux);
+}
+
+.liste-roue,
+.choix-animateur {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.choix-animateur {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.bouton-pret {
+  min-height: 130px;
+  font-size: 40px;
+}
+
+.mon-titre {
+  margin: 0;
+  font-size: 34px;
+  color: var(--accent);
+}
+
+#annonce-titre {
+  color: #fff;
+  background: var(--accent);
+}

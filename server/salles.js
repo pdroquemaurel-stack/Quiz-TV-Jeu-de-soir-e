@@ -10,6 +10,7 @@ export const DUREE_PODIUM_MS = 20000;
 export const OBJECTIF_MIN = 3;
 export const OBJECTIF_MAX = 15;
 export const SCORE_MAX = 999999;
+const DUREE_EXPLICATION_MS = 20000;
 const PSEUDO_MAX = 12;
 const LETTRES = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
@@ -88,6 +89,11 @@ export function creerSalle(tvSocketId) {
     // Réglages de chaque mode (thèmes du quiz…), rangés par id de mode et jamais lus ici.
     reglagesMode: {},
     etatMode: {},
+    // La grande expédition (docs/aventure.md).
+    animateur: 'bavard',
+    annonce: null,
+    roue: { exclus: [], joues: [], refusUtilise: false },
+    modesExpliques: [],
   };
   salles[salle.code] = salle;
   journaliser(salle.code, 'salle créée');
@@ -163,7 +169,24 @@ export function demarrerPartie(salle) {
   salle.numeroPartie++;
   salle.medaillesPartie = {};
   salle.pause = null;
+  salle.annonce = null;
+  if (!salle.modesExpliques.includes(salle.mode)) salle.modesExpliques.push(salle.mode);
+  if (!salle.roue.joues.includes(salle.mode)) salle.roue.joues.push(salle.mode);
   modeDe(salle).demarrerPartie(salle);
+}
+
+// Fin d'une étape de l'annonce (docs/aventure.md) : de la roue à l'explication, puis au jeu.
+// S'il n'y a plus assez de joueurs, on revient d'où l'on venait.
+export function avancerAnnonce(salle) {
+  const { annonce } = salle;
+  if (annonce.etape === 'roue' && annonce.explication) {
+    annonce.etape = 'explication';
+    annonce.finA = Date.now() + DUREE_EXPLICATION_MS;
+    return;
+  }
+  if (assezDeJoueurs(salle)) return demarrerPartie(salle);
+  salle.etat = annonce.retour;
+  salle.annonce = null;
 }
 
 // Arrêt par l'hôte. Les points ne sont ajoutés qu'à la révélation : une manche
@@ -226,7 +249,10 @@ export function passerApresPodium(salle) {
 export function nouvelleAventure(salle) {
   salle.numeroPartie = 0;
   salle.grandGagnantId = null;
+  salle.roue.refusUtilise = false;
   for (const joueur of salle.joueurs) {
+    delete joueur.stats;
+    delete joueur.casesAvant;
     joueur.pointsGlobaux = 0;
     joueur.medailles = { or: 0, argent: 0, bronze: 0 };
   }
@@ -254,6 +280,24 @@ function couleurPourNouveauJoueur(salle) {
   const prises = salle.joueurs.map((joueur) => joueur.couleur);
   const libre = COULEURS_JOUEURS.find((couleur) => !prises.includes(couleur));
   return libre ?? salle.joueurs.find((joueur) => !joueur.connecte).couleur;
+}
+
+// Un animal par couleur : en salle d'attente, le joueur prend un animal libre.
+export function choisirAnimal(salle, joueur, numero) {
+  if (salle.etat !== 'lobby' || !COULEURS_JOUEURS.includes(numero)) return false;
+  if (salle.joueurs.some((autre) => autre !== joueur && autre.couleur === numero)) return false;
+  joueur.couleur = numero;
+  return true;
+}
+
+// « Finir la soirée » au tableau : la cérémonie, avec le premier au classement global.
+export function ouvrirCeremonie(salle) {
+  if (salle.etat !== 'tableau') return false;
+  const premier = [...salle.joueurs].sort((a, b) => b.pointsGlobaux - a.pointsGlobaux)[0];
+  if (!premier || premier.pointsGlobaux === 0) return false;
+  salle.grandGagnantId = premier.id;
+  salle.etat = 'grandGagnant';
+  return true;
 }
 
 // Renvoie { joueur } ou { erreur }.
@@ -428,11 +472,16 @@ export function synchroniserMinuteur(salle, quandAvance) {
   if (salle.pause) return;
 
   const auPodium = salle.etat === 'podium';
-  const fin = auPodium ? salle.debutPodiumA + DUREE_PODIUM_MS : modeDe(salle).echeance(salle);
+  const enAnnonce = salle.etat === 'annonce';
+  let fin;
+  if (auPodium) fin = salle.debutPodiumA + DUREE_PODIUM_MS;
+  else if (enAnnonce) fin = salle.annonce.finA;
+  else fin = modeDe(salle).echeance(salle);
   if (fin === null) return;
 
   programmer(cle, Math.max(0, fin - Date.now()), () => {
     if (auPodium) passerApresPodium(salle);
+    else if (enAnnonce) avancerAnnonce(salle);
     else modeDe(salle).avancer(salle);
     quandAvance(salle);
   });

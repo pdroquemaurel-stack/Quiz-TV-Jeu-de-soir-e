@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz TV, la grande expédition</title>
+<meta name="claude:search" content="Proposition illustrée pour améliorer un jeu de soirée sur TV et téléphones : personnages animaux, animateur, carte d'aventure, roue des jeux et espace admin. On parcourt les écrans étape par étape et on fait tourner une roue de démonstration.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;700&display=swap">
+<style>
+:root{--fond:#FFF1CC;--encre:#1B1035;--accent:#FF4F8B;--carte:#fff;--nuit:#2B3A8F;--menthe:#19C37D;--soleil:#FFC01F;color-scheme:light}
+/* Une colonne de lecture ; les maquettes TV sont des cadres 16:9 pilotés par onglets */
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font:400 17px/1.55 Fredoka,system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:2.2rem;line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2{font-size:1.5rem;margin:44px 0 10px;text-wrap:balance}
+h3{font-size:1.1rem;margin:20px 0 4px}
+p,ul,ol{max-width:68ch}
+li{margin:4px 0}
+.boite{background:var(--carte);border:3px solid var(--encre);border-bottom-width:7px;border-radius:18px;padding:14px 18px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.grille h3{margin-top:0}.grille p{margin:4px 0}
+button{font:500 1rem Fredoka,system-ui,sans-serif;color:var(--encre);background:var(--carte);border:3px solid var(--encre);border-bottom-width:6px;border-radius:14px;padding:8px 14px;cursor:pointer}
+button[aria-selected=true]{background:var(--accent);color:#fff}
+button:focus-visible{outline:4px solid var(--nuit);outline-offset:2px}
+.onglets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tv{border:10px solid var(--encre);border-radius:22px;background:var(--fond);aspect-ratio:16/9;container-type:inline-size;overflow:hidden;position:relative}
+.ecran{position:absolute;inset:0;padding:3cqw;display:flex;flex-direction:column;gap:2cqw;align-items:center;justify-content:center;font-size:2.4cqw;text-align:center}
+.ecran[hidden]{display:none}
+.ecran strong.gros{font-size:4.4cqw;line-height:1.1}
+.rang{display:flex;gap:1.5cqw;justify-content:center;flex-wrap:wrap}
+.rang figure{margin:0;width:11cqw}.rang svg{width:100%;display:block}
+.anim{display:flex;gap:2cqw;align-items:center;width:100%;text-align:left}
+.anim svg{width:16cqw;flex:none}
+.bulle{background:#fff;border:.4cqw solid var(--encre);border-radius:2.5cqw;padding:1.6cqw 2.4cqw;flex:1}
+.tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;width:100%}
+.tuiles div{background:#fff;border:.4cqw solid var(--encre);border-bottom-width:.9cqw;border-radius:2cqw;padding:1.8cqw}
+.ecran>svg{width:100%;height:auto;max-height:80%}
+.note{font-size:.95rem;margin-top:8px}
+.animaux{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.animaux figure{margin:0;text-align:center;font-size:.9rem}.animaux svg{width:100%;max-width:100px}
+.roue-zone{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+#roue{width:min(300px,100%);transition:transform 3.5s cubic-bezier(.15,.8,.2,1)}
+.fleche{width:0;height:0;border:14px solid transparent;border-top:24px solid var(--encre);margin:0 auto -10px;position:relative;z-index:1}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:.95rem}
+th,td{border:2px solid var(--encre);padding:7px 10px;text-align:left;vertical-align:top}
+.defile{overflow-x:auto}
+@media(max-width:520px){.animaux{grid-template-columns:repeat(3,1fr)}h1{font-size:1.7rem}}
+@media(prefers-reduced-motion:reduce){#roue{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Quiz TV devient une expédition</h1>
+<p>Aujourd'hui, l'hôte choisit un jeu dans une liste, on joue, on lit un tableau, on recommence. La proposition : une soirée qui se raconte. Chacun est un petit animal, un animateur mène la troupe, une roue tire le prochain jeu et une carte montre qui avance. L'univers et les dessins sont originaux (ambiance jeu de plateau, sans rien reprendre de Mario Party). Les maquettes ci-dessous sont des croquis, pas le rendu final.</p>
+
+<h2>Une soirée, étape par étape</h2>
+<div class="onglets" role="tablist" id="onglets"></div>
+<div class="tv" id="tv"></div>
+<p class="note boite" id="note" aria-live="polite"></p>
+
+<h2>Les personnages</h2>
+<p>Dix animaux, un par couleur de joueur déjà en place. On choisit le sien en arrivant ; la couleur suit. Trois humeurs par animal (neutre, ravi, dépité) suffisent pour le faire vivre à chaque résultat, sur la TV et sur son téléphone.</p>
+<div class="animaux boite" id="animaux"></div>
+
+<h2>L'animateur : Barnabé, hibou présentateur</h2>
+<p>Barnabé a tout vu, surtout des mauvaises réponses. Il parle en bulles de texte sur la TV, avec un petit babillage synthétisé, comme les autres sons du jeu. De vraies voix enregistrées pourront venir plus tard.</p>
+<div class="defile"><table>
+<tr><th>Moment</th><th>Ce qu'il peut dire</th></tr>
+<tr><td>Salle d'attente</td><td>« Trois aventuriers. J'ai vu des expéditions partir avec moins. Elles ne sont pas revenues. »</td></tr>
+<tr><td>Explication d'un jeu</td><td>« Estimation : un nombre, le plus proche gagne. Personne ne vous demande d'avoir raison, juste d'avoir moins tort. »</td></tr>
+<tr><td>Tout le monde a faux</td><td>« Magnifique. Une erreur collective, parfaitement synchronisée. »</td></tr>
+<tr><td>Remontée</td><td>« La Grenouille passe de dernière à deuxième. Fouillez ses poches. »</td></tr>
+<tr><td>Joueur déconnecté</td><td>« Le Panda fait une sieste réseau. On chuchote. »</td></tr>
+</table></div>
+<ul>
+<li>Plusieurs répliques par moment, jamais deux fois la même dans la soirée, avec le nom de l'animal ou du joueur dedans.</li>
+<li>Réglage de l'hôte : bavard, discret ou muet. Une réplique ne bloque jamais le jeu et se passe d'un appui.</li>
+<li>Humour sur les situations, jamais méchant envers une personne.</li>
+</ul>
+
+<h2>La roue des jeux</h2>
+<div class="boite roue-zone">
+<div><div class="fleche"></div><svg id="roue" viewBox="-105 -105 210 210" role="img" aria-label="Roue des jeux"></svg></div>
+<div style="flex:1;min-width:220px">
+<button id="lancer">Faire tourner la roue</button>
+<p id="resultat" aria-live="polite">Essaie : ceci est une démonstration.</p>
+<ul>
+<li>Le serveur tire le jeu, la TV ne fait qu'animer.</li>
+<li>Seuls les jeux jouables avec le nombre de présents sont sur la roue, sans répétition dans la soirée.</li>
+<li>Six quartiers au plus, pour rester lisible à 3 m.</li>
+<li>L'hôte décoche les jeux dont il ne veut pas, et garde « Je choisis moi-même ».</li>
+<li>Un « Refus » par soirée : le groupe peut faire retourner la roue.</li>
+</ul>
+</div></div>
+
+<h2>Mes autres idées</h2>
+<div class="grille">
+<div class="boite"><h3>Soirée en un bouton</h3><p>L'hôte choisit Courte, Normale ou Longue, puis « Partir ». La longueur de la carte et les options des jeux suivent. Les réglages fins restent cachés derrière « Personnaliser ».</p></div>
+<div class="boite"><h3>« Prêt ! »</h3><p>Après l'explication, chacun tape son animal. On démarre quand tout le monde est prêt, ou après 15 s.</p></div>
+<div class="boite"><h3>Réactions depuis le téléphone</h3><p>Pendant les révélations, quatre boutons font réagir son animal sur la TV (rire, pleurer, applaudir, bouder), avec une limite pour éviter le déluge.</p></div>
+<div class="boite"><h3>Cases surprises</h3><p>Quelques cases de la carte déclenchent un événement : points doublés au prochain jeu, choix du jeu offert au dernier. Elles aident à remonter sans voler personne.</p></div>
+<div class="boite"><h3>Cérémonie finale</h3><p>Barnabé remet des titres (le plus rapide, le plus têtu, le plus beau bluff), puis une affiche de la soirée à photographier.</p></div>
+<div class="boite"><h3>Téléphone manette</h3><p>Même disposition partout : son animal et son score en haut, l'action en bas sous le pouce, une phrase qui dit quoi faire.</p></div>
+</div>
+
+<h2>Côté admin</h2>
+<p><code>admin.html</code> est aujourd'hui un long mode d'emploi. Il deviendrait un tableau de bord qui part de ce qu'on veut faire.</p>
+<div class="grille">
+<div class="boite"><h3>Avant la soirée</h3><p>Une liste à cocher : serveur réveillé, TV branchée, son testé, contenus vérifiés, pas de mise en ligne pendant qu'on joue.</p></div>
+<div class="boite"><h3>Ajouter du contenu</h3><p>Un formulaire par jeu (question, réponses, niveau) qui signale les erreurs et produit le bloc à coller, sans écrire de JSON à la main.</p></div>
+<div class="boite"><h3>Les répliques</h3><p>Relire et ajouter les phrases de Barnabé par moment, avec l'aperçu de la bulle.</p></div>
+<div class="boite"><h3>Répétition générale</h3><p>Une page TV de démonstration qui fait défiler roue, carte et animateur sans avoir besoin de joueurs.</p></div>
+</div>
+
+<h2>Ordre de construction proposé</h2>
+<div class="defile"><table>
+<tr><th>Étape</th><th>Contenu</th><th>Taille</th></tr>
+<tr><td>A. Les animaux</td><td>Choix à l'arrivée, salle d'attente, résultats</td><td>Moyenne</td></tr>
+<tr><td>B. Barnabé</td><td>Bulles, fichier de répliques, cartes d'explication, « Prêt ! »</td><td>Moyenne à grande (une explication par jeu)</td></tr>
+<tr><td>C. La roue</td><td>Tirage par le serveur, animation, exclusions</td><td>Petite</td></tr>
+<tr><td>D. La carte</td><td>Remplace le tableau ; les points globaux deviennent des cases</td><td>Moyenne</td></tr>
+<tr><td>E. Ambiance</td><td>Soirée en un bouton, réactions, cases surprises, cérémonie</td><td>Grande, à découper</td></tr>
+<tr><td>F. Admin</td><td>Tableau de bord et formulaires</td><td>Moyenne</td></tr>
+</table></div>
+<p>A, B et C changent déjà l'ambiance de la soirée. Chaque étape reste une tranche testable seule, et les règles des jeux ne changent pas.</p>
+<h3>Contraintes à respecter</h3>
+<ul>
+<li>Stick TV : animations par déplacement, rotation et opacité seulement, sans flou ; dessins en SVG légers ; texte de 40 px au moins.</li>
+<li>Sans base de données ni nouvelle dépendance.</li>
+<li>Une soirée doit rester fluide : toute mise en scène est courte et peut être passée.</li>
+</ul>
+<h3>À décider</h3>
+<ol>
+<li>Barnabé le hibou et ces dix animaux te plaisent-ils ?</li>
+<li>Qui dessine : des formes SVG simples faites ici, ou des illustrations que tu fournis ?</li>
+<li>Ces étapes passent-elles avant Chasse express et les autres jeux prévus ?</li>
+</ol>
+</main>
+<script>
+const ENCRE='#1B1035';
+// nom, couleur, oreilles
+const ANIMAUX=[['Renard','#FF7A00','pointe'],['Cochon','#FF4FA0','pointe'],['Pieuvre','#8A4DFF','aucune'],['Pingouin','#00B4C6','aucune'],['Grenouille','#19C37D','yeux'],['Dragon','#8BC000','corne'],['Ours','#9A5B34','rond'],['Panda','#2B3A8F','rond'],['Lapin','#3E9BFF','long'],['Chat','#117777','pointe']];
+function animal([nom,c,o]){
+  const s=`stroke="${ENCRE}" stroke-width="4"`;
+  const oreilles={pointe:`<path d="M18 48 22 8 48 28ZM82 48 78 8 52 28Z" fill="${c}" ${s} stroke-linejoin="round"/>`,
+    rond:`<circle cx="24" cy="28" r="15" fill="${c}" ${s}/><circle cx="76" cy="28" r="15" fill="${c}" ${s}/>`,
+    long:`<ellipse cx="35" cy="22" rx="10" ry="20" fill="${c}" ${s}/><ellipse cx="65" cy="22" rx="10" ry="20" fill="${c}" ${s}/>`,
+    yeux:`<circle cx="30" cy="28" r="15" fill="${c}" ${s}/><circle cx="70" cy="28" r="15" fill="${c}" ${s}/>`,
+    corne:`<path d="M24 40 16 12 40 28ZM76 40 84 12 60 28Z" fill="#fff" ${s} stroke-linejoin="round"/>`,aucune:''}[o];
+  const y=o==='yeux'?29:52;
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="${nom}">${oreilles}<ellipse cx="50" cy="60" rx="36" ry="32" fill="${c}" ${s}/><ellipse cx="50" cy="71" rx="22" ry="15" fill="#fff"/><g fill="#fff" ${s}><circle cx="36" cy="${y}" r="8"/><circle cx="64" cy="${y}" r="8"/></g><g fill="${ENCRE}"><circle cx="37" cy="${y+1}" r="4"/><circle cx="63" cy="${y+1}" r="4"/><ellipse cx="50" cy="66" rx="6" ry="4"/></g><path d="M39 76q11 9 22 0" fill="none" ${s} stroke-linecap="round"/></svg>`;
+}
+const HIBOU=`<svg viewBox="0 0 100 110" role="img" aria-label="Barnabé le hibou"><g stroke="${ENCRE}" stroke-width="4" stroke-linejoin="round"><path d="M16 40 14 10 38 24Q50 20 62 24L86 10 84 40Q92 100 50 104 8 100 16 40Z" fill="#9A5B34"/><ellipse cx="50" cy="80" rx="22" ry="20" fill="#FFF1CC"/><circle cx="34" cy="46" r="16" fill="#fff"/><circle cx="66" cy="46" r="16" fill="#fff"/><path d="M42 58h16L50 72Z" fill="#FFC01F"/><path d="M50 92 36 84v18ZM50 92l14-8v18Z" fill="#FF4F8B"/></g><g fill="${ENCRE}"><circle cx="36" cy="47" r="6"/><circle cx="64" cy="47" r="6"/></g></svg>`;
+const rang=n=>`<div class="rang">${ANIMAUX.slice(0,n).map(a=>`<figure>${animal(a)}<figcaption>${a[0]}</figcaption></figure>`).join('')}</div>`;
+const bulle=t=>`<div class="anim">${HIBOU}<div class="bulle">${t}</div></div>`;
+function carte(){
+  const pts=[[40,330],[150,290],[240,340],[350,300],[400,210],[300,160],[190,170],[110,100],[220,50],[350,70],[480,100],[560,190],[640,120],[740,90]];
+  const chemin=pts.map((p,i)=>(i?'L':'M')+p).join(' ');
+  const pion=(a,i,dx)=>`<g transform="translate(${pts[i][0]-28+dx},${pts[i][1]-62}) scale(.56)">${animal(ANIMAUX[a])}</g>`;
+  return `<svg viewBox="0 0 800 380" role="img" aria-label="Carte de l'expédition"><path d="${chemin}" fill="none" stroke="${ENCRE}" stroke-width="10" stroke-dasharray="2 16" stroke-linecap="round"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="20" fill="${[4,9].includes(i)?'#FFC01F':'#fff'}" stroke="${ENCRE}" stroke-width="4"/><text x="${p[0]}" y="${p[1]+7}" text-anchor="middle" font-size="20" fill="${ENCRE}">${[4,9].includes(i)?'?':i+1}</text>`).join('')}<path d="M740 90V20l52 18-52 18" fill="#FF4F8B" stroke="${ENCRE}" stroke-width="4"/>${pion(0,7,0)}${pion(4,5,0)}${pion(7,3,0)}${pion(8,2,0)}</svg>`;
+}
+const ETAPES=[
+ ['1. Arrivée',`<strong class="gros">Qui part à l'aventure ?</strong>${rang(4)}${bulle('Un Renard, un Cochon, une Pieuvre et un Pingouin. Ça ne s’invente pas.')}`,'Sur son téléphone, chacun choisit un animal libre. Sur la TV, il débarque au camp et sautille quand on le touche : de quoi patienter en attendant les retardataires.'],
+ ['2. Carte',`<strong class="gros">La grande expédition</strong>${carte()}`,'La carte remplace le tableau des scores. Les médailles actuelles (3, 2, 1 points) font avancer d’autant de cases, et le premier au drapeau gagne.'],
+ ['3. Roue',`<strong class="gros">La roue a parlé : Le bluff !</strong>${bulle('Mentez bien. Je note tout.')}<div class="tuiles"><div>Quiz</div><div style="background:#FFC01F">Le bluff</div><div>Petit bac</div></div>`,'L’hôte appuie sur « Tourner ». La roue ralentit, le jeu apparaît, Barnabé commente.'],
+ ['4. Explication',`${bulle('<strong>Le bluff</strong>, en trois gestes.')}<div class="tuiles"><div>1. Inventez une fausse réponse</div><div>2. Trouvez la vraie</div><div>3. Piéger rapporte des points</div></div>${rang(4)}`,'Trois cartes, jamais plus. Les téléphones affichent « Prêt ! ». À la deuxième partie du même jeu, l’explication est sautée.'],
+ ['5. Jeu',`<strong class="gros">Question 3/8</strong><div class="bulle" style="flex:none">De quelle couleur est la boîte noire d’un avion ?</div>${rang(4)}`,'Les jeux gardent leurs règles. Les animaux remplacent les pastilles : ils s’agitent quand ils ont répondu, se réjouissent ou s’effondrent à la révélation.'],
+ ['6. Podium',`<strong class="gros">🥇 Le Renard l'emporte</strong>${rang(3)}${bulle('Trois cases pour le Renard. Qu’il en profite, la roue est rancunière.')}`,'Podium comme aujourd’hui, puis retour à la carte où les animaux avancent case par case. Et on relance la roue.']
+];
+const tv=document.getElementById('tv'),onglets=document.getElementById('onglets'),note=document.getElementById('note');
+function choisir(i){
+  [...tv.children].forEach((e,j)=>e.hidden=i!==j);
+  [...onglets.children].forEach((b,j)=>b.setAttribute('aria-selected',i===j));
+  note.textContent=ETAPES[i][2];
+}
+ETAPES.forEach(([titre,html],i)=>{
+  tv.insertAdjacentHTML('beforeend',`<div class="ecran">${html}</div>`);
+  const b=document.createElement('button');b.id='etape-'+i;b.role='tab';b.textContent=titre;b.onclick=()=>choisir(i);onglets.append(b);
+});
+choisir(0);
+document.getElementById('animaux').innerHTML=ANIMAUX.map(a=>`<figure>${animal(a)}<figcaption>${a[0]}</figcaption></figure>`).join('');
+const JEUX=[['Quiz','#FF7A00'],['Bluff','#FF4FA0'],['GéoQuiz','#8A4DFF'],['Blind test','#00B4C6'],['Petit bac','#19C37D'],['Nuancier','#FFC01F']];
+const pt=a=>[100*Math.sin(a*Math.PI/180),-100*Math.cos(a*Math.PI/180)];
+document.getElementById('roue').innerHTML=JEUX.map(([n,c],i)=>`<path d="M0 0L${pt(i*60-30)}A100 100 0 0 1 ${pt(i*60+30)}Z" fill="${c}" stroke="${ENCRE}" stroke-width="3"/><text transform="rotate(${i*60})" y="-62" text-anchor="middle" font-size="14" font-weight="700" fill="${ENCRE}">${n}</text>`).join('')+`<circle r="12" fill="#fff" stroke="${ENCRE}" stroke-width="4"/>`;
+let angle=0;
+document.getElementById('lancer').onclick=()=>{
+  const i=Math.floor(Math.random()*JEUX.length);
+  angle+=1800+((360-i*60-angle%360)+360)%360;
+  document.getElementById('roue').style.transform=`rotate(${angle}deg)`;
+  const r=document.getElementById('resultat');r.textContent='Ça tourne…';
+  clearTimeout(r.t);r.t=setTimeout(()=>r.textContent='Au programme : '+JEUX[i][0]+' !',3500);
+};
+</script>
+</body>
+</html>
