@@ -1,0 +1,109 @@
+/* La rafale sur la TV. */
+
+.ra-icone {
+  margin: 0;
+  font-size: 240px;
+  line-height: 1.1;
+  animation: rebondir 450ms cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+
+.ra-consigne {
+  margin: 0;
+  font-size: 64px;
+  text-align: center;
+}
+
+.ra-scene {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+}
+
+.ra-geant {
+  font-size: 200px;
+  line-height: 1.1;
+  text-align: center;
+  animation: rebondir 350ms cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+
+.ra-feu {
+  width: 1100px;
+  padding: 130px 0;
+  font-size: 130px;
+  text-align: center;
+  color: #fff;
+  background: var(--rate);
+  border: 10px solid var(--contour);
+  border-bottom-width: 26px;
+  border-radius: 60px;
+}
+
+.ra-feu.vert {
+  background: var(--juste);
+}
+
+.ra-couleur {
+  width: 210px;
+  height: 210px;
+  border: 10px solid var(--contour);
+  border-radius: 50%;
+  animation: rebondir 400ms cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+
+.ra-solution {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 60px;
+}
+
+.ra-solution .ra-couleur {
+  width: 84px;
+  height: 84px;
+  border-width: 6px;
+}
+
+.ra-grille {
+  display: grid;
+  grid-template-columns: repeat(5, 118px);
+  gap: 4px 34px;
+}
+
+.ra-grille.trois {
+  grid-template-columns: repeat(3, 170px);
+  gap: 14px;
+}
+
+.ra-grille i {
+  font-size: 84px;
+  line-height: 1.25;
+  font-style: normal;
+  text-align: center;
+}
+
+.ra-grille.trois i {
+  font-size: 100px;
+  background: var(--panneau);
+  border: 6px solid var(--contour);
+  border-radius: 24px;
+}
+
+.ra-foule {
+  display: grid;
+  grid-template-columns: repeat(7, 190px);
+  gap: 20px;
+}
+
+.ra-foule i {
+  font-size: 120px;
+  line-height: 1.25;
+  font-style: normal;
+  text-align: center;
+}
+
+.ra-ligne.do-ligne {
+  padding: 12px 24px;
+}

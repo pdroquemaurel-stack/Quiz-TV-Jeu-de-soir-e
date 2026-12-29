@@ -14,6 +14,12 @@ const VARIANTES = {
   'wiki-course': [['', {}], ['manches', { format: 'manches' }]],
 };
 
+// La rafale change d'écran à chaque type de défi : un écran par type.
+const parType = (cle, vue) => {
+  const type = vue.etatMode?.type ?? vue.type;
+  return cle.startsWith('rafale-') && type ? `${cle} (${type})` : cle;
+};
+
 const etats = { tv: {}, joueur: {} };
 
 function garder(ecran, cle, vue) {
@@ -35,7 +41,7 @@ for (const [id, mode] of Object.entries(modes)) {
         capturer: (ecran, cle, vue) => {
           delete vue.cle;
           delete vue.jetonTv;
-          garder(ecran, variante ? `${cle} (${variante})` : cle, vue);
+          garder(ecran, variante ? `${cle} (${variante})` : parType(cle, vue), vue);
         },
       });
     }

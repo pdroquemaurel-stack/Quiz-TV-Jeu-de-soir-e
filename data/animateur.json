@@ -197,6 +197,12 @@
       "Trois mots sont interdits à chaque carte",
       "Un censeur écoute, et buzze",
       "Un mot trouvé rapporte à celui qui parle et à celui qui trouve"
+    ],
+    "rafale": [
+      "Des défis de quelques secondes, à la chaîne",
+      "Réflexe, calcul, mémoire, coup d’œil",
+      "Le plus rapide marque 500 points, les autres un peu moins",
+      "Une erreur, et le défi est perdu"
     ]
   }
 }

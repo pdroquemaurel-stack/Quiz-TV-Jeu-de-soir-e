@@ -309,3 +309,65 @@ main.ecran-dessin::after {
 .mi-joueur span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .mi-buzz { min-height: 150px; font-size: 36px; }
+
+/* ---------- La rafale ---------- */
+
+main.ecran-plein {
+  padding: 10px 14px 14px;
+  justify-content: flex-start;
+}
+
+main.ecran-plein::before,
+main.ecran-plein::after { display: none; }
+
+.ra-zone {
+  flex: 1;
+  width: 100%;
+  max-width: 440px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  align-items: center;
+  gap: 12px;
+  touch-action: manipulation;
+}
+
+.ra-zone > p, .ra-gros { grid-column: 1 / -1; }
+.ra-zone.intrus { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.ra-zone.suite { grid-template-columns: repeat(3, 1fr); }
+
+.ra-gros {
+  height: 62vh;
+  font-size: 46px;
+  color: #fff;
+  background: var(--accent);
+  border: 6px solid var(--contour);
+  border-bottom-width: 16px;
+  border-radius: 40px;
+}
+
+.ra-gros.vert { background: var(--juste); }
+.ra-gros.rouge { background: var(--rate); }
+.ra-calcul { font-size: 56px; line-height: 1.2; text-align: center; }
+.ra-choix { min-height: 110px; font-size: 40px; }
+
+.ra-pad {
+  height: 150px;
+  border: 5px solid var(--contour);
+  border-bottom-width: 12px;
+  border-radius: 28px;
+}
+
+.ra-pad:active { filter: brightness(1.25); }
+
+.ra-case {
+  aspect-ratio: 1;
+  padding: 0;
+  font-size: 38px;
+  background: var(--panneau);
+  border: 3px solid var(--contour);
+  border-radius: 16px;
+}
+
+.ra-case.chiffre { font-size: 48px; }
+.ra-case.fait { color: #fff; background: var(--juste); }

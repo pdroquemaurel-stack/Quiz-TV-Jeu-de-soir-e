@@ -42,4 +42,16 @@ export const robotsNouveaux = {
     parler: (vue) => ({ carte: vue.carte, ...(Math.random() < 0.7 ? { trouvePar: vue.devineurs[entier(0, vue.devineurs.length - 1)].id } : { passer: true }) }),
     censurer: (vue) => (Math.random() < 0.1 ? { carte: vue.carte, interdit: true } : undefined),
   },
+  rafale: {
+    observer: (vue) => (vue.type === 'reflexe' && Math.random() < 0.1 ? { appui: true } : undefined),
+    jouer({ type, defi }) {
+      if (type === 'reflexe') return { appui: true };
+      if (type === 'chrono') return Math.random() < 0.2 ? { appui: true } : undefined;
+      if (type === 'memoire') return { sequence: Array.from({ length: 5 }, () => entier(0, 3)) };
+      if (type === 'suite') return { ordre: defi.cases.map((_, i) => defi.cases.indexOf(i + 1)) };
+      if (type === 'couleur') return { reponse: Math.random() < 0.8 ? defi.encre : entier(0, 3) };
+      if (type === 'intrus') return { reponse: defi.grille.findIndex((emoji) => defi.grille.indexOf(emoji) === defi.grille.lastIndexOf(emoji)) };
+      return { reponse: defi.choix[entier(0, 3)] };
+    },
+  },
 };
