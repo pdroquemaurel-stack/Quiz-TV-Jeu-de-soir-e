@@ -1,42 +1,28 @@
 // Barnabé sur la TV : ses humeurs, ses gestes, ses répliques (data/animateur.json), sa voix, et
 // ses commentaires pendant les parties. Affichage seulement : le serveur dit ce qu'il a remarqué.
 
-const HUMEURS_HIBOU = {
-  neutre: { pupilles: [35, 65, 46, 6], paupieres: 0 },
-  ravi: { yeux: 'M25 48q8-11 16 0M59 48q8-11 16 0' },
-  blase: { pupilles: [35, 65, 50, 6], paupieres: 17 },
-  surpris: { pupilles: [33, 67, 45, 4], bec: 'M42 56h16L50 76Z' },
-  sournois: { pupilles: [40, 72, 47, 6], paupieres: 12, sourcils: 'M20 30 42 38M80 30 58 38' },
-  endormi: { yeux: 'M24 46q9 8 18 0M58 46q9 8 18 0' },
-};
-
-function hibouSvg(humeur = 'neutre') {
-  const { pupilles, yeux, paupieres = 0, sourcils, bec = 'M41 57h18L50 72Z' } = HUMEURS_HIBOU[humeur];
-  const [x1, x2, y, r] = pupilles ?? [];
-  const paupiere = (cx) => `<path d="M${cx - 17} 45a17 17 0 0 1 34 0l-1 ${paupieres - 14}h-32Z" fill="#7C4526"/>`;
-  return `<svg class="hibou hibou-${humeur}" viewBox="-8 0 116 108" role="img" aria-label="Barnabé le hibou">
-    <g stroke="${CONTOUR}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-      <path class="aile" d="M88 58q20 4 18 26-14 4-22-8Z" fill="#7C4526"/>
-      <path d="M12 58q-20 4-18 26 14 4 22-8Z" fill="#7C4526"/>
-      <path d="M16 40 14 8 38 24Q50 19 62 24L86 8 84 40Q93 100 50 104 7 100 16 40Z" fill="#9A5B34"/>
-      <ellipse cx="50" cy="80" rx="23" ry="19" fill="#FFF1CC"/>
-      <circle cx="33" cy="45" r="17" fill="#fff"/><circle cx="67" cy="45" r="17" fill="#fff"/>
-      ${paupieres ? `<g stroke-width="3">${paupiere(33)}${paupiere(67)}</g>` : ''}
-      ${yeux ? `<path d="${yeux}" fill="none"/>` : ''}
-      ${sourcils ? `<path d="${sourcils}" fill="none" stroke-width="5"/>` : ''}
-      <path class="bec" d="${bec}" fill="#FFC01F"/>
-      <path d="M50 92 34 83v19ZM50 92l16-9v19Z" fill="#FF4F8B"/>
-    </g>
-    ${pupilles ? `<g class="pupilles" fill="${CONTOUR}"><circle cx="${x1}" cy="${y}" r="${r}"/><circle cx="${x2}" cy="${y}" r="${r}"/></g>` : ''}
-  </svg>`;
-}
-
-// Son humeur selon ce qu'il a à dire. Absent d'ici : neutre.
-const HUMEUR_DU_MOMENT = {
-  salleVide: 'endormi', roue: 'surpris', podium: 'ravi', ceremonie: 'ravi', dernier: 'sournois',
-  deconnexion: 'blase', nouveauLeader: 'surpris', remontee: 'surpris', serie: 'blase',
-  serieRatee: 'sournois', tousRates: 'blase', tousJustes: 'ravi', serre: 'surpris',
-  echappee: 'blase', derniereManche: 'sournois', accessoire: 'ravi', pause: 'endormi',
+// Son expression et son geste selon ce qu'il a à dire (dessinés dans hibou.js). Absent : neutre.
+const JEU_DU_MOMENT = {
+  salleVide: ['endormi'],
+  arrivee: ['neutre', 'saluer'],
+  deconnexion: ['triste', 'chercher'],
+  roue: ['surpris', 'sursaut'],
+  explication: ['neutre', 'montrer'],
+  podium: ['ravi', 'sauter'],
+  plateau: ['fier', 'montrer'],
+  dernier: ['sournois', 'ricaner'],
+  accessoire: ['ravi', 'applaudir'],
+  ceremonie: ['ravi', 'applaudir'],
+  nouveauLeader: ['surpris', 'sursaut'],
+  remontee: ['fier', 'applaudir'],
+  serie: ['fier', 'hausser'],
+  serieRatee: ['sournois', 'ricaner'],
+  tousRates: ['blase', 'soupirer'],
+  tousJustes: ['ravi', 'applaudir'],
+  serre: ['surpris', 'sursaut'],
+  echappee: ['blase', 'hausser'],
+  derniereManche: ['sournois', 'montrer'],
+  pause: ['endormi'],
 };
 
 // ---------- Les répliques ----------
@@ -77,10 +63,11 @@ function faireParler(idEmplacement, salle, moment, cle, valeurs = {}) {
   if (!parle) return;
   const replique = choisirReplique(moment, cle, valeurs);
   if (replique.nouvelle || !emplacement.firstChild) {
-    emplacement.innerHTML = `${hibouSvg(HUMEUR_DU_MOMENT[moment])}<p></p>`;
+    emplacement.innerHTML = `${hibouSvg(...(JEU_DU_MOMENT[moment] ?? []))}<p></p>`;
   }
   if (replique.nouvelle) {
     replique.lue();
+    faireBougerLeBec(emplacement.querySelector('.hibou'), dureeDeParole(replique.texte));
     direAVoixHaute(salle, replique.texte);
   }
   emplacement.querySelector('p').textContent = replique.texte;
@@ -105,7 +92,12 @@ function direAVoixHaute(salle, texte) {
   parole.pitch = 0.6;
   parole.volume = [0, 0.4, 0.8, 1][salle.ambiance.sons];
   baisserMusique(true);
-  parole.onend = () => baisserMusique(false);
+  // Avec sa vraie voix, le bec s'arrête quand il se tait.
+  parole.onstart = () => hibouxVisibles().forEach((hibou) => faireBougerLeBec(hibou, 15000));
+  parole.onend = () => {
+    baisserMusique(false);
+    hibouxVisibles().forEach((hibou) => faireBougerLeBec(hibou, 0));
+  };
   parole.onerror = parole.onend;
   synthese.speak(parole);
 }

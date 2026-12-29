@@ -67,6 +67,7 @@ public/
   joueur/           # page téléphone (portrait), joueur/modes/<mode>.js idem
   tv/aventure.js    # Barnabé, roue, explication, carte et cérémonie (avec tv/aventure.css)
   tv/demo.js        # répétition générale /tv?demo : l'expédition et tous les écrans des jeux, à 10 joueurs ; controlerDebordements() dans la console
+  tv/hibou.js       # Barnabé : dessin SVG, expressions, gestes, clignements (animations dans tv/hibou.css) ; planche dans /tv?demo
   tv/barnabe.js     # Barnabé pendant la soirée : humeurs, voix, commentaires (docs/soiree-vivante.md)
   tv/mise-en-scene.js # dernière manche, dépassements au classement, confettis
   joueur/nouveaux-modes.css # styles des modes de décembre 2026

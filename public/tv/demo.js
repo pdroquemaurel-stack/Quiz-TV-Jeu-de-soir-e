@@ -35,6 +35,7 @@ function lancerDemo() {
     ['Plateau', { etat: 'tableau' }],
     ['Podium', { etat: 'podium', etatMode: { classement: tableau.map((j) => ({ ...j, score: j.pointsGlobaux * 100 })) } }],
     ['Cérémonie', { etat: 'grandGagnant' }],
+    ['Barnabé', { etat: 'tableau' }],
     ['À 4', { etat: 'grandGagnant', joueurs: joueurs.slice(0, 4), tableau: tableau.slice(0, 4) }],
   ];
 
@@ -45,11 +46,13 @@ function lancerDemo() {
   barre.className = 'planche-sons';
   let courante = 0;
   const montrer = (index) => {
+    document.querySelector('.planche-barnabe')?.remove();
     courante = (index + scenes.length) % scenes.length;
     plateauDessine = '';
     ceremonieDessinee = '';
     annonceDessinee = '';
     afficherEtat({ ...base, ...scenes[courante][1] });
+    if (scenes[courante][0] === 'Barnabé') afficherPlancheBarnabe();
   };
   // Pour la visite guidée des nouveautés (public/nouveautes/).
   window.montrerScene = (nom) => montrer(scenes.findIndex(([autre]) => autre === nom));
@@ -64,6 +67,39 @@ function lancerDemo() {
   });
   // Les répliques arrivent du serveur : la première scène les attend un instant.
   setTimeout(() => montrer(0), 500);
+}
+
+// Barnabé en grand : toutes ses expressions, et chaque geste à la demande. Un clic sur l'un
+// d'eux le fait parler.
+const EXPRESSIONS_PLANCHE = [
+  ['neutre', 'saluer', 'Accueil'], ['ravi', 'sauter', 'Victoire'], ['fier', 'applaudir', 'Remontée'], ['surpris', 'sursaut', 'Nouveau premier'],
+  ['sournois', 'ricaner', 'Le dernier'], ['blase', 'soupirer', 'Tout le monde a faux'], ['triste', 'chercher', 'Déconnexion'], ['endormi', '', 'Salle vide'],
+];
+const LIBELLES_GESTES = {
+  saluer: 'Saluer', applaudir: 'Applaudir', sauter: 'Sauter', sursaut: 'Sursauter', hausser: 'Hausser les ailes', montrer: 'Montrer', chercher: 'Chercher', soupirer: 'Soupirer', ricaner: 'Ricaner',
+};
+
+function afficherPlancheBarnabe() {
+  const planche = creer('div', 'planche-barnabe');
+  planche.append(creer('h1', '', 'Barnabé, sous toutes ses plumes'));
+  for (const [humeur, geste, legende] of EXPRESSIONS_PLANCHE) {
+    const figure = creer('figure');
+    figure.innerHTML = hibouSvg(humeur, geste);
+    figure.append(creer('figcaption', '', legende));
+    figure.addEventListener('click', () => {
+      if (geste) faireGeste(figure.firstElementChild, geste);
+      faireBougerLeBec(figure.firstElementChild, 2500);
+    });
+    planche.append(figure);
+  }
+  const gestes = creer('div', 'gestes');
+  for (const [geste, libelle] of Object.entries(LIBELLES_GESTES)) {
+    const bouton = creer('button', '', libelle);
+    bouton.addEventListener('click', () => planche.querySelectorAll('.hibou').forEach((hibou) => faireGeste(hibou, geste)));
+    gestes.append(bouton);
+  }
+  planche.append(gestes);
+  document.getElementById('scene').append(planche);
 }
 
 // Tous les écrans des jeux, à 10 joueurs, tels que les robots les ont joués
@@ -93,6 +129,7 @@ function ajouterEcransDesJeux(barre, base) {
 }
 
 function montrerEcranDeJeu(cle) {
+  document.querySelector('.planche-barnabe')?.remove();
   etapeAffichee = '';
   afficherEtat(structuredClone(ecransDesJeux[cle]));
 }

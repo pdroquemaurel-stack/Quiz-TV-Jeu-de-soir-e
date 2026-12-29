@@ -24,6 +24,7 @@ function cssDeLaTv() {
   return [
     readFileSync(new URL('../public/tv/tv.css', import.meta.url), 'utf8'),
     readFileSync(new URL('../public/tv/aventure.css', import.meta.url), 'utf8'),
+    readFileSync(new URL('../public/tv/hibou.css', import.meta.url), 'utf8'),
     ...feuillesModes.map((nom) => readFileSync(new URL(nom, dossierModes), 'utf8')),
   ].join('\n');
 }

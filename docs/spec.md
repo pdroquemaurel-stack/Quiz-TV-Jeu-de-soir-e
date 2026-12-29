@@ -755,6 +755,7 @@ Demandés par Paul le 29/12/2026 et codés en autonomie sur la branche `soiree-g
 - **53. Mode « La suite infernale ».** ✅ Codée le 29/12/2026. Mini-spec : `docs/modes/suite-infernale.md`.
 - **54. Mode « Plus ou moins ».** ✅ Codée le 29/12/2026. Mini-spec : `docs/modes/plus-ou-moins.md`.
 - **55. Mode « Rébus d'emojis ».** ✅ Codée le 29/12/2026. Mini-spec : `docs/modes/rebus.md`.
+- **56. Barnabé redessiné.** ✅ Codée le 29/12/2026. Nouveau hibou en volume, huit expressions, neuf gestes, respiration et clignements irréguliers. Voir `docs/soiree-vivante.md`.
 
 ### En réserve
 
