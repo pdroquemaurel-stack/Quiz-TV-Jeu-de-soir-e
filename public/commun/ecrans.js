@@ -95,3 +95,22 @@ function viderSiNouveau(saisie, cle) {
   saisie.dataset.cle = cle;
   saisie.value = '';
 }
+
+// ---------- TV : question et révélation des jeux rapides ----------
+
+// À gauche ce que le jeu révèle (data-champ="corps"), à droite le classement.
+const REVELATION_TV = `<div class="tv-haut jr-haut"><p class="numero" data-champ="numero"></p><h1 class="jr-titre" data-champ="titre"></h1></div>
+  <div class="jr-deux"><div class="jr-corps" data-champ="corps"></div>
+  <ol class="classement classement-colonne jr-classement" data-champ="classement"></ol></div>`;
+
+function afficherRevelation(champ, salle, numero, titre, corps) {
+  champ.numero.textContent = numero;
+  champ.titre.textContent = titre;
+  champ.corps.replaceChildren(...corps);
+  champ.classement.replaceChildren(...salle.etatMode.classement.map((ligne) => ligneClassement(ligne, true)));
+}
+
+const joueurDeSalle = (salle, joueurId) => salle.joueurs.find((joueur) => joueur.id === joueurId);
+
+// Les animaux de plusieurs joueurs, côte à côte.
+const pastillesDe = (salle, ids) => creer('span', 'jr-pastilles', '', ...ids.map((joueurId) => pastille(joueurDeSalle(salle, joueurId).couleur)));

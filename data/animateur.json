@@ -168,6 +168,35 @@
       "Le suivant monte, ou crie « Menteur ! »",
       "Les étoiles comptent pour toutes les valeurs",
       "Le premier sans dé arrête la partie"
+    ],
+    "vrai-faux": [
+      "Une affirmation, vrai ou faux",
+      "Quelques secondes, pas une de plus",
+      "Trois bonnes réponses de suite doublent les points, cinq les triplent",
+      "Une erreur, et la série repart de zéro"
+    ],
+    "sondage": [
+      "Une question, trois réponses au plus",
+      "Retrouve les réponses les plus courantes",
+      "Plus une réponse est banale, plus elle rapporte"
+    ],
+    "dans-l-ordre": [
+      "Quatre éléments à ranger",
+      "Touche-les du premier au dernier",
+      "200 points par élément bien placé",
+      "Tout juste : un bonus, et du mérite"
+    ],
+    "deux-verites": [
+      "Chacun écrit trois phrases sur soi",
+      "Deux sont vraies, une est fausse",
+      "Les autres cherchent le mensonge",
+      "Bien mentir rapporte aussi"
+    ],
+    "mot-interdit": [
+      "Chacun son tour, fais deviner des mots à voix haute",
+      "Trois mots sont interdits à chaque carte",
+      "Un censeur écoute, et buzze",
+      "Un mot trouvé rapporte à celui qui parle et à celui qui trouve"
     ]
   }
 }

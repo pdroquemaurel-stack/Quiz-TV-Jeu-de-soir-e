@@ -20,11 +20,16 @@ import * as undercover from './undercover.js';
 import * as wikiCourse from './wiki-course.js';
 import * as telephoneDessine from './telephone-dessine.js';
 import * as menteur from './menteur.js';
+import * as vraiFaux from './vrai-faux.js';
+import * as sondage from './sondage.js';
+import * as dansLOrdre from './dans-l-ordre.js';
+import * as deuxVerites from './deux-verites.js';
+import * as motInterdit from './mot-interdit.js';
 
 export const modes = {
   quiz, estimation, 'qui-de-nous': quiDeNous, undercover, 'meme-reponse': memeReponse, bluff, legende, 'blind-test': blindTest, geoquiz,
   'mot-le-plus-long': motLePlusLong, 'le-compte-est-bon': leCompteEstBon, 'petit-bac': petitBac, nuancier, 'defi-encheres': defiEncheres,
-  'qui-suis-je': quiSuisJe, 'wiki-course': wikiCourse, chapeau, 'cherche-trouve': chercheTrouve, dessin, 'telephone-dessine': telephoneDessine, menteur,
+  'qui-suis-je': quiSuisJe, 'wiki-course': wikiCourse, chapeau, 'cherche-trouve': chercheTrouve, dessin, 'telephone-dessine': telephoneDessine, menteur, 'vrai-faux': vraiFaux, sondage, 'dans-l-ordre': dansLOrdre, 'deux-verites': deuxVerites, 'mot-interdit': motInterdit,
 };
 
 // Modes prévus mais pas encore codés : affichés grisés (« Bientôt »), jamais choisis.

@@ -13,11 +13,45 @@ const texte = (max, options = {}) => (valeur) => {
 };
 const niveau = (valeur) => ([1, 2, 3].includes(valeur) ? null : 'doit être 1, 2 ou 3');
 
+const texteListe = (nombre, max) => (valeur) => {
+  if (!Array.isArray(valeur) || valeur.length !== nombre) return `: ${nombre} textes attendus`;
+  return valeur.map(texte(max)).find(Boolean) ?? null;
+};
+
+// Le sondage : 5 à 8 réponses, sans forme commune à deux d'entre elles.
+function reponsesSondage(valeur) {
+  if (!Array.isArray(valeur) || valeur.length < 5 || valeur.length > 8) return ': 5 à 8 réponses attendues';
+  const cles = valeur.flatMap(({ reponse, variantes }) => [...new Set([reponse, ...variantes].map(cleReponse))]);
+  const double = cles.find((cle, i) => cles.indexOf(cle) !== i);
+  if (double) return `: « ${double} » dans deux réponses`;
+  return valeur.map(({ reponse }) => texte(45)(reponse)).find(Boolean) ?? null;
+}
+
+// Dans l'ordre : quatre éléments, déjà rangés, avec la valeur montrée à la révélation.
+function elements(valeur) {
+  if (!Array.isArray(valeur) || valeur.length !== 4) return ': 4 éléments attendus';
+  if (new Set(valeur.map(({ nom }) => nom)).size !== 4) return ': élément en double';
+  return valeur.map(({ nom, valeur: detail }) => texte(46)(nom) ?? texte(24)(detail)).find(Boolean) ?? null;
+}
+
+// Le mot interdit ne se cache pas dans la liste, et réciproquement.
+function interdits(valeur, { mot }) {
+  const probleme = texteListe(3, 18)(valeur);
+  if (probleme) return probleme;
+  return valeur.some((interdit) => cleReponse(interdit) === cleReponse(mot)) ? 'contient le mot à deviner' : null;
+}
+
 // Pour chaque fichier : le préfixe des ids, le minimum d'entrées, le champ qui ne doit pas
 // se répéter, et une fonction par champ qui renvoie un problème ou null.
 export const CONTENUS = {
   'dessin.json': { prefixe: 'ds', minimum: 90, unique: 'mot', champs: { mot: texte(34), niveau } },
   'telephone-dessine.json': { prefixe: 'td', minimum: 90, unique: 'phrase', champs: { phrase: texte(70) } },
+  'vrai-faux.json': {
+    prefixe: 'vf', minimum: 90, unique: 'texte', champs: { texte: texte(90), vrai: (v) => (typeof v === 'boolean' ? null : 'doit être true ou false'), explication: texte(70) },
+  },
+  'sondage.json': { prefixe: 'so', minimum: 30, unique: 'texte', champs: { texte: texte(80), reponses: reponsesSondage } },
+  'dans-l-ordre.json': { prefixe: 'do', minimum: 36, unique: 'elements', champs: { texte: texte(70), elements } },
+  'mot-interdit.json': { prefixe: 'mi', minimum: 100, unique: 'mot', champs: { mot: texte(24), interdits } },
 };
 
 export function verifierContenu(liste, { prefixe, minimum, unique, champs }) {
@@ -41,7 +75,7 @@ export function verifierContenu(liste, { prefixe, minimum, unique, champs }) {
       const probleme = verifier(entree[champ], entree);
       if (probleme) erreurs.push(`${nom} : ${champ} ${probleme}`);
     }
-    const cle = cleReponse(String(entree[unique]));
+    const cle = cleReponse(JSON.stringify(entree[unique]) ?? '');
     if (cles.has(cle)) erreurs.push(`${nom} : ${unique} en double`);
     cles.add(cle);
   });

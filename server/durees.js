@@ -9,6 +9,8 @@ export const DUREES = ['courte', 'moyenne', 'longue'];
 // Une valeur par durée. Un temps propre à un autre format est laissé tel quel.
 const PARTICULIERS = {
   'blind-test': () => [{ chansons: 5, tours: 1 }, { chansons: 10, tours: 1 }, { chansons: 15, tours: 2 }],
+  // Un passage par joueur prend déjà dix minutes à dix : le deuxième est pour la longue.
+  ...Object.fromEntries(['dessin', 'deux-verites', 'mot-interdit'].map((id) => [id, () => [{ longueur: 1 }, { longueur: 1 }, { longueur: 2 }]])),
   chapeau: () => [{ manches: 2 }, { manches: 3 }, { manches: 3 }],
   'qui-suis-je': ({ format }) => [90, 90, 120].map((temps, i) => ({ longueur: i + 1, ...(format === 'max' && { temps }) })),
   'wiki-course': ({ format }) => [[1, 180], [3, 180], [3, 300]]

@@ -195,3 +195,117 @@ main.ecran-dessin::after {
   font-size: 56px;
   line-height: 1;
 }
+
+/* ---------- Jeux rapides ---------- */
+
+.vf-bouton { flex: 1; max-height: 210px; font-size: 48px; }
+.vf-bouton.vrai { background: var(--juste); }
+.vf-bouton.faux { background: var(--rate); }
+
+.jr-champs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dv-erreur { min-height: 1.3em; color: var(--rate); }
+
+.so-essais {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 20px;
+  color: var(--texte-doux);
+}
+
+.so-essais .juste { color: var(--juste); }
+
+.do-bouton {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: center;
+  font-size: 20px;
+  line-height: 1.15;
+}
+
+.do-bouton b { color: #fff; font-size: 26px; }
+.do-bouton.range { color: #fff; background: var(--juste); }
+
+.dv-ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 68px;
+  gap: 8px;
+}
+
+.dv-ligne input {
+  min-width: 0;
+  font-size: 18px;
+  text-align: left;
+}
+
+.dv-ligne input::placeholder { font-size: 15px; }
+
+.dv-ligne button {
+  padding: 0;
+  font-size: 18px;
+  background: var(--panneau);
+  border: 3px solid var(--contour);
+  border-radius: 16px;
+}
+
+.dv-ligne button.choisi { color: #fff; background: var(--rate); }
+
+.mi-carte {
+  width: 100%;
+  max-width: 420px;
+  padding: 14px;
+  text-align: center;
+  background: var(--panneau);
+  border: 4px solid var(--contour);
+  border-bottom-width: 10px;
+  border-radius: 24px;
+}
+
+.mi-carte strong {
+  display: block;
+  font-size: 38px;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.mi-carte ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 24px;
+  line-height: 1.35;
+}
+
+.mi-carte li::before { content: '🚫 '; font-size: 18px; }
+
+.mi-joueurs {
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mi-joueur {
+  min-width: 0;
+  min-height: 56px;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 19px;
+  color: #fff;
+  background: var(--juste);
+  border: 4px solid var(--contour);
+  border-radius: 18px;
+}
+
+.mi-joueur svg { width: 38px; height: 38px; flex-shrink: 0; }
+.mi-joueur span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.mi-buzz { min-height: 150px; font-size: 36px; }
