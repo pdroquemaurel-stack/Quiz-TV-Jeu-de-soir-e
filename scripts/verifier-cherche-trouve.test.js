@@ -77,5 +77,5 @@ test('cherche & trouve : la construction redonne les mêmes scènes, chaque dét
 test('le fichier data/cherche-trouve.json est valide et ses images existent', () => {
   const liste = JSON.parse(readFileSync(new URL('../data/cherche-trouve.json', import.meta.url), 'utf8'));
   assert.deepEqual(verifierChercheTrouve(liste, fileURLToPath(new URL('../public', import.meta.url))), []);
-  assert.equal(liste.length, 3);
+  assert.equal(liste.length, 12);
 });

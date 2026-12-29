@@ -1,0 +1,727 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3600" height="2400" viewBox="0 0 3600 2400">
+<rect x="0" y="0" width="3600" height="2400" fill="#EDEAE0"/>
+<rect x="0" y="0" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="100" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="200" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="300" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="400" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="500" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="600" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="700" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="800" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="900" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="1000" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="1100" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="1200" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="1300" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="1400" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="1500" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="1600" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="1700" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="1800" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="1900" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="2000" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="2100" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="2200" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="2300" width="3600" height="4" fill="#D8D3C4"/>
+<rect x="0" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="100" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="200" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="300" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="400" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="500" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="600" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="700" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="800" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="900" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="1000" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="1100" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="1200" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="1300" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="1400" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="1500" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="1600" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="1700" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="1800" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="1900" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="2000" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="2100" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="2200" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="2300" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="2400" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="2500" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="2600" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="2700" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="2800" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="2900" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="3000" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="3100" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="3200" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="3300" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="3400" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="3500" y="0" width="4" height="2400" fill="#D8D3C4"/>
+<rect x="0" y="260" width="3600" height="330" fill="#4C9F8B"/>
+<rect x="0" y="500" width="3600" height="30" fill="#FFFFFF"/>
+<rect x="30" y="310" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="330" y="310" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="630" y="310" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="930" y="310" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="1230" y="310" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="1530" y="310" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="1830" y="310" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="2130" y="310" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="2430" y="310" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="2730" y="310" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="3030" y="310" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="3330" y="310" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="232" y="300" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="532" y="300" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="832" y="300" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="1132" y="300" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="1432" y="300" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="1732" y="300" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="2032" y="300" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="2332" y="300" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="2632" y="300" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="2932" y="300" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="3232" y="300" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="3532" y="300" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="0" y="600" width="3600" height="34" fill="#F3C846"/>
+<rect x="0" y="634" width="3600" height="60" fill="#9A9A9A"/>
+<rect x="0" y="1040" width="3600" height="330" fill="#D98050"/>
+<rect x="0" y="1280" width="3600" height="30" fill="#FFFFFF"/>
+<rect x="30" y="1090" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="330" y="1090" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="630" y="1090" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="930" y="1090" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="1230" y="1090" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="1530" y="1090" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="1830" y="1090" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="2130" y="1090" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="2430" y="1090" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="2730" y="1090" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="3030" y="1090" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="3330" y="1090" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="232" y="1080" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="532" y="1080" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="832" y="1080" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="1132" y="1080" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="1432" y="1080" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="1732" y="1080" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="2032" y="1080" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="2332" y="1080" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="2632" y="1080" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="2932" y="1080" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="3232" y="1080" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="3532" y="1080" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="0" y="1380" width="3600" height="34" fill="#F3C846"/>
+<rect x="0" y="1414" width="3600" height="60" fill="#9A9A9A"/>
+<rect x="0" y="1820" width="3600" height="330" fill="#5F83C4"/>
+<rect x="0" y="2060" width="3600" height="30" fill="#FFFFFF"/>
+<rect x="30" y="1870" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="330" y="1870" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="630" y="1870" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="930" y="1870" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="1230" y="1870" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="1530" y="1870" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="1830" y="1870" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="2130" y="1870" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="2430" y="1870" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="2730" y="1870" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="3030" y="1870" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="3330" y="1870" width="180" height="150" fill="#CDE6F2" rx="18"/>
+<rect x="232" y="1860" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="532" y="1860" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="832" y="1860" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="1132" y="1860" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="1432" y="1860" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="1732" y="1860" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="2032" y="1860" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="2332" y="1860" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="2632" y="1860" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="2932" y="1860" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="3232" y="1860" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="3532" y="1860" width="76" height="290" fill="#E8EDF0" stroke="#8AA0AB" stroke-width="6"/>
+<rect x="0" y="2160" width="3600" height="34" fill="#F3C846"/>
+<rect x="0" y="2194" width="3600" height="60" fill="#9A9A9A"/>
+<rect x="200" y="50" width="420" height="120" fill="#2E5AA8" rx="14"/>
+<rect x="230" y="98" width="360" height="24" fill="#FFFFFF"/>
+<rect x="1100" y="50" width="420" height="120" fill="#2E5AA8" rx="14"/>
+<rect x="1130" y="98" width="360" height="24" fill="#FFFFFF"/>
+<rect x="2000" y="50" width="420" height="120" fill="#2E5AA8" rx="14"/>
+<rect x="2030" y="98" width="360" height="24" fill="#FFFFFF"/>
+<rect x="2900" y="50" width="420" height="120" fill="#2E5AA8" rx="14"/>
+<rect x="2930" y="98" width="360" height="24" fill="#FFFFFF"/>
+<rect x="200" y="830" width="420" height="120" fill="#2E5AA8" rx="14"/>
+<rect x="230" y="878" width="360" height="24" fill="#FFFFFF"/>
+<rect x="1100" y="830" width="420" height="120" fill="#2E5AA8" rx="14"/>
+<rect x="1130" y="878" width="360" height="24" fill="#FFFFFF"/>
+<rect x="2000" y="830" width="420" height="120" fill="#2E5AA8" rx="14"/>
+<rect x="2030" y="878" width="360" height="24" fill="#FFFFFF"/>
+<rect x="2900" y="830" width="420" height="120" fill="#2E5AA8" rx="14"/>
+<rect x="2930" y="878" width="360" height="24" fill="#FFFFFF"/>
+<rect x="200" y="1610" width="420" height="120" fill="#2E5AA8" rx="14"/>
+<rect x="230" y="1658" width="360" height="24" fill="#FFFFFF"/>
+<rect x="1100" y="1610" width="420" height="120" fill="#2E5AA8" rx="14"/>
+<rect x="1130" y="1658" width="360" height="24" fill="#FFFFFF"/>
+<rect x="2000" y="1610" width="420" height="120" fill="#2E5AA8" rx="14"/>
+<rect x="2030" y="1658" width="360" height="24" fill="#FFFFFF"/>
+<rect x="2900" y="1610" width="420" height="120" fill="#2E5AA8" rx="14"/>
+<rect x="2930" y="1658" width="360" height="24" fill="#FFFFFF"/>
+<g font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif" text-anchor="middle" dominant-baseline="central">
+<text x="60" y="2340" font-size="64">👵</text>
+<text x="160" y="2044" font-size="64">👴</text><text x="186" y="2014" font-size="34">🎈</text>
+<text x="2437" y="2236" font-size="64">🐭</text><text x="2463" y="2206" font-size="34">🕶️</text>
+<text x="3151" y="1232" font-size="64">👵</text><text x="3177" y="1202" font-size="34">🍦</text>
+<text x="2367" y="859" font-size="64">🐭</text>
+<text x="650" y="243" font-size="64">👴</text>
+<text x="868" y="1765" font-size="64">🎧</text>
+<text x="3533" y="60" font-size="64">👴</text><text x="3559" y="30" font-size="34">🧢</text>
+<text x="359" y="1440" font-size="64">☕</text>
+<text x="2749" y="2243" font-size="64">👶</text><text x="2775" y="2213" font-size="34">🍦</text>
+<text x="344" y="1955" font-size="64">👶</text><text x="370" y="1925" font-size="34">🎈</text>
+<text x="2856" y="537" font-size="64">👷</text>
+<text x="334" y="2166" font-size="64">👵</text>
+<text x="237" y="444" font-size="64">🎧</text>
+<text x="1965" y="1052" font-size="64">🎫</text>
+<text x="259" y="639" font-size="64">💼</text>
+<text x="968" y="1852" font-size="64">🧒</text>
+<text x="2750" y="1632" font-size="64">☕</text>
+<text x="1435" y="1438" font-size="64">👱</text>
+<text x="1053" y="1756" font-size="64">👨</text>
+<text x="2952" y="237" font-size="64">👨</text>
+<text x="549" y="1355" font-size="64">👮</text><text x="575" y="1325" font-size="34">🌂</text>
+<text x="1339" y="237" font-size="64">🐶</text>
+<text x="2363" y="434" font-size="64">🧒</text><text x="2389" y="404" font-size="34">🎀</text>
+<text x="433" y="1046" font-size="64">☕</text>
+<text x="2056" y="236" font-size="64">💼</text>
+<text x="939" y="1658" font-size="64">🧔</text>
+<text x="65" y="143" font-size="64">🐭</text><text x="91" y="113" font-size="34">🧢</text>
+<text x="2667" y="2146" font-size="64">👶</text><text x="2693" y="2116" font-size="34">🕶️</text>
+<text x="2061" y="1758" font-size="64">👮</text><text x="2087" y="1728" font-size="34">🎀</text>
+<text x="1433" y="1732" font-size="64">🧒</text>
+<text x="3459" y="1445" font-size="64">📰</text>
+<text x="747" y="1549" font-size="64">👴</text>
+<text x="1053" y="1853" font-size="64">👮</text><text x="1079" y="1823" font-size="34">🎀</text>
+<text x="1732" y="1242" font-size="64">🐭</text>
+<text x="2839" y="1332" font-size="64">👷</text>
+<text x="1252" y="2056" font-size="64">👵</text>
+<text x="2642" y="1666" font-size="64">🐭</text><text x="2668" y="1636" font-size="34">⭐</text>
+<text x="2841" y="1639" font-size="64">👩</text>
+<text x="1863" y="648" font-size="64">👱</text>
+<text x="945" y="1355" font-size="64">🧔</text>
+<text x="2840" y="356" font-size="64">🧔</text><text x="2866" y="326" font-size="34">🎈</text>
+<text x="961" y="637" font-size="64">👮</text>
+<text x="2245" y="1145" font-size="64">👶</text>
+<text x="1836" y="1052" font-size="64">🧒</text>
+<text x="2763" y="1940" font-size="64">👵</text>
+<text x="3260" y="2340" font-size="64">👷</text>
+<text x="3535" y="933" font-size="64">🐶</text><text x="3561" y="903" font-size="34">👑</text>
+<text x="2360" y="655" font-size="64">🧒</text>
+<text x="1047" y="67" font-size="64">🎸</text>
+<text x="867" y="1665" font-size="64">🧒</text><text x="893" y="1635" font-size="34">👑</text>
+<text x="2836" y="1242" font-size="64">👴</text><text x="2862" y="1212" font-size="34">🌸</text>
+<text x="641" y="1257" font-size="64">📰</text>
+<text x="135" y="2335" font-size="64">🐶</text>
+<text x="1557" y="2340" font-size="64">☕</text>
+<text x="2541" y="362" font-size="64">👩</text>
+<text x="1257" y="2238" font-size="64">📱</text>
+<text x="842" y="2135" font-size="64">🐶</text><text x="868" y="2105" font-size="34">⭐</text>
+<text x="1142" y="565" font-size="64">🎒</text>
+<text x="2535" y="1955" font-size="64">👩</text>
+<text x="2439" y="943" font-size="64">🐭</text>
+<text x="3058" y="1341" font-size="64">🧳</text>
+<text x="753" y="240" font-size="64">👨</text>
+<text x="752" y="748" font-size="64">🐭</text>
+<text x="956" y="2246" font-size="64">👵</text>
+<text x="954" y="1537" font-size="64">🧒</text><text x="980" y="1507" font-size="34">⭐</text>
+<text x="161" y="1061" font-size="64">🧔</text>
+<text x="3152" y="747" font-size="64">🧒</text>
+<text x="555" y="638" font-size="64">👴</text>
+<text x="2632" y="862" font-size="64">🐭</text>
+<text x="254" y="2340" font-size="64">🎧</text>
+<text x="2243" y="2266" font-size="64">📱</text>
+<text x="852" y="1445" font-size="64">👩</text>
+<text x="235" y="1940" font-size="64">🐶</text><text x="261" y="1910" font-size="34">🕶️</text>
+<text x="2751" y="60" font-size="64">👶</text>
+<text x="1651" y="1949" font-size="64">👮</text><text x="1677" y="1919" font-size="34">🧢</text>
+<text x="2440" y="1541" font-size="64">🐭</text>
+<text x="3153" y="841" font-size="64">🧒</text>
+<text x="2340" y="2141" font-size="64">🎒</text>
+<text x="646" y="1562" font-size="64">🎧</text>
+<text x="543" y="549" font-size="64">💼</text>
+<text x="1868" y="2241" font-size="64">🧔</text><text x="1894" y="2211" font-size="34">🕶️</text>
+<text x="3452" y="60" font-size="64">📰</text>
+<text x="60" y="2132" font-size="64">🛴</text>
+<text x="3540" y="1558" font-size="64">👵</text>
+<text x="2938" y="66" font-size="64">🎧</text>
+<text x="3050" y="2139" font-size="64">👨</text>
+<text x="2563" y="2150" font-size="64">🎸</text>
+<text x="359" y="1350" font-size="64">📱</text>
+<text x="364" y="1057" font-size="64">📰</text>
+<text x="2667" y="1959" font-size="64">👵</text><text x="2693" y="1929" font-size="34">🌂</text>
+<text x="2051" y="2159" font-size="64">🧔</text>
+<text x="162" y="1246" font-size="64">🎧</text>
+<text x="2558" y="1058" font-size="64">👶</text>
+<text x="3540" y="258" font-size="64">👶</text>
+<text x="3341" y="1052" font-size="64">📱</text>
+<text x="2739" y="1143" font-size="64">📱</text>
+<text x="1165" y="942" font-size="64">🎒</text>
+<text x="3540" y="1045" font-size="64">👷</text><text x="3566" y="1015" font-size="34">🎈</text>
+<text x="1952" y="1251" font-size="64">👶</text>
+<text x="2534" y="462" font-size="64">🐭</text>
+<text x="637" y="1661" font-size="64">🎧</text>
+<text x="2935" y="1864" font-size="64">🐭</text>
+<text x="737" y="1863" font-size="64">🧔</text><text x="763" y="1833" font-size="34">🎩</text>
+<text x="62" y="60" font-size="64">👩</text>
+<text x="1148" y="1158" font-size="64">👱</text><text x="1174" y="1128" font-size="34">👑</text>
+<text x="1764" y="1146" font-size="64">🧳</text>
+<text x="3464" y="1364" font-size="64">👶</text>
+<text x="2845" y="1144" font-size="64">🐭</text>
+<text x="2647" y="1750" font-size="64">🎫</text>
+<text x="362" y="60" font-size="64">🧳</text>
+<text x="1156" y="2167" font-size="64">👨</text>
+<text x="2637" y="1844" font-size="64">📱</text>
+<text x="3540" y="643" font-size="64">👩</text>
+<text x="751" y="2157" font-size="64">🎸</text>
+<text x="550" y="1236" font-size="64">🛴</text>
+<text x="2743" y="1036" font-size="64">👶</text>
+<text x="2966" y="349" font-size="64">🐶</text><text x="2992" y="319" font-size="34">👑</text>
+<text x="662" y="741" font-size="64">🎒</text>
+<text x="2834" y="453" font-size="64">🐭</text>
+<text x="448" y="2340" font-size="64">👱</text>
+<text x="1737" y="234" font-size="64">☕</text>
+<text x="2242" y="62" font-size="64">👨</text>
+<text x="2654" y="157" font-size="64">👮</text>
+<text x="2034" y="532" font-size="64">👶</text>
+<text x="2756" y="1744" font-size="64">👮</text>
+<text x="3358" y="2037" font-size="64">🎧</text>
+<text x="764" y="1632" font-size="64">👱</text>
+<text x="2140" y="1055" font-size="64">🎫</text>
+<text x="3351" y="1440" font-size="64">👱</text><text x="3377" y="1410" font-size="34">🧢</text>
+<text x="1650" y="248" font-size="64">🛴</text>
+<text x="1832" y="1652" font-size="64">👩</text>
+<text x="167" y="2160" font-size="64">🐭</text>
+<text x="2849" y="60" font-size="64">📰</text>
+<text x="3245" y="2065" font-size="64">🎧</text>
+<text x="2337" y="1057" font-size="64">🛴</text>
+<text x="1668" y="2051" font-size="64">📰</text>
+<text x="159" y="1849" font-size="64">🧳</text>
+<text x="440" y="1662" font-size="64">🛴</text>
+<text x="1451" y="755" font-size="64">📰</text>
+<text x="3361" y="645" font-size="64">🎫</text>
+<text x="1553" y="841" font-size="64">👱</text><text x="1579" y="811" font-size="34">🎀</text>
+<text x="756" y="150" font-size="64">👩</text>
+<text x="546" y="1045" font-size="64">👨</text>
+<text x="2466" y="1132" font-size="64">🧒</text><text x="2492" y="1102" font-size="34">🎩</text>
+<text x="2147" y="1347" font-size="64">👴</text>
+<text x="2140" y="2233" font-size="64">🐶</text>
+<text x="1048" y="449" font-size="64">🛴</text>
+<text x="436" y="561" font-size="64">👨</text>
+<text x="60" y="1046" font-size="64">📰</text>
+<text x="2257" y="867" font-size="64">🧒</text>
+<text x="1433" y="2067" font-size="64">🎫</text>
+<text x="1663" y="1546" font-size="64">🐶</text><text x="1689" y="1516" font-size="34">🕶️</text>
+<text x="646" y="60" font-size="64">👷</text><text x="672" y="30" font-size="34">🕶️</text>
+<text x="144" y="165" font-size="64">🎒</text>
+<text x="663" y="936" font-size="64">👴</text>
+<text x="1039" y="850" font-size="64">🐶</text>
+<text x="1857" y="1154" font-size="64">👶</text><text x="1883" y="1124" font-size="34">🎈</text>
+<text x="857" y="1566" font-size="64">🎧</text>
+<text x="338" y="2232" font-size="64">👨</text>
+<text x="1349" y="1942" font-size="64">👱</text><text x="1375" y="1912" font-size="34">🎀</text>
+<text x="645" y="1142" font-size="64">💼</text>
+<text x="3461" y="435" font-size="64">👱</text>
+<text x="368" y="763" font-size="64">💼</text>
+<text x="1850" y="2034" font-size="64">👮</text>
+<text x="2464" y="1367" font-size="64">🎫</text>
+<text x="868" y="2340" font-size="64">🧔</text><text x="894" y="2310" font-size="34">🕶️</text>
+<text x="2765" y="1846" font-size="64">🧳</text>
+<text x="1948" y="153" font-size="64">👨</text>
+<text x="1734" y="1641" font-size="64">👵</text><text x="1760" y="1611" font-size="34">🕶️</text>
+<text x="367" y="2059" font-size="64">🛴</text>
+<text x="3032" y="833" font-size="64">👶</text>
+<text x="3238" y="554" font-size="64">🐶</text>
+<text x="1762" y="2035" font-size="64">👵</text>
+<text x="1152" y="255" font-size="64">👷</text>
+<text x="1144" y="2045" font-size="64">🛴</text>
+<text x="3335" y="60" font-size="64">👴</text>
+<text x="2144" y="1854" font-size="64">🎒</text>
+<text x="755" y="1458" font-size="64">👵</text><text x="781" y="1428" font-size="34">🕶️</text>
+<text x="548" y="60" font-size="64">👨</text>
+<text x="535" y="763" font-size="64">🎧</text>
+<text x="137" y="2246" font-size="64">👮</text>
+<text x="2751" y="2164" font-size="64">👷</text><text x="2777" y="2134" font-size="34">🕶️</text>
+<text x="1463" y="2340" font-size="64">👶</text>
+<text x="2336" y="2340" font-size="64">👱</text>
+<text x="2433" y="1667" font-size="64">🛴</text>
+<text x="2239" y="1054" font-size="64">👴</text>
+<text x="2055" y="2054" font-size="64">🎧</text>
+<text x="845" y="2043" font-size="64">👮</text><text x="871" y="2013" font-size="34">🌸</text>
+<text x="241" y="353" font-size="64">👮</text>
+<text x="1665" y="1760" font-size="64">🐭</text>
+<text x="443" y="1365" font-size="64">👩</text>
+<text x="743" y="1750" font-size="64">🎸</text>
+<text x="1143" y="1339" font-size="64">🐶</text>
+<text x="1050" y="1058" font-size="64">👶</text>
+<text x="1149" y="335" font-size="64">🐶</text><text x="1175" y="305" font-size="34">🧢</text>
+<text x="3540" y="1364" font-size="64">🎧</text>
+<text x="1561" y="1341" font-size="64">💼</text>
+<text x="1864" y="836" font-size="64">🎸</text>
+<text x="1160" y="1252" font-size="64">👱</text><text x="1186" y="1222" font-size="34">🍦</text>
+<text x="2836" y="1966" font-size="64">🐭</text>
+<text x="1368" y="2340" font-size="64">👴</text>
+<text x="1946" y="1658" font-size="64">🐭</text>
+<text x="440" y="1754" font-size="64">🧒</text>
+<text x="2463" y="666" font-size="64">🐶</text><text x="2489" y="636" font-size="34">🌂</text>
+<text x="3449" y="2034" font-size="64">🛴</text>
+<text x="1366" y="2236" font-size="64">👶</text><text x="1392" y="2206" font-size="34">🧢</text>
+<text x="1666" y="159" font-size="64">👮</text>
+<text x="3540" y="1744" font-size="64">🎧</text>
+<text x="336" y="1555" font-size="64">👨</text>
+<text x="3266" y="1349" font-size="64">👶</text>
+<text x="2436" y="146" font-size="64">🎒</text>
+<text x="3057" y="2058" font-size="64">🎧</text>
+<text x="2335" y="1759" font-size="64">🐶</text>
+<text x="3460" y="361" font-size="64">💼</text>
+<text x="3538" y="1956" font-size="64">☕</text>
+<text x="3142" y="2340" font-size="64">👵</text><text x="3168" y="2310" font-size="34">⭐</text>
+<text x="165" y="1666" font-size="64">💼</text>
+<text x="543" y="1838" font-size="64">📱</text>
+<text x="651" y="2265" font-size="64">👴</text>
+<text x="1566" y="642" font-size="64">👴</text>
+<text x="836" y="262" font-size="64">🎒</text>
+<text x="2055" y="955" font-size="64">🎸</text>
+<text x="1137" y="1964" font-size="64">👮</text><text x="1163" y="1934" font-size="34">🎈</text>
+<text x="60" y="859" font-size="64">👮</text>
+<text x="3353" y="1854" font-size="64">🎫</text>
+<text x="1446" y="932" font-size="64">🧒</text>
+<text x="2362" y="1464" font-size="64">💼</text>
+<text x="260" y="2243" font-size="64">📱</text>
+<text x="261" y="1342" font-size="64">👨</text>
+<text x="167" y="238" font-size="64">🧔</text>
+<text x="3247" y="1132" font-size="64">👮</text>
+<text x="1239" y="1347" font-size="64">👱</text>
+<text x="1556" y="1135" font-size="64">🧔</text>
+<text x="437" y="1248" font-size="64">🐶</text><text x="463" y="1218" font-size="34">🍦</text>
+<text x="3151" y="2054" font-size="64">🧒</text>
+<text x="354" y="139" font-size="64">👮</text>
+<text x="1840" y="246" font-size="64">🧔</text><text x="1866" y="216" font-size="34">🎀</text>
+<text x="1738" y="2167" font-size="64">🎫</text>
+<text x="3533" y="357" font-size="64">👶</text><text x="3559" y="327" font-size="34">🍦</text>
+<text x="2353" y="60" font-size="64">🎸</text>
+<text x="2350" y="1942" font-size="64">👩</text>
+<text x="1257" y="1849" font-size="64">📰</text>
+<text x="2156" y="1559" font-size="64">👨</text>
+<text x="3336" y="1350" font-size="64">👷</text><text x="3362" y="1320" font-size="34">👑</text>
+<text x="1854" y="1959" font-size="64">👨</text>
+<text x="2668" y="1234" font-size="64">🎫</text>
+<text x="2959" y="1963" font-size="64">👷</text><text x="2985" y="1933" font-size="34">⭐</text>
+<text x="2343" y="1241" font-size="64">🧒</text>
+<text x="547" y="1735" font-size="64">👵</text>
+<text x="2063" y="1041" font-size="64">☕</text>
+<text x="2439" y="765" font-size="64">🎧</text>
+<text x="149" y="1549" font-size="64">🧔</text>
+<text x="2341" y="958" font-size="64">👱</text>
+<text x="1341" y="760" font-size="64">☕</text>
+<text x="2265" y="2335" font-size="64">👨</text>
+<text x="2652" y="537" font-size="64">👴</text><text x="2678" y="507" font-size="34">🍦</text>
+<text x="2363" y="1341" font-size="64">👮</text>
+<text x="2966" y="560" font-size="64">🧒</text><text x="2992" y="530" font-size="34">🌂</text>
+<text x="3155" y="2263" font-size="64">🎸</text>
+<text x="2464" y="1060" font-size="64">🧔</text>
+<text x="1635" y="940" font-size="64">🎫</text>
+<text x="658" y="451" font-size="64">📱</text>
+<text x="2940" y="2340" font-size="64">📰</text>
+<text x="2360" y="355" font-size="64">👱</text>
+<text x="2066" y="2263" font-size="64">🐶</text>
+<text x="863" y="1342" font-size="64">👱</text>
+<text x="1141" y="443" font-size="64">🧔</text><text x="1167" y="413" font-size="34">🌸</text>
+<text x="945" y="347" font-size="64">👱</text>
+<text x="362" y="268" font-size="64">👵</text><text x="388" y="238" font-size="34">🎀</text>
+<text x="968" y="1266" font-size="64">👴</text><text x="994" y="1236" font-size="34">🎈</text>
+<text x="3444" y="663" font-size="64">🎸</text>
+<text x="2045" y="2337" font-size="64">🐭</text>
+<text x="362" y="359" font-size="64">🎫</text>
+<text x="1358" y="2150" font-size="64">🐶</text>
+<text x="2232" y="1266" font-size="64">🧔</text><text x="2258" y="1236" font-size="34">⭐</text>
+<text x="536" y="2334" font-size="64">🎫</text>
+<text x="2146" y="961" font-size="64">🎒</text>
+<text x="658" y="1837" font-size="64">📱</text>
+<text x="1360" y="1066" font-size="64">🧔</text>
+<text x="2763" y="766" font-size="64">👵</text>
+<text x="563" y="2252" font-size="64">🎒</text>
+<text x="2649" y="636" font-size="64">👶</text>
+<text x="1933" y="656" font-size="64">🎸</text>
+<text x="60" y="1458" font-size="64">🧔</text>
+<text x="1366" y="452" font-size="64">🎫</text>
+<text x="2455" y="2047" font-size="64">👩</text>
+<text x="2133" y="456" font-size="64">🧔</text>
+<text x="1848" y="352" font-size="64">🎸</text>
+<text x="449" y="664" font-size="64">☕</text>
+<text x="1765" y="645" font-size="64">🧒</text>
+<text x="2042" y="1849" font-size="64">🧳</text>
+<text x="3252" y="1441" font-size="64">🧔</text>
+<text x="2857" y="2338" font-size="64">🎒</text>
+<text x="60" y="1154" font-size="64">💼</text>
+<text x="1332" y="959" font-size="64">🐭</text>
+<text x="258" y="1844" font-size="64">🎸</text>
+<text x="2544" y="756" font-size="64">📰</text>
+<text x="2261" y="356" font-size="64">🎸</text>
+<text x="3033" y="1163" font-size="64">🎧</text>
+<text x="647" y="1047" font-size="64">👴</text>
+<text x="1966" y="560" font-size="64">👷</text>
+<text x="1342" y="2058" font-size="64">👵</text><text x="1368" y="2028" font-size="34">🌸</text>
+<text x="2864" y="1564" font-size="64">☕</text>
+<text x="544" y="451" font-size="64">🐶</text>
+<text x="2839" y="657" font-size="64">👨</text>
+<text x="238" y="1037" font-size="64">🧒</text>
+<text x="1751" y="1051" font-size="64">🐭</text>
+<text x="1948" y="1962" font-size="64">👶</text>
+<text x="2138" y="1237" font-size="64">🧔</text>
+<text x="2957" y="1555" font-size="64">👴</text><text x="2983" y="1525" font-size="34">🎩</text>
+<text x="3336" y="939" font-size="64">🧔</text><text x="3362" y="909" font-size="34">🧢</text>
+<text x="2052" y="763" font-size="64">🧳</text>
+<text x="748" y="561" font-size="64">📰</text>
+<text x="67" y="345" font-size="64">🛴</text>
+<text x="660" y="1452" font-size="64">👮</text>
+<text x="60" y="257" font-size="64">👮</text>
+<text x="2641" y="445" font-size="64">👩</text>
+<text x="1067" y="1568" font-size="64">👮</text>
+<text x="2745" y="562" font-size="64">🎸</text>
+<text x="243" y="1747" font-size="64">👵</text>
+<text x="2766" y="1334" font-size="64">👮</text>
+<text x="2467" y="238" font-size="64">🛴</text>
+<text x="3540" y="1855" font-size="64">👴</text>
+<text x="165" y="1359" font-size="64">🎧</text>
+<text x="3540" y="857" font-size="64">🎧</text>
+<text x="1747" y="553" font-size="64">📱</text>
+<text x="3265" y="1067" font-size="64">👷</text>
+<text x="1552" y="238" font-size="64">🐶</text>
+<text x="651" y="156" font-size="64">👱</text>
+<text x="334" y="1865" font-size="64">🧒</text>
+<text x="162" y="1744" font-size="64">👶</text><text x="188" y="1714" font-size="34">🕶️</text>
+<text x="1245" y="862" font-size="64">👷</text>
+<text x="2142" y="357" font-size="64">💼</text>
+<text x="558" y="960" font-size="64">🎒</text>
+<text x="2346" y="556" font-size="64">👷</text>
+<text x="2158" y="1742" font-size="64">💼</text>
+<text x="2859" y="2140" font-size="64">🎫</text>
+<text x="1953" y="347" font-size="64">🧳</text>
+<text x="2653" y="355" font-size="64">🧒</text>
+<text x="2853" y="765" font-size="64">📱</text>
+<text x="751" y="1042" font-size="64">🎧</text>
+<text x="3233" y="1242" font-size="64">🛴</text>
+<text x="60" y="2045" font-size="64">☕</text>
+<text x="1735" y="1436" font-size="64">👮</text><text x="1761" y="1406" font-size="34">🎈</text>
+<text x="2763" y="941" font-size="64">🎒</text>
+<text x="1958" y="1354" font-size="64">👨</text>
+<text x="252" y="152" font-size="64">🧒</text>
+<text x="1357" y="566" font-size="64">👮</text><text x="1383" y="536" font-size="34">👑</text>
+<text x="1248" y="1636" font-size="64">🎸</text>
+<text x="1845" y="1761" font-size="64">💼</text>
+<text x="2253" y="1463" font-size="64">👵</text>
+<text x="2066" y="1135" font-size="64">📰</text>
+<text x="2761" y="1249" font-size="64">🧔</text>
+<text x="832" y="163" font-size="64">🧔</text>
+<text x="853" y="1255" font-size="64">👷</text>
+<text x="2654" y="2340" font-size="64">👮</text><text x="2680" y="2310" font-size="34">🕶️</text>
+<text x="2742" y="147" font-size="64">🛴</text>
+<text x="1051" y="1456" font-size="64">📰</text>
+<text x="959" y="1061" font-size="64">🧔</text><text x="985" y="1031" font-size="34">👑</text>
+<text x="633" y="2166" font-size="64">🎸</text>
+<text x="61" y="542" font-size="64">🐶</text><text x="87" y="512" font-size="34">👑</text>
+<text x="2938" y="753" font-size="64">🛴</text>
+<text x="851" y="60" font-size="64">🐶</text>
+<text x="1537" y="1557" font-size="64">🐶</text>
+<text x="857" y="651" font-size="64">👮</text><text x="883" y="621" font-size="34">🧢</text>
+<text x="2035" y="645" font-size="64">🎧</text>
+<text x="3167" y="1033" font-size="64">🎸</text>
+<text x="446" y="934" font-size="64">🛴</text>
+<text x="1539" y="163" font-size="64">👵</text>
+<text x="1362" y="1866" font-size="64">👨</text>
+<text x="1760" y="60" font-size="64">🧔</text>
+<text x="3262" y="865" font-size="64">🧒</text>
+<text x="3256" y="2240" font-size="64">👱</text>
+<text x="3356" y="558" font-size="64">💼</text>
+<text x="956" y="2156" font-size="64">📰</text>
+<text x="1863" y="144" font-size="64">👱</text>
+<text x="3238" y="144" font-size="64">📰</text>
+<text x="3532" y="1163" font-size="64">☕</text>
+<text x="3132" y="1641" font-size="64">☕</text>
+<text x="3444" y="1947" font-size="64">👷</text>
+<text x="661" y="2055" font-size="64">🧳</text>
+<text x="933" y="451" font-size="64">👴</text>
+<text x="745" y="1964" font-size="64">👮</text>
+<text x="3352" y="1664" font-size="64">👵</text><text x="3378" y="1634" font-size="34">🎩</text>
+<text x="2960" y="1635" font-size="64">📱</text>
+<text x="3434" y="1143" font-size="64">💼</text>
+<text x="1251" y="1759" font-size="64">👩</text>
+<text x="3352" y="439" font-size="64">👷</text><text x="3378" y="409" font-size="34">👑</text>
+<text x="859" y="1042" font-size="64">👱</text><text x="885" y="1012" font-size="34">🎩</text>
+<text x="2251" y="762" font-size="64">👶</text>
+<text x="2844" y="2249" font-size="64">👨</text>
+<text x="2464" y="1255" font-size="64">🛴</text>
+<text x="3046" y="163" font-size="64">📱</text>
+<text x="542" y="1665" font-size="64">👴</text><text x="568" y="1635" font-size="34">🌂</text>
+<text x="1053" y="248" font-size="64">📱</text>
+<text x="147" y="449" font-size="64">🧳</text>
+<text x="3433" y="2340" font-size="64">💼</text>
+<text x="544" y="368" font-size="64">👱</text>
+<text x="60" y="1661" font-size="64">👮</text>
+<text x="738" y="2067" font-size="64">🐶</text>
+<text x="141" y="1462" font-size="64">🧳</text>
+<text x="3235" y="359" font-size="64">📰</text>
+<text x="1843" y="1533" font-size="64">👶</text>
+<text x="2159" y="668" font-size="64">👩</text>
+<text x="1943" y="867" font-size="64">📱</text>
+<text x="3242" y="243" font-size="64">👩</text>
+<text x="3245" y="1738" font-size="64">💼</text>
+<text x="1641" y="739" font-size="64">💼</text>
+<text x="2948" y="833" font-size="64">👷</text>
+<text x="2661" y="1159" font-size="64">☕</text>
+<text x="2632" y="1533" font-size="64">👮</text><text x="2658" y="1503" font-size="34">🕶️</text>
+<text x="1341" y="1638" font-size="64">📱</text>
+<text x="2443" y="2335" font-size="64">🐶</text>
+<text x="854" y="1848" font-size="64">🐶</text><text x="880" y="1818" font-size="34">⭐</text>
+<text x="3256" y="1951" font-size="64">🎫</text>
+<text x="2956" y="2050" font-size="64">👱</text>
+<text x="649" y="836" font-size="64">🧔</text>
+<text x="1040" y="1966" font-size="64">☕</text>
+<text x="1951" y="2164" font-size="64">🎒</text>
+<text x="1058" y="545" font-size="64">🧔</text>
+<text x="2535" y="564" font-size="64">👷</text>
+<text x="2261" y="1955" font-size="64">👵</text>
+<text x="2451" y="843" font-size="64">👶</text><text x="2477" y="813" font-size="34">🌂</text>
+<text x="1164" y="1451" font-size="64">👱</text>
+<text x="2757" y="2340" font-size="64">🎸</text>
+<text x="3243" y="447" font-size="64">🐶</text>
+<text x="3444" y="2256" font-size="64">🧒</text><text x="3470" y="2226" font-size="34">🎈</text>
+<text x="3432" y="1858" font-size="64">🧔</text>
+<text x="2155" y="2042" font-size="64">👨</text>
+<text x="242" y="837" font-size="64">👩</text>
+<text x="1352" y="1744" font-size="64">👨</text>
+<text x="546" y="265" font-size="64">🛴</text>
+<text x="2034" y="1547" font-size="64">👶</text><text x="2060" y="1517" font-size="34">🎀</text>
+<text x="3336" y="165" font-size="64">👴</text>
+<text x="3267" y="2152" font-size="64">🎒</text>
+<text x="3063" y="1851" font-size="64">🐭</text>
+<text x="2140" y="147" font-size="64">👩</text>
+<text x="1445" y="549" font-size="64">👮</text>
+<text x="2935" y="1051" font-size="64">🐭</text><text x="2961" y="1021" font-size="34">👑</text>
+<text x="2232" y="1864" font-size="64">🧔</text>
+<text x="3266" y="1551" font-size="64">🧔</text><text x="3292" y="1521" font-size="34">👑</text>
+<text x="2565" y="1255" font-size="64">👶</text><text x="2591" y="1225" font-size="34">🧢</text>
+<text x="1959" y="60" font-size="64">☕</text>
+<text x="2857" y="157" font-size="64">🧳</text>
+<text x="1362" y="1164" font-size="64">👨</text>
+<text x="1563" y="1251" font-size="64">🐭</text><text x="1589" y="1221" font-size="34">🎩</text>
+<text x="1351" y="60" font-size="64">🎒</text>
+<text x="1862" y="1861" font-size="64">👵</text>
+<text x="1367" y="1356" font-size="64">🐶</text><text x="1393" y="1326" font-size="34">🍦</text>
+<text x="2034" y="155" font-size="64">👵</text><text x="2060" y="125" font-size="34">🕶️</text>
+<text x="2259" y="1552" font-size="64">🎒</text>
+<text x="1656" y="350" font-size="64">🎸</text>
+<text x="1054" y="740" font-size="64">🧔</text>
+<text x="1444" y="1346" font-size="64">👨</text>
+<text x="1536" y="1849" font-size="64">👩</text>
+<text x="3038" y="958" font-size="64">👩</text>
+<text x="862" y="2252" font-size="64">👨</text>
+<text x="2452" y="1442" font-size="64">👷</text>
+<text x="3141" y="653" font-size="64">👵</text>
+<text x="1856" y="540" font-size="64">📰</text>
+<text x="1735" y="857" font-size="64">🧒</text>
+<text x="3041" y="342" font-size="64">👴</text><text x="3067" y="312" font-size="34">🎩</text>
+<text x="2034" y="361" font-size="64">🧔</text>
+<text x="3040" y="1060" font-size="64">🎸</text>
+<text x="1644" y="1264" font-size="64">👴</text>
+<text x="1349" y="862" font-size="64">👵</text><text x="1375" y="832" font-size="34">🍦</text>
+<text x="1048" y="2236" font-size="64">👮</text><text x="1074" y="2206" font-size="34">🧢</text>
+<text x="3033" y="1550" font-size="64">👵</text>
+<text x="2133" y="251" font-size="64">👵</text>
+<text x="1546" y="361" font-size="64">💼</text>
+<text x="3353" y="762" font-size="64">🐭</text>
+<text x="751" y="958" font-size="64">🛴</text>
+<text x="3162" y="359" font-size="64">☕</text>
+<text x="965" y="1753" font-size="64">👵</text>
+<text x="767" y="434" font-size="64">👱</text>
+<text x="757" y="1349" font-size="64">👷</text><text x="783" y="1319" font-size="34">🎀</text>
+<text x="2155" y="1648" font-size="64">🧔</text>
+<text x="2251" y="1766" font-size="64">🧒</text>
+<text x="2934" y="933" font-size="64">🎸</text>
+<text x="3245" y="1857" font-size="64">📱</text>
+<text x="3067" y="2247" font-size="64">👱</text>
+<text x="2540" y="2043" font-size="64">👷</text><text x="2566" y="2013" font-size="34">🎩</text>
+<text x="457" y="1555" font-size="64">👴</text>
+<text x="3068" y="2339" font-size="64">👵</text>
+<text x="3035" y="1246" font-size="64">🛴</text>
+<text x="146" y="552" font-size="64">👴</text><text x="172" y="522" font-size="34">🍦</text>
+<text x="1157" y="2237" font-size="64">👵</text>
+<text x="2248" y="1361" font-size="64">👱</text>
+<text x="3540" y="1448" font-size="64">🎸</text>
+<text x="2258" y="2059" font-size="64">📰</text>
+<text x="2265" y="457" font-size="64">🎒</text>
+<text x="3540" y="1664" font-size="64">🧒</text><text x="3566" y="1634" font-size="34">🌂</text>
+<text x="2242" y="141" font-size="64">👷</text><text x="2268" y="111" font-size="34">🌂</text>
+<text x="761" y="1267" font-size="64">👴</text>
+<text x="1152" y="1747" font-size="64">🎸</text>
+<text x="1949" y="2248" font-size="64">🧔</text><text x="1975" y="2218" font-size="34">🍦</text>
+<text x="3037" y="1942" font-size="64">☕</text>
+<text x="844" y="938" font-size="64">👶</text><text x="870" y="908" font-size="34">🧢</text>
+<text x="2738" y="651" font-size="64">🐶</text><text x="2764" y="621" font-size="34">🍦</text>
+<text x="2352" y="1847" font-size="64">🛴</text>
+<text x="3136" y="266" font-size="64">🎸</text>
+<text x="332" y="1639" font-size="64">👴</text><text x="358" y="1609" font-size="34">🎈</text>
+<text x="2038" y="1963" font-size="64">👷</text><text x="2064" y="1933" font-size="34">🌸</text>
+<text x="1650" y="1443" font-size="64">📰</text>
+<text x="756" y="1164" font-size="64">👵</text>
+<text x="852" y="761" font-size="64">🧒</text><text x="878" y="731" font-size="34">🧢</text>
+<text x="2744" y="262" font-size="64">👮</text>
+<text x="3444" y="752" font-size="64">🧔</text>
+<text x="359" y="1250" font-size="64">👮</text><text x="385" y="1220" font-size="34">🎈</text>
+<text x="2167" y="1443" font-size="64">🧒</text>
+<text x="443" y="1943" font-size="64">👵</text>
+<text x="1549" y="2059" font-size="64">🎸</text>
+<text x="2445" y="442" font-size="64">👮</text>
+<text x="236" y="1634" font-size="64">🐶</text><text x="262" y="1604" font-size="34">🌂</text>
+<text x="2049" y="455" font-size="64">🧒</text><text x="2075" y="425" font-size="34">🎩</text>
+<text x="1439" y="432" font-size="64">📰</text>
+<text x="3147" y="1153" font-size="64">👵</text><text x="3173" y="1123" font-size="34">🌂</text>
+<text x="1440" y="1638" font-size="64">🎧</text>
+<text x="3452" y="1251" font-size="64">🧒</text>
+<text x="749" y="868" font-size="64">👶</text>
+<text x="1755" y="1765" font-size="64">☕</text>
+<text x="940" y="1152" font-size="64">👩</text>
+<text x="3168" y="1849" font-size="64">👶</text>
+<text x="2949" y="1263" font-size="64">🧔</text>
+<text x="3455" y="546" font-size="64">🐶</text><text x="3481" y="516" font-size="34">🎩</text>
+<text x="1153" y="633" font-size="64">🛴</text>
+<text x="462" y="355" font-size="64">👱</text><text x="488" y="325" font-size="34">🍦</text>
+<text x="3451" y="237" font-size="64">👮</text>
+<text x="2945" y="1436" font-size="64">💼</text>
+<text x="1137" y="62" font-size="64">🎸</text>
+<text x="2363" y="266" font-size="64">📱</text>
+<text x="232" y="60" font-size="64">📱</text>
+<text x="2452" y="1734" font-size="64">💼</text>
+<text x="2254" y="959" font-size="64">💼</text>
+<text x="1559" y="955" font-size="64">🧳</text>
+<text x="1953" y="2057" font-size="64">📰</text>
+<text x="1448" y="2154" font-size="64">🛴</text>
+<text x="1755" y="166" font-size="64">📱</text>
+<text x="3239" y="658" font-size="64">💼</text>
+<text x="3458" y="937" font-size="64">🧔</text><text x="3484" y="907" font-size="34">🎈</text>
+<text x="1140" y="1856" font-size="64">☕</text>
+<text x="439" y="60" font-size="64">👮</text><text x="465" y="30" font-size="34">⭐</text>
+<text x="541" y="1955" font-size="64">👮</text>
+<text x="556" y="160" font-size="64">👴</text>
+<text x="2035" y="1238" font-size="64">👴</text>
+<text x="1663" y="451" font-size="64">👩</text>
+<text x="1940" y="739" font-size="64">💼</text>
+<text x="2064" y="1459" font-size="64">🎒</text>
+<text x="2249" y="1647" font-size="64">📰</text>
+<text x="1449" y="665" font-size="64">🎸</text>
+<text x="1460" y="1942" font-size="64">📰</text>
+<text x="2055" y="1351" font-size="64">👴</text><text x="2081" y="1321" font-size="34">🍦</text>
+<text x="3252" y="60" font-size="64">🧳</text>
+</g>
+</svg>

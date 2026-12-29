@@ -50,7 +50,7 @@ Une grande scène fourmille de personnages, d'animaux et d'objets (la plage, le 
 - Générées par `scripts/construire-cherche-trouve.js` (aucune image à télécharger ni à acheter) : un fond dessiné (la mer et le sable, les enclos et les allées, la pelouse et les tribunes) et environ 450 emojis posés sur une grille avec un peu de hasard. Le tirage est **fixé par une graine** : relancer le script redonne les mêmes scènes.
 - Image SVG de 3 600 × 2 400 px dans `public/cherche-trouve/<scène>.svg`. Les emojis sont dessinés par la police du téléphone ou de la TV : ils changent un peu d'allure d'un appareil à l'autre, jamais de place.
 - Chaque **détail** est un emoji de base portant un petit **accessoire** (🦀 + 👑). Il est **unique** dans la scène ; des **leurres** reprennent la même base avec un autre accessoire, ou le même accessoire sur une autre base.
-- 10 détails par scène, 3 scènes : la plage, le zoo, le stade.
+- 10 détails par scène, 12 scènes : la plage, le zoo, le stade, le marché de Noël, l'espace, le château hanté, le métro, la ferme, la station de ski, le fond de la mer, la forêt et la grande ville (les neuf dernières depuis la tranche 50, avec des décors dessinés plus riches).
 
 ### Le secret
 

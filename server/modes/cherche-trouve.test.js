@@ -52,7 +52,7 @@ test('cherche & trouve : le registre contient le mode, jouable seul', () => {
     assert.equal(typeof mode[fonction], 'function', fonction);
   }
   assert.equal(mode.joueursMin, 1);
-  assert.equal(banqueScenes.length, 3);
+  assert.equal(banqueScenes.length, 12);
 });
 
 test('cherche & trouve : réglages, 4, 6 ou 8 détails, 45, 60 ou 90 s', () => {
