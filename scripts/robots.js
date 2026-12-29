@@ -47,7 +47,7 @@ export const robots = {
   'blind-test': {
     relais: () => ({ lancer: true }),
     maitre_classique: (vue) => ({ titre: auHasard(vue.designables)?.id ?? null, artiste: null }),
-    maitre_mix: () => ({ arreter: entier(0, 3) }),
+    maitre_mix: () => (Math.random() < 0.3 ? { personne: entier(0, 4) } : { arreter: entier(0, 3) }),
     maitre_designation: (vue) => ({ joueur: auHasard(vue.designables)?.id, trouve: auHasard(['titre', 'artiste', 'les-deux']) }),
     resultat: (vue) => (vue.estMaitre ? { passer: true } : undefined),
   },

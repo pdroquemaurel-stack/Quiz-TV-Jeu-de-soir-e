@@ -88,9 +88,10 @@ Pas de points de rapidité : les réponses sont orales, le serveur ne sait pas q
 - **Quand quelqu'un trouve** : le maître appuie sur la chanson concernée. Le serveur passe en phase `designation` : **le mix se met en pause** sur la TV, le décompte aussi, et la TV annonce « Le maître du jeu désigne… ».
 - Sur son téléphone, le maître choisit **qui** a trouvé (un bouton par joueur désignable) et **quoi** (« Titre », « Artiste » ou « Les deux »), puis « Valider ». Ou bien « Annuler » (fausse alerte).
 - Après validation, la chanson est **retirée du mix** : sa carte se retourne sur la TV (pochette, titre, artiste, nom du joueur, points), et le mix **reprend** avec les chansons restantes. Après une annulation, le mix reprend tel quel.
+- **Quand personne ne trouve** (demande de Paul, 29/12/2026) : à côté de chaque chanson, le maître a un bouton « Personne » (deux appuis : « Personne », puis « Sûr ? » dans les 3 s). La chanson est retirée du mix sans point : sa musique se coupe, sa carte se retourne avec « Personne », et les autres continuent **sans pause**. C'est définitif.
 - **Un seul joueur marque par chanson** : une chanson désignée est définitivement retirée, même si seul le titre ou l'artiste a été trouvé.
 - Désignation sans validation au bout de **20 s** : annulée d'elle-même, le mix reprend (le maître a pu se déconnecter ou s'être trompé).
-- La manche se termine quand les 5 chansons sont trouvées, ou quand le décompte d'écoute arrive à 0. **Révélation** : les chansons non trouvées se retournent à leur tour, puis le classement.
+- La manche se termine quand les 5 chansons sont trouvées ou déclarées « Personne », ou quand le décompte d'écoute arrive à 0. **Révélation** : les chansons non trouvées se retournent à leur tour, puis le classement.
 
 ### Points (mix)
 
@@ -255,7 +256,7 @@ Seuls des identifiants et des métadonnées sont versionnés, aucun son. Les ext
 
 - Une « question » est ici un mix de 5 chansons.
 - `dureeEcouteMixMs` : la durée d'écoute choisie par l'hôte (tranche 27), d'où repart `ecouteRestanteMs` à chaque mix.
-- `trouvees` : par index de chanson dans le mix, qui l'a trouvée et quoi (`titre`, `artiste` ou `les-deux`).
+- `trouvees` : par index de chanson dans le mix, qui l'a trouvée et quoi (`titre`, `artiste` ou `les-deux`). `{ "joueur": null, "trouve": null }` : déclarée trouvée par personne.
 - `chansonEnDesignation` : l'index de la chanson arrêtée par le maître, `null` hors `designation`.
 
 Les points ne sont pas stockés : `pointsClassique(designation)` et `pointsMix(trouvees)` les calculent, comme au bluff. Les noms `questions`, `indexQuestion` et `debutPhaseA` sont ceux des autres modes, pour réutiliser `questionSuivanteOuPodium`, `echeanceDePhase` et `tempsRestantMs` de `commun.js`.
@@ -273,7 +274,7 @@ Le maître envoie ses choix par `joueur:repondre` ; le serveur refuse tout `joue
 | `tv:extraits` (mix, tranche 42) | TV → serveur, en `relais` : `{ numero, prets: [id], echecs: [id] }`, l'état du chargement des extraits de la manche `numero`. Écouté seulement du socket de la TV de la salle. Un extrait en échec est remplacé (2 fois au plus par place), puis sa place devient indisponible. Ignoré hors du relais du mix, pour une autre manche ou s'il est malformé. |
 | `joueur:repondre` (relais) | En `relais` : `{ lancer: true }` du maître de la manche → `ecoute` (en mix, refusé tant que les extraits ne sont pas chargés, 10 s au plus). En `revelation` : `{ passer: true }` du maître sortant → relais de la manche suivante (ou podium). Refusé de tout autre joueur |
 | `joueur:repondre` (classique) | En `ecoute` ou `designation` : `{ titre, artiste }`, chacun l'`id` d'un joueur désignable ou `null`. Refusé si l'émetteur n'est pas le maître, si un id n'est pas un joueur de la salle ou est celui du maître, si la désignation est déjà validée. Ignoré en `revelation`. |
-| `joueur:repondre` (mix) | En `ecoute` : `{ arreter: index }`, index d'une chanson du mix pas encore trouvée → `designation`. En `designation` : `{ joueur, trouve }` (`trouve` vaut `titre`, `artiste` ou `les-deux`) pour la chanson en cours, ou `{ annuler: true }`. Refusé si l'émetteur n'est pas le maître, index invalide ou déjà trouvé, joueur non désignable, mauvaise phase. |
+| `joueur:repondre` (mix) | En `ecoute` : `{ arreter: index }`, index d'une chanson du mix pas encore trouvée → `designation` ; ou `{ personne: index }`, qui retire cette chanson sans point et reste en `ecoute`. En `designation` : `{ joueur, trouve }` (`trouve` vaut `titre`, `artiste` ou `les-deux`) pour la chanson en cours, ou `{ annuler: true }`. Refusé si l'émetteur n'est pas le maître, index invalide ou déjà trouvé, joueur non désignable, mauvaise phase. |
 | `hote:suivant` | Pendant la révélation : relais de la manche suivante (ou podium), comme le « Passer la modération » du maître sortant |
 | `hote:terminer`, `hote:rejouer` | Comme au quiz |
 
@@ -311,7 +312,7 @@ Les vues sont construites champ par champ, jamais en recopiant une chanson du ca
 | `relais` | Maître de la manche à venir | `numero`, `total`, `format`, `chargement` (`{ faits, total, peutLancer }` en mix, `null` en classique). « C'est toi le maître du jeu ! » et « Lancer la chanson » (ou « Lancer le mix », grisé « Chargement des extraits… 3/5 » tant que `peutLancer` est faux) |
 | `ecouter` | Joueurs qui répondent | `numero`, `total`, `phase`, nom du `maitre`. « La musique va démarrer… » en `relais`, « Écoute la TV et crie ta réponse ! » en `ecoute` |
 | `maitre_classique` | Maître (classique) | `numero`, `total`, `chanson: { titre, artiste, pochette }`, `designables: [{ id, pseudo }]`, `tempsRestantMs` |
-| `maitre_mix` | Maître (mix, `ecoute`) | `chansons` : 5 × `{ titre, artiste, trouvee, indisponible, joueur }` (`joueur` : pseudo du gagnant, ou `null` ; une chanson indisponible est grisée) |
+| `maitre_mix` | Maître (mix, `ecoute`) | `chansons` : 5 × `{ titre, artiste, trouvee, indisponible, joueur }` (`joueur` : pseudo du gagnant, ou `null`, même pour une chanson `trouvee` déclarée « Personne » ; une chanson indisponible est grisée) |
 | `maitre_designation` | Maître (mix, `designation`) | La chanson arrêtée, `designables`, `tempsRestantMs` |
 | `attente_designation` | Joueurs qui répondent (mix, `designation`) | « Le maître désigne… » |
 | `resultat` | Tous | Classique : `chanson`, `trouveTitre` et `trouveArtiste` (pseudos ou `null`), `aTrouveTitre`, `aTrouveArtiste`, `estMaitre`, `points` gagnés dans la manche, score et `rang`. Mix : `chansons` (5 × `{ titre, artiste, pochette, trouvePar, trouve }`), `estMaitre`, `points` du mix, score et `rang`. Les deux : `prochainMaitre` (pseudo, ou `null` après la dernière manche). Pour le maître sortant et l'hôte : « Passer la modération à Léa » (ou « Voir le podium ») |
@@ -348,6 +349,7 @@ Contraintes du Mi TV Stick : animations en opacité, déplacement et rotation se
 | Classique : révélation | `nouvelleEtape` en phase `revelation` | `victoire` si doublé, `revelation` si au moins un trouvé, `rate` si personne |
 | Mix : désignation | `nouvelleEtape` en phase `designation` | Aucun (le mix se coupe, cela suffit) |
 | Mix : chanson trouvée | Une carte de plus dans `cartes` a un `joueur` | `revelation` |
+| Mix : chanson déclarée « Personne » | Une carte de plus dans `cartes` a `joueur: null` | `rate` |
 | Mix : révélation | `nouvelleEtape` en phase `revelation` | `victoire` si les 5 sont trouvées, sinon aucun |
 | Tic-tac, lancement, podium | Communs (`tv.js`) | Inchangés |
 

@@ -14,6 +14,7 @@ let indisponiblesMix = new Set();
 // Mix affiché (son numéro) et nombre de chansons trouvées, pour ne jouer les sons qu'une fois.
 let numeroMixAffiche = null;
 let trouveesMixAffichees = 0;
+let personneMixAffichees = 0;
 // Cartes affichées : on ne les reconstruit que si elles changent.
 let cartesMixAffichees = '';
 // Les extraits de la manche suivante, chargés pendant la révélation et jamais joués (classique).
@@ -206,7 +207,7 @@ function arreterExtraitClassique() {
 }
 
 // L'écoute du mix revient après chaque désignation : le « ding » ne sonne qu'au début du mix,
-// et chaque chanson trouvée fait « tadam ».
+// chaque chanson trouvée fait « tadam », chaque chanson déclarée « personne » fait « raté ».
 function afficherEcouteMix(salle, nouvelleEtape) {
   const { numero, cartes } = salle.etatMode;
   if (numero !== numeroMixAffiche) {
@@ -214,11 +215,15 @@ function afficherEcouteMix(salle, nouvelleEtape) {
     reprendreMixPrepare(numero);
     numeroMixAffiche = numero;
     trouveesMixAffichees = 0;
+    personneMixAffichees = 0;
     sonner('etape');
   }
   const trouvees = cartes.filter((carte) => carte.joueur).length;
   if (trouvees > trouveesMixAffichees) sonner('revelation');
   trouveesMixAffichees = trouvees;
+  const personne = cartes.filter((carte) => carte.joueur === null).length;
+  if (personne > personneMixAffichees) sonner('rate');
+  personneMixAffichees = personne;
   if (nouvelleEtape) {
     document.getElementById('bt-numero-ecoute').textContent = libelleManche(salle.etatMode);
     decompterEcoute(salle.etatMode);
@@ -272,7 +277,8 @@ function arreterMix() {
   cartesMixAffichees = '';
 }
 
-// Une carte « ? » par chanson qui joue, retournée (pochette, titre, gagnant) dès qu'elle est trouvée.
+// Une carte « ? » par chanson qui joue, retournée (pochette, titre, gagnant ou « Personne ») dès qu'elle est
+// trouvée ou abandonnée par le maître.
 function afficherCartesMix(salle, idListe) {
   const { cartes, chansonEnDesignation } = salle.etatMode;
   const signature = JSON.stringify([idListe, cartes, chansonEnDesignation, [...indisponiblesMix]]);
@@ -298,7 +304,7 @@ function afficherCartesMix(salle, idListe) {
     pochette.alt = '';
     const gagnant = document.createElement('ul');
     gagnant.className = 'etiquettes';
-    gagnant.append(etiquetteGagnant(salle, carte.joueur, carte.points));
+    gagnant.append(carte.joueur ? etiquetteGagnant(salle, carte.joueur, carte.points) : texte('bt-personne', 'Personne'));
     element.append(pochette, texte('bt-titre-carte', carte.titre), texte('bt-artiste-carte', carte.artiste), gagnant);
     return element;
   }));

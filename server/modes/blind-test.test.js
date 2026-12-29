@@ -557,6 +557,37 @@ test('mix : désigner donne les points tout de suite et retire la chanson ; annu
   assert.equal(sam.score, 500);
 });
 
+test('mix : « personne » retire la chanson sans point ni pause, et la montre à tous', () => {
+  const { salle, joueurs: [paul, lea, sam] } = mixPret(3);
+  assert.equal(repondre(salle, lea, { personne: 1 }), false, 'pas le maître');
+  for (const index of [-1, 5, 1.5, '1', null, undefined]) assert.equal(repondre(salle, paul, { personne: index }), false, `index ${index}`);
+
+  const debut = salle.etatMode.debutPhaseA;
+  assert.equal(repondre(salle, paul, { personne: 1 }), true);
+  assert.equal(etape(salle), 'ecoute', 'le mix continue');
+  assert.equal(salle.etatMode.debutPhaseA, debut, 'le décompte aussi');
+  assert.deepEqual([paul.score, lea.score, sam.score], [0, 0, 0]);
+  // Sans extrait dans sa carte, la TV coupe la piste.
+  assert.deepEqual(vueTv(salle).etatMode.cartes[1], {
+    titre: 'Titre 1', artiste: 'Artiste 1', pochette: 'https://pochette/1.jpg', joueur: null, trouve: null, points: 0,
+  });
+  assert.deepEqual(vueJoueur(salle, paul).chansons[1], {
+    titre: 'Titre 1', artiste: 'Artiste 1', trouvee: true, indisponible: false, joueur: null,
+  });
+  assert.equal(repondre(salle, paul, { personne: 1 }), false, 'déjà retirée');
+  assert.equal(repondre(salle, paul, { arreter: 1 }), false, 'plus désignable');
+
+  repondre(salle, paul, { arreter: 0 });
+  assert.equal(repondre(salle, paul, { personne: 2 }), false, 'hors écoute');
+  repondre(salle, paul, { joueur: lea.id, trouve: 'titre' });
+  for (const index of [2, 3]) assert.equal(repondre(salle, paul, { personne: index }), true);
+  assert.equal(etape(salle), 'ecoute');
+  assert.equal(repondre(salle, paul, { personne: 4 }), true);
+  assert.equal(etape(salle), 'revelation', 'plus rien ne joue');
+  assert.equal(lea.score, 500);
+  assert.equal(vueJoueur(salle, sam).chansons[4].trouvePar, null);
+});
+
 test('mix : le décompte d\'écoute est figé pendant la désignation, qui s\'annule au bout de 20 s', (t) => {
   simulerTemps(t);
   const { salle, joueurs: [paul] } = mixPret(3);

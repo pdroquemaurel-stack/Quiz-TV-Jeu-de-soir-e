@@ -172,7 +172,8 @@ export function pointsClassique(designation, joueurId) {
     + (designation.artiste === joueurId ? POINTS_ARTISTE : 0);
 }
 
-// trouvees : { index de la chanson dans le mix: { joueur, trouve } }.
+// trouvees : { index de la chanson dans le mix: { joueur, trouve } }, tous deux à null pour
+// une chanson que le maître a déclarée trouvée par personne.
 export function pointsDuMix(trouvees, joueurId) {
   return Object.values(trouvees)
     .filter((trouvee) => trouvee.joueur === joueurId)
@@ -353,7 +354,8 @@ export function enregistrerReponse(salle, joueurId, contenu) {
 }
 
 // Relais : le maître attendu s'est déconnecté, le relais passe au suivant.
-// Classique : la validation termine la manche. Mix : les 5 chansons trouvées (ou indisponibles) aussi.
+// Classique : la validation termine la manche. Mix : plus aucune chanson en jeu (trouvées,
+// déclarées « personne » ou indisponibles) aussi.
 export function verifierFinAnticipee(salle) {
   const phase = phaseEnCours(salle);
   if (phase === 'relais' && !estConnecte(salle, maitreCourant(salle))) {
@@ -443,11 +445,14 @@ function avancerClassique(salle, phase) {
 
 // ---------- Mix ----------
 
-// En écoute : { arreter: index } d'une chanson pas encore trouvée.
+// En écoute : { arreter: index } d'une chanson pas encore trouvée, ou { personne: index } pour
+// la retirer du mix sans point, sans mettre les autres en pause.
 // En désignation : { joueur, trouve } pour la chanson arrêtée, ou { annuler: true }.
 function enregistrerReponseMix(salle, phase, contenu) {
   if (typeof contenu !== 'object' || contenu === null) return false;
-  if (phase === 'ecoute') return arreterMix(salle, contenu.arreter);
+  if (phase === 'ecoute') {
+    return Object.hasOwn(contenu, 'personne') ? declarerPersonne(salle, contenu.personne) : arreterMix(salle, contenu.arreter);
+  }
   if (contenu.annuler === true) {
     reprendreEcoute(salle);
     return true;
@@ -455,11 +460,22 @@ function enregistrerReponseMix(salle, phase, contenu) {
   return designerMix(salle, contenu.joueur, contenu.trouve);
 }
 
+// Une chanson du mix qui joue encore.
+function estEnJeu(salle, index) {
+  return Number.isInteger(index) && index >= 0 && index < CHANSONS_PAR_MIX
+    && !salle.etatMode.trouvees[index] && !indisponibles(salle).includes(index);
+}
+
+function declarerPersonne(salle, index) {
+  if (!estEnJeu(salle, index)) return false;
+  salle.etatMode.trouvees[index] = { joueur: null, trouve: null };
+  return true;
+}
+
 // Le décompte d'écoute est figé pendant la désignation.
 function arreterMix(salle, index) {
   const { etatMode } = salle;
-  if (!Number.isInteger(index) || index < 0 || index >= CHANSONS_PAR_MIX || etatMode.trouvees[index]) return false;
-  if (indisponibles(salle).includes(index)) return false;
+  if (!estEnJeu(salle, index)) return false;
   etatMode.ecouteRestanteMs = ecouteRestante(salle);
   etatMode.phase = 'designation';
   etatMode.debutPhaseA = Date.now();
@@ -653,7 +669,7 @@ function vueCarte(salle, chanson, index) {
   if (indisponibles(salle).includes(index)) return { indisponible: true };
   if (trouvee) {
     return {
-      ...vueChanson(chanson), joueur: trouvee.joueur, trouve: trouvee.trouve, points: POINTS_MIX[trouvee.trouve],
+      ...vueChanson(chanson), joueur: trouvee.joueur, trouve: trouvee.trouve, points: POINTS_MIX[trouvee.trouve] ?? 0,
     };
   }
   if (phase === 'revelation') return { ...vueChanson(chanson), joueur: null, trouve: null, points: 0 };

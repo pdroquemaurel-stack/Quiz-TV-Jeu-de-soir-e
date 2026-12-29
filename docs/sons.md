@@ -111,6 +111,7 @@ Chaque mode joue ses sons dans ses fonctions d'affichage, sur `nouvelleEtape` ou
 | Blind test | Relais : le prochain maître va lancer la musique (tranche 27) | Aucun |
 | | Désignation (la musique s'arrête ou se met en pause) | Aucun |
 | | Mix : une chanson trouvée (une carte de plus a un `joueur`) | `revelation` |
+| | Mix : une chanson déclarée « Personne » par le maître (une carte de plus a `joueur: null`) | `rate` |
 | | Révélation du classique | `victoire` si doublé, `rate` si personne n'a trouvé, sinon `revelation` |
 | | Révélation du mix | `victoire` si les 5 chansons ont été trouvées, sinon aucun |
 | GéoQuiz | Nouvelle manche (photo) | `etape` |

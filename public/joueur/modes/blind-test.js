@@ -119,7 +119,7 @@ function libelleMancheBlindTest(vue) {
   return `${vue.format === 'mix' ? 'Mix' : 'Chanson'} ${vue.numero}/${vue.total}`;
 }
 
-// ---------- Mix : le maître arrête une chanson, puis désigne ----------
+// ---------- Mix : le maître arrête une chanson puis désigne, ou la déclare trouvée par personne ----------
 
 const chansonsMix = document.getElementById('bt-chansons-mix');
 const choixGagnantMix = document.getElementById('bt-choix-gagnant');
@@ -128,15 +128,36 @@ const boutonValiderMix = document.getElementById('bt-valider-mix');
 const boutonAnnulerMix = document.getElementById('bt-annuler');
 const QUOI_MIX = [['titre', 'Titre'], ['artiste', 'Artiste'], ['les-deux', 'Les deux']];
 
+// Sans retour possible (la TV montre la chanson) : « Personne » demande un deuxième appui.
+const DELAI_CONFIRMATION_MS = 3000;
+
+function appuyerPersonneMix(bouton) {
+  if (bouton.classList.contains('a-confirmer')) {
+    marquerEnvoi(bouton);
+    socket.emit('joueur:repondre', { personne: Number(bouton.dataset.index) });
+    return;
+  }
+  vibrer(30);
+  bouton.classList.add('a-confirmer');
+  bouton.textContent = 'Sûr ?';
+  setTimeout(() => {
+    bouton.classList.remove('a-confirmer');
+    bouton.textContent = 'Personne';
+  }, DELAI_CONFIRMATION_MS);
+}
+
 // Les boutons sont recréés quand une chanson est trouvée : un seul écouteur pour tous.
 chansonsMix.addEventListener('click', (evenement) => {
+  const boutonPersonne = evenement.target.closest('.bt-bouton-personne');
+  if (boutonPersonne) return appuyerPersonneMix(boutonPersonne);
   const bouton = evenement.target.closest('.bouton-proposition');
   if (!bouton || bouton.disabled) return;
   marquerAppui(bouton);
   socket.emit('joueur:repondre', { arreter: Number(bouton.dataset.index) });
 });
 
-// Un bouton par chanson ; une chanson trouvée est grisée, avec le nom du gagnant.
+// Une ligne par chanson : son bouton et « Personne ». Une chanson retirée du mix est grisée,
+// avec le nom du gagnant.
 let chansonsMixAffichees = '';
 
 function afficherMaitreMix(vue) {
@@ -152,10 +173,20 @@ function afficherMaitreMix(vue) {
     const libelle = document.createElement('span');
     libelle.className = 'libelle-proposition';
     if (chanson.indisponible) libelle.textContent = 'Extrait indisponible';
-    else if (chanson.trouvee) libelle.textContent = `✓ ${chanson.titre} — ${chanson.joueur}`;
+    else if (chanson.trouvee) libelle.textContent = `${chanson.joueur ? '✓' : '✗'} ${chanson.titre} — ${chanson.joueur ?? 'personne'}`;
     else libelle.textContent = `${chanson.titre} — ${chanson.artiste}`;
     bouton.append(libelle);
-    return bouton;
+    const ligne = document.createElement('div');
+    ligne.className = 'bt-ligne-mix';
+    ligne.append(bouton);
+    if (!bouton.disabled) {
+      const personne = document.createElement('button');
+      personne.className = 'bt-bouton-personne';
+      personne.dataset.index = index;
+      personne.textContent = 'Personne';
+      ligne.append(personne);
+    }
+    return ligne;
   }));
 }
 
