@@ -51,6 +51,8 @@ function lancerDemo() {
     annonceDessinee = '';
     afficherEtat({ ...base, ...scenes[courante][1] });
   };
+  // Pour la visite guidée des nouveautés (public/nouveautes/).
+  window.montrerScene = (nom) => montrer(scenes.findIndex(([autre]) => autre === nom));
   for (const [index, [nom]] of scenes.entries()) barre.append(boutonPlanche(nom, () => montrer(index)));
   ajouterEcransDesJeux(barre, base);
   barre.style.zIndex = 20;

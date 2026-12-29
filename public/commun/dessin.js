@@ -61,8 +61,8 @@ class Feuille {
     ctx.lineJoin = 'round';
     ctx.beginPath();
     ctx.moveTo(p[debut], p[debut + 1]);
-    // Un simple point : un trait de longueur nulle, arrondi.
-    if (p.length === 2) ctx.lineTo(p[0], p[1]);
+    // Un simple point : un trait minuscule, arrondi (de longueur nulle, il ne se dessine pas).
+    if (p.length === 2) ctx.lineTo(p[0] + 0.01, p[1]);
     for (let i = debut + 2; i < p.length; i += 2) ctx.lineTo(p[i], p[i + 1]);
     ctx.stroke();
   }

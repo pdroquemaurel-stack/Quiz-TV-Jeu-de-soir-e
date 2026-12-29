@@ -77,6 +77,7 @@ public/
   tv/sons.js        # sons et musique synthétisés par la TV (docs/sons.md)
   tv/extraits.js    # lecture des extraits Deezer, planche /tv?extraits
   tv/planche-nuancier.js # planche /tv?nuancier : les logos du Nuancier, masqués puis à la couleur cible
+  nouveautes/       # visite guidée des nouveautés (/nouveautes/), flèches ← → : TV et téléphone côte à côte, sur les répétitions générales
   commun/           # CSS et JS partagés, dont commun/nuancier.js (affichage des logos du Nuancier) et commun/cherche-trouve.js (visionneuse OpenSeadragon)
   cherche-trouve/   # scènes SVG de Cherche & trouve, écrites par scripts/construire-cherche-trouve.js
   gifs/             # vidéos MP4 de La légende (<id Imgflip>.mp4, 1 Mo max)

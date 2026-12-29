@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz TV : les nouveautés</title>
+  <link rel="stylesheet" href="/commun/theme.css">
+  <style>
+    @font-face { font-family: Fredoka; src: url(/commun/fredoka.woff2) format('woff2'); font-weight: 300 700; }
+    * { box-sizing: border-box; margin: 0; }
+    body { height: 100vh; overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: 16px 20px; background: var(--fond); color: var(--texte); font-family: Fredoka, sans-serif; }
+    header { display: flex; align-items: center; gap: 20px; }
+    .textes { flex: 1; min-width: 0; }
+    .chapitre { color: #B4215A; font-weight: 600; }
+    h1 { font-size: 30px; line-height: 1.15; }
+    #legende { font-size: 18px; min-height: 2.6em; line-height: 1.3; }
+    button { font: inherit; font-weight: 600; font-size: 17px; padding: 8px 16px; border: 3px solid var(--contour); border-radius: 12px; background: var(--panneau); color: var(--texte); cursor: pointer; }
+    button:focus-visible { outline: 3px solid var(--choix-1); outline-offset: 2px; }
+    #actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; max-width: 45%; }
+    #scenes { flex: 1; min-height: 0; display: flex; gap: 20px; justify-content: center; align-items: center; }
+    .cadre { position: relative; overflow: hidden; flex: none; border: 4px solid var(--contour); border-radius: 14px; background: var(--panneau); }
+    .cadre iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+    #tv iframe { pointer-events: none; }
+    #telephone { border-radius: 26px; }
+    #galerie { width: 100%; height: 100%; display: grid; gap: 12px; }
+    #galerie img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; background: #fff; border-radius: 10px; padding: 6px; }
+    #galerie.pleines img { object-fit: cover; padding: 0; }
+    footer { display: flex; align-items: center; gap: 14px; }
+    #piste { flex: 1; height: 10px; border-radius: 5px; background: var(--piste); overflow: hidden; }
+    #avance { height: 100%; background: var(--accent); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="textes">
+      <p class="chapitre" id="chapitre"></p>
+      <h1 id="titre">Chargement…</h1>
+      <p id="legende"></p>
+    </div>
+    <div id="actions"></div>
+  </header>
+  <div id="scenes">
+    <div class="cadre" id="tv"><iframe src="/tv?demo" title="La TV" tabindex="-1"></iframe></div>
+    <div class="cadre" id="telephone"><iframe src="/joueur?demo" title="Le téléphone"></iframe></div>
+    <div id="galerie" hidden></div>
+  </div>
+  <footer>
+    <button id="precedent">← Avant</button>
+    <div id="piste"><div id="avance"></div></div>
+    <span id="compteur"></span>
+    <button id="son">Son : coupé (S)</button>
+    <button id="suivant">Suite →</button>
+  </footer>
+  <script src="/nouveautes/nouveautes.js"></script>
+</body>
+</html>
