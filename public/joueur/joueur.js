@@ -394,6 +394,7 @@ function afficherAttente(vue) {
   boutonLancer.hidden = !etapeMode;
   boutonLancer.disabled = !vue.assezDeJoueurs;
   afficherModes('attente', vue);
+  afficherChoixManuel('attente', etapeMode, vue);
   afficherFormat(vue);
   afficherReglages(vue);
   document.getElementById('reglage-format').hidden = !etapeFormat;
@@ -497,6 +498,18 @@ function afficherModes(nomEcran, vue) {
   if (vue.estHote) liste.replaceChildren(...vue.modes.map((mode) => boutonMode(mode, vue.mode)));
 }
 
+// Jeu unique : la liste des jeux est ouverte. Aventure : repliée sous un titre.
+function afficherChoixManuel(nomEcran, visible, vue) {
+  const bloc = document.querySelector(`main[data-ecran="${nomEcran}"] .jeu-a-la-main`);
+  bloc.hidden = !visible;
+  // Seulement au changement de format : sinon chaque mise à jour refermerait ce que l'hôte a ouvert.
+  if (bloc.dataset.format === vue.format.type) return;
+  bloc.dataset.format = vue.format.type;
+  const aventure = vue.format.type === 'aventure';
+  bloc.querySelector('summary').hidden = !aventure;
+  bloc.open = !aventure;
+}
+
 function boutonMode(mode, modeChoisi) {
   const bouton = document.createElement('button');
   bouton.className = 'bouton-mode';
@@ -552,6 +565,7 @@ function afficherTableau(vue) {
   boutonRejouer.disabled = !vue.assezDeJoueurs;
   afficherChangerFormat('tableau', vue);
   afficherModes('tableau', vue);
+  afficherChoixManuel('tableau', vue.estHote, vue);
   afficherReglages(vue);
 }
 

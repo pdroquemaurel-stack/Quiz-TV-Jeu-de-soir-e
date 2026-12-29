@@ -85,19 +85,23 @@
         </div>
       </details>
     </div>
-    <!-- Hôte, étape 2 : le mode, ses options, puis « Lancer la partie ». -->
-    <div id="etape-mode" class="etape-mode en-bas" hidden>
-      <p class="titre-etape">Mode de jeu</p>
-      <div class="choix-modes"></div>
-      <div class="onglet-options">
-        <p class="titre-onglet">Options</p>
-        <button class="bouton-mode bouton-reglages" hidden>
-          <span class="resume-reglages"></span><small>Changer</small>
-        </button>
-        <p class="sans-option discret" hidden>Pas d'option. Moins de choix, moins d'erreurs.</p>
+    <!-- Replié en aventure : la roue suffit, le choix à la main reste à portée. -->
+    <details class="jeu-a-la-main en-bas" open hidden>
+      <summary hidden>Choisir le jeu à la main</summary>
+      <!-- Hôte, étape 2 : le mode, ses options, puis « Lancer la partie ». -->
+      <div id="etape-mode" class="etape-mode en-bas" hidden>
+        <p class="titre-etape">Mode de jeu</p>
+        <div class="choix-modes"></div>
+        <div class="onglet-options">
+          <p class="titre-onglet">Options</p>
+          <button class="bouton-mode bouton-reglages" hidden>
+            <span class="resume-reglages"></span><small>Changer</small>
+          </button>
+          <p class="sans-option discret" hidden>Pas d'option. Moins de choix, moins d'erreurs.</p>
+        </div>
       </div>
-    </div>
-    <button id="bouton-lancer" class="bouton en-bas" hidden>Lancer la partie</button>
+      <button id="bouton-lancer" class="bouton en-bas" hidden>Lancer la partie</button>
+    </details>
     <button id="changer-format-attente" class="bouton secondaire en-bas bouton-changer-format" hidden>Changer de format</button>
   </main>
 
@@ -826,18 +830,21 @@
     </div>
     <p class="mode-choisi discret"></p>
     <p class="reglages-choisis discret" hidden></p>
-    <!-- Hôte : prochain mode et ses options, comme en salle d'attente. -->
-    <div class="etape-mode en-bas">
-      <div class="choix-modes" hidden></div>
-      <div class="onglet-options" hidden>
-        <p class="titre-onglet">Options</p>
-        <button class="bouton-mode bouton-reglages" hidden>
-          <span class="resume-reglages"></span><small>Changer</small>
-        </button>
-        <p class="sans-option discret" hidden>Pas d'option. Moins de choix, moins d'erreurs.</p>
+    <details class="jeu-a-la-main en-bas" open hidden>
+      <summary hidden>Choisir le jeu à la main</summary>
+      <!-- Hôte : prochain mode et ses options, comme en salle d'attente. -->
+      <div class="etape-mode en-bas">
+        <div class="choix-modes" hidden></div>
+        <div class="onglet-options" hidden>
+          <p class="titre-onglet">Options</p>
+          <button class="bouton-mode bouton-reglages" hidden>
+            <span class="resume-reglages"></span><small>Changer</small>
+          </button>
+          <p class="sans-option discret" hidden>Pas d'option. Moins de choix, moins d'erreurs.</p>
+        </div>
       </div>
-    </div>
-    <button id="bouton-rejouer" class="bouton en-bas" hidden></button>
+      <button id="bouton-rejouer" class="bouton en-bas" hidden></button>
+    </details>
     <button id="bouton-ceremonie" class="bouton secondaire en-bas" hidden>Finir la soirée</button>
     <button class="bouton secondaire en-bas bouton-changer-format" hidden>Changer de format</button>
   </main>

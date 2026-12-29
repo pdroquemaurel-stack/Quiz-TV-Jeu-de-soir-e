@@ -96,6 +96,34 @@
   color: var(--texte-doux);
 }
 
+.jeu-a-la-main {
+  width: 100%;
+  max-width: 420px;
+}
+
+.jeu-a-la-main summary {
+  padding: 10px;
+  text-align: center;
+  color: var(--texte-doux);
+}
+
+/* Le contenu reste centré comme quand il était directement dans l'écran. */
+.jeu-a-la-main .etape-mode,
+.jeu-a-la-main > .bouton {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.jeu-a-la-main > .bouton {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.jeu-a-la-main > .bouton[hidden] {
+  display: none;
+}
+
 .liste-roue,
 .choix-animateur {
   display: grid;
