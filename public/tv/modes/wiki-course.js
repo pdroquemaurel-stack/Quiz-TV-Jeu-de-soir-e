@@ -142,6 +142,8 @@ function afficherBilanWc(salle, nouvelleEtape) {
     ? `${arrives} arrivé${arrives > 1 ? 's' : ''} à « ${cible.titre} »`
     : `Personne n'a trouvé « ${cible.titre} ». Wikipédia gagne.`;
   document.getElementById('wc-parcours').replaceChildren(...parcours.map((ligne) => ligneParcoursWc(salle, ligne)));
+  // Au-delà de 6 joueurs, il n'y a plus la place des chemins : seulement qui, combien et les points.
+  document.getElementById('wc-parcours').classList.toggle('dense', parcours.length > 6);
   document.getElementById('wc-classement').replaceChildren(
     ...classement.map((ligne) => ligneClassement(ligne, true)),
   );

@@ -2,7 +2,7 @@ const socket = io();
 const parametres = new URLSearchParams(location.search);
 const modeDev = parametres.has('dev');
 // Avec ?dev, chaque onglet est un joueur distinct.
-const stockage = modeDev ? sessionStorage : localStorage;
+const stockage = modeDev || parametres.has('demo') ? sessionStorage : localStorage;
 const codeUrl = (parametres.get('code') || '').toUpperCase();
 
 const formulaire = document.getElementById('formulaire');

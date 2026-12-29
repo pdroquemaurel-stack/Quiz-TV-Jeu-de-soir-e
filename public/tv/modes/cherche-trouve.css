@@ -143,3 +143,20 @@ main[data-ecran="cherche-trouve-revelation"] .classement-colonne {
 @keyframes pulser-ct {
   50% { opacity: 0.55; }
 }
+
+.ct-colonne-droite.alterne {
+  display: grid;
+  align-content: start;
+}
+
+.ct-colonne-droite.alterne > * {
+  grid-area: 1 / 1;
+}
+
+.ct-colonne-droite.alterne .ct-resultats {
+  animation: disparaitre 400ms 6s forwards;
+}
+
+.ct-colonne-droite.alterne .classement-colonne {
+  animation: apparaitre 400ms 6.4s both;
+}

@@ -51,7 +51,9 @@ public/
   tv/               # page TV (1920x1080), tv/modes/<mode>.js et <mode>.css pour les écrans d'un mode
   joueur/           # page téléphone (portrait), joueur/modes/<mode>.js idem
   tv/aventure.js    # Barnabé, roue, explication, carte et cérémonie (avec tv/aventure.css)
-  tv/demo.js        # répétition générale /tv?demo : ces écrans avec de faux joueurs
+  tv/demo.js        # répétition générale /tv?demo : l'expédition et tous les écrans des jeux, à 10 joueurs ; controlerDebordements() dans la console
+  joueur/demo.js    # répétition générale /joueur?demo : tous les écrans du téléphone ; controlerTelephone()
+  commun/demo-etats.json # états de ces répétitions, écrits par scripts/construire-demo.js
   joueur/aventure.js # téléphone manette, choix de l'animal, roue, « Prêt ! » (avec joueur/aventure.css)
   commun/animaux.js # les dix animaux, un par couleur, et leurs trois humeurs
   tv/sons.js        # sons et musique synthétisés par la TV (docs/sons.md)
@@ -82,6 +84,7 @@ data/chapeau.json      # mots à piocher du chapeau : id et mot
 data/cherche-trouve.json # scènes de Cherche & trouve et position des détails (connue du serveur seul), écrit par le script
 scripts/robots.js      # robots joueurs : des parties complètes de chaque mode, avec coupures, pauses et messages absurdes
 scripts/robots-modes.js # réponses des robots pour les modes de décembre 2026
+scripts/construire-demo.js # écrans de la répétition générale, joués par les robots
 scripts/verifier-questions.js
 scripts/verifier-estimation.js
 scripts/verifier-qui-de-nous.js
@@ -119,6 +122,7 @@ docs/sons.md       # mini-spec des sons (tranche 16)
 - `npm run dev` : lance le serveur en rechargement auto (`node --watch`)
 - `npm test` : tests avec `node:test`, fichiers `*.test.js` seulement (sinon `blind-test.js` serait pris pour un fichier de test)
 - `node scripts/robots.js [parties] [mode]` : joue des parties complètes avec de faux joueurs (une erreur donne la graine à rejouer) ; `npm test` en joue une par nombre de joueurs
+- `node scripts/construire-demo.js` : réécrit les écrans de la répétition générale (à relancer après un nouveau mode ou un changement de ses vues)
 - `node scripts/verifier-questions.js` : vérifie le format de `questions.json`
 - `node scripts/verifier-estimation.js` : vérifie le format de `estimation.json`
 - `node scripts/verifier-qui-de-nous.js` : vérifie le format de `qui-de-nous.json`

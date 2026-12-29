@@ -464,6 +464,7 @@ main[data-ecran="quiz-repondre"] {
 }
 
 .bouton-candidat {
+  min-width: 0;
   min-height: 84px;
   padding: 8px 10px;
   display: flex;
@@ -1879,4 +1880,14 @@ main[data-ecran="cherche-trouve-recherche"]::after {
   border: 6px solid var(--accent);
   border-radius: 50%;
   box-shadow: 0 0 0 4px #fff;
+}
+
+/* Répétition générale (/joueur?demo). */
+.choix-demo {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  opacity: 0.6;
+  max-width: 50vw;
 }

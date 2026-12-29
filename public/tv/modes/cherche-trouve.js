@@ -48,6 +48,8 @@ function afficherRevelationCt(salle, nouvelleEtape) {
   document.getElementById('ct-texte-revelation').textContent = `C'était ici : ${detail.texte.toLowerCase()}`;
   document.getElementById('ct-resultats').replaceChildren(...resultats.map((ligne) => ligneResultatCt(salle, ligne)));
   document.getElementById('ct-classement').replaceChildren(...classement.map((ligne) => ligneClassement(ligne, true)));
+  // À plus de 4, le classement prend la place des résultats au bout de 6 s.
+  document.querySelector('.ct-colonne-droite').classList.toggle('alterne', classement.length > 4);
   if (!nouvelleEtape) return;
   // Toute la scène d'abord, puis le zoom sur le détail entouré.
   visionneuseCt(visionneuseTvCt, scene, () => {

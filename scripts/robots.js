@@ -96,6 +96,14 @@ const fauxWikipedia = async (adresse) => ({
     : { query: { pages: [{ ns: 0, title: new URL(adresse).searchParams.get('titles'), links: Array(25).fill({ title: 'x' }) }] } }),
 });
 
+// Blind test mix : la TV annonce les extraits chargés, et parfois un extrait en échec.
+function chargerExtraits(salle, mode) {
+  if (salle.etat !== 'partie' || !mode.recevoirExtraits || salle.etatMode.format !== 'mix') return;
+  const ids = salle.etatMode.questions[salle.etatMode.indexQuestion].map((chanson) => chanson.id);
+  const echec = Math.random() < 0.1 ? [ids[0]] : [];
+  mode.recevoirExtraits(salle, { numero: salle.etatMode.indexQuestion + 1, prets: ids.filter((id) => !echec.includes(id)), echecs: echec });
+}
+
 function verifierSalle(salle) {
   for (const joueur of salle.joueurs) {
     if (!Number.isInteger(joueur.score) || joueur.score < 0) throw new Error(`score impossible : ${joueur.pseudo} ${joueur.score}`);
@@ -111,6 +119,8 @@ function choisirOptions(salle, mode) {
     ...vue.valeurs,
     ...(longueurs && { longueur: auHasard(longueurs).id }),
     ...(temps && { temps: auHasard(temps).id }),
+    ...(salle.mode === 'blind-test' && Math.random() < 0.5 && { format: 'mix' }),
+    ...(salle.mode === 'wiki-course' && Math.random() < 0.5 && { format: 'manches' }),
   });
   if (essai) salle.reglagesMode[salle.mode] = essai;
 }
@@ -144,6 +154,7 @@ export async function jouerPartie(idMode, nombreJoueurs, graine, { turbulences =
       verifierSalle(salle);
       const tv = JSON.parse(JSON.stringify(vueTv(salle)));
       if (salle.etat === 'partie') capturer?.('tv', `${idMode}-${tv.etatMode.phase}`, tv);
+      if (salle.etat === 'podium') capturer?.('tv', `${idMode}-podium`, tv);
       for (const joueur of salle.joueurs.filter((j) => j.connecte)) {
         const vue = JSON.parse(JSON.stringify(vueJoueur(salle, joueur)));
         if (salle.etat === 'partie') capturer?.('joueur', `${idMode}-${vue.ecran}`, vue);
@@ -155,6 +166,7 @@ export async function jouerPartie(idMode, nombreJoueurs, graine, { turbulences =
       etapes += 1;
       if (etapes > ETAPES_MAX) throw new Error(`partie bloquée en phase « ${salle.etatMode.phase} »`);
       await synchroniser();
+      chargerExtraits(salle, mode);
       photographier();
       await jouerUnTour(salle, mode, turbulences, synchroniser);
       photographier();

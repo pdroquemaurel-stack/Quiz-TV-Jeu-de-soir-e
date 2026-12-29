@@ -48,14 +48,86 @@ function lancerDemo() {
     afficherEtat({ ...base, ...scenes[courante][1] });
   };
   for (const [index, [nom]] of scenes.entries()) barre.append(boutonPlanche(nom, () => montrer(index)));
+  ajouterEcransDesJeux(barre, base);
   barre.style.zIndex = 20;
   document.getElementById('scene').append(barre);
   document.addEventListener('keydown', (evenement) => {
+    if (evenement.target.tagName === 'SELECT') return;
     if (evenement.key === 'ArrowRight') montrer(courante + 1);
     if (evenement.key === 'ArrowLeft') montrer(courante - 1);
   });
   // Les répliques arrivent du serveur : la première scène les attend un instant.
   setTimeout(() => montrer(0), 500);
+}
+
+// Tous les écrans des jeux, à 10 joueurs, tels que les robots les ont joués
+// (scripts/construire-demo.js). Le contenu est figé : les chronos tournent à vide.
+let ecransDesJeux = {};
+
+function ajouterEcransDesJeux(barre, base) {
+  const choix = document.createElement('select');
+  choix.append(new Option('Écrans des jeux…', ''));
+  choix.addEventListener('change', () => { if (choix.value) montrerEcranDeJeu(choix.value); });
+  barre.append(choix);
+  fetch('/commun/demo-etats.json').then((reponse) => reponse.json()).then(({ tv }) => {
+    ecransDesJeux = Object.fromEntries(Object.entries(tv).map(([cle, vue]) => [cle, {
+      ...vue, code: 'DEMO', urlJoueur: base.urlJoueur, animateur: 'bavard',
+    }]));
+    const groupes = new Map();
+    for (const [cle, vue] of Object.entries(ecransDesJeux)) {
+      if (!groupes.has(vue.mode)) {
+        const groupe = document.createElement('optgroup');
+        groupe.label = vue.mode;
+        groupes.set(vue.mode, groupe);
+        choix.append(groupe);
+      }
+      groupes.get(vue.mode).append(new Option(cle.slice(vue.mode.length + 1), cle));
+    }
+  });
+}
+
+function montrerEcranDeJeu(cle) {
+  etapeAffichee = '';
+  afficherEtat(structuredClone(ecransDesJeux[cle]));
+}
+
+// Dans la console : await controlerDebordements(). Passe tous les écrans en revue et liste les
+// textes qui sortent de la TV ou qui sont coupés.
+async function controlerDebordements(filtre = '') {
+  const fige = document.createElement('style');
+  fige.textContent = '*{animation:none!important;transition:none!important}';
+  document.head.append(fige);
+  const problemes = [];
+  for (const cle of Object.keys(ecransDesJeux).filter((nom) => nom.startsWith(filtre))) {
+    try {
+      montrerEcranDeJeu(cle);
+    } catch (erreur) {
+      problemes.push(`${cle} : ERREUR ${erreur.message}`);
+      continue;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    problemes.push(...debordementsDe(cle, document.querySelector('main:not([hidden])'), document.getElementById('scene').getBoundingClientRect()));
+  }
+  fige.remove();
+  return problemes;
+}
+
+function debordementsDe(cle, ecran, cadre) {
+  if (!ecran) return [`${cle} : aucun écran`];
+  const echelle = cadre.width / 1920;
+  const trouves = [];
+  for (const element of ecran.querySelectorAll('*')) {
+    const texteDirect = [...element.childNodes].some((noeud) => noeud.nodeType === 3 && noeud.textContent.trim());
+    if (!texteDirect || element.closest('svg, .leaflet-container')) continue;
+    const boite = element.getBoundingClientRect();
+    if (boite.width === 0) continue;
+    const [gauche, haut, droite, bas] = [boite.left - cadre.left, boite.top - cadre.top, boite.right - cadre.left, boite.bottom - cadre.top]
+      .map((valeur) => Math.round(valeur / echelle));
+    const nom = `${element.id || element.className || element.tagName} « ${element.textContent.trim().slice(0, 30)} »`;
+    if (gauche < -2 || haut < -2 || droite > 1922 || bas > 1082) trouves.push(`${cle} : ${nom} sort de l'écran (${gauche},${haut} → ${droite},${bas})`);
+    else if (element.scrollWidth > element.clientWidth + 4 && getComputedStyle(element).overflowX === 'hidden' && !/pseudo/.test(element.className)) trouves.push(`${cle} : ${nom} est coupé`);
+  }
+  return trouves.slice(0, 4);
 }
 
 if (new URLSearchParams(location.search).has('demo')) lancerDemo();

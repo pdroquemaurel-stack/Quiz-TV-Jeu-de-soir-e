@@ -115,9 +115,37 @@ function afficherEtat(salle) {
     afficherLobby(salle);
     animerLobby(salle);
   }
+  resserrerListes();
   if (nouvelleEtape) lancerCompteursDeScore();
   premierEtatRecu = false;
   garderEcranAllume();
+}
+
+// Une soirée à 8 ou 10 : une liste qui dépasserait le bas de l'écran est réduite d'autant
+// (jusqu'à 70 %), plutôt que coupée.
+const LISTES_A_RESSERRER = '.classement-colonne, .wc-lignes, .wc-parcours, .a-resserrer';
+
+function resserrerListes() {
+  const ecran = document.querySelector('main:not([hidden])');
+  const cadre = document.getElementById('scene').getBoundingClientRect();
+  const echelle = cadre.width / 1920;
+  for (const liste of ecran.querySelectorAll(LISTES_A_RESSERRER)) {
+    liste.style.zoom = '';
+    liste.style.justifyContent = '';
+    if (!liste.lastElementChild) continue;
+    const mesurer = () => {
+      const haut = (liste.firstElementChild.getBoundingClientRect().top - cadre.top) / echelle;
+      const bas = (liste.lastElementChild.getBoundingClientRect().bottom - cadre.top) / echelle;
+      return { haut, bas };
+    };
+    let { haut, bas } = mesurer();
+    // Une liste centrée déborde aussi par le haut : on la mesure calée en haut.
+    if (bas > 1064 && getComputedStyle(liste).justifyContent === 'center') {
+      liste.style.justifyContent = 'flex-start';
+      ({ haut, bas } = mesurer());
+    }
+    if (bas > 1064) liste.style.zoom = Math.max(0.7, (1064 - haut) / (bas - haut));
+  }
 }
 
 // Les animations (barres de temps…) s'arrêtent sous l'écran « Pause » et reprennent ensuite

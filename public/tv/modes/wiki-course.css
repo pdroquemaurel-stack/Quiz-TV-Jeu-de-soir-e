@@ -269,3 +269,7 @@ main[data-ecran^="wiki-course"] .numero {
   flex-shrink: 0;
   white-space: nowrap;
 }
+
+.wc-parcours.dense .wc-chemin {
+  display: none;
+}
