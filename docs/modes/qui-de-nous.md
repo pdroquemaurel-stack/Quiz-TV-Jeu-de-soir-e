@@ -113,7 +113,7 @@ Contraintes du Mi TV Stick : les barres des résultats grandissent par `transfor
 
 ## Contenu
 
-**Fichier `data/qui-de-nous.json`** : **120 questions**, soit 12 parties sans répétition. Générées par Claude, relues par Paul.
+**Fichier `data/qui-de-nous.json`** : **301 questions**, soit 30 parties sans répétition. Générées par Claude, relues par Paul.
 
 ```json
 {

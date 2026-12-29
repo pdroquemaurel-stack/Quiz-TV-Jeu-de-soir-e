@@ -203,7 +203,7 @@ Rien ne change dans `sons.js` ni côté serveur. À ajouter à la table « Quand
 
 ## Contenu
 
-**Fichier `data/bluff.json`** : **120 questions**, soit 15 parties sans répétition : 80 anecdotes et 40 définitions de mots rares (plus difficiles). Générées par Claude, relues par Paul.
+**Fichier `data/bluff.json`** : **300 questions**, soit 37 parties sans répétition : des anecdotes et des définitions de mots rares (plus difficiles). Générées par Claude, relues par Paul.
 
 ```json
 {
@@ -301,7 +301,7 @@ Sur Render, TV dans un onglet du PC en 1920×1080 avec le son, joueurs sur de vr
 
 **Temps 1 (contenu)**
 
-1. `node scripts/verifier-bluff.js` affiche « 120 questions OK ».
+1. `node scripts/verifier-bluff.js` affiche « 300 questions OK ».
 2. Relire `data/bluff.json` : vérité des faits, réponses, variantes. Noter celles à corriger ou retirer.
 
 **Temps 2 (mode)**

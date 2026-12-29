@@ -204,7 +204,7 @@ Rien ne change dans `sons.js`. À ajouter à la table « Quand jouer quoi » de 
 - `depart`, `cible` : titres exacts d'articles de Wikipédia en français, sans redirection ni homonymie.
 - `niveau` : 1 (Facile : cible très connue et très liée, comme « France », « Chat », « Pizza ») ou 2 (Difficile : cible plus précise, comme « Tour de France 1989 », « Ornithorynque »).
 - Les départs sont des articles surprenants mais pas absurdes (« Puddlage », « Moustache », « Raclette »), toujours à plus de 20 liens.
-- Environ **40 couples**, la moitié de chaque niveau, rédigés par Claude et relus par Paul. Un même départ ou une même cible peut servir dans plusieurs couples.
+- Environ **150 couples**, la moitié de chaque niveau, rédigés par Claude et relus par Paul. Un même départ ou une même cible peut servir dans plusieurs couples.
 
 ### Script `scripts/verifier-wiki-course.js`
 

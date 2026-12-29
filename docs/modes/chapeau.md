@@ -183,7 +183,7 @@ Aucun nouvel événement : tout passe par `joueur:repondre`.
 ```
 
 - `id` : `ch-` suivi de minuscules, chiffres et tirets, unique. `mot` : 1 à 30 caractères, sans espace au bord, pas deux fois le même (même clé que Même réponse).
-- Environ **150 mots** faciles à faire deviner et à mimer, connus en France : célébrités, personnages de fiction, objets, animaux, lieux, films, métiers.
+- Environ **800 mots** faciles à faire deviner et à mimer, connus en France : célébrités, personnages de fiction, objets, animaux, lieux, films, métiers.
 
 ### Script `scripts/verifier-chapeau.js`
 

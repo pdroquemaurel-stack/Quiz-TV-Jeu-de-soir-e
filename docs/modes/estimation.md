@@ -211,7 +211,7 @@ Contraintes du Mi TV Stick : apparition de la liste de révélation par opacité
 
 ### Contenu
 
-**Fichier `data/estimation.json`** : **80 questions**, soit 10 parties sans répétition. Générées par Claude, relues par Paul.
+**Fichier `data/estimation.json`** : **342 questions**, soit plus de 40 parties sans répétition. Générées par Claude, relues par Paul.
 
 ```json
 {

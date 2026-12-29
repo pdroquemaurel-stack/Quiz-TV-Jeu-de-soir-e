@@ -189,7 +189,7 @@ Pas de son `rate` pour les réponses isolées : il y en a presque à chaque ques
 
 ## Contenu
 
-**Fichier `data/meme-reponse.json`** : **120 questions**, soit 12 parties sans répétition. Générées par Claude, relues par Paul.
+**Fichier `data/meme-reponse.json`** : **337 questions**, soit 33 parties sans répétition. Générées par Claude, relues par Paul.
 
 ```json
 {
@@ -290,7 +290,7 @@ Sur Render, TV dans un onglet du PC en 1920×1080 avec le son, joueurs sur de vr
 
 **Temps 1 (contenu)**
 
-1. `node scripts/verifier-meme-reponse.js` affiche « 120 questions OK ».
+1. `node scripts/verifier-meme-reponse.js` affiche « 337 questions OK ».
 2. Relire `data/meme-reponse.json` : questions, réponses connues, variantes. Noter celles à corriger.
 
 **Temps 2 (mode)**

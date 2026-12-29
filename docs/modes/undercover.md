@@ -224,7 +224,7 @@ Contraintes du Mi TV Stick : apparition du nom de l'éliminé et du rôle par op
 
 ## Contenu
 
-**Fichier `data/undercover.json`** : **60 paires**, soit 20 parties de 3 manches sans répétition. Générées par Claude, relues par Paul.
+**Fichier `data/undercover.json`** : **335 paires**, soit 111 parties de 3 manches sans répétition. Générées par Claude, relues par Paul.
 
 ```json
 {

@@ -81,5 +81,5 @@ test('bluff : une variante de même clé que la réponse ou qu\'une autre varian
 test('bluff : le vrai fichier data/bluff.json est valide', () => {
   const liste = JSON.parse(readFileSync(new URL('../data/bluff.json', import.meta.url), 'utf8'));
   assert.deepEqual(verifierBluff(liste), []);
-  assert.equal(liste.length, 120);
+  assert.equal(liste.length, 300);
 });

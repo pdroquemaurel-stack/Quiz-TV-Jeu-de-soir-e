@@ -180,7 +180,7 @@ Rien ne change dans `sons.js`. À ajouter à la table « Quand jouer quoi » de 
 
 - `id` : `de-` suivi de minuscules, chiffres et tirets, unique (préfixe propre au mode dans `questionsVues`, commune à tous les modes).
 - `sujet` : ce qui complète « En 1 minute, combien de … peux-tu citer ? ». Au pluriel, sans majuscule initiale (sauf nom propre), sans article : « départements français », « rappeurs français », « films de Disney ».
-- Une **trentaine de défis variés**, rédigés par Claude et relus par Paul : géographie, musique, cinéma et séries, sport, marques, cuisine, vie quotidienne… Des sujets où l'arbitre peut juger facilement (« capitales européennes » plutôt que « mots en -tion »).
+- Un peu plus de **200 défis variés**, rédigés par Claude et relus par Paul : géographie, musique, cinéma et séries, sport, marques, cuisine, vie quotidienne… Des sujets où l'arbitre peut juger facilement (« capitales européennes » plutôt que « mots en -tion »).
 
 ### Script `scripts/verifier-defi-encheres.js`
 

@@ -478,5 +478,729 @@
   {
     "id": "n0120",
     "texte": "Qui de nous ferait le plus beau discours de mariage ?"
+  },
+  {
+    "id": "n0121",
+    "texte": "Qui de nous est le plus susceptible de se faire offrir un dessert gratuit au restaurant ?"
+  },
+  {
+    "id": "n0122",
+    "texte": "Qui de nous est le plus susceptible de répondre au téléphone pendant un film ?"
+  },
+  {
+    "id": "n0123",
+    "texte": "Qui de nous est le plus susceptible d'oublier le prénom de quelqu'un dix secondes après l'avoir entendu ?"
+  },
+  {
+    "id": "n0124",
+    "texte": "Qui de nous est le plus susceptible de négocier le prix d'une baguette ?"
+  },
+  {
+    "id": "n0125",
+    "texte": "Qui de nous est le plus susceptible de survivre à une semaine sans café ?"
+  },
+  {
+    "id": "n0126",
+    "texte": "Qui de nous est le plus susceptible de pleurer à un mariage de parfaits inconnus ?"
+  },
+  {
+    "id": "n0127",
+    "texte": "Qui de nous est le plus susceptible de se présenter à une élection sur un coup de tête ?"
+  },
+  {
+    "id": "n0128",
+    "texte": "Qui de nous est le plus susceptible de gagner au loto et de perdre le ticket ?"
+  },
+  {
+    "id": "n0129",
+    "texte": "Qui de nous est le plus susceptible de faire semblant d'avoir lu un livre ?"
+  },
+  {
+    "id": "n0130",
+    "texte": "Qui de nous est le plus susceptible de faire semblant de connaître un vin ?"
+  },
+  {
+    "id": "n0131",
+    "texte": "Qui de nous est le plus susceptible de dire « je connais un raccourci » et de rallonger la route ?"
+  },
+  {
+    "id": "n0132",
+    "texte": "Qui de nous est le plus susceptible de garder un jean pendant quinze ans ?"
+  },
+  {
+    "id": "n0133",
+    "texte": "Qui de nous est le plus susceptible d'acheter un objet inutile à trois heures du matin ?"
+  },
+  {
+    "id": "n0134",
+    "texte": "Qui de nous est le plus susceptible de laisser traîner une tasse pendant une semaine ?"
+  },
+  {
+    "id": "n0135",
+    "texte": "Qui de nous est le plus susceptible de donner un prénom à sa voiture ?"
+  },
+  {
+    "id": "n0136",
+    "texte": "Qui de nous est le plus susceptible de s'excuser auprès d'un meuble après l'avoir cogné ?"
+  },
+  {
+    "id": "n0137",
+    "texte": "Qui de nous est le plus susceptible de dire bonjour à quelqu'un qui saluait la personne derrière ?"
+  },
+  {
+    "id": "n0138",
+    "texte": "Qui de nous est le plus susceptible de saluer un mannequin de vitrine ?"
+  },
+  {
+    "id": "n0139",
+    "texte": "Qui de nous est le plus susceptible de pousser une porte où il est écrit « Tirez » ?"
+  },
+  {
+    "id": "n0140",
+    "texte": "Qui de nous est le plus susceptible de se mettre du dentifrice sur son pull juste avant de partir ?"
+  },
+  {
+    "id": "n0141",
+    "texte": "Qui de nous est le plus susceptible de commander toujours la même chose au restaurant ?"
+  },
+  {
+    "id": "n0142",
+    "texte": "Qui de nous est le plus susceptible de piquer des frites dans l'assiette des autres ?"
+  },
+  {
+    "id": "n0143",
+    "texte": "Qui de nous est le plus susceptible de dire « je n'ai pas faim » puis de tout goûter ?"
+  },
+  {
+    "id": "n0144",
+    "texte": "Qui de nous est le plus susceptible de cuisiner pour douze quand il y a quatre personnes ?"
+  },
+  {
+    "id": "n0145",
+    "texte": "Qui de nous est le plus susceptible de déclencher l'alarme incendie en faisant des crêpes ?"
+  },
+  {
+    "id": "n0146",
+    "texte": "Qui de nous est le plus susceptible de suivre une recette et de changer tous les ingrédients ?"
+  },
+  {
+    "id": "n0147",
+    "texte": "Qui de nous est le plus susceptible de manger un yaourt périmé en disant « ça va » ?"
+  },
+  {
+    "id": "n0148",
+    "texte": "Qui de nous est le plus susceptible de mettre de l'ananas sur une pizza et de l'assumer ?"
+  },
+  {
+    "id": "n0149",
+    "texte": "Qui de nous est le plus susceptible d'apporter des chips quand tout le monde a cuisiné ?"
+  },
+  {
+    "id": "n0150",
+    "texte": "Qui de nous est le plus susceptible de repartir d'un dîner avec les restes ?"
+  },
+  {
+    "id": "n0151",
+    "texte": "Qui de nous est le plus susceptible de faire un tableau pour organiser un pique-nique ?"
+  },
+  {
+    "id": "n0152",
+    "texte": "Qui de nous est le plus susceptible de lire les conditions générales jusqu'au bout ?"
+  },
+  {
+    "id": "n0153",
+    "texte": "Qui de nous est le plus susceptible de garder tous les modes d'emploi dans un classeur ?"
+  },
+  {
+    "id": "n0154",
+    "texte": "Qui de nous est le plus susceptible d'écrire une liste et de l'oublier à la maison ?"
+  },
+  {
+    "id": "n0155",
+    "texte": "Qui de nous est le plus susceptible de se souvenir de ce que chacun portait l'an dernier ?"
+  },
+  {
+    "id": "n0156",
+    "texte": "Qui de nous est le plus susceptible de reconnaître un acteur mais jamais son nom ?"
+  },
+  {
+    "id": "n0157",
+    "texte": "Qui de nous est le plus susceptible de raconter la fin d'une série par accident ?"
+  },
+  {
+    "id": "n0158",
+    "texte": "Qui de nous est le plus susceptible de regarder toute une série en un week-end ?"
+  },
+  {
+    "id": "n0159",
+    "texte": "Qui de nous est le plus susceptible de commenter un film du début à la fin ?"
+  },
+  {
+    "id": "n0160",
+    "texte": "Qui de nous est le plus susceptible de s'endormir dans les transports et de rater son arrêt ?"
+  },
+  {
+    "id": "n0161",
+    "texte": "Qui de nous est le plus susceptible de monter dans le mauvais train ?"
+  },
+  {
+    "id": "n0162",
+    "texte": "Qui de nous est le plus susceptible de se perdre dans un parking souterrain ?"
+  },
+  {
+    "id": "n0163",
+    "texte": "Qui de nous est le plus susceptible de prendre un coup de soleil en avril ?"
+  },
+  {
+    "id": "n0164",
+    "texte": "Qui de nous est le plus susceptible d'emporter six livres en vacances et de n'en ouvrir aucun ?"
+  },
+  {
+    "id": "n0165",
+    "texte": "Qui de nous est le plus susceptible de partir trois jours avec quatre valises ?"
+  },
+  {
+    "id": "n0166",
+    "texte": "Qui de nous est le plus susceptible d'oublier l'essentiel et d'emporter un sèche-cheveux ?"
+  },
+  {
+    "id": "n0167",
+    "texte": "Qui de nous est le plus susceptible de se faire des amis dès la première heure de camping ?"
+  },
+  {
+    "id": "n0168",
+    "texte": "Qui de nous est le plus susceptible de parler anglais avec les mains ?"
+  },
+  {
+    "id": "n0169",
+    "texte": "Qui de nous est le plus susceptible de commander au hasard dans une langue inconnue ?"
+  },
+  {
+    "id": "n0170",
+    "texte": "Qui de nous est le plus susceptible de rapporter un souvenir affreux et de l'exposer ?"
+  },
+  {
+    "id": "n0171",
+    "texte": "Qui de nous est le plus susceptible de discuter avec un perroquet ?"
+  },
+  {
+    "id": "n0172",
+    "texte": "Qui de nous est le plus susceptible de fuir devant une abeille en criant ?"
+  },
+  {
+    "id": "n0173",
+    "texte": "Qui de nous est le plus susceptible de sauver une araignée avec un verre et un papier ?"
+  },
+  {
+    "id": "n0174",
+    "texte": "Qui de nous est le plus susceptible de se faire suivre par un chat de gouttière ?"
+  },
+  {
+    "id": "n0175",
+    "texte": "Qui de nous est le plus susceptible de gagner une bagarre contre une oie ?"
+  },
+  {
+    "id": "n0176",
+    "texte": "Qui de nous est le plus susceptible de perdre une bagarre contre une oie ?"
+  },
+  {
+    "id": "n0177",
+    "texte": "Qui de nous est le plus susceptible de dormir avec la lumière après un film d'horreur ?"
+  },
+  {
+    "id": "n0178",
+    "texte": "Qui de nous est le plus susceptible de croire à une théorie bizarre lue sur Internet ?"
+  },
+  {
+    "id": "n0179",
+    "texte": "Qui de nous est le plus susceptible de lire son horoscope et de le prendre au sérieux ?"
+  },
+  {
+    "id": "n0180",
+    "texte": "Qui de nous est le plus susceptible de voir un fantôme et de lui proposer un café ?"
+  },
+  {
+    "id": "n0181",
+    "texte": "Qui de nous est le plus susceptible d'être recruté par des extraterrestres ?"
+  },
+  {
+    "id": "n0182",
+    "texte": "Qui de nous est le plus susceptible de voyager dans le temps et de tout dérégler ?"
+  },
+  {
+    "id": "n0183",
+    "texte": "Qui de nous est le plus susceptible de devenir le méchant d'un dessin animé ?"
+  },
+  {
+    "id": "n0184",
+    "texte": "Qui de nous est le plus susceptible de fonder un petit pays et de dessiner son drapeau ?"
+  },
+  {
+    "id": "n0185",
+    "texte": "Qui de nous est le plus susceptible de se faire élire maire d'un village de quarante habitants ?"
+  },
+  {
+    "id": "n0186",
+    "texte": "Qui de nous est le plus susceptible de devenir millionnaire avec une idée ridicule ?"
+  },
+  {
+    "id": "n0187",
+    "texte": "Qui de nous est le plus susceptible de lancer une marque de chaussettes ?"
+  },
+  {
+    "id": "n0188",
+    "texte": "Qui de nous est le plus susceptible de prendre sa retraite à 35 ans ?"
+  },
+  {
+    "id": "n0189",
+    "texte": "Qui de nous est le plus susceptible d'avoir une statue à son nom ?"
+  },
+  {
+    "id": "n0190",
+    "texte": "Qui de nous est le plus susceptible de battre un record du monde absurde ?"
+  },
+  {
+    "id": "n0191",
+    "texte": "Qui de nous est le plus susceptible de gagner un concours du plus gros mangeur de crêpes ?"
+  },
+  {
+    "id": "n0192",
+    "texte": "Qui de nous est le plus susceptible d'arbitrer un match sans connaître les règles ?"
+  },
+  {
+    "id": "n0193",
+    "texte": "Qui de nous est le plus susceptible de contester l'arbitre d'une partie de petits chevaux ?"
+  },
+  {
+    "id": "n0194",
+    "texte": "Qui de nous est le plus susceptible de lire la règle du jeu à voix haute, en entier ?"
+  },
+  {
+    "id": "n0195",
+    "texte": "Qui de nous est le plus susceptible d'inventer une règle quand la partie tourne mal ?"
+  },
+  {
+    "id": "n0196",
+    "texte": "Qui de nous est le plus susceptible de demander « c'est à qui ? » quand c'est son tour ?"
+  },
+  {
+    "id": "n0197",
+    "texte": "Qui de nous est le plus susceptible de renverser son verre sur le plateau de jeu ?"
+  },
+  {
+    "id": "n0198",
+    "texte": "Qui de nous est le plus susceptible de gagner par hasard et d'expliquer sa stratégie ?"
+  },
+  {
+    "id": "n0199",
+    "texte": "Qui de nous est le plus susceptible de réclamer une revanche jusqu'à deux heures du matin ?"
+  },
+  {
+    "id": "n0200",
+    "texte": "Qui de nous est le plus susceptible d'applaudir quand l'avion atterrit ?"
+  },
+  {
+    "id": "n0201",
+    "texte": "Qui de nous est le plus susceptible d'arriver à l'aéroport cinq heures avant ?"
+  },
+  {
+    "id": "n0202",
+    "texte": "Qui de nous est le plus susceptible d'arriver avec un déguisement que personne n'a compris ?"
+  },
+  {
+    "id": "n0203",
+    "texte": "Qui de nous est le plus susceptible de prendre le contrôle de la musique en soirée ?"
+  },
+  {
+    "id": "n0204",
+    "texte": "Qui de nous est le plus susceptible de mettre la même chanson dix fois de suite ?"
+  },
+  {
+    "id": "n0205",
+    "texte": "Qui de nous est le plus susceptible de chanter les paroles fausses avec assurance ?"
+  },
+  {
+    "id": "n0206",
+    "texte": "Qui de nous est le plus susceptible de connaître la chorégraphie d'un tube de l'été ?"
+  },
+  {
+    "id": "n0207",
+    "texte": "Qui de nous est le plus susceptible de monter sur scène quand on demande un volontaire ?"
+  },
+  {
+    "id": "n0208",
+    "texte": "Qui de nous est le plus susceptible de se cacher quand on demande un volontaire ?"
+  },
+  {
+    "id": "n0209",
+    "texte": "Qui de nous est le plus susceptible de quitter une soirée sans dire au revoir ?"
+  },
+  {
+    "id": "n0210",
+    "texte": "Qui de nous est le plus susceptible de mettre une heure à dire au revoir ?"
+  },
+  {
+    "id": "n0211",
+    "texte": "Qui de nous est le plus susceptible de faire la vaisselle chez les autres sans qu'on le demande ?"
+  },
+  {
+    "id": "n0212",
+    "texte": "Qui de nous est le plus susceptible de disparaître au moment de faire la vaisselle ?"
+  },
+  {
+    "id": "n0213",
+    "texte": "Qui de nous est le plus susceptible d'oublier son manteau chez quelqu'un ?"
+  },
+  {
+    "id": "n0214",
+    "texte": "Qui de nous est le plus susceptible d'emprunter un objet et de le rendre cinq ans plus tard ?"
+  },
+  {
+    "id": "n0215",
+    "texte": "Qui de nous est le plus susceptible de prêter de l'argent et de ne jamais oser le réclamer ?"
+  },
+  {
+    "id": "n0216",
+    "texte": "Qui de nous est le plus susceptible de tenir les comptes au centime près ?"
+  },
+  {
+    "id": "n0217",
+    "texte": "Qui de nous est le plus susceptible de casser un objet et d'accuser le chat ?"
+  },
+  {
+    "id": "n0218",
+    "texte": "Qui de nous est le plus susceptible de mentir très mal, en rougissant ?"
+  },
+  {
+    "id": "n0219",
+    "texte": "Qui de nous est le plus susceptible de bluffer sans que personne ne s'en doute ?"
+  },
+  {
+    "id": "n0220",
+    "texte": "Qui de nous est le plus susceptible de garder son sérieux face à une énorme bêtise ?"
+  },
+  {
+    "id": "n0221",
+    "texte": "Qui de nous est le plus susceptible de rire à sa propre blague avant la fin ?"
+  },
+  {
+    "id": "n0222",
+    "texte": "Qui de nous est le plus susceptible de comprendre une blague le lendemain ?"
+  },
+  {
+    "id": "n0223",
+    "texte": "Qui de nous est le plus susceptible d'envoyer un message vocal de six minutes ?"
+  },
+  {
+    "id": "n0224",
+    "texte": "Qui de nous est le plus susceptible de répondre « ok » à un message de vingt lignes ?"
+  },
+  {
+    "id": "n0225",
+    "texte": "Qui de nous est le plus susceptible de laisser quelqu'un en « vu » pendant un mois ?"
+  },
+  {
+    "id": "n0226",
+    "texte": "Qui de nous est le plus susceptible d'avoir 12 000 mails non lus ?"
+  },
+  {
+    "id": "n0227",
+    "texte": "Qui de nous est le plus susceptible d'utiliser le même mot de passe partout ?"
+  },
+  {
+    "id": "n0228",
+    "texte": "Qui de nous est le plus susceptible d'oublier son mot de passe chaque semaine ?"
+  },
+  {
+    "id": "n0229",
+    "texte": "Qui de nous est le plus susceptible de faire tomber son téléphone dans les toilettes ?"
+  },
+  {
+    "id": "n0230",
+    "texte": "Qui de nous est le plus susceptible d'avoir toujours 2 % de batterie ?"
+  },
+  {
+    "id": "n0231",
+    "texte": "Qui de nous est le plus susceptible d'avoir toujours un chargeur sur soi ?"
+  },
+  {
+    "id": "n0232",
+    "texte": "Qui de nous est le plus susceptible de se filmer en train de rater quelque chose ?"
+  },
+  {
+    "id": "n0233",
+    "texte": "Qui de nous est le plus susceptible de zoomer sur une photo pour y chercher un détail ?"
+  },
+  {
+    "id": "n0234",
+    "texte": "Qui de nous est le plus susceptible de fouiller le profil de quelqu'un jusqu'en 2012 ?"
+  },
+  {
+    "id": "n0235",
+    "texte": "Qui de nous est le plus susceptible d'aimer par erreur une vieille photo ?"
+  },
+  {
+    "id": "n0236",
+    "texte": "Qui de nous est le plus susceptible de se disputer avec un inconnu sur Internet ?"
+  },
+  {
+    "id": "n0237",
+    "texte": "Qui de nous est le plus susceptible de laisser un avis d'une étoile très détaillé ?"
+  },
+  {
+    "id": "n0238",
+    "texte": "Qui de nous est le plus susceptible de reprendre un livreur sur son orthographe ?"
+  },
+  {
+    "id": "n0239",
+    "texte": "Qui de nous est le plus susceptible de corriger les fautes sur un menu de restaurant ?"
+  },
+  {
+    "id": "n0240",
+    "texte": "Qui de nous est le plus susceptible de discuter vingt minutes avec un démarcheur ?"
+  },
+  {
+    "id": "n0241",
+    "texte": "Qui de nous est le plus susceptible de remplir son panier en ligne sans jamais payer ?"
+  },
+  {
+    "id": "n0242",
+    "texte": "Qui de nous est le plus susceptible d'acheter une plante et de la tuer en une semaine ?"
+  },
+  {
+    "id": "n0243",
+    "texte": "Qui de nous est le plus susceptible de monter un meuble sans lire la notice ?"
+  },
+  {
+    "id": "n0244",
+    "texte": "Qui de nous est le plus susceptible de finir un meuble avec trois vis en trop ?"
+  },
+  {
+    "id": "n0245",
+    "texte": "Qui de nous est le plus susceptible de repeindre un mur et la moitié du sol ?"
+  },
+  {
+    "id": "n0246",
+    "texte": "Qui de nous est le plus susceptible de réparer une fuite avec du ruban adhésif ?"
+  },
+  {
+    "id": "n0247",
+    "texte": "Qui de nous est le plus susceptible d'appeler un proche pour changer une ampoule ?"
+  },
+  {
+    "id": "n0248",
+    "texte": "Qui de nous est le plus susceptible de se lever à six heures un dimanche par plaisir ?"
+  },
+  {
+    "id": "n0249",
+    "texte": "Qui de nous est le plus susceptible de dormir douze heures et de rester fatigué ?"
+  },
+  {
+    "id": "n0250",
+    "texte": "Qui de nous est le plus susceptible de faire une sieste qui dure quatre heures ?"
+  },
+  {
+    "id": "n0251",
+    "texte": "Qui de nous est le plus susceptible de mettre des chaussettes avec des sandales ?"
+  },
+  {
+    "id": "n0252",
+    "texte": "Qui de nous est le plus susceptible de sortir en chaussons sans le remarquer ?"
+  },
+  {
+    "id": "n0253",
+    "texte": "Qui de nous est le plus susceptible de porter un pull de Noël en juillet ?"
+  },
+  {
+    "id": "n0254",
+    "texte": "Qui de nous est le plus susceptible d'avoir froid quand il fait 28 degrés ?"
+  },
+  {
+    "id": "n0255",
+    "texte": "Qui de nous est le plus susceptible de sortir en t-shirt en plein hiver ?"
+  },
+  {
+    "id": "n0256",
+    "texte": "Qui de nous est le plus susceptible d'ouvrir la fenêtre quand tout le monde a froid ?"
+  },
+  {
+    "id": "n0257",
+    "texte": "Qui de nous est le plus susceptible de commencer un régime un lundi et d'arrêter le mardi ?"
+  },
+  {
+    "id": "n0258",
+    "texte": "Qui de nous est le plus susceptible de commencer trois passions par mois ?"
+  },
+  {
+    "id": "n0259",
+    "texte": "Qui de nous est le plus susceptible d'adopter un animal que personne ne sait nommer ?"
+  },
+  {
+    "id": "n0260",
+    "texte": "Qui de nous est le plus susceptible de parler à un bébé comme à un collègue ?"
+  },
+  {
+    "id": "n0261",
+    "texte": "Qui de nous est le plus susceptible de se faire battre aux échecs par un enfant ?"
+  },
+  {
+    "id": "n0262",
+    "texte": "Qui de nous est le plus susceptible de prendre un manège plus au sérieux que les enfants ?"
+  },
+  {
+    "id": "n0263",
+    "texte": "Qui de nous est le plus susceptible de construire un château de sable avec un plan ?"
+  },
+  {
+    "id": "n0264",
+    "texte": "Qui de nous est le plus susceptible de rester coincé dans une cabine d'essayage ?"
+  },
+  {
+    "id": "n0265",
+    "texte": "Qui de nous est le plus susceptible de se tromper de voiture sur un parking ?"
+  },
+  {
+    "id": "n0266",
+    "texte": "Qui de nous est le plus susceptible de caler au feu vert avec vingt voitures derrière ?"
+  },
+  {
+    "id": "n0267",
+    "texte": "Qui de nous est le plus susceptible de chanter au volant fenêtres ouvertes ?"
+  },
+  {
+    "id": "n0268",
+    "texte": "Qui de nous est le plus susceptible de se garer du premier coup dans un trou de souris ?"
+  },
+  {
+    "id": "n0269",
+    "texte": "Qui de nous est le plus susceptible de faire trois fois le tour d'un rond-point ?"
+  },
+  {
+    "id": "n0270",
+    "texte": "Qui de nous est le plus susceptible de demander son chemin et de ne pas écouter la réponse ?"
+  },
+  {
+    "id": "n0271",
+    "texte": "Qui de nous est le plus susceptible d'improviser un toast et de ne plus savoir s'arrêter ?"
+  },
+  {
+    "id": "n0272",
+    "texte": "Qui de nous est le plus susceptible de devenir ami avec le videur ?"
+  },
+  {
+    "id": "n0273",
+    "texte": "Qui de nous est le plus susceptible de se faire confier les secrets de tout le monde ?"
+  },
+  {
+    "id": "n0274",
+    "texte": "Qui de nous est le plus susceptible de réconcilier deux personnes fâchées ?"
+  },
+  {
+    "id": "n0275",
+    "texte": "Qui de nous est le plus susceptible de donner des conseils sans jamais les suivre ?"
+  },
+  {
+    "id": "n0276",
+    "texte": "Qui de nous est le plus susceptible d'avoir raison et de le rappeler pendant dix ans ?"
+  },
+  {
+    "id": "n0277",
+    "texte": "Qui de nous est le plus susceptible de changer d'avis au moment de commander ?"
+  },
+  {
+    "id": "n0278",
+    "texte": "Qui de nous est le plus susceptible de dire oui à tout et de le regretter ?"
+  },
+  {
+    "id": "n0279",
+    "texte": "Qui de nous est le plus susceptible d'annuler au dernier moment avec une excuse géniale ?"
+  },
+  {
+    "id": "n0280",
+    "texte": "Qui de nous est le plus susceptible de prévoir un plan B, un plan C et un plan D ?"
+  },
+  {
+    "id": "n0281",
+    "texte": "Qui de nous serait le pire colocataire ?"
+  },
+  {
+    "id": "n0282",
+    "texte": "Qui de nous serait le meilleur président de la République ?"
+  },
+  {
+    "id": "n0283",
+    "texte": "Qui de nous survivrait le moins longtemps en prison ?"
+  },
+  {
+    "id": "n0284",
+    "texte": "Qui de nous ferait le meilleur Père Noël ?"
+  },
+  {
+    "id": "n0285",
+    "texte": "Qui de nous jouerait le mieux la comédie ?"
+  },
+  {
+    "id": "n0286",
+    "texte": "Qui de nous braquerait une banque avec le meilleur plan ?"
+  },
+  {
+    "id": "n0287",
+    "texte": "Qui de nous se ferait arrêter en premier après un braquage ?"
+  },
+  {
+    "id": "n0288",
+    "texte": "Qui de nous a la meilleure mémoire ?"
+  },
+  {
+    "id": "n0289",
+    "texte": "Qui de nous a le rire le plus reconnaissable ?"
+  },
+  {
+    "id": "n0290",
+    "texte": "Qui de nous donne les meilleurs conseils ?"
+  },
+  {
+    "id": "n0291",
+    "texte": "Qui de nous s'habille avec le plus d'audace ?"
+  },
+  {
+    "id": "n0292",
+    "texte": "Qui de nous danse avec le plus de conviction ?"
+  },
+  {
+    "id": "n0293",
+    "texte": "Qui de nous conduit le plus prudemment ?"
+  },
+  {
+    "id": "n0294",
+    "texte": "Qui de nous a le plus de chance au jeu ?"
+  },
+  {
+    "id": "n0295",
+    "texte": "Qui de nous est le plus à l'aise avec les enfants ?"
+  },
+  {
+    "id": "n0296",
+    "texte": "Qui de nous est le plus mauvais perdant ?"
+  },
+  {
+    "id": "n0297",
+    "texte": "Qui de nous appellerait-on à trois heures du matin en cas de problème ?"
+  },
+  {
+    "id": "n0298",
+    "texte": "Qui de nous emmènerait-on sur une île déserte pour ne pas mourir de faim ?"
+  },
+  {
+    "id": "n0299",
+    "texte": "Qui de nous tiendrait le mieux un secret d'État ?"
+  },
+  {
+    "id": "n0300",
+    "texte": "Qui de nous aurait la meilleure chaîne de cuisine à la télé ?"
+  },
+  {
+    "id": "n0301",
+    "texte": "Qui de nous ferait le guide touristique le moins fiable ?"
   }
 ]
