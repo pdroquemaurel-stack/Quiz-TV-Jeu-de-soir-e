@@ -149,6 +149,12 @@
       "Zoome et touche le détail demandé",
       "Plus tu traînes, moins tu marques",
       "Toucher à côté coûte des points"
+    ],
+    "dessin": [
+      "Un joueur choisit un mot parmi trois",
+      "Il le dessine sur son téléphone",
+      "Les autres écrivent ce qu'ils voient",
+      "Trouver vite rapporte plus, au dessinateur aussi"
     ]
   }
 }

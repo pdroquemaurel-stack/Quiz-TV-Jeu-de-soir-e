@@ -236,6 +236,17 @@ export function demarrerServeur(port) {
       diffuser(salle);
     });
 
+    // Échanges directs, sans rediffuser l'état : les traits d'un dessin en cours, ou un dessin
+    // redemandé après un rechargement. Le mode renvoie { tv, moi }, ce qui part à chacun.
+    surEvenement('direct', (donnees) => {
+      const trouve = trouverJoueurParSocket(socket.id);
+      const salle = trouve?.salle ?? trouverSalleParTv(socket.id);
+      if (!salle || salle.etat !== 'partie' || (salle.pause && !donnees?.demander)) return;
+      const messages = modes[salle.mode].recevoirDirect?.(salle, trouve?.joueur.id ?? null, donnees);
+      if (messages?.tv && salle.tvSocketId) io.to(salle.tvSocketId).emit('direct', messages.tv);
+      if (messages?.moi) socket.emit('direct', messages.moi);
+    });
+
     surEvenement('hote:configurer', (format) => {
       const trouve = trouverHoteParSocket(socket.id);
       if (!trouve || !configurerFormat(trouve.salle, format)) return;

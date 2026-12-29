@@ -36,7 +36,7 @@ const entier = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
 const MOTS = ['Fraise', 'Le chat', 'Une bouteille à la mer', 'Pomme', 'fraises', 'Tour Eiffel', 'Oui', 'Un très très long texte ici'];
 
 // Ce que chaque robot répond, d'après ce que son téléphone lui montre. Rien : il attend.
-const robots = {
+export const robots = {
   quiz: { repondre: () => entier(0, 3) },
   estimation: { repondre: () => entier(0, 5000) },
   'qui-de-nous': { voter: (vue) => auHasard(vue.candidats).id },
@@ -206,8 +206,9 @@ export async function jouerPartie(idMode, nombreJoueurs, graine, { turbulences =
       if (turbulences) perturber(joueur);
       if (salle.etat !== 'partie' || !joueur.connecte || Math.random() < 0.3) continue;
       const vue = vueJoueur(salle, joueur);
-      const contenu = robots[idMode]?.[vue.ecran]?.(vue);
-      if (contenu !== undefined) envoyer(joueur, contenu);
+      const contenu = robots[idMode]?.[vue.ecran]?.(vue, salle);
+      if (contenu?.direct) mode.recevoirDirect(salle, joueur.id, contenu.direct);
+      else if (contenu !== undefined) envoyer(joueur, contenu);
       heure += entier(1, 60);
       if (salle.etat === 'partie' && mode.synchroniser) await synchroniserIci();
     }
@@ -223,6 +224,7 @@ export async function jouerPartie(idMode, nombreJoueurs, graine, { turbulences =
 
   function perturber(joueur) {
     if (Math.random() < 0.03) envoyer(joueur, auHasard(N_IMPORTE_QUOI));
+    if (salle.etat === 'partie' && Math.random() < 0.03) mode.recevoirDirect?.(salle, joueur.id, auHasard(N_IMPORTE_QUOI));
     if (salle.etat !== 'partie') return;
     if (Math.random() < 0.02) {
       // Il reste toujours au moins un joueur, sinon personne ne peut finir la partie.

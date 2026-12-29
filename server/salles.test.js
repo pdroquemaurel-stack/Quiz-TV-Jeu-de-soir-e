@@ -254,13 +254,8 @@ test('choix du mode : seul l\'hôte reçoit le sélecteur, avec les modes à ven
   assert.deepEqual(liste[0], { id: 'quiz', nom: 'Quiz', joueursMin: 2, disponible: true, bientot: false });
   assert.deepEqual(
     liste.slice(1).map((m) => [m.id, m.disponible, m.bientot]),
-    [
-      ['estimation', true, false], ['qui-de-nous', false, false], ['undercover', false, false],
-      ['meme-reponse', false, false], ['bluff', false, false], ['legende', false, false], ['blind-test', false, false], ['geoquiz', true, false],
-      ['mot-le-plus-long', true, false], ['le-compte-est-bon', true, false], ['petit-bac', true, false], ['nuancier', true, false],
-      ['defi-encheres', false, false], ['qui-suis-je', true, false], ['wiki-course', true, false], ['chapeau', false, false], ['cherche-trouve', true, false],
-      ['futur', false, true],
-    ],
+    // Tout le registre après le quiz, disponible s'il se joue à deux, puis le mode à venir.
+    [...Object.values(modes).slice(1).map((mode) => [mode.id, mode.joueursMin <= 2, false]), ['futur', false, true]],
   );
   assert.equal(vueJoueur(salle, autre).modes, undefined);
   assert.equal(vueJoueur(salle, autre).modeChoisi, 'Quiz');

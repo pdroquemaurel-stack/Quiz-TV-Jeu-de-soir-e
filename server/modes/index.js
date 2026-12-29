@@ -4,6 +4,7 @@ import * as chapeau from './chapeau.js';
 import * as chercheTrouve from './cherche-trouve.js';
 import * as bluff from './bluff.js';
 import * as defiEncheres from './defi-encheres.js';
+import * as dessin from './dessin.js';
 import * as estimation from './estimation.js';
 import * as geoquiz from './geoquiz.js';
 import * as leCompteEstBon from './le-compte-est-bon.js';
@@ -21,7 +22,7 @@ import * as wikiCourse from './wiki-course.js';
 export const modes = {
   quiz, estimation, 'qui-de-nous': quiDeNous, undercover, 'meme-reponse': memeReponse, bluff, legende, 'blind-test': blindTest, geoquiz,
   'mot-le-plus-long': motLePlusLong, 'le-compte-est-bon': leCompteEstBon, 'petit-bac': petitBac, nuancier, 'defi-encheres': defiEncheres,
-  'qui-suis-je': quiSuisJe, 'wiki-course': wikiCourse, chapeau, 'cherche-trouve': chercheTrouve,
+  'qui-suis-je': quiSuisJe, 'wiki-course': wikiCourse, chapeau, 'cherche-trouve': chercheTrouve, dessin,
 };
 
 // Modes prévus mais pas encore codés : affichés grisés (« Bientôt »), jamais choisis.
