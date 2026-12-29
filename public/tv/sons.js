@@ -224,7 +224,8 @@ function changerMorceau() {
 // ---------- Déblocage ----------
 
 // Les navigateurs bloquent le son tant qu'on n'a pas interagi avec la page :
-// le bandeau reste affiché jusqu'au premier clic ou à la première touche.
+// le bandeau reste affiché jusqu'au premier appui, quel qu'il soit. La page ne peut pas passer
+// outre ; seul le réglage « Son : Autoriser » du navigateur l'évite (docs/sons.md).
 function suivreDeblocage() {
   const bandeau = document.getElementById('bandeau-son');
   const mettreAJour = () => {
@@ -235,8 +236,7 @@ function suivreDeblocage() {
     if (!sonDebloque()) contexteAudio.resume();
   };
   contexteAudio.addEventListener('statechange', mettreAJour);
-  document.addEventListener('click', debloquer);
-  document.addEventListener('keydown', debloquer);
+  for (const geste of ['click', 'pointerdown', 'pointerup', 'touchend', 'keydown', 'keyup']) document.addEventListener(geste, debloquer, true);
   mettreAJour();
 }
 

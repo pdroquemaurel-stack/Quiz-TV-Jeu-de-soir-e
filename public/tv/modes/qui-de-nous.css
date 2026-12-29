@@ -30,6 +30,11 @@ main[data-ecran="qui-de-nous-resultats"] .question {
   font-size: 40px;
 }
 
+/* Moins large que dans les autres jeux : la question à côté est longue, elle doit tenir sur 2 lignes. */
+main[data-ecran="qui-de-nous-resultats"] .elus {
+  max-width: 640px;
+}
+
 .elus {
   max-width: 820px;
   min-width: 460px;

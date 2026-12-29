@@ -75,6 +75,8 @@
 .ve-table p { max-width: 100%; margin: 0; display: flex; align-items: center; gap: 10px; }
 .ve-table .pseudo { min-width: 0; overflow: hidden; font-size: 40px; white-space: nowrap; text-overflow: ellipsis; }
 .ve-table li.vue .pseudo::after { content: ' ✓'; }
+.ve-table li.exclu .ve-carte { opacity: 0.25; }
+.ve-table li.exclu .pseudo { text-decoration: line-through; }
 
 /* ---------- La fin ---------- */
 
@@ -83,4 +85,5 @@
 .ve-cartes-fin li { min-width: 0; text-align: center; }
 .ve-cartes-fin .ve-svg { width: 100%; max-width: 190px; margin: 0 auto; }
 .ve-cartes-fin li.mort .ve-svg { opacity: 0.5; }
-.ve-cartes-fin span { display: block; overflow: hidden; font-size: 40px; white-space: nowrap; text-overflow: ellipsis; }
+/* Un prénom long passe sur deux lignes plutôt que d'être coupé. */
+.ve-cartes-fin span { display: block; font-size: 40px; line-height: 1; overflow-wrap: anywhere; hyphens: auto; }

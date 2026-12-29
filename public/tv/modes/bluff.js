@@ -86,6 +86,8 @@ function afficherRevelationBluff(salle, nouvelleEtape) {
   document.getElementById('bl-classement').replaceChildren(
     ...classement.map((ligne) => ligneClassement(ligne, true)),
   );
+  const liste = document.getElementById('bl-cartes');
+  if (nouvelleEtape) deplierTextes(liste, liste.closest('.qdn-listes'));
 }
 
 function sonRevelationBluff({ tousOntTrouve, personneNaTrouve }) {

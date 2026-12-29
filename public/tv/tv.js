@@ -57,6 +57,26 @@ const modesTv = {};
 
 let intervalleChrono = null;
 
+// Un texte trop large pour son cadre rétrécit jusqu'à y tenir, sans passer sous les 40 px lisibles
+// à 3 mètres (docs/spec.md).
+function reduireTexte(element) {
+  element.style.fontSize = '';
+  let taille = parseFloat(getComputedStyle(element).fontSize);
+  while (element.scrollWidth > element.clientWidth && taille > 40) {
+    taille = Math.max(40, taille - 4);
+    element.style.fontSize = `${taille}px`;
+  }
+}
+
+// Les textes coupés d'une liste passent sur plusieurs lignes, sauf si l'écran n'a plus la place :
+// ils restent alors coupés avec « … ».
+function deplierTextes(liste, cadre) {
+  liste.classList.remove('deplie');
+  const hauteurMax = Math.max(cadre.scrollHeight, cadre.clientHeight);
+  liste.classList.add('deplie');
+  if (cadre.scrollHeight > hauteurMax) liste.classList.remove('deplie');
+}
+
 // Étape affichée (« partie:question:3 »…). Tant qu'elle ne change pas, on ne reconstruit
 // pas la question et les réponses, pour ne pas rejouer leurs animations d'arrivée.
 let etapeAffichee = '';

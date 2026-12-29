@@ -118,9 +118,15 @@ main[data-ecran="bluff-revelation"] .elus {
   animation: rebondir 450ms cubic-bezier(0.3, 1.6, 0.6, 1) both;
 }
 
-.bl-cartes .libelle {
-  flex-shrink: 0;
-  max-width: 260px;
+/* Le texte du bluff prend toute la place que lui laissent les points et les pastilles. */
+.bl-cartes > li > .libelle {
+  flex: 1 0 200px;
+}
+
+.bl-cartes.deplie .libelle {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.1;
 }
 
 .bl-cartes .verite .libelle {
