@@ -6,7 +6,7 @@ Le MVP permet à 2 à 10 amis réunis dans une même pièce de jouer une partie 
 
 Le MVP est réussi si une soirée réelle se déroule sans intervention technique : ouvrir l'app TV, scanner le QR code, jouer 10 questions, voir le podium, puis rejouer. Il doit aussi supporter au moins une déconnexion de téléphone en cours de partie.
 
-Le code et le modèle de données doivent permettre d'ajouter ensuite d'autres modes de jeu sans tout réécrire. Dix-sept modes sont venus s'ajouter au quiz, et d'autres sont prévus (voir « Modes de jeu supplémentaires » et « Prochaines étapes »).
+Le code et le modèle de données doivent permettre d'ajouter ensuite d'autres modes de jeu sans tout réécrire. Vingt-six modes sont venus s'ajouter au quiz, et d'autres sont prévus (voir « Modes de jeu supplémentaires » et « Prochaines étapes »).
 
 ## Déroulé d'une partie
 
@@ -84,7 +84,7 @@ La fermeture après 30 min sans aucune connexion (ni TV ni joueur) peut arriver 
 
 Ces éléments sont volontairement repoussés. Le modèle de données ne doit pas les empêcher.
 
-- Les modes de jeu autres que ceux déjà en place (Quiz, tranches 11 à 15, 24 à 26, 28 à 30 et 32 à 34) : les tranches 35 à 41, 31 et 23 (La réplique) sont prévues (voir « Prochaines étapes »), les autres sont dans « Plus tard »
+- Les modes de jeu autres que ceux déjà en place (Quiz, tranches 11 à 15, 24 à 26, 28 à 30 et 32 à 34) : les tranches 37, 40, 41 et 23 (La réplique) sont prévues (voir « Prochaines étapes »), les autres sont dans « Plus tard »
 - Le choix d'un thème ou d'une difficulté dans les autres modes que le quiz (sauf les niveaux de Qui suis-je ?)
 - Les questions avec image, son ou vidéo (sauf les GIF de La légende, les extraits du Blind test, les photos du GéoQuiz et de Qui suis-je ?, et les logos du Nuancier)
 - Les sons sur les téléphones, et la musique en dehors de la salle d'attente (sauf les extraits joués par la TV au Blind test)
@@ -202,13 +202,21 @@ Résumés seulement. Les règles détaillées de chaque mode sont écrites dans 
 | 9 | **Mot le plus long** (disponible, voir `docs/modes/mot-le-plus-long.md`) | 2 à 10 | 9 lettres tirées (au moins 2 voyelles et 2 consonnes), 45 secondes pour former en secret, en touchant les tuiles, le mot le plus long. Le mot valide le plus long marque autant de points que de lettres (ex æquo : tous marquent). Mot absent du dictionnaire : 0. La TV montre à la fin le plus long mot possible. |
 | 10 | **Le compte est bon** (disponible, voir `docs/modes/le-compte-est-bon.md`) | 2 à 10 | 6 plaques (1 à 10 en double, 25, 50, 75, 100) et une cible de 101 à 999, toujours atteignable. 60 secondes pour construire son calcul pas à pas sur le téléphone, jusqu'à 3 propositions (la plus proche est gardée). Compte exact : 10 points, sinon le plus proche, au-dessus ou au-dessous : 5 (ex æquo : tous marquent). La TV montre à la fin une solution la plus courte, trouvée par le serveur. |
 | 11 | **Petit bac** (disponible, voir `docs/modes/petit-bac.md`) | 2 à 10 | Une lettre et 6 catégories tirées au hasard. Le premier dont les 6 cases commencent par la lettre appuie sur STOP : les autres ont 10 secondes (90 s au plus sans STOP). La TV montre les réponses catégorie par catégorie, acceptées par défaut sauf celles qui ne commencent pas par la lettre ; l'hôte refuse ou réaccepte après le débat. 1 point par réponse acceptée, réponses identiques comprises. 3, 5 ou 7 manches, une nouvelle lettre à chacune. |
-| 12 | **Menteur** (Perudo, tranche 31) | 2 à 10 | 5 dés cachés par joueur, visibles sur son seul téléphone. Enchères « au moins N dés montrent V » sur tous les dés en jeu, les 1 (pacos) sont jokers. « Menteur ! » révèle les dés sur la TV : le perdant du défi perd un dé. Le premier joueur sans dé perd. |
+| 12 | **Menteur** (Perudo, disponible, voir `docs/modes/menteur.md`) | 2 à 10 | 5 dés cachés par joueur, visibles sur son seul téléphone. Enchères « au moins N dés montrent V » sur tous les dés en jeu, les 1 (pacos) sont jokers. « Menteur ! » révèle les dés sur la TV : le perdant du défi perd un dé. Le premier joueur sans dé perd. |
 | 13 | **Nuancier** (disponible, voir `docs/modes/nuancier.md`) | 2 à 10 | La TV montre le logo d'une marque connue dont une zone de couleur a été retirée. Chacun recrée la couleur sur son téléphone avec deux curseurs (teinte et luminosité, saturation de la cible). Ressemblance = `max(0, arrondi(100 − ΔE × 2))` %, ΔE 2000 (CIEDE2000, depuis le 31/10/2026), points = ressemblance × 10. 5, 7 ou 10 manches. |
 | 14 | **Le défi des enchères** (disponible, voir `docs/modes/defi-encheres.md`) | 3 à 10 | « En 1 minute, combien de départements français peux-tu citer ? » Enchères au bouton « +1 », adjugées après 7 s sans surenchère. Le relevant cite ses réponses à voix haute pendant 1 min, un arbitre tiré au sort les compte (▲▼) en direct sur la TV. Relevé : le relevant marque son enchère ; raté : +1 pour chaque autre joueur sauf l'arbitre. 5, 8 ou 12 manches. |
 | 15 | **Qui suis-je ?** (disponible, voir `docs/modes/qui-suis-je.md`) | 2 à 10 | Chacun son tour, un joueur dos à la TV devine le plus de personnages possible en 2 min (photo et nom sur la TV et chez les autres) par des questions oui/non. « Trouvé ! » validé par l'hôte : 300 points ; « Passer » coûte 15 s. 1, 2 ou 3 tours par joueur, 211 personnages réels et de fiction, deux niveaux. Variante « contre la montre » (trouver 1, 2 ou 3 personnages le plus vite possible) et personnage affiché sur les téléphones des autres plutôt que sur la TV, en option. |
-| 18 | **Cherche & trouve** (disponible, voir `docs/modes/cherche-trouve.md`) | 1 à 10 | Une grande scène fourmillant d'emojis (la plage, le zoo, le stade), générée par un script. Chacun l'explore sur son téléphone avec OpenSeadragon (zoom au pincement, glisser) et touche le détail demandé, « le crabe avec une couronne », parmi des leurres. Le serveur seul connaît la position. Points : `max(200, 1000 − 5 × s) − 100 × taps ratés`, jamais négatifs. 4, 6 ou 8 détails, un par manche ; la TV zoome sur le détail à la révélation. |
+| 18 | **Cherche & trouve** (disponible, voir `docs/modes/cherche-trouve.md`) | 1 à 10 | Une grande scène fourmillant d'emojis (douze scènes : la plage, le zoo, le château hanté, le métro…), générée par un script. Chacun l'explore sur son téléphone avec OpenSeadragon (zoom au pincement, glisser) et touche le détail demandé, « le crabe avec une couronne », parmi des leurres. Le serveur seul connaît la position. Points : `max(200, 1000 − 5 × s) − 100 × taps ratés`, jamais négatifs. 4, 6 ou 8 détails, un par manche ; la TV zoome sur le détail à la révélation. |
 | 17 | **Le chapeau** (disponible, voir `docs/modes/chapeau.md`, la tranche 36 demandée sous le nom « Time's Up », marque déposée) | 4 à 10 | Chacun met 3 mots dans le chapeau (ou les pioche au hasard). Deux équipes tirées au sort les font deviner en trois manches, avec les mêmes mots : décrire, un seul mot, mimer. 30 s par tour, le mot n'apparaît que sur le téléphone du joueur actif et ceux de l'équipe adverse. +1 par mot trouvé pour l'équipe ; chaque joueur marque 100 × les points de son équipe. |
 | 16 | **Wiki course** (disponible, voir `docs/modes/wiki-course.md`) | 2 à 10 | Atteindre une page Wikipédia cible depuis un départ commun (ou au hasard), en ne cliquant que sur les liens des articles, affichés nettoyés sur le téléphone. Course libre (premier arrivé : 1 000, puis −150 par rang, 250 au moins) ou manches (un lien par manche, révélés ensemble : 1 000 − 50 par manche). « Retour » compte un clic. 1, 3 ou 5 courses, 40 couples départ → cible en deux niveaux, parcours complets au bilan. |
+| 19 | **Dessine et devine** (disponible, voir `docs/modes/dessin.md`) | 3 à 10 | Chacun son tour dessine un mot (choisi parmi trois) sur son téléphone, la TV suit en direct. Couleurs, tailles, gomme et pot de peinture ; le nombre de lettres est affiché. |
+| 20 | **Le téléphone dessiné** (disponible, voir `docs/modes/telephone-dessine.md`) | 3 à 10 | Une phrase, un dessin, une phrase… chaque chaîne tourne de main en main, puis la TV en repasse le film et tout le monde vote. |
+| 21 | **La rafale** (disponible, voir `docs/modes/rafale.md`) | 2 à 10 | Des défis éclair à la suite : réflexe, calcul, intrus, mémoire, chrono mental, foule, encre, de 1 à 9. |
+| 22 | **Vrai ou faux éclair** (disponible, voir `docs/modes/jeux-rapides.md`) | 2 à 10 | Des affirmations à la chaîne, avec une série qui double puis triple les points. |
+| 23 | **Le sondage** (disponible, voir `docs/modes/jeux-rapides.md`) | 2 à 10 | Trouver les réponses les plus courantes à une question. |
+| 24 | **Dans l'ordre** (disponible, voir `docs/modes/jeux-rapides.md`) | 2 à 10 | Quatre éléments à ranger du premier au dernier. |
+| 25 | **Deux vérités, un mensonge** (disponible, voir `docs/modes/jeux-rapides.md`) | 3 à 10 | Chacun écrit trois phrases sur lui-même, les autres cherchent la fausse. |
+| 26 | **Le mot interdit** (disponible, voir `docs/modes/jeux-rapides.md`) | 3 à 10 | Faire deviner un mot à voix haute sans dire les trois mots interdits, sous l'œil d'un censeur. |
 
 ## Cas limites
 
@@ -466,15 +474,11 @@ Dans l'ordre, une tranche à la fois. Pour chaque mode, les points listés sont 
 
 1. **37. Chasse express.** La TV annonce un objet à rapporter, le premier revenu appuie sur « J'ai trouvé ! », les autres valident ou contestent par vote.
    - À trancher : règle du vote (majorité, égalité, l'hôte tranche ?) ; points du premier, et des suivants ou non ; défi refusé (le suivant peut-il tenter ?) ; durée du chrono ; défis faisables sans danger dans tout appartement (fichier de contenu et script de vérification) ; nombre de manches et de joueurs minimum.
-2. **39. Dessine et devine.** Un joueur dessine un mot sur son téléphone, le dessin s'affiche en direct sur la TV, les autres proposent.
-   - À trancher : envoi des traits (format, fréquence, débit sur le stick) ; comparaison des propositions (accents, pluriels, comme Même réponse) ; points du premier, des suivants et du dessinateur ; choix du mot (imposé ou parmi plusieurs) ; indices éventuels ; liste de mots par niveau (fichier de contenu et script de vérification) ; ordre et nombre de dessinateurs ; propositions fausses visibles sur la TV ou non.
-3. **40. Le duel des avocats.** Deux avocats tirés au hasard plaident une affaire absurde, chacun dans un camp secret, puis le jury vote.
+2. **40. Le duel des avocats.** Deux avocats tirés au hasard plaident une affaire absurde, chacun dans un camp secret, puis le jury vote.
    - À trancher : tirage des avocats (chacun son tour ?) ; ce qui est secret, et pour qui ; les avocats votent-ils ; points de l'avocat gagnant et des jurés ; égalité des votes ; nombre de manches et de joueurs minimum ; catalogue d'affaires (fichier de contenu et script de vérification) ; son du coup de marteau (`docs/sons.md`).
-4. **41. Mode photo (nom à trouver).** La TV dévoile peu à peu la photo d'un personnage du catalogue de Qui suis-je ?, les joueurs crient le nom, l'hôte désigne qui a trouvé.
+3. **41. Mode photo (nom à trouver).** La TV dévoile peu à peu la photo d'un personnage du catalogue de Qui suis-je ?, les joueurs crient le nom, l'hôte désigne qui a trouvé.
    - À trancher : nom du mode ; l'hôte voit-il le nom sur son téléphone (ce serait une nouvelle exception à la règle « jamais la bonne réponse avant la révélation », réservée aujourd'hui au maître du Blind test) ou joue-t-il comme les autres ; détail de départ et étapes du dézoom ; points selon l'étape ; plusieurs gagnants par photo ou non ; niveaux en option ; personnages déjà vus en Qui suis-je ? dans la soirée.
-5. **31. Menteur (Perudo).** 5 dés cachés par joueur, enchères sur tous les dés en jeu, « Menteur ! » révèle les dés, le perdant du défi perd un dé.
-   - À trancher : ceux listés sous la tranche 31 (ordre de parole, ouverture sur les pacos, classement pour les médailles, chrono pour annoncer, joueur déconnecté à son tour, lancer en secouant le téléphone).
-6. **23, temps 2. La réplique.** Chacun écrit une réplique à une amorce drôle, puis tout le monde vote pour la meilleure, jamais la sienne.
+4. **23, temps 2. La réplique.** Chacun écrit une réplique à une amorce drôle, puis tout le monde vote pour la meilleure, jamais la sienne.
     - À trancher : mode à part ou seconde source d'amorces de La légende (voir la tranche 24) ; amorces à écrire (fichier de contenu et script de vérification) ; longueur des répliques ; barème des votes et bonus à l'unanimité.
 
 En réserve : la tranche **9** (APK). La soirée test (tranche 10) n'a pas demandé de la reprendre.
@@ -681,7 +685,7 @@ Une tranche par mode, dans l'ordre. Chacune commence par sa mini-spec `docs/mode
   - Temps 3 : écrans de la TV, sons, doc.
 
   *Test : défini dans `docs/modes/petit-bac.md`, dont une partie sur Render avec de vrais téléphones.*
-- **31. Mode « Menteur » (Perudo).** Chaque joueur a 5 dés, lancés et visibles sur son seul téléphone (lancer en secouant le téléphone, ou par un bouton). La TV et chaque téléphone montrent le nombre de dés de chacun. Un joueur annonce une enchère (« trois 4 » : au moins trois dés montrent 4 parmi tous les dés en jeu), le suivant surenchérit (quantité plus haute, ou même quantité et valeur plus haute) ou crie « Menteur ! ». Les dés sont alors révélés sur la TV : s'il y a au moins la quantité annoncée, le contestataire perd un dé, sinon l'annonceur. Nouvelle manche : chacun relance ses dés restants.
+- **31. Mode « Menteur » (Perudo).** ✅ Codée le 29/12/2026, à valider par Paul sur Render. Mini-spec : `docs/modes/menteur.md`. Demande d'origine : Chaque joueur a 5 dés, lancés et visibles sur son seul téléphone (lancer en secouant le téléphone, ou par un bouton). La TV et chaque téléphone montrent le nombre de dés de chacun. Un joueur annonce une enchère (« trois 4 » : au moins trois dés montrent 4 parmi tous les dés en jeu), le suivant surenchérit (quantité plus haute, ou même quantité et valeur plus haute) ou crie « Menteur ! ». Les dés sont alors révélés sur la TV : s'il y a au moins la quantité annoncée, le contestataire perd un dé, sinon l'annonceur. Nouvelle manche : chacun relance ses dés restants.
   - Pacos (les 1) : jokers, ils comptent pour toutes les valeurs. Passer aux pacos : quantité divisée par 2, arrondie au supérieur. Revenir des pacos à une valeur : quantité de pacos × 2 + 1.
   - Fin : le premier joueur qui n'a plus de dé perd.
   - Secret : les dés ne sont envoyés qu'au téléphone concerné (`joueur:etat`), la TV ne les reçoit qu'à la révélation. Le téléphone ne propose que les enchères valides, et le serveur les revérifie.
@@ -714,9 +718,23 @@ Demandés par Paul le 06/10/2026, à faire avant toutes les autres tranches à v
 - **36. Mode « Le chapeau » (demandé comme « Time's Up »).** ✅ Terminée, validée par Paul sur Render le 28/12/2026. Mini-spec : `docs/modes/chapeau.md` ; « Time's Up » est une marque, le mode reprend le jeu traditionnel du chapeau. Chacun saisit 3 mots (ou les pioche au hasard), deux équipes, 30 s par joueur pour faire deviner un maximum de mots à son équipe (« Trouvé » / « Passer » sur son téléphone) ; manche 1 description libre, manche 2 un seul mot, manche 3 mime, avec les mêmes mots.
 - **37. Mode « Chasse express ».** La TV annonce un objet à rapporter (« un objet rouge ») avec un chrono ; le premier revenu appuie sur « J'ai trouvé ! », les autres valident ou contestent par vote. Une cinquantaine de défis faisables dans un appartement.
 - **38. Mode « Cherche & trouve ».** ✅ Terminée, validée par Paul sur Render le 28/12/2026. Faite avant la 37, à la demande de Paul. Mini-spec : `docs/modes/cherche-trouve.md` ; scènes générées en emojis, faute de la version autonome. Demande d'origine : Brancher sur Quiz TV le jeu autonome existant (illustrations géantes en tuiles, OpenSeadragon, scènes plage, zoo, stade, 6 détails par partie, leurres). Chacun explore l'image sur son téléphone et tape le détail ; jusqu'à 1 000 points, −5 par seconde (200 au moins si trouvé), −100 par tap raté.
-- **39. Mode « Dessine et devine ».** Un joueur dessine un mot sur son téléphone, le dessin s'affiche en direct sur la TV, les autres proposent ; points au premier qui trouve et au dessinateur ; 60 s par tour, mots par niveau de difficulté. Remplace M6 (Dessine !) de « Plus tard ».
+- **39. Mode « Dessine et devine ».** ✅ Codée le 29/12/2026, à valider par Paul sur Render. Mini-spec : `docs/modes/dessin.md`. Un joueur dessine un mot sur son téléphone, le dessin s'affiche en direct sur la TV, les autres proposent ; points au premier qui trouve et au dessinateur ; 60 s par tour, mots par niveau de difficulté. Remplace M6 (Dessine !) de « Plus tard ».
 - **40. Mode « Le duel des avocats ».** Deux avocats tirés au hasard, une affaire absurde, un camp secret chacun (15 s de réflexion), deux plaidoiries de 30 s, vote du jury, verdict au coup de marteau. Une cinquantaine d'affaires.
 - **41. Mode photo (nom à trouver).** Demandé par Paul le 11/10/2026, à la suite des 8 jeux. La TV dévoile peu à peu la photo d'un personnage (gros plan sur un détail, puis dézoom jusqu'à la photo entière, sans flou), sans son nom ; les joueurs crient le nom, l'hôte désigne qui a trouvé ; plus on trouve tôt, plus on marque. Réutilise le catalogue de Qui suis-je ? (`data/qui-suis-je.json`, tous avec photo). Nom du mode et mini-spec à écrire.
+
+### La grande mise à jour de fin d'année (tranches 44 à 50)
+
+Validée en bloc par Paul le 29/12/2026 et codée en autonomie, règles tranchées par Claude. Tout reste à valider par Paul sur Render, avec de vrais téléphones et le stick.
+
+- **31. Menteur** et **39. Dessine et devine** : faites dans ce lot (voir plus haut et les mini-specs).
+- **45. Mode « Le téléphone dessiné ».** ✅ Codée le 29/12/2026, à valider par Paul sur Render. Mini-spec : `docs/modes/telephone-dessine.md`.
+- **46. Les cinq jeux rapides** (Vrai ou faux éclair, Le sondage, Dans l'ordre, Deux vérités, un mensonge, Le mot interdit). ✅ Codée le 29/12/2026, à valider par Paul sur Render. Mini-spec : `docs/modes/jeux-rapides.md`.
+- **47. Mode « La rafale ».** ✅ Codée le 29/12/2026, à valider par Paul sur Render. Mini-spec : `docs/modes/rafale.md`.
+- **48. La soirée vivante** : Barnabé commente et parle, accessoires des animaux, réactions, une musique par famille de jeux, mise en scène de la TV, téléphone repensé. ✅ Codée le 29/12/2026, à valider par Paul sur Render. Mini-spec : `docs/soiree-vivante.md`.
+- **49. Contenu** : 1 200 questions de quiz, 230 questions en images, 342 estimations, banques de textes étoffées. ✅ Codée le 29/12/2026, à valider par Paul sur Render.
+- **50. Images** : neuf scènes de plus pour Cherche & trouve, 448 personnages pour Qui suis-je ?, 66 logos pour le Nuancier. ✅ Codée le 29/12/2026, à valider par Paul sur Render.
+
+  *Test : ceux des mini-specs ; relire en plus les nouveaux logos sur `/tv?nuancier`.*
 
 ### En réserve
 
@@ -731,12 +749,12 @@ Le navigateur du stick suffit pour jouer : l'APK n'est plus urgente. On la repre
 
 Sans numéro de tranche pour l'instant. Les identifiants renvoient à `AUDIT.md`.
 
-- **Nouveaux modes**, dans l'ordre : M7 (Vrai ou faux éclair), M1 (Le sondage), M2 (Dans l'ordre), M4 (Deux vérités, un mensonge), M5 (Le mot interdit). M6 (Dessine !) devient la tranche 39.
+- **Nouveaux modes** : M1, M2, M4, M5, M6 et M7 sont faits (tranches 39 et 46).
 - **Évolutions des modes existants** : EV1 (Le bluff), EV2 (Undercover), EV3 (Qui de nous ?).
 - **Mécaniques** : MEC1 à MEC6 (séries, jokers, manches à thème, question finale à pari, rattrapage, équipes).
 - **Finitions** : T5, T6, T7, T8, T9, R8, R10, R11, TEL6, TEL8, TEL9, TV9, P3, A6, L6, AMB4 à AMB7, F3, F5, F6.
 - **Tests** : TE6, TE8 (longueur des questions), TE9.
-- **Écartés pour l'instant** : F7 (spectateurs), F8 (multi-langue), F9 (questions avec image).
+- **Écartés pour l'instant** : F7 (spectateurs), F8 (multi-langue), F9 (faite, tranche 49).
 
 ## Questions ouvertes
 

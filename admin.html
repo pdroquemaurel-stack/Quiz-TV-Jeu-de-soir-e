@@ -328,9 +328,9 @@
 
 const JEUX = [
   {
-    id: 'quiz', nom: 'Quiz', icone: '❓', resume: 'QCM à 4 choix, 11 thèmes, 3 niveaux',
+    id: 'quiz', nom: 'Quiz', icone: '❓', resume: 'QCM à 4 choix, 12 thèmes dont « En images », 3 niveaux',
     joueurs: '2 à 10', options: '5, <strong>10</strong> ou 15 questions ; 10, <strong>20</strong> ou 30 s pour répondre ; thèmes et niveaux à cocher',
-    fichiers: [['data/questions.json', 'les questions']],
+    fichiers: [['data/questions.json', 'les questions'], ['data/questions-images.json', 'les questions en images, écrites par scripts/construire-questions-images.js (jamais à la main)']],
     ajouter: [
       'Ajoute un bloc comme dans l\'exemple (voir <a href="#modifier-json">Modifier un fichier de contenu</a>).',
       '<code>reponses</code> : exactement 4 propositions.',
@@ -684,6 +684,15 @@ const JEUX = [
     ajouter: ['Rien à ajouter : le serveur tire les plaques et le nombre à chaque partie.'],
     corriger: [], regles: [], commandes: [], taches: [],
   },
+  {"id":"dessin","nom":"Dessine et devine","icone":"✏️","resume":"Dessiner un mot, les autres le trouvent","joueurs":"3 à 10","options":"<strong>1</strong>, 2 ou 3 dessins chacun ; 60, <strong>80</strong> ou 120 s","fichiers":[["data/dessin.json","les mots à dessiner"]],"ajouter":["<code>id</code> (<code>ds-</code> + le mot), <code>mot</code> et <code>niveau</code> (1 facile, 2 moyen, 3 difficile)."],"corriger":["Retirer un mot impossible à dessiner, ou changer son niveau."],"regles":["Un mot que tout le monde connaît et qui se dessine."],"exemple":"{\"id\":\"ds-soleil\",\"mot\":\"Soleil\",\"niveau\":1}","commandes":[["node scripts/verifier-nouveaux-modes.js","Vérifie le contenu de tous les jeux de décembre 2026."]],"taches":["Ajouter des mots à dessiner"]},
+  {"id":"telephone-dessine","nom":"Le téléphone dessiné","icone":"📞","resume":"Une phrase, un dessin, une phrase… puis le film","joueurs":"3 à 10","options":"3, <strong>5</strong> ou 7 étapes ; 45, <strong>60</strong> ou 90 s par dessin","fichiers":[["data/telephone-dessine.json","les idées de phrases"]],"ajouter":["<code>id</code> (<code>td-</code> + la phrase) et <code>phrase</code>."],"corriger":["Retirer une idée trop plate."],"regles":["Une scène courte et dessinable, 70 caractères au plus."],"exemple":"{\"id\":\"td-un-chat-qui-conduit-un-tracteur\",\"phrase\":\"Un chat qui conduit un tracteur\"}","commandes":[["node scripts/verifier-nouveaux-modes.js","Vérifie le contenu de tous les jeux de décembre 2026."]],"taches":["Ajouter des idées au téléphone dessiné"]},
+  {"id":"menteur","nom":"Menteur","icone":"🎲","resume":"Des dés cachés, des enchères, du bluff","joueurs":"2 à 10","options":"3, <strong>4</strong> ou 5 dés par joueur ; 20, <strong>30</strong> ou 45 s par tour","fichiers":[["server/modes/menteur.js","les règles (c'est du code)"]],"ajouter":["Aucun contenu à écrire : seulement des dés."],"corriger":["Les règles sont dans <code>docs/modes/menteur.md</code>."],"regles":["Toute modification passe par <code>npm test</code>."],"exemple":"","commandes":[["npm test","Vérifie que tout marche encore."]],"taches":["Changer une règle du Menteur"]},
+  {"id":"rafale","nom":"La rafale","icone":"⚡","resume":"Des mini-défis éclair à la suite","joueurs":"2 à 10","options":"8, <strong>12</strong> ou 20 défis ; 6, <strong>8</strong> ou 12 s","fichiers":[["server/modes/defis-eclair.js","les types de défis (c'est du code)"]],"ajouter":["Un nouveau type de défi demande aussi son affichage sur la TV et le téléphone."],"corriger":["Un défi trop dur : voir <code>defis-eclair.js</code>."],"regles":["Toute modification passe par <code>npm test</code>."],"exemple":"","commandes":[["npm test","Vérifie que tout marche encore."]],"taches":["Ajouter un défi à La rafale"]},
+  {"id":"vrai-faux","nom":"Vrai ou faux éclair","icone":"✅","resume":"Des affirmations à la chaîne","joueurs":"2 à 10","options":"12, <strong>20</strong> ou 30 affirmations ; 6, <strong>8</strong> ou 12 s","fichiers":[["data/vrai-faux.json","les affirmations"]],"ajouter":["<code>id</code>, <code>texte</code>, <code>vrai</code> (<code>true</code> ou <code>false</code>, sans guillemets) et <code>explication</code>."],"corriger":["Corriger une affirmation fausse ou discutable."],"regles":["Vérifiable, sans piège de formulation."],"exemple":"{\"id\":\"vf-001\",\"texte\":\"La Terre met environ 365 jours pour faire le tour du Soleil\",\"vrai\":true,\"explication\":\"365,25 jours, d'où les années bissextiles\"}","commandes":[["node scripts/verifier-nouveaux-modes.js","Vérifie le contenu de tous les jeux de décembre 2026."]],"taches":["Ajouter des affirmations au Vrai ou faux"]},
+  {"id":"sondage","nom":"Le sondage","icone":"📊","resume":"Trouver les réponses les plus courantes","joueurs":"2 à 10","options":"4, <strong>6</strong> ou 10 questions ; 30, <strong>40</strong> ou 60 s","fichiers":[["data/sondage.json","les questions et leurs réponses classées"]],"ajouter":["<code>reponses</code> : 5 à 8, de la plus courante à la moins courante, chacune avec ses <code>variantes</code>."],"corriger":["Une réponse refusée à tort : ajoute-la dans <code>variantes</code>."],"regles":["Le classement est écrit à la main : change l'ordre s'il te choque."],"exemple":"{\"id\":\"so-001\",\"texte\":\"Cite…\",\"reponses\":[{\"reponse\":\"Chargeur\",\"variantes\":[\"chargeur de téléphone\"]}, …]}","commandes":[["node scripts/verifier-nouveaux-modes.js","Vérifie le contenu de tous les jeux de décembre 2026."]],"taches":["Ajouter des questions au Sondage"]},
+  {"id":"dans-l-ordre","nom":"Dans l'ordre","icone":"🔀","resume":"Ranger quatre éléments","joueurs":"2 à 10","options":"5, <strong>8</strong> ou 12 questions ; 20, <strong>30</strong> ou 45 s","fichiers":[["data/dans-l-ordre.json","les questions"]],"ajouter":["<code>elements</code> : quatre, déjà rangés dans le bon ordre, avec la <code>valeur</code> montrée à la fin."],"corriger":["Corriger une valeur fausse."],"regles":["Pas deux valeurs égales ni trop proches."],"exemple":"{\"id\":\"do-001\",\"texte\":\"Du plus ancien au plus récent\",\"elements\":[{\"nom\":\"Révolution française\",\"valeur\":\"1789\"}, …]}","commandes":[["node scripts/verifier-nouveaux-modes.js","Vérifie le contenu de tous les jeux de décembre 2026."]],"taches":["Ajouter des questions à Dans l'ordre"]},
+  {"id":"deux-verites","nom":"Deux vérités, un mensonge","icone":"🤥","resume":"Trois phrases sur soi, une seule est fausse","joueurs":"3 à 10","options":"20, <strong>30</strong> ou 45 s pour voter","fichiers":[["server/modes/deux-verites.js","les règles (c'est du code)"]],"ajouter":["Aucun contenu à écrire : les joueurs écrivent tout."],"corriger":["Les règles sont dans <code>docs/modes/jeux-rapides.md</code>."],"regles":["Toute modification passe par <code>npm test</code>."],"exemple":"","commandes":[["npm test","Vérifie que tout marche encore."]],"taches":["Changer une règle de Deux vérités, un mensonge"]},
+  {"id":"mot-interdit","nom":"Le mot interdit","icone":"🚫","resume":"Faire deviner sans dire les mots interdits","joueurs":"3 à 10","options":"45, <strong>60</strong> ou 90 s par tour","fichiers":[["data/mot-interdit.json","les cartes"]],"ajouter":["<code>mot</code> et exactement trois <code>interdits</code>."],"corriger":["Une carte trop facile : interdis les mots les plus évidents."],"regles":["Des mots connus de tous."],"exemple":"{\"id\":\"mi-parapluie\",\"mot\":\"Parapluie\",\"interdits\":[\"pluie\",\"mouillé\",\"ouvrir\"]}","commandes":[["node scripts/verifier-nouveaux-modes.js","Vérifie le contenu de tous les jeux de décembre 2026."]],"taches":["Ajouter des cartes au Mot interdit"]},
 ];
 
 // ---------- Formulaires d'ajout ----------
@@ -739,6 +748,16 @@ const AJOUTS = {
     champs: [texteCourt('mot1', 'Premier mot', 20), texteCourt('mot2', 'Mot voisin', 20)],
     controles: (v) => (slug(v.mot1) === slug(v.mot2) ? ['Les deux mots doivent être différents.'] : []),
     bloc: (v, id) => ({ id, mots: [{ mot: v.mot1, variantes: [] }, { mot: v.mot2, variantes: [] }] }),
+  },
+  'Dessine et devine': {
+    fichier: 'data/dessin.json', verifier: 'nouveaux-modes',
+    champs: [texteCourt('mot', 'Mot à dessiner', 20), CHOIX_NIVEAU],
+    idDe: (v) => `ds-${slug(v.mot)}`, bloc: (v, id) => ({ id, mot: v.mot, niveau: Number(v.difficulte) }),
+  },
+  'Le mot interdit': {
+    fichier: 'data/mot-interdit.json', verifier: 'nouveaux-modes',
+    champs: [texteCourt('mot', 'Mot à faire deviner', 25), texteCourt('i1', 'Interdit 1', 20), texteCourt('i2', 'Interdit 2', 20), texteCourt('i3', 'Interdit 3', 20)],
+    idDe: (v) => `mi-${slug(v.mot)}`, bloc: (v, id) => ({ id, mot: v.mot, interdits: [v.i1, v.i2, v.i3] }),
   },
   'Le chapeau': {
     fichier: 'data/chapeau.json', verifier: 'chapeau', champs: [texteCourt('mot', 'Mot ou personnage', 30)],

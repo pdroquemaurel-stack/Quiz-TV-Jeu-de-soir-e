@@ -53,7 +53,7 @@ Calculés **par le serveur** :
 
 ### Fichiers
 
-Paul télécharge les logos en SVG sur Wikimedia Commons, les passe dans l'outil de préparation et dépose le SVG exporté dans `public/logos/nuancier/`. Claude ne télécharge ni ne dessine aucun logo.
+Paul télécharge les logos en SVG sur Wikimedia Commons, les passe dans l'outil de préparation et dépose le SVG exporté dans `public/logos/nuancier/`. Exception validée par Paul le 29/12/2026 (tranche 50) : Claude a récupéré un lot de logos sur Commons, passés dans le même outil, à relire par Paul sur `/tv?nuancier`.
 
 ### Catalogue `data/nuancier.json`
 

@@ -151,6 +151,29 @@ Chaque mode joue ses sons dans ses fonctions d'affichage, sur `nouvelleEtape` ou
 | Cherche & trouve | Annonce, début d'une recherche | `etape` |
 | | Un joueur trouve (`ontTrouve` grandit) | `reponse` |
 | | Révélation (la TV zoome sur le détail) | `revelation` |
+| Dessine et devine | Choix du mot | `etape` |
+| | Début du dessin | `lancement` |
+| | Un joueur trouve | `victoire` |
+| | Révélation | `revelation`, `rate` si personne n'a trouvé |
+| Le téléphone dessiné | Nouvelle étape | `etape` |
+| | Chaque maillon du film | `revelation` |
+| | Phrase arrivée intacte | `victoire` |
+| Menteur | Nouvelle manche (les dés roulent) | `lancement` |
+| | Enchère | `reponse` |
+| | « Menteur ! » | `revelation` |
+| Vrai ou faux éclair, Le sondage, Dans l'ordre | Nouvelle question | `etape` |
+| | Un joueur répond | `reponse` |
+| | Révélation | `revelation` (`rate` en Vrai ou faux si tout le monde s'est trompé) |
+| Deux vérités, un mensonge | Écriture, nouvelle série de phrases | `etape` |
+| | Un joueur répond | `reponse` |
+| | Révélation | `revelation`, `victoire` si personne n'a trouvé le mensonge |
+| Le mot interdit | Préparation, bilan d'un tour | `etape` |
+| | Début du tour | `lancement` |
+| | Carte trouvée, carte annulée | `victoire`, `rate` |
+| La rafale | Annonce d'un défi | `etape` |
+| | Début du défi | `lancement` |
+| | Un joueur répond | `reponse` |
+| | Résultat | `revelation` |
 
 Le son d'une étape ne joue qu'à son arrivée, jamais à chaque état reçu pendant l'étape.
 
