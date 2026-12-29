@@ -1,6 +1,8 @@
 // Ce que reçoivent la TV (salle:etat) et chaque téléphone (joueur:etat).
 // Le contenu propre à un mode vient de son vueTv / vueJoueur.
 import { classementGlobal, estDepartage } from './medailles.js';
+import { tenues } from './accessoires.js';
+import { FICHES } from './fiches.js';
 import { rangDe } from './modes/commun.js';
 import { attribuerTitres } from './aventure.js';
 import { modes, modesAVenir } from './modes/index.js';
@@ -11,6 +13,7 @@ function listeModes(salle) {
   const jouables = Object.values(modes).map((mode) => ({
     id: mode.id,
     nom: mode.nom,
+    fiche: FICHES[mode.id] ?? null,
     joueursMin: mode.joueursMin,
     disponible: modeDisponible(salle, mode),
     bientot: false,
@@ -43,7 +46,8 @@ function vueDuMode(salle) {
 export function vueTv(salle) {
   // La clé de chaque joueur ne part jamais vers la TV.
   const joueurs = salle.joueurs.map(({ cle, ...joueur }) => joueur);
-  const vue = { ...salle, joueurs, etatMode: vueDuMode(salle) };
+  const { suivi, ...partagee } = salle;
+  const vue = { ...partagee, joueurs, etatMode: vueDuMode(salle), commentaire: suivi?.dernier ?? null, tenues: tenues(salle) };
   if (salle.etat === 'partie') return vue;
   const { id, nom, regleCourte, joueursMin } = modeDe(salle);
   return {
@@ -66,6 +70,7 @@ export function vueJoueur(salle, joueur) {
     cle: joueur.cle,
     pseudo: joueur.pseudo,
     couleur: joueur.couleur,
+    tenues: tenues(salle),
     score: joueur.score,
     estHote,
     peutTerminer: estHote && salle.etat === 'partie',
@@ -73,7 +78,9 @@ export function vueJoueur(salle, joueur) {
     etape: etapeCourante(salle),
   };
   if (salle.etat === 'partie') {
-    const scores = estHote && salle.pause ? { scoresPause: scoresACorriger(salle) } : {};
+    const scores = estHote && salle.pause ? {
+      scoresPause: scoresACorriger(salle), animateur: salle.animateur, ambiance: salle.ambiance,
+    } : {};
     return { ...vue, ...modeDe(salle).vueJoueur(salle, joueur), ...scores };
   }
 
@@ -86,12 +93,15 @@ export function vueJoueur(salle, joueur) {
     formatValide: salle.formatValide,
     reglages: vueReglages(salle),
     pointsGlobaux: joueur.pointsGlobaux,
+    accessoires: joueur.accessoires ?? [],
+    accessoire: joueur.accessoire ?? null,
     animauxPris: salle.joueurs.filter((autre) => autre !== joueur).map((autre) => autre.couleur),
   };
   if (estHote) {
     horsPartie.modes = listeModes(salle);
     horsPartie.exclus = salle.roue.exclus;
     horsPartie.animateur = salle.animateur;
+    horsPartie.ambiance = salle.ambiance;
   }
   if (salle.etat === 'annonce') {
     return {
@@ -135,6 +145,7 @@ function vueFin(salle, joueur) {
     rang: rangDe(salle, joueur),
     medaille,
     gain: salle.gainsPartie?.[joueur.id] ?? 0,
+    nouvelAccessoire: joueur.nouvelAccessoire ?? null,
   };
 }
 

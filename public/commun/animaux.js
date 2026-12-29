@@ -1,5 +1,5 @@
-// Les dix animaux, un par couleur de joueur (mêmes teintes que theme.css). Chacun a trois
-// humeurs. La feuille de style écrite ici transforme toutes les pastilles des jeux en têtes
+// Les dix animaux, un par couleur de joueur (mêmes teintes que theme.css). Chacun a cinq
+// humeurs et peut porter un accessoire gagné pendant la soirée (server/accessoires.js). La feuille de style écrite ici transforme toutes les pastilles des jeux en têtes
 // d'animaux, sans toucher aux écrans des modes : elle repère la couleur dans leur style.
 
 const CONTOUR = '#1B1035';
@@ -11,6 +11,25 @@ const ANIMAUX = [
   { nom: 'Ours', couleur: '#9A5B34' }, { nom: 'Panda', couleur: '#2B3A8F' },
   { nom: 'Lapin', couleur: '#3E9BFF' }, { nom: 'Chat', couleur: '#117777' },
 ];
+
+// Chaque accessoire : son nom et son dessin, par-dessus la tête (ellipse centrée en 50, 60).
+const TRAIT_ACCESSOIRE = `stroke="${CONTOUR}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
+const ACCESSOIRES = {
+  noeud: ['Nœud papillon', `<path d="M50 92 32 83v17ZM50 92l18-9v17Z" fill="#FF4F8B" ${TRAIT_ACCESSOIRE}/>`],
+  casquette: ['Casquette', `<path d="M22 40q2-24 28-24t28 24Z" fill="#2F6BFF" ${TRAIT_ACCESSOIRE}/><path d="M58 40h36q-2-9-18-10Z" fill="#1E4FD0" ${TRAIT_ACCESSOIRE}/>`],
+  fleur: ['Fleur', `<g fill="#fff" ${TRAIT_ACCESSOIRE.replace('"4"', '"3"')}><circle cx="78" cy="22" r="7"/><circle cx="88" cy="30" r="7"/><circle cx="84" cy="41" r="7"/><circle cx="72" cy="41" r="7"/><circle cx="68" cy="30" r="7"/></g><circle cx="78" cy="32" r="6" fill="#FFC01F" stroke="${CONTOUR}" stroke-width="3"/>`],
+  couronne: ['Couronne', `<path d="M26 34 22 6 38 20 50 2 62 20 78 6 74 34Z" fill="#FFC01F" ${TRAIT_ACCESSOIRE}/><circle cx="50" cy="25" r="4" fill="#F2353F"/>`],
+  bandeau: ['Bandeau', `<path d="M17 42q33-14 66 0l-2-11q-31-12-62 0Z" fill="#F2353F" ${TRAIT_ACCESSOIRE}/><path d="M83 38 99 28 97 44Z" fill="#F2353F" ${TRAIT_ACCESSOIRE}/>`],
+  bonnet: ['Bonnet à pompon', `<path d="M20 38q0-28 30-28t30 28Z" fill="#8A4DFF" ${TRAIT_ACCESSOIRE}/><rect x="16" y="32" width="68" height="11" rx="5" fill="#fff" ${TRAIT_ACCESSOIRE}/><circle cx="50" cy="9" r="8" fill="#fff" ${TRAIT_ACCESSOIRE}/>`],
+  lunettes: ['Lunettes de soleil', `<path d="M18 44h64l-3 16q-13 8-25-4l-4-5-4 5q-12 12-25 4Z" fill="${CONTOUR}" ${TRAIT_ACCESSOIRE}/><path d="M28 49l7 7M62 49l7 7" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`],
+  moustache: ['Moustache', `<path d="M50 70q-10-9-19 1-6 6-13 1 3 13 17 11 11-1 15-9 4 8 15 9 14 2 17-11-7 5-13-1-9-10-19-1Z" fill="${CONTOUR}"/>`],
+  chapeau: ['Haut-de-forme', `<path d="M31 32V-2h38v34Z" transform="translate(0 4)" fill="${CONTOUR}"/><rect x="30" y="22" width="40" height="8" fill="#FF4F8B"/><path d="M16 36h68" stroke="${CONTOUR}" stroke-width="9" stroke-linecap="round"/>`],
+};
+
+const nomAccessoire = (id) => ACCESSOIRES[id][0];
+
+// { numéro d'animal: accessoire }, reçu du serveur à chaque état.
+let tenuesPortees = {};
 
 const nomAnimal = (numero) => ANIMAUX[numero - 1].nom;
 
@@ -56,6 +75,8 @@ function visage(numero, humeur) {
   const y = numero === 5 ? 28 : 52;
   const [x1, x2] = numero === 5 ? [30, 70] : [36, 64];
   const oeil = (x) => {
+    if (humeur === 'endormi') return `<path d="M${x - 8} ${y}q8 7 16 0" ${t}/>`;
+    if (humeur === 'surpris') return `<circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="${CONTOUR}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="3" fill="${CONTOUR}"/>`;
     if (humeur === 'ravi') return `<circle cx="${x}" cy="${y}" r="9" fill="#fff"/><path d="M${x - 7} ${y + 3}q7-10 14 0" ${t}/>`;
     return `<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="${CONTOUR}" stroke-width="3"/><circle cx="${x}" cy="${y + (humeur === 'depite' ? 3 : 1)}" r="4" fill="${CONTOUR}"/>`;
   };
@@ -66,34 +87,46 @@ function visage(numero, humeur) {
     neutre: `<path d="M41 ${yb}q9 7 18 0" ${t}/>`,
     ravi: `<path d="M38 ${yb - 2}q12 17 24 0Z" fill="#fff" stroke="${CONTOUR}" stroke-width="4" stroke-linejoin="round"/>`,
     depite: `<path d="M41 ${yb + 6}q9-9 18 0" ${t}/>`,
+    surpris: `<ellipse cx="50" cy="${yb + 3}" rx="6" ry="7" fill="${CONTOUR}"/>`,
+    endormi: `<path d="M45 ${yb + 2}h10" ${t}/>`,
   }[humeur];
   return oeil(x1) + oeil(x2) + sourcils + nez + bouche;
 }
 
 // Les tentacules doivent passer derrière la tête : l'ordre est « derrière, tête, devant, visage ».
-function animalSvg(numero, humeur = 'neutre') {
+function animalSvg(numero, humeur = 'neutre', accessoire = tenuesPortees[numero]) {
   const { nom, couleur } = ANIMAUX[numero - 1];
   const [derriere, devant] = traits(numero, couleur);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="${nom}">${derriere}`
     + `<ellipse cx="50" cy="60" rx="37" ry="32" fill="${couleur}" stroke="${CONTOUR}" stroke-width="4"/>`
-    + `${devant}${visage(numero, humeur)}</svg>`;
+    + `${devant}${visage(numero, humeur)}${ACCESSOIRES[accessoire]?.[1] ?? ''}</svg>`;
 }
 
 function adresseAnimal(numero, humeur) {
   return `url("data:image/svg+xml,${encodeURIComponent(animalSvg(numero, humeur))}")`;
 }
 
-function styleDesPastilles() {
-  const regles = ANIMAUX.map((_, index) => {
+const feuillePastilles = document.createElement('style');
+document.head.append(feuillePastilles);
+
+// Un joueur déconnecté dort. Les autres humeurs sont des classes posées par les écrans.
+const SELECTEURS_HUMEURS = { neutre: '', ravi: '.ravi', depite: '.depite', surpris: '.surpris' };
+
+function ecrirePastilles() {
+  feuillePastilles.textContent = ANIMAUX.map((_, index) => {
     const numero = index + 1;
-    return ['neutre', 'ravi', 'depite'].map((humeur) => {
-      const classe = humeur === 'neutre' ? '' : `.${humeur}`;
-      return `.pastille${classe}[style*="var(--joueur-${numero})"]{background:${adresseAnimal(numero, humeur)} center/contain no-repeat;border:0;border-radius:0}`;
-    }).join('');
-  });
-  const style = document.createElement('style');
-  style.textContent = regles.join('');
-  document.head.append(style);
+    const cible = `[style*="var(--joueur-${numero})"]`;
+    const fond = (humeur) => `{background:${adresseAnimal(numero, humeur)} center/contain no-repeat;border:0;border-radius:0}`;
+    return Object.entries(SELECTEURS_HUMEURS).map(([humeur, classe]) => `.pastille${classe}${cible}${fond(humeur)}`).join('')
+      + `.deconnecte .pastille${cible}${fond('endormi')}`;
+  }).join('');
 }
 
-styleDesPastilles();
+// À chaque état reçu. Les têtes de tous les écrans changent d'un coup, sans toucher aux modes.
+function habillerAnimaux(tenues = {}) {
+  if (JSON.stringify(tenues) === JSON.stringify(tenuesPortees)) return;
+  tenuesPortees = tenues;
+  ecrirePastilles();
+}
+
+ecrirePastilles();

@@ -159,7 +159,28 @@ main[data-ecran="explication"] {
   border-radius: 40px;
 }
 
+.explication-tete {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+/* Beaucoup de joueurs : Barnabé laisse la place à leurs étiquettes. */
+main[data-ecran="explication"].charge .barnabe {
+  display: none;
+}
+
+main[data-ecran="explication"] .barnabe {
+  max-width: 1300px;
+}
+
+#explication-prets {
+  max-width: 1480px;
+  justify-content: center;
+}
+
 #explication-titre {
+  margin: 0;
   font-size: 100px;
   color: var(--accent);
 }
@@ -192,10 +213,10 @@ main[data-ecran="explication"] {
   animation: rebondir 500ms both;
 }
 
-.explication-cartes li:nth-child(2) { animation-delay: 700ms; }
-.explication-cartes li:nth-child(3) { animation-delay: 1400ms; }
-.explication-cartes li:nth-child(4) { animation-delay: 2100ms; }
-.explication-cartes li:nth-child(5) { animation-delay: 2800ms; }
+.explication-cartes li:nth-child(2) { animation-delay: 350ms; }
+.explication-cartes li:nth-child(3) { animation-delay: 700ms; }
+.explication-cartes li:nth-child(4) { animation-delay: 1050ms; }
+.explication-cartes li:nth-child(5) { animation-delay: 1400ms; }
 
 /* 4 ou 5 cartes : le texte se resserre, 40 px au moins. */
 .explication-cartes li:first-child:nth-last-child(n + 4),
@@ -209,17 +230,6 @@ main[data-ecran="explication"] {
   margin-bottom: 20px;
   font-size: 90px;
   color: var(--accent);
-}
-
-.explication-bas {
-  display: flex;
-  align-items: center;
-  gap: 40px;
-}
-
-.explication-bas .etiquettes {
-  max-width: 1300px;
-  justify-content: center;
 }
 
 /* En répétition générale, les boutons restent en bas et il n'y a pas de salle à rejoindre. */
@@ -350,10 +360,37 @@ main[data-ecran="grandGagnant"] {
   padding-top: 24px;
 }
 
-.ceremonie-tete {
+.ceremonie-scene {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 48px;
+  height: 850px;
+}
+
+.ceremonie-tete {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 560px;
+  text-align: center;
+}
+
+.ceremonie-tete .grand-gagnant {
+  width: 100%;
+  display: block;
+  font-size: 80px;
+  overflow-wrap: break-word;
+  line-height: 1.1;
+}
+
+.ceremonie-tete .entree {
+  animation: triompher 900ms cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+
+@keyframes triompher {
+  from { opacity: 0; transform: translateY(300px) scale(0.3); }
 }
 
 .ceremonie-tete > * {
@@ -361,8 +398,8 @@ main[data-ecran="grandGagnant"] {
 }
 
 #ceremonie-champion {
-  width: 150px;
-  height: 150px;
+  width: 420px;
+  height: 420px;
 }
 
 #ceremonie-champion svg,
@@ -372,9 +409,12 @@ main[data-ecran="grandGagnant"] {
 }
 
 .titres {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px 20px;
   padding: 0;
   list-style: none;
 }
@@ -382,9 +422,9 @@ main[data-ecran="grandGagnant"] {
 .titres li {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 14px;
   height: 126px;
-  padding: 4px 20px;
+  padding: 4px 12px;
   background: var(--panneau);
   border: 5px solid var(--contour);
   border-radius: 28px;
@@ -393,8 +433,8 @@ main[data-ecran="grandGagnant"] {
 
 .titres li > div:first-child {
   flex: none;
-  width: 100px;
-  height: 100px;
+  width: 88px;
+  height: 88px;
 }
 
 .titres li > div:last-child {
@@ -419,4 +459,202 @@ main[data-ecran="grandGagnant"] {
 
 .titres .raison {
   display: none;
+}
+
+/* Jusqu'à 5 joueurs : une colonne de grandes cartes, avec la raison du titre. */
+.titres.grands {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.titres.grands li {
+  height: 154px;
+  gap: 32px;
+}
+
+.titres.grands li > div:first-child {
+  width: 130px;
+  height: 130px;
+}
+
+.titres.grands .titre-decerne {
+  grid-column: auto;
+  font-size: 54px;
+}
+
+.titres.grands .nom-titre {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.titres.grands .raison {
+  display: block;
+  align-self: center;
+  text-align: right;
+  color: var(--texte-doux);
+}
+
+/* ---------- Barnabé vivant ---------- */
+
+.hibou .aile {
+  transform-origin: 88px 60px;
+  animation: saluer 900ms ease-in-out 3;
+}
+
+@keyframes saluer {
+  50% { transform: rotate(-70deg); }
+}
+
+.hibou .pupilles {
+  animation: cligner 4s infinite;
+}
+
+@keyframes cligner {
+  0%, 94%, 100% { opacity: 1; }
+  95%, 98% { opacity: 0; }
+}
+
+.hibou-surpris .bec {
+  transform-origin: 50px 60px;
+  animation: caqueter 260ms ease-in-out 6;
+}
+
+@keyframes caqueter {
+  50% { transform: scaleY(0.6); }
+}
+
+/* En direct, pendant une partie : il descend du haut de l'écran et remonte. */
+.barnabe-direct {
+  position: absolute;
+  top: 12px;
+  left: 260px;
+  z-index: 5;
+  width: 1400px;
+  opacity: 0;
+  animation: none;
+}
+
+.barnabe-direct.entre {
+  animation: intervenir 5s 700ms both;
+}
+
+.barnabe-direct svg {
+  width: 150px;
+  height: 140px;
+}
+
+@keyframes intervenir {
+  0% { opacity: 1; transform: translateY(-220px); }
+  8%, 88% { opacity: 1; transform: none; }
+  100% { opacity: 1; transform: translateY(-220px); }
+}
+
+/* ---------- Moments forts ---------- */
+
+.confettis {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confettis i {
+  position: absolute;
+  top: -40px;
+  width: 18px;
+  height: 30px;
+  opacity: 0;
+  animation: tomber 3s linear both;
+}
+
+@keyframes tomber {
+  0% { opacity: 1; transform: none; }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--derive), 1140px) rotate(var(--tours)); }
+}
+
+.derniere-manche {
+  position: absolute;
+  top: 400px;
+  left: -100px;
+  z-index: 4;
+  width: 2120px;
+  margin: 0;
+  padding: 30px 0;
+  text-align: center;
+  font-size: 150px;
+  color: #fff;
+  background: var(--accent);
+  border: solid var(--contour);
+  border-width: 12px 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.derniere-manche.passe {
+  animation: traverser 2.2s cubic-bezier(0.2, 0.9, 0.8, 0.1) both;
+}
+
+@keyframes traverser {
+  0% { opacity: 1; transform: translateX(-2100px) rotate(-4deg); }
+  45%, 55% { opacity: 1; transform: rotate(-4deg); }
+  100% { opacity: 1; transform: translateX(2100px) rotate(-4deg); }
+}
+
+/* ---------- Podium : les animaux montent sur les marches ---------- */
+
+main[data-ecran="podium"] .noms:not(.nombreux) li {
+  flex-direction: column;
+  gap: 0;
+  line-height: 1.1;
+}
+
+main[data-ecran="podium"] .noms:not(.nombreux) .pastille {
+  width: 116px;
+  height: 116px;
+}
+
+main[data-ecran="podium"] .noms .medaille {
+  display: none;
+}
+
+main[data-ecran="podium"] .marche-1 .pastille {
+  animation: sauter 700ms ease-in-out 3.2s 4;
+}
+
+@keyframes sauter {
+  50% { transform: translateY(-26px); }
+}
+
+/* ---------- Réactions des téléphones ---------- */
+
+.reactions-tv {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.reactions-tv > div {
+  position: absolute;
+  bottom: -120px;
+  display: flex;
+  align-items: flex-end;
+  animation: envoler 3s ease-out both;
+}
+
+.reactions-tv svg {
+  width: 90px;
+  height: 90px;
+}
+
+.reactions-tv .emoji {
+  margin-left: -20px;
+  font-size: 56px;
+}
+
+@keyframes envoler {
+  15%, 70% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-760px); }
 }

@@ -11,6 +11,9 @@ socket.on('joueur:etat', (vue) => {
   vueRecue = vue;
   afficherManette(vue);
   if (vue.ecran === 'attente') afficherSalle(vue);
+  if (vue.ecran === 'attente' || vue.ecran === 'tableau') afficherAccessoires(vue);
+  if (vue.ecran === 'fin') afficherNouvelAccessoire(vue);
+  if (vue.ambiance) afficherAmbiance(vue);
   if (vue.ecran === 'tableau') afficherApresPartie(vue);
   if (vue.ecran === 'grandGagnant') afficherTitre(vue);
   afficherConsigne();
@@ -18,6 +21,7 @@ socket.on('joueur:etat', (vue) => {
 
 socket.on('erreur', () => {
   element('consigne').hidden = true;
+  element('reactions').hidden = true;
 });
 
 // ---------- La manette ----------
@@ -31,7 +35,10 @@ function afficherManette(vue) {
   element('mon-score').textContent = global ? `★ ${score}` : score;
   const tete = element('ma-pastille');
   if (!global) {
-    if (scorePrecedent !== null && vue.score !== scorePrecedent) tete.classList.toggle('ravi', vue.score > scorePrecedent);
+    if (scorePrecedent !== null && vue.score !== scorePrecedent) {
+      tete.classList.toggle('ravi', vue.score > scorePrecedent);
+      montrerGain(vue.score - scorePrecedent);
+    }
     scorePrecedent = vue.score;
   } else {
     tete.classList.toggle('ravi', vue.ecran === 'grandGagnant' || (vue.ecran === 'fin' && vue.gain > 0));
@@ -46,6 +53,7 @@ function afficherConsigne() {
   const ecran = document.querySelector('main:not([hidden])');
   if (!vueRecue || !ecran || ecran.dataset.ecran === 'rejoindre') {
     consigne.hidden = true;
+    element('reactions').hidden = true;
     return;
   }
   const aToi = [...ecran.querySelectorAll('button, input, canvas, .leaflet-container')]
@@ -54,6 +62,85 @@ function afficherConsigne() {
   consigne.textContent = aToi ? 'À toi de jouer' : 'Regarde la TV';
   consigne.classList.toggle('a-toi', aToi);
   consigne.hidden = false;
+  // Les mains libres, on peut réagir : pendant un jeu, et devant les résultats.
+  element('reactions').hidden = aToi || ['attente', 'avant_jeu'].includes(vueRecue.ecran) || vueRecue.pause;
+}
+
+// Les points gagnés jaillissent au milieu du téléphone, quel que soit le jeu.
+function montrerGain(points) {
+  if (points <= 0) return;
+  const gain = element('gain-direct');
+  gain.textContent = `+${points}`;
+  gain.classList.remove('jaillit');
+  void gain.offsetWidth;
+  gain.classList.add('jaillit');
+}
+
+// ---------- Réactions ----------
+
+for (const [numero, emoji] of REACTIONS.entries()) {
+  const bouton = boutonManette('reaction', emoji, () => {
+    socket.emit('joueur:reaction', numero);
+    bouton.classList.remove('envoyee');
+    void bouton.offsetWidth;
+    bouton.classList.add('envoyee');
+  });
+  element('reactions').append(bouton);
+}
+
+// ---------- Accessoires ----------
+
+function afficherAccessoires(vue) {
+  const zone = document.querySelector(`main[data-ecran="${vue.ecran}"] .choix-accessoires`);
+  zone.hidden = !vue.accessoires?.length;
+  if (zone.hidden) return;
+  zone.replaceChildren(...[null, ...vue.accessoires].map((id) => {
+    const bouton = boutonManette('bouton-animal', '', () => socket.emit('joueur:accessoire', id));
+    bouton.innerHTML = animalSvg(vue.couleur, 'neutre', id);
+    bouton.setAttribute('aria-label', id ? nomAccessoire(id) : 'Sans accessoire');
+    bouton.classList.toggle('choisi', id === vue.accessoire);
+    return bouton;
+  }));
+}
+
+function afficherNouvelAccessoire(vue) {
+  const zone = element('nouvel-accessoire');
+  zone.hidden = !vue.nouvelAccessoire;
+  if (zone.hidden) return;
+  const legende = document.createElement('span');
+  legende.textContent = `Gagné : ${nomAccessoire(vue.nouvelAccessoire)}`;
+  zone.innerHTML = animalSvg(vue.couleur, 'ravi', vue.nouvelAccessoire);
+  zone.append(legende);
+}
+
+// ---------- Ambiance (hôte) ----------
+
+const NIVEAUX = [[0, 'Coupé'], [1, 'Doux'], [2, 'Normal'], [3, 'Fort']];
+const REGLAGES_AMBIANCE = [
+  ['animateur', 'Barnabé', [['bavard', 'Bavard'], ['discret', 'Discret'], ['muet', 'Muet']]],
+  ['voix', 'Sa voix (si la TV sait parler)', [[true, 'À voix haute'], [false, 'En silence']]],
+  ['musique', 'Musique', NIVEAUX],
+  ['sons', 'Sons', NIVEAUX],
+];
+
+// En salle d'attente, au tableau et dans le menu pause : les mêmes réglages.
+function afficherAmbiance(vue) {
+  const valeurs = { animateur: vue.animateur, ...vue.ambiance };
+  for (const zone of document.querySelectorAll('.reglages-ambiance')) {
+    zone.replaceChildren(...REGLAGES_AMBIANCE.flatMap(([nom, titre, choix]) => {
+      const legende = document.createElement('p');
+      legende.className = 'titre-onglet';
+      legende.textContent = titre;
+      const rangee = document.createElement('div');
+      rangee.className = 'choix-ambiance';
+      rangee.append(...choix.map(([valeur, libelle]) => {
+        const bouton = boutonManette('bouton-mode', libelle, () => socket.emit('hote:ambiance', { [nom]: valeur }));
+        bouton.classList.toggle('choisi', valeurs[nom] === valeur);
+        return bouton;
+      }));
+      return [legende, rangee];
+    }));
+  }
 }
 
 // ---------- Salle d'attente ----------
@@ -90,20 +177,17 @@ function afficherSalle(vue) {
   if (etapeMode) afficherOutilsRoue('outils-roue-attente', vue);
 }
 
-// La roue, les jeux qu'elle peut tirer et le bavardage de Barnabé, pour l'hôte.
+// La roue et les jeux qu'elle peut tirer, pour l'hôte.
 function afficherOutilsRoue(id, vue) {
   const zone = element(id);
   zone.querySelector('.tourner').disabled = !vue.modes.some((mode) => mode.disponible && !vue.exclus.includes(mode.id));
   zone.querySelector('.liste-roue').replaceChildren(...vue.modes.filter((mode) => !mode.bientot).map((mode) => {
     const actif = !vue.exclus.includes(mode.id);
-    const bouton = boutonManette('bouton-mode', `${actif ? '✓ ' : ''}${mode.nom}`, () => socket.emit('hote:exclureMode', mode.id));
+    const bouton = boutonManette('bouton-mode', `${actif ? '✓' : (mode.fiche?.emoji ?? '')} ${mode.nom}`, () => socket.emit('hote:exclureMode', mode.id));
     bouton.classList.toggle('choisi', actif);
     bouton.setAttribute('aria-pressed', actif);
     return bouton;
   }));
-  for (const bouton of zone.querySelectorAll('[data-animateur]')) {
-    bouton.classList.toggle('choisi', bouton.dataset.animateur === vue.animateur);
-  }
 }
 
 // ---------- Explication et « Prêt ! » ----------
@@ -160,8 +244,4 @@ for (const bouton of document.querySelectorAll('.tourner')) {
     vibrer(30);
     socket.emit('hote:roue');
   });
-}
-
-for (const bouton of document.querySelectorAll('[data-animateur]')) {
-  bouton.addEventListener('click', () => socket.emit('hote:ambiance', { animateur: bouton.dataset.animateur }));
 }

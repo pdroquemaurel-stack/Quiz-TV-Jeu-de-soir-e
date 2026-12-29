@@ -51,7 +51,7 @@ function suite(t, notes, options) {
   for (const [numero, decalage, duree] of notes) note(midi(numero), t + decalage, duree, options);
 }
 
-// Les 11 sons. Chacun reçoit l'heure de départ `t` sur l'horloge audio.
+// Les 12 sons. Chacun reçoit l'heure de départ `t` sur l'horloge audio.
 const SONS = {
   arrivee(t) {
     note(midi(72), t, 0.15, { forme: 'sine', glisseVers: midi(86) });
@@ -93,6 +93,12 @@ const SONS = {
       note(midi(91), t + heure, 0.03, { volume: 0.25 });
     }
   },
+  // Roulement de tambour : des coups sourds de plus en plus forts.
+  roulement(t, { duree = 1.6 } = {}) {
+    for (let heure = 0; heure < duree; heure += 0.055) {
+      note(midi(38 + (Math.round(heure / 0.055) % 2)), t + heure, 0.05, { forme: 'triangle', volume: 0.25 + (0.6 * heure) / duree });
+    }
+  },
   podium(t) {
     suite(t, [[67, 0, 0.1], [67, 0.13, 0.1], [67, 0.26, 0.1], [72, 0.4, 0.4], [67, 0.85, 0.15],
       [72, 1.05, 1.2], [76, 1.05, 1.2], [79, 1.05, 1.2]], { volume: 0.3 });
@@ -107,24 +113,130 @@ function jouerSon(nom, options = {}) {
   SONS[nom](contexteAudio.currentTime + (options.dans || 0), options);
 }
 
-// ---------- Musique de salle d'attente ----------
+// ---------- Musique ----------
 
-// Boucle chiptune de 8 mesures : une note de mélodie par croche (null = silence),
-// une note de basse par noire, sur les accords do, la, fa, sol (deux fois).
-const CROCHE = 60 / 112 / 2;
-const MELODIE = [
-  72, null, 76, 79, 76, null, 72, null,
-  69, null, 72, 76, 74, 72, 69, null,
-  65, 69, 72, null, 74, 72, 69, null,
-  67, null, 71, 74, 79, null, 74, null,
-  72, null, 76, 79, 84, null, 79, null,
-  81, null, 79, 76, 72, null, 76, null,
-  77, 76, 74, 72, 69, 72, 74, null,
-  71, null, 74, null, 79, null, 74, null,
-];
-const BASSE = [48, 45, 41, 43, 48, 45, 41, 43].flatMap((racine) => [racine, racine + 12, racine, racine + 12]);
+// Une ambiance par famille de jeux. Chaque morceau : la durée d'une croche en secondes, une
+// mélodie (une note MIDI par croche, null = silence) et une basse (une note par noire).
+// « force » : le niveau par rapport à la salle d'attente. Pendant un jeu, elle reste derrière.
+const octaves = (racines) => racines.flatMap((racine) => [racine, racine + 12, racine, racine + 12]);
+const ___ = null;
 
-let musiqueDemandee = false;
+const MORCEAUX = {
+  // do, la, fa, sol : la salle d'attente.
+  attente: {
+    croche: 60 / 112 / 2,
+    force: 1,
+    formes: ['square', 'triangle'],
+    melodie: [
+      72, ___, 76, 79, 76, ___, 72, ___, 69, ___, 72, 76, 74, 72, 69, ___,
+      65, 69, 72, ___, 74, 72, 69, ___, 67, ___, 71, 74, 79, ___, 74, ___,
+      72, ___, 76, 79, 84, ___, 79, ___, 81, ___, 79, 76, 72, ___, 76, ___,
+      77, 76, 74, 72, 69, 72, 74, ___, 71, ___, 74, ___, 79, ___, 74, ___,
+    ],
+    basse: octaves([48, 45, 41, 43, 48, 45, 41, 43]),
+  },
+  // Réflexion : peu de notes, un pas de chat.
+  reflexion: {
+    croche: 60 / 92 / 2,
+    force: 0.55,
+    formes: ['triangle', 'sine'],
+    melodie: [
+      69, ___, ___, 72, ___, ___, 71, ___, 69, ___, ___, 64, ___, ___, ___, ___,
+      67, ___, ___, 71, ___, ___, 69, ___, 67, ___, ___, 62, ___, ___, ___, ___,
+      65, ___, ___, 69, ___, ___, 67, ___, 65, ___, ___, 60, ___, ___, ___, ___,
+      64, ___, 68, ___, 71, ___, 68, ___, 64, ___, ___, ___, ___, ___, ___, ___,
+    ],
+    basse: [45, 52, 45, 52, 45, 52, 45, 52, 43, 50, 43, 50, 43, 50, 43, 50,
+      41, 48, 41, 48, 41, 48, 41, 48, 40, 47, 40, 47, 40, 47, 40, 47],
+  },
+  // Vitesse : ça court.
+  vitesse: {
+    croche: 60 / 148 / 2,
+    force: 0.55,
+    formes: ['square', 'triangle'],
+    melodie: [
+      74, ___, 74, 77, ___, 74, 81, ___, 79, ___, 77, 74, ___, 72, 74, ___,
+      70, ___, 70, 74, ___, 70, 77, ___, 76, ___, 74, 72, ___, 69, 72, ___,
+      74, ___, 74, 77, ___, 74, 81, ___, 82, ___, 81, 77, ___, 74, 77, ___,
+      79, ___, 77, 76, ___, 72, 76, ___, 74, ___, ___, 74, ___, ___, 74, ___,
+    ],
+    basse: octaves([38, 38, 46, 45, 38, 38, 43, 45]),
+  },
+  // Mensonge : on marche sur la pointe des pieds.
+  mystere: {
+    croche: 60 / 100 / 2,
+    force: 0.55,
+    formes: ['triangle', 'triangle'],
+    melodie: [
+      ___, ___, 64, ___, 67, ___, 66, ___, ___, ___, 64, ___, 60, ___, ___, ___,
+      ___, ___, 64, ___, 69, ___, 68, ___, ___, ___, 67, ___, 66, ___, ___, ___,
+      ___, ___, 71, ___, 70, ___, 69, ___, ___, ___, 67, ___, 64, ___, ___, ___,
+      ___, ___, 60, ___, 63, ___, 66, ___, 69, ___, 66, ___, 63, ___, ___, ___,
+    ],
+    basse: [40, ___, 47, ___, 40, ___, 46, ___, 40, ___, 47, ___, 40, ___, 46, ___,
+      40, ___, 47, ___, 38, ___, 45, ___, 36, ___, 42, ___, 35, ___, 47, ___],
+  },
+  // Dessin et bêtises : une petite valse molle, à deux temps près.
+  reverie: {
+    croche: 60 / 104 / 2,
+    force: 0.55,
+    formes: ['sine', 'triangle'],
+    melodie: [
+      76, ___, 79, ___, 84, ___, 83, 79, 81, ___, 77, ___, 72, ___, ___, ___,
+      74, ___, 77, ___, 81, ___, 79, 77, 79, ___, 76, ___, 72, ___, ___, ___,
+      76, ___, 79, ___, 84, ___, 86, 84, 81, ___, 84, ___, 81, ___, 77, ___,
+      74, 76, 77, ___, 71, ___, 74, ___, 72, ___, ___, ___, 67, ___, ___, ___,
+    ],
+    basse: octaves([48, 41, 50, 48, 48, 41, 43, 48]),
+  },
+};
+
+// Pas de musique là où il faut écouter la TV ou les autres.
+const JEUX_SANS_MUSIQUE = ['blind-test', 'chapeau', 'mot-interdit'];
+const FAMILLES = {
+  vitesse: ['rafale', 'vrai-faux', 'wiki-course', 'meme-reponse', 'sondage', 'defi-encheres', 'petit-bac'],
+  mystere: ['undercover', 'bluff', 'menteur', 'deux-verites'],
+  reverie: ['dessin', 'telephone-dessine', 'legende', 'qui-de-nous'],
+};
+
+// Le morceau que demande l'état reçu, ou null.
+function musiqueDe(salle) {
+  if (salle.etat === 'lobby' || salle.etat === 'tableau') return 'attente';
+  if (salle.etat !== 'partie' || salle.pause || JEUX_SANS_MUSIQUE.includes(salle.mode)) return null;
+  return Object.keys(FAMILLES).find((famille) => FAMILLES[famille].includes(salle.mode)) ?? 'reflexion';
+}
+
+// Volumes choisis par l'hôte (0 : coupé, 1 : doux, 2 : normal, 3 : fort).
+const FACTEURS = [0, 0.4, 1, 1.8];
+let facteurMusique = 1;
+let musiqueBaissee = false;
+
+function reglerVolumes({ musique = 2, sons = 2 } = {}) {
+  if (!contexteAudio) return;
+  sortieSons.gain.value = VOLUME_SONS * FACTEURS[sons];
+  if (facteurMusique === FACTEURS[musique]) return;
+  facteurMusique = FACTEURS[musique];
+  ajusterMusique();
+}
+
+// Pendant que Barnabé parle, la musique se fait petite.
+function baisserMusique(baissee) {
+  musiqueBaissee = baissee;
+  ajusterMusique();
+}
+
+const volumeMusique = () => (morceauJoue ? VOLUME_MUSIQUE * MORCEAUX[morceauJoue].force * facteurMusique * (musiqueBaissee ? 0.3 : 1) : 0);
+
+function ajusterMusique(dureeS = 0.3) {
+  if (!contexteAudio) return;
+  const t = contexteAudio.currentTime;
+  sortieMusique.gain.cancelScheduledValues(t);
+  sortieMusique.gain.setValueAtTime(sortieMusique.gain.value, t);
+  sortieMusique.gain.linearRampToValueAtTime(volumeMusique(), t + dureeS);
+}
+
+let morceauDemande = null;
+let morceauJoue = null;
 let intervalleMusique = null;
 let prochainPas = 0;
 let heureProchainPas = 0;
@@ -132,42 +244,35 @@ let heureProchainPas = 0;
 // Programme sur l'horloge audio les notes des 0,5 s à venir : la musique ne hoquette pas
 // si la page est occupée un instant.
 function programmerMusique() {
+  const morceau = MORCEAUX[morceauJoue];
+  // Après une longue mise en veille, on ne rattrape pas les notes manquées.
+  if (heureProchainPas < contexteAudio.currentTime) heureProchainPas = contexteAudio.currentTime + 0.05;
   while (heureProchainPas < contexteAudio.currentTime + 0.5) {
-    jouerPas(prochainPas, heureProchainPas);
-    prochainPas = (prochainPas + 1) % MELODIE.length;
-    heureProchainPas += CROCHE;
+    jouerPas(morceau, prochainPas, heureProchainPas);
+    prochainPas = (prochainPas + 1) % morceau.melodie.length;
+    heureProchainPas += morceau.croche;
   }
 }
 
-function jouerPas(pas, heure) {
-  const options = { vers: sortieMusique };
-  if (MELODIE[pas]) note(midi(MELODIE[pas]), heure, CROCHE * 0.9, { ...options, volume: 0.5 });
-  if (pas % 2 === 0) note(midi(BASSE[pas / 2]), heure, CROCHE * 1.8, { ...options, forme: 'triangle' });
+function jouerPas({ melodie, basse, croche, formes }, pas, heure) {
+  if (melodie[pas]) note(midi(melodie[pas]), heure, croche * 0.9, { vers: sortieMusique, forme: formes[0], volume: formes[0] === 'square' ? 0.5 : 1 });
+  if (pas % 2 === 0 && basse[pas / 2]) note(midi(basse[pas / 2]), heure, croche * 1.8, { vers: sortieMusique, forme: formes[1] });
 }
 
-// Peut être appelée à chaque état reçu. Si le son est bloqué, la musique démarre au déblocage.
-function lancerMusique() {
-  musiqueDemandee = true;
-  if (!sonDebloque() || intervalleMusique) return;
-  const t = contexteAudio.currentTime;
-  sortieMusique.gain.cancelScheduledValues(t);
-  sortieMusique.gain.setValueAtTime(VOLUME_MUSIQUE, t);
-  prochainPas = 0;
-  heureProchainPas = t + 0.1;
-  programmerMusique();
-  intervalleMusique = setInterval(programmerMusique, 200);
-}
-
-// Fondu d'une demi-seconde. Peut être appelée à chaque état reçu.
-function arreterMusique() {
-  musiqueDemandee = false;
-  if (!intervalleMusique) return;
+// Appelée à chaque état reçu, avec le nom d'un morceau ou null (fondu puis silence).
+// Si le son est bloqué, la musique démarre au déblocage.
+function jouerMusique(nom) {
+  morceauDemande = nom;
+  if (!sonDebloque() || morceauJoue === nom) return;
   clearInterval(intervalleMusique);
   intervalleMusique = null;
-  const t = contexteAudio.currentTime;
-  sortieMusique.gain.cancelScheduledValues(t);
-  sortieMusique.gain.setValueAtTime(VOLUME_MUSIQUE, t);
-  sortieMusique.gain.linearRampToValueAtTime(0, t + 0.5);
+  morceauJoue = nom;
+  ajusterMusique(0.5);
+  if (!nom) return;
+  prochainPas = 0;
+  heureProchainPas = contexteAudio.currentTime + 0.5;
+  programmerMusique();
+  intervalleMusique = setInterval(programmerMusique, 200);
 }
 
 // ---------- Déblocage ----------
@@ -178,7 +283,7 @@ function suivreDeblocage() {
   const bandeau = document.getElementById('bandeau-son');
   const mettreAJour = () => {
     bandeau.hidden = sonDebloque();
-    if (sonDebloque() && musiqueDemandee) lancerMusique();
+    if (sonDebloque()) jouerMusique(morceauDemande);
   };
   const debloquer = () => {
     if (!sonDebloque()) contexteAudio.resume();
@@ -212,7 +317,9 @@ function afficherPlanche() {
       planche.append(boutonPlanche('tictac (1 s)', () => jouerSon('tictac', { dernier: true })));
     }
   }
-  planche.append(boutonPlanche('Musique', () => (intervalleMusique ? arreterMusique() : lancerMusique())));
+  for (const nom of Object.keys(MORCEAUX)) {
+    planche.append(boutonPlanche(`Musique : ${nom}`, () => jouerMusique(morceauJoue === nom ? null : nom)));
+  }
   document.getElementById('scene').append(planche);
 }
 

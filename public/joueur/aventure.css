@@ -124,16 +124,192 @@
   display: none;
 }
 
-.liste-roue,
-.choix-animateur {
+.liste-roue {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   width: 100%;
 }
 
-.choix-animateur {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.choix-ambiance {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.reglages-ambiance .titre-onglet {
+  margin: 10px 0 4px;
+}
+
+.reglages-ambiance .bouton-mode {
+  min-height: 48px;
+  font-size: 17px;
+}
+
+.choix-accessoires {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.nouvel-accessoire {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nouvel-accessoire svg {
+  width: 130px;
+  height: 130px;
+}
+
+/* ---------- Vignettes des jeux ---------- */
+
+.filtres-modes {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filtres-modes .filtre {
+  flex: none;
+  min-height: 44px;
+  padding: 2px 14px;
+  font-size: 17px;
+  border-width: 3px;
+  border-bottom-width: 6px;
+}
+
+.choix-modes .bouton-mode {
+  position: relative;
+  min-height: 118px;
+  justify-content: flex-start;
+  padding-top: 8px;
+}
+
+.image-jeu {
+  font-size: 38px;
+  line-height: 1.2;
+}
+
+.choix-modes .bouton-mode small {
+  margin-top: 2px;
+  font-size: 14px;
+}
+
+.choix-modes .bouton-mode.choisi::after {
+  content: '✓';
+  position: absolute;
+  top: 4px;
+  right: 10px;
+}
+
+/* ---------- Accueil ---------- */
+
+.parade {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+}
+
+.parade svg {
+  flex: none;
+  width: 74px;
+  height: 74px;
+  margin: 14px 2px 0;
+  animation: marcher 1.2s ease-in-out infinite;
+}
+
+.parade svg:nth-child(2n) { animation-delay: -0.6s; }
+.parade svg:nth-child(3n) { animation-delay: -0.3s; }
+
+@keyframes marcher {
+  50% { transform: translateY(-12px) rotate(4deg); }
+}
+
+.titre-accueil {
+  margin: 0;
+  font-size: 68px;
+  color: var(--accent);
+}
+
+main > .accroche {
+  margin-bottom: 14px;
+}
+
+.lien {
+  padding: 12px;
+  font-size: 18px;
+  text-decoration: underline;
+  color: var(--texte-doux);
+  background: none;
+  border: 0;
+}
+
+/* ---------- Réactions et points gagnés ---------- */
+
+.reactions {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px 14px;
+}
+
+.reaction {
+  flex: 1;
+  max-width: 62px;
+  height: 56px;
+  padding: 0;
+  font-size: 30px;
+  background: var(--panneau);
+  border: 3px solid var(--contour);
+  border-bottom-width: 6px;
+  border-radius: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.reaction.envoyee {
+  animation: envoyer 400ms ease-out;
+}
+
+@keyframes envoyer {
+  40% { transform: translateY(-18px) scale(1.25); }
+}
+
+.gain-direct {
+  position: fixed;
+  top: 38%;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  margin: 0;
+  text-align: center;
+  font-size: 84px;
+  color: var(--juste);
+  -webkit-text-stroke: 3px var(--contour);
+  paint-order: stroke;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gain-direct.jaillit {
+  animation: jaillir 1.5s ease-out;
+}
+
+@keyframes jaillir {
+  0% { opacity: 0; transform: translateY(80px) scale(0.4); }
+  20%, 60% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-160px); }
 }
 
 .bouton-pret {

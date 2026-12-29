@@ -244,6 +244,7 @@ const EVENEMENTS = [
   'tv:creer', 'joueur:rejoindre', 'joueur:repondre', 'hote:lancer', 'hote:choisirMode',
   'hote:configurer', 'hote:reglerMode', 'hote:suivant', 'hote:terminer', 'hote:rejouer',
   'hote:changerFormat', 'hote:validerFormat', 'hote:modifierScore', 'tv:extraits',
+  'joueur:reaction', 'joueur:accessoire', 'joueur:animal', 'hote:ambiance', 'direct',
 ];
 const DONNEES_MALFORMEES = [null, 42, [], {}, 'texte', { code: {}, pseudo: [], id: 1, etape: 7 }];
 // Envoyés par l'hôte, ceux-là changeraient l'état pour de bon : seul un non-hôte les envoie.

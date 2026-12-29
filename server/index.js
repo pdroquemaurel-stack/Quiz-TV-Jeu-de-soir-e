@@ -18,8 +18,13 @@ import {
   tournerRoue, verifierPrets,
 } from './annonce.js';
 import { etapeCourante, vueJoueur, vueTv } from './vues.js';
+import { porterAccessoire } from './accessoires.js';
+import { reglerAmbiance } from './ambiance.js';
+import { observer } from './commentaires.js';
 import { modes } from './modes/index.js';
 
+// Autant que dans public/commun/reactions.js.
+const NOMBRE_REACTIONS = 6;
 const dossierPublic = fileURLToPath(new URL('../public', import.meta.url));
 const dossierData = fileURLToPath(new URL('../data', import.meta.url));
 
@@ -51,15 +56,9 @@ export function demarrerServeur(port) {
     journaliser(salle.code, salle.etat === 'partie' ? `partie ${salle.mode} lancée` : salle.etat);
   }
 
-  function reglerAmbiance(salle, donnees) {
-    const animateur = donnees?.animateur;
-    if (!['bavard', 'discret', 'muet'].includes(animateur)) return false;
-    salle.animateur = animateur;
-    return true;
-  }
-
   function diffuser(salle) {
     journaliserEtat(salle);
+    observer(salle, etapeCourante(salle));
     synchroniserMinuteur(salle, diffuser);
     // Un mode qui attend une réponse extérieure (Wikipédia pour la Wiki course) la lance ici.
     if (salle.etat === 'partie') {
@@ -198,6 +197,11 @@ export function demarrerServeur(port) {
       if (trouve && choisirAnimal(trouve.salle, trouve.joueur, numero)) diffuser(trouve.salle);
     });
 
+    surEvenement('joueur:accessoire', (id) => {
+      const trouve = trouverJoueurParSocket(socket.id);
+      if (trouve && porterAccessoire(trouve.salle, trouve.joueur, id)) diffuser(trouve.salle);
+    });
+
     surEvenement('joueur:pret', () => {
       const trouve = trouverJoueurParSocket(socket.id);
       if (trouve && marquerPret(trouve.salle, trouve.joueur.id)) apresAnnonce(trouve.salle);
@@ -216,6 +220,17 @@ export function demarrerServeur(port) {
       if (!trouve || trouve.salle.etat !== 'lobby' || Date.now() - dernierCoucou < 1000) return;
       dernierCoucou = Date.now();
       if (trouve.salle.tvSocketId) io.to(trouve.salle.tvSocketId).emit('tv:coucou', trouve.joueur.id);
+    });
+
+    // Une réaction (applaudir, rire…) s'envole sur la TV. Deux par seconde au plus.
+    let derniereReaction = 0;
+    surEvenement('joueur:reaction', (numero) => {
+      const trouve = trouverJoueurParSocket(socket.id);
+      if (!trouve || !Number.isInteger(numero) || numero < 0 || numero >= NOMBRE_REACTIONS) return;
+      if (trouve.salle.pause || Date.now() - derniereReaction < 500) return;
+      derniereReaction = Date.now();
+      const { tvSocketId } = trouve.salle;
+      if (tvSocketId) io.to(tvSocketId).emit('tv:reaction', { couleur: trouve.joueur.couleur, numero });
     });
 
     surEvenement('hote:choisirMode', (id) => {

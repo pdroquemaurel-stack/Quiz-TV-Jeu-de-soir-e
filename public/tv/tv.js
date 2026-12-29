@@ -80,6 +80,8 @@ socket.on('salle:etat', afficherEtat);
 function afficherEtat(salle) {
   sessionStorage.setItem('codeSalle', salle.code);
   sessionStorage.setItem('jetonTv', salle.jetonTv);
+  habillerAnimaux(salle.tenues);
+  reglerVolumes(salle.ambiance);
   const { phase = '', numero = '' } = salle.etat === 'annonce'
     ? { phase: salle.annonceVue.etape, numero: salle.annonceVue.numero }
     : salle.etatMode;
@@ -116,7 +118,13 @@ function afficherEtat(salle) {
     animerLobby(salle);
   }
   resserrerListes();
-  if (nouvelleEtape) lancerCompteursDeScore();
+  if (nouvelleEtape) {
+    lancerCompteursDeScore();
+    animerDepassements(document.querySelector('main:not([hidden])'), document.getElementById('scene').getBoundingClientRect().width / 1920);
+    if (salle.etat !== 'podium' && salle.etat !== 'grandGagnant') rangerConfettis();
+  }
+  commenterPartie(salle, nouvelleEtape);
+  annoncerDerniereManche(salle, nouvelleEtape);
   premierEtatRecu = false;
   garderEcranAllume();
 }
@@ -164,13 +172,15 @@ function figerPartie(salle) {
 
 function jouerSonsCommuns(salle, etatPrecedent, nouvelleEtape) {
   sonDejaJoue = false;
-  if (salle.etat === 'lobby') lancerMusique();
-  else arreterMusique();
+  jouerMusique(musiqueDe(salle));
   if (!nouvelleEtape) return;
   if (salle.etat === 'partie' && etatPrecedent !== 'partie') sonner('lancement');
   // Au podium, l'accord final tombe à l'arrivée du 1er, 2,5 s après l'écran (tv.css).
-  if (salle.etat === 'podium') sonner('podium', { dans: 1.5 });
-  if (salle.etat === 'grandGagnant') sonner('podium');
+  if (salle.etat === 'podium' && !premierEtatRecu) {
+    jouerSon('roulement', { duree: 1.4 });
+    sonner('podium', { dans: 1.5 });
+    lancerConfettis(2.6);
+  }
 }
 
 // Petit QR code dans un coin pendant la partie, pour les retardataires.
@@ -372,7 +382,9 @@ function afficherPodium(salle) {
   for (const rang of [1, 2, 3]) {
     const noms = classement.filter((ligne) => ligne.rang === rang).map((ligne) => {
       const element = document.createElement('li');
-      element.append(pastille(ligne.couleur), ligne.pseudo);
+      const tete = pastille(ligne.couleur);
+      if (ligne.score > 0) tete.classList.add('ravi');
+      element.append(tete, texte('pseudo', ligne.pseudo));
       const medaille = salle.medaillesPartie[ligne.id];
       if (medaille) element.append(texte('medaille', EMOJI_MEDAILLE[medaille]));
       griserSiDeconnecte(element, ligne);
@@ -381,6 +393,8 @@ function afficherPodium(salle) {
     const liste = document.getElementById(`podium-${rang}`);
     liste.replaceChildren(...noms);
     liste.parentElement.classList.toggle('vide', noms.length === 0);
+    // Trois ex æquo ou plus : les têtes rapetissent pour tenir sur la marche.
+    liste.classList.toggle('nombreux', noms.length > 2);
   }
   document.getElementById('classement-podium').replaceChildren(
     ...classement.map((ligne) => {
@@ -421,6 +435,7 @@ function afficherTableau(salle) {
 // depuis celui d'avant la manche (lancerCompteursDeScore).
 function ligneClassement(ligne, avecGain) {
   const element = document.createElement('li');
+  if (avecGain && ligne.rangAvant) element.dataset.rangAvant = ligne.rangAvant;
   const rang = texte('rang', `${ligne.rang}.`);
   const pseudo = texte('pseudo', ligne.pseudo);
   const score = texte('score', ligne.score);

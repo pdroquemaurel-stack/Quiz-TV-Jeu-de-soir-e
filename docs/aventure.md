@@ -26,7 +26,7 @@ Nouvel état de salle `annonce` (`salle.annonce` : `etape` `roue` puis `explicat
 
 ## Non repris de la proposition
 
-Les réactions depuis le téléphone, les vraies voix enregistrées et les titres liés à un jeu précis (« le plus beau bluff »).
+Les réactions, les accessoires et la voix sont venus avec la tranche 48 (`docs/soiree-vivante.md`). Restent : les vraies voix enregistrées et les titres liés à un jeu précis (« le plus beau bluff »).
 
 ## Test de Paul (sur Render)
 

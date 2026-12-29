@@ -22,15 +22,17 @@
     <span id="ma-pastille" class="pastille"></span>
     <span id="mon-pseudo-entete" class="pseudo-entete"></span>
     <strong id="mon-score" class="score-entete"></strong>
-    <button id="bouton-pause" class="bouton-terminer" hidden>Pause</button>
+    <button id="bouton-pause" class="bouton-terminer" aria-label="Pause" hidden>⏸</button>
     <button id="bouton-terminer" class="bouton-terminer" hidden>Terminer</button>
   </header>
   <p id="consigne" class="consigne" hidden></p>
 
   <main data-ecran="rejoindre">
-    <h1 class="titre rebond">Quiz TV</h1>
+    <div id="parade" class="parade" aria-hidden="true"></div>
+    <h1 class="titre titre-accueil">Quiz TV</h1>
+    <p class="accroche" id="accroche">Regarde la TV : le code est dessus.</p>
     <form id="formulaire" class="carte">
-      <label>Code de la salle
+      <label id="saisie-code">Code de la salle
         <input id="code" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" required>
       </label>
       <label>Ton pseudo
@@ -39,6 +41,7 @@
       <p id="message-erreur" class="erreur" hidden></p>
       <button type="submit" class="bouton">Entrer</button>
     </form>
+    <button id="autre-code" class="lien" hidden>Ce n'est pas ma salle</button>
   </main>
 
   <main data-ecran="attente" hidden>
@@ -52,6 +55,7 @@
     <p class="reglages-choisis discret" hidden></p>
     <p id="mon-animal" class="discret"></p>
     <div id="animaux" class="choix-animaux outils-manette"></div>
+    <div class="choix-accessoires outils-manette" hidden></div>
     <!-- Hôte, étape 1 : jeu unique, ou aventure et ses deux réglages. -->
     <div id="reglage-format" class="reglage-format en-bas" hidden>
       <p class="titre-etape">On joue comment ?</p>
@@ -76,14 +80,9 @@
     <div id="outils-roue-attente" class="outils-roue outils-manette en-bas" hidden>
       <button class="bouton tourner">🎡 Tourner la roue</button>
       <details>
-        <summary>Jeux de la roue et animateur</summary>
+        <summary>Jeux de la roue, Barnabé et volume</summary>
         <div class="liste-roue"></div>
-        <p class="titre-onglet">Barnabé</p>
-        <div class="choix-animateur">
-          <button class="bouton-mode" data-animateur="bavard">Bavard</button>
-          <button class="bouton-mode" data-animateur="discret">Discret</button>
-          <button class="bouton-mode" data-animateur="muet">Muet</button>
-        </div>
+        <div class="reglages-ambiance"></div>
       </details>
     </div>
     <!-- Replié en aventure : la roue suffit, le choix à la main reste à portée. -->
@@ -92,6 +91,7 @@
       <!-- Hôte, étape 2 : le mode, ses options, puis « Lancer la partie ». -->
       <div id="etape-mode" class="etape-mode en-bas" hidden>
         <p class="titre-etape">Mode de jeu</p>
+        <div class="filtres-modes" hidden></div>
         <div class="choix-modes"></div>
         <div class="onglet-options">
           <p class="titre-onglet">Options</p>
@@ -809,6 +809,7 @@
     <p id="rang-fin" class="rang-fin rebond"></p>
     <p>Ton score : <strong id="score-fin"></strong></p>
     <p id="medaille-fin" class="medaille-fin rebond"></p>
+    <div id="nouvel-accessoire" class="nouvel-accessoire rebond" hidden></div>
     <button id="bouton-suivant-fin" class="bouton en-bas" hidden>Suivant</button>
   </main>
 
@@ -816,17 +817,13 @@
     <p class="gros-texte">Points globaux</p>
     <p id="rang-tableau" class="rang-fin rebond"></p>
     <p><strong id="points-tableau"></strong></p>
+    <div class="choix-accessoires outils-manette" hidden></div>
     <div id="outils-roue-tableau" class="outils-roue outils-manette en-bas" hidden>
       <button class="bouton tourner">🎡 Tourner la roue</button>
       <details>
-        <summary>Jeux de la roue et animateur</summary>
+        <summary>Jeux de la roue, Barnabé et volume</summary>
         <div class="liste-roue"></div>
-        <p class="titre-onglet">Barnabé</p>
-        <div class="choix-animateur">
-          <button class="bouton-mode" data-animateur="bavard">Bavard</button>
-          <button class="bouton-mode" data-animateur="discret">Discret</button>
-          <button class="bouton-mode" data-animateur="muet">Muet</button>
-        </div>
+        <div class="reglages-ambiance"></div>
       </details>
     </div>
     <p class="mode-choisi discret"></p>
@@ -835,6 +832,7 @@
       <summary hidden>Choisir le jeu à la main</summary>
       <!-- Hôte : prochain mode et ses options, comme en salle d'attente. -->
       <div class="etape-mode en-bas">
+        <div class="filtres-modes" hidden></div>
         <div class="choix-modes" hidden></div>
         <div class="onglet-options" hidden>
           <p class="titre-onglet">Options</p>
@@ -937,6 +935,9 @@
   </div>
 
   <!-- Pause de l'hôte : le jeu reste figé dessous. Le menu n'est que pour l'hôte. -->
+  <nav id="reactions" class="reactions" aria-label="Réagir sur la TV" hidden></nav>
+  <p id="gain-direct" class="gain-direct" aria-hidden="true"></p>
+
   <div id="voile-pause" class="voile" hidden>
     <div class="carte boite">
       <p class="gros-texte">Pause</p>
@@ -945,6 +946,7 @@
         <button id="reprendre" class="bouton">Reprendre</button>
         <button id="ouvrir-scores" class="bouton secondaire">Modifier les scores</button>
         <ul id="scores-pause" class="scores-pause" hidden></ul>
+        <details class="ambiance-pause"><summary>Barnabé et volume</summary><div class="reglages-ambiance"></div></details>
         <button id="terminer-pause" class="bouton secondaire">Terminer la partie</button>
       </div>
     </div>
@@ -967,6 +969,7 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script src="/commun/animaux.js"></script>
+  <script src="/commun/reactions.js"></script>
   <script src="/joueur/joueur.js"></script>
   <script src="/joueur/aventure.js"></script>
   <script src="/joueur/modes/quiz.js"></script>

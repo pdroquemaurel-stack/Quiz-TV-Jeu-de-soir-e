@@ -12,8 +12,8 @@ La tranche se code en deux temps, chacun testé avant de passer au suivant :
 - Les sons sont joués **par la TV seulement**. Les téléphones restent silencieux.
 - Les sons sont **synthétisés par le navigateur** (Web Audio API) : aucun fichier audio, aucune dépendance, aucun droit à vérifier, très léger pour le Mi TV Stick.
 - Une **musique de fond en salle d'attente**, synthétisée elle aussi.
-- **Pas de réglage du son dans le jeu** : on règle ou coupe le son avec le volume de la TV.
-- Le son est de l'affichage : **rien ne change côté serveur**, aucun nouvel événement, aucun nouveau champ.
+- Depuis la tranche 48, l'hôte règle le volume de la musique et des sons (`hote:ambiance`), et il y a une musique par famille de jeux (voir « Musiques »).
+- Le reste du son est de l'affichage : rien d'autre ne change côté serveur.
 
 ## Principe
 
@@ -25,6 +25,19 @@ Règles communes :
 - **Reconnexion du socket** sans rechargement : l'état renvoyé est le même, donc aucun son.
 - **Un seul son d'étape à la fois** : quand une étape en appelle deux (lancement de la partie et première question), seul le plus important joue (voir « Quand jouer quoi »).
 - Le temps reste mesuré par le serveur : le tic-tac suit le chrono affiché par `lancerChrono`, qui vient de `tempsRestantMs`.
+
+## Musiques (tranche 48)
+
+| Morceau | Jeux |
+|---|---|
+| `attente` | Salle d'attente et plateau |
+| `reflexion` | Quiz, Estimation, GéoQuiz, Qui suis-je ?, Dans l'ordre, Nuancier, Mot le plus long, Le compte est bon, Cherche & trouve |
+| `vitesse` | La rafale, Vrai ou faux éclair, Wiki course, Même réponse, Le sondage, Le défi des enchères, Petit bac |
+| `mystere` | Undercover, Le bluff, Menteur, Deux vérités, un mensonge |
+| `reverie` | Dessine et devine, Le téléphone dessiné, La légende, Qui de nous ? |
+| Aucune | Blind test, Le chapeau, Le mot interdit (il faut écouter), pause, podium, cérémonie |
+
+En jeu, la musique joue à 55 % de son niveau de salle d'attente. Un mode absent des familles de `sons.js` reçoit `reflexion`. Tout s'écoute sur `/tv?sons`.
 
 ## Catalogue des sons
 
@@ -41,6 +54,8 @@ Neuf sons courts, communs à tous les modes.
 | `victoire` | Arpège montant | 1 s |
 | `rate` | « Wah-wah » descendant | 1 s |
 | `podium` | Fanfare | 2 à 3 s |
+| `roulement` | Roulement de tambour, avant le podium, le vainqueur et la dernière manche | 1,6 s |
+| `roue`, `blabla` | Crans de la roue, babil de Barnabé (tranche 43) | 3,6 s, 0,6 s |
 
 Pas de son de « bonne » ou « mauvaise réponse » par joueur : la TV est commune, et le détail est déjà sur chaque téléphone.
 

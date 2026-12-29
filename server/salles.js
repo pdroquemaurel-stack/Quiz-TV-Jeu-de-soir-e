@@ -1,3 +1,4 @@
+import { ambianceParDefaut } from './ambiance.js';
 import { randomBytes } from 'node:crypto';
 import { passerAuPodium, trouverGrandGagnant } from './medailles.js';
 import { journaliser, journaliserErreur } from './journal.js';
@@ -94,6 +95,7 @@ export function creerSalle(tvSocketId) {
     etatMode: {},
     // La grande expédition (docs/aventure.md).
     animateur: 'bavard',
+    ambiance: ambianceParDefaut(),
     annonce: null,
     roue: { exclus: [], joues: [], refusUtilise: false },
     modesExpliques: [],

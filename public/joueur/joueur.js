@@ -82,6 +82,22 @@ function vibrerAuResultat(ecran) {
   ecranPrecedent = ecran;
 }
 
+// Arrivé par le QR code, le code est déjà bon : il ne reste que le pseudo à taper.
+function demanderLeCode(oui) {
+  document.getElementById('saisie-code').hidden = !oui;
+  document.getElementById('autre-code').hidden = oui;
+  document.getElementById('accroche').textContent = oui
+    ? 'Regarde la TV : le code est dessus.'
+    : `Salle ${codeUrl}. Il ne manque que toi.`;
+}
+
+demanderLeCode(codeUrl.length !== 4);
+document.getElementById('autre-code').addEventListener('click', () => {
+  demanderLeCode(true);
+  champCode.focus();
+});
+document.getElementById('parade').innerHTML = [1, 4, 2, 5, 10, 7, 3, 8, 6, 9].map((numero) => animalSvg(numero, 'ravi')).join('');
+
 champCode.value = codeUrl;
 champPseudo.value = stockage.getItem('pseudo') || '';
 
@@ -268,6 +284,7 @@ socket.on('erreur', (erreur) => {
 // Après un redémarrage du serveur, l'ancien code (QR ou mémoire) ne marche plus :
 // on vide le champ et on le retire de l'URL, pour qu'on rescanne au lieu de réessayer.
 function oublierCodeUrl() {
+  demanderLeCode(true);
   champCode.value = '';
   codeNonSaisi = false;
   const url = new URL(location.href);
@@ -288,6 +305,7 @@ const affichagesCommuns = {
 const modesJoueur = {};
 
 socket.on('joueur:etat', (vue) => {
+  habillerAnimaux(vue.tenues);
   boutonEntrer.disabled = false;
   etapeRecue = vue.etape;
   stockage.setItem('idJoueur', vue.id);
@@ -495,7 +513,11 @@ function afficherModes(nomEcran, vue) {
   texte.hidden = vue.estHote;
   const liste = ecran.querySelector('.choix-modes');
   liste.hidden = !vue.estHote;
-  if (vue.estHote) liste.replaceChildren(...vue.modes.map((mode) => boutonMode(mode, vue.mode)));
+  afficherFiltres(ecran, vue);
+  if (!vue.estHote) return;
+  liste.replaceChildren(...vue.modes
+    .filter((mode) => !humeurFiltree || mode.fiche?.humeur === humeurFiltree)
+    .map((mode) => boutonMode(mode, vue.mode)));
 }
 
 // Jeu unique : la liste des jeux est ouverte. Aventure : repliée sous un titre.
@@ -510,6 +532,25 @@ function afficherChoixManuel(nomEcran, visible, vue) {
   bloc.open = !aventure;
 }
 
+// Les jeux par humeur : « Tous », puis une par famille. Mémorisé tant que la page est ouverte.
+let humeurFiltree = null;
+
+function afficherFiltres(ecran, vue) {
+  const barre = ecran.querySelector('.filtres-modes');
+  barre.hidden = !vue.estHote;
+  if (barre.hidden) return;
+  const humeurs = [...new Set(vue.modes.map((mode) => mode.fiche?.humeur).filter(Boolean))];
+  barre.replaceChildren(...[null, ...humeurs].map((humeur) => {
+    const bouton = boutonReglage(humeur ?? 'Tous', humeur === humeurFiltree, () => {
+      humeurFiltree = humeur;
+      afficherModes(ecran.dataset.ecran, vue);
+    });
+    bouton.classList.add('filtre');
+    return bouton;
+  }));
+}
+
+// La vignette d'un jeu : son image, son nom, sa durée et le nombre de joueurs qu'il faut.
 function boutonMode(mode, modeChoisi) {
   const bouton = document.createElement('button');
   bouton.className = 'bouton-mode';
@@ -517,6 +558,13 @@ function boutonMode(mode, modeChoisi) {
   bouton.dataset.mode = mode.id;
   bouton.disabled = !mode.disponible;
   const detail = document.createElement('small');
+  if (mode.fiche) {
+    const image = document.createElement('span');
+    image.className = 'image-jeu';
+    image.textContent = mode.fiche.emoji;
+    bouton.append(image);
+    detail.textContent = `${mode.fiche.minutes} min · dès ${mode.joueursMin}`;
+  }
   if (mode.bientot) detail.textContent = 'Bientôt';
   else if (!mode.disponible) detail.textContent = `${mode.joueursMin} joueurs min.`;
   bouton.append(mode.nom, detail);

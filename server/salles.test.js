@@ -251,7 +251,9 @@ test('choix du mode : seul l\'hôte reçoit le sélecteur, avec les modes à ven
   const { salle, joueurs: [hote, autre] } = salleAvec(2);
   const { modes: liste, modeChoisi } = vueJoueur(salle, hote);
   assert.equal(modeChoisi, 'Quiz');
-  assert.deepEqual(liste[0], { id: 'quiz', nom: 'Quiz', joueursMin: 2, disponible: true, bientot: false });
+  const { fiche, ...quiz } = liste[0];
+  assert.ok(fiche.emoji);
+  assert.deepEqual(quiz, { id: 'quiz', nom: 'Quiz', joueursMin: 2, disponible: true, bientot: false });
   assert.deepEqual(
     liste.slice(1).map((m) => [m.id, m.disponible, m.bientot]),
     // Tout le registre après le quiz, disponible s'il se joue à deux, puis le mode à venir.

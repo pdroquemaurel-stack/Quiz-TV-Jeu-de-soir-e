@@ -1,6 +1,8 @@
 // L'aventure : les statistiques de la soirée et les titres de la cérémonie finale.
 // Logique pure, commune à tous les modes : rien ici ne lit etatMode.
 
+import { debloquerAccessoires } from './accessoires.js';
+
 // Ce que la cérémonie retiendra de la partie qui finit : meilleure remontée au classement
 // global et plus gros gain. avant : { id: points globaux avant la partie }.
 export function noterStatistiques(salle, avant) {
@@ -18,6 +20,7 @@ export function noterStatistiques(salle, avant) {
       joueur.stats.remontee = Math.max(joueur.stats.remontee, montee);
     }
   }
+  debloquerAccessoires(salle.joueurs);
 }
 
 // Chaque titre va au meilleur joueur encore sans titre, si sa valeur est positive.

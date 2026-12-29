@@ -23,6 +23,8 @@ function lancerDemo() {
     etatMode: {}, reglages: null,
     gainsPartie: Object.fromEntries(joueurs.map((j, i) => [j.id, gains[i]])), medaillesPartie: {}, departage: false, pause: null,
     urlJoueur: `${location.origin}/joueur?code=DEMO`, grandGagnantId: 'j0',
+    ambiance: { voix: false, musique: 0, sons: 0 },
+    tenues: { 1: 'couronne', 2: 'noeud', 3: 'bonnet', 4: 'casquette', 5: 'fleur', 6: 'moustache', 7: 'lunettes', 8: 'bandeau', 9: 'chapeau' },
     titres: Object.fromEntries(joueurs.map((j) => [j.id, { titre: 'Toujours à deux doigts', raison: 'Démonstration' }])),
   };
   const annonce = { jeu: jeux[1], quartiers: jeux, prets: ['j0', 'j2'], parRoue: true, tempsRestantMs: 20000 };
@@ -31,7 +33,9 @@ function lancerDemo() {
     ['Roue', { etat: 'annonce', annonceVue: { ...annonce, etape: 'roue', numero: 1 } }],
     ['Explication', { etat: 'annonce', annonceVue: { ...annonce, etape: 'explication', numero: 1 } }],
     ['Plateau', { etat: 'tableau' }],
+    ['Podium', { etat: 'podium', etatMode: { classement: tableau.map((j) => ({ ...j, score: j.pointsGlobaux * 100 })) } }],
     ['Cérémonie', { etat: 'grandGagnant' }],
+    ['À 4', { etat: 'grandGagnant', joueurs: joueurs.slice(0, 4), tableau: tableau.slice(0, 4) }],
   ];
 
   const titresDemo = ['Main en or', 'La fusée', 'Le gros coup', 'Toujours à deux doigts', 'La marche du bas', 'Âme de sportif', 'Force tranquille', 'Mascotte officielle', 'Touriste de luxe', 'Public en or'];
@@ -42,7 +46,7 @@ function lancerDemo() {
   let courante = 0;
   const montrer = (index) => {
     courante = (index + scenes.length) % scenes.length;
-    carteDessinee = '';
+    plateauDessine = '';
     ceremonieDessinee = '';
     annonceDessinee = '';
     afficherEtat({ ...base, ...scenes[courante][1] });

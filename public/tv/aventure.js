@@ -1,55 +1,5 @@
-// La grande expédition sur la TV (docs/aventure.md) : Barnabé, la roue, l'explication,
-// la carte et la cérémonie. Affichage seulement : tout vient de salle:etat.
-
-// ---------- Barnabé ----------
-
-const HIBOU = `<svg viewBox="0 0 100 108" role="img" aria-label="Barnabé le hibou"><g stroke="${CONTOUR}" stroke-width="4" stroke-linejoin="round"><path d="M16 40 14 8 38 24Q50 19 62 24L86 8 84 40Q93 100 50 104 7 100 16 40Z" fill="#9A5B34"/><ellipse cx="50" cy="80" rx="23" ry="19" fill="#FFF1CC"/><circle cx="33" cy="45" r="17" fill="#fff"/><circle cx="67" cy="45" r="17" fill="#fff"/><path d="M41 57h18L50 72Z" fill="#FFC01F"/><path d="M50 92 34 83v19ZM50 92l16-9v19Z" fill="#FF4F8B"/></g><g fill="${CONTOUR}"><circle cx="35" cy="46" r="6"/><circle cx="65" cy="46" r="6"/></g></svg>`;
-
-let repliques = null;
-const dejaDites = new Set();
-// Une réplique par écran : la même tant que la clé ne change pas.
-const repliqueDeLaCle = new Map();
-
-fetch('/animateur.json')
-  .then((reponse) => reponse.json())
-  .then((donnees) => { repliques = donnees; })
-  .catch(() => { /* sans répliques, Barnabé se tait et le jeu continue */ });
-
-function choisirReplique(moment, cle, valeurs) {
-  const identifiant = `${moment}:${cle}`;
-  if (!repliqueDeLaCle.has(identifiant)) {
-    const toutes = repliques.moments[moment];
-    const neuves = toutes.filter((phrase) => !dejaDites.has(phrase));
-    const choix = neuves.length ? neuves : toutes;
-    const phrase = choix[Math.floor(Math.random() * choix.length)];
-    dejaDites.add(phrase);
-    repliqueDeLaCle.set(identifiant, { phrase, nouvelle: true });
-  }
-  const replique = repliqueDeLaCle.get(identifiant);
-  return {
-    texte: replique.phrase.replace(/\{(\w+)\}/g, (_, nom) => valeurs[nom] ?? ''),
-    nouvelle: replique.nouvelle,
-    lue: () => { replique.nouvelle = false; },
-  };
-}
-
-// Remplit l'emplacement de l'écran. Bavard : les répliques ; discret et muet : rien ici.
-function faireParler(idEmplacement, salle, moment, cle, valeurs = {}) {
-  const emplacement = document.getElementById(idEmplacement);
-  const parle = salle.animateur === 'bavard' && repliques?.moments[moment];
-  emplacement.hidden = !parle;
-  if (!parle) return;
-  const replique = choisirReplique(moment, cle, valeurs);
-  if (replique.nouvelle) {
-    replique.lue();
-    emplacement.innerHTML = `${HIBOU}<p></p>`;
-    jouerSon('blabla', { dans: 0.7 });
-  }
-  if (!emplacement.firstChild) emplacement.innerHTML = `${HIBOU}<p></p>`;
-  emplacement.querySelector('p').textContent = replique.texte;
-}
-
-const valeursDe = (joueur) => ({ pseudo: joueur.pseudo, animal: nomAnimal(joueur.couleur) });
+// La grande expédition sur la TV (docs/aventure.md) : la salle d'attente, la roue,
+// l'explication, le plateau et la cérémonie. Affichage seulement : tout vient de salle:etat. Barnabé est dans barnabe.js.
 
 // ---------- Salle d'attente ----------
 
@@ -126,6 +76,7 @@ function afficherRoue(salle) {
 
 function afficherExplication(salle) {
   const annonce = salle.annonceVue;
+  faireParler('barnabe-explication', salle, 'explication', annonce.numero);
   document.getElementById('explication-titre').textContent = annonce.jeu.nom;
   const cartes = repliques?.regles[annonce.jeu.id] ?? [salle.modeChoisi.regleCourte];
   document.getElementById('explication-cartes').replaceChildren(...cartes.map((regle) => {
@@ -133,6 +84,7 @@ function afficherExplication(salle) {
     carte.textContent = regle;
     return carte;
   }));
+  document.querySelector('main[data-ecran="explication"]').classList.toggle('charge', salle.joueurs.length > 5);
   document.getElementById('explication-prets').replaceChildren(...salle.joueurs
     .filter((joueur) => joueur.connecte)
     .map((joueur) => {
@@ -201,6 +153,13 @@ function afficherPlateau(salle) {
 function commenterPlateau(salle) {
   const cle = `${salle.code}:${salle.numeroPartie}`;
   const ordre = salle.tableau;
+  // Un accessoire gagné passe avant tout le reste, une fois sur deux.
+  const habilles = salle.joueurs.filter((joueur) => joueur.nouvelAccessoire && joueur.nouvelAccessoire !== 'noeud');
+  if (habilles.length && salle.numeroPartie % 3 !== 0) {
+    const joueur = habilles[salle.numeroPartie % habilles.length];
+    faireParler('barnabe-tableau', salle, 'accessoire', cle, { ...valeursDe(joueur), accessoire: nomAccessoire(joueur.nouvelAccessoire).toLocaleLowerCase('fr') });
+    return;
+  }
   // Pas de « dernier » quand tout le monde est à égalité.
   const enQueue = salle.numeroPartie % 2 === 0 && ordre.at(-1).rang > 1;
   faireParler('barnabe-tableau', salle, enQueue ? 'dernier' : 'plateau', cle, valeursDe(enQueue ? ordre.at(-1) : ordre[0]));
@@ -218,22 +177,45 @@ function completerTableau(salle) {
 
 let ceremonieDessinee = '';
 
+// Roulement de tambour, puis le vainqueur, ses confettis et sa fanfare. Déjà là au rechargement.
+function montrerChampion(gagnant, delaiS) {
+  const attente = premierEtatRecu ? 0 : delaiS;
+  const champion = document.getElementById('ceremonie-champion');
+  champion.innerHTML = animalSvg(gagnant.couleur, 'ravi');
+  for (const id of ['ceremonie-champion', 'grand-gagnant']) {
+    const element = document.getElementById(id);
+    element.classList.remove('entree');
+    void element.offsetWidth;
+    element.style.animationDelay = `${attente}s`;
+    element.classList.add('entree');
+  }
+  if (premierEtatRecu) return;
+  jouerSon('roulement', { dans: Math.max(0, attente - 1.6), duree: 1.6 });
+  jouerSon('podium', { dans: attente });
+  lancerConfettis(attente);
+}
+
 function afficherCeremonie(salle) {
   const gagnant = salle.tableau.find((ligne) => ligne.id === salle.grandGagnantId);
   const premiers = salle.tableau.filter((ligne) => ligne.rang === 1);
   document.getElementById('grand-gagnant').textContent = premiers.length > 1
     ? `Ex æquo : ${premiers.map((ligne) => ligne.pseudo).join(', ')}`
     : gagnant.pseudo;
-  document.getElementById('ceremonie-champion').innerHTML = animalSvg(gagnant.couleur, 'ravi');
   faireParler('barnabe-ceremonie', salle, 'ceremonie', `${salle.code}:${salle.numeroPartie}`);
   document.querySelector('main[data-ecran="grandGagnant"] .attente').hidden = salle.animateur === 'bavard';
   const cle = `${salle.code}:${salle.numeroPartie}:${salle.tableau.length}`;
   if (ceremonieDessinee === cle) return;
   ceremonieDessinee = cle;
-  // Les titres arrivent un par un, du dernier au premier.
-  document.getElementById('titres').replaceChildren(...salle.tableau.map((ligne, index) => {
+  // Les titres arrivent un par un, du dernier au premier. Le nom du vainqueur attend la fin.
+  const intervalle = Math.min(1.2, 7 / salle.tableau.length);
+  const finDesTitres = 1 + salle.tableau.length * intervalle;
+  montrerChampion(gagnant, finDesTitres);
+  const liste = document.getElementById('titres');
+  // À peu de joueurs, une seule colonne de grandes cartes : l'écran reste plein.
+  liste.classList.toggle('grands', salle.tableau.length <= 5);
+  liste.replaceChildren(...salle.tableau.map((ligne, index) => {
     const element = document.createElement('li');
-    element.style.animationDelay = `${1 + (salle.tableau.length - 1 - index) * 0.6}s`;
+    element.style.animationDelay = `${1 + (salle.tableau.length - 1 - index) * intervalle}s`;
     const { titre, raison } = salle.titres[ligne.id];
     const tete = document.createElement('div');
     tete.innerHTML = animalSvg(ligne.couleur, ligne.rang === 1 ? 'ravi' : 'neutre');

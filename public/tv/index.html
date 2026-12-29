@@ -659,13 +659,14 @@
     </main>
 
     <main data-ecran="explication" hidden>
-      <h1 id="explication-titre"></h1>
-      <ol class="explication-cartes" id="explication-cartes"></ol>
-      <p class="explication-options" id="explication-options" hidden></p>
-      <div class="explication-bas">
-        <ul class="etiquettes" id="explication-prets"></ul>
+      <div class="explication-tete">
+        <h1 id="explication-titre"></h1>
         <p class="chrono" id="explication-chrono"></p>
       </div>
+      <ol class="explication-cartes" id="explication-cartes"></ol>
+      <p class="explication-options" id="explication-options" hidden></p>
+      <ul class="etiquettes" id="explication-prets"></ul>
+      <div class="barnabe" id="barnabe-explication" hidden></div>
     </main>
 
     <main data-ecran="podium" hidden>
@@ -698,12 +699,14 @@
     </main>
 
     <main data-ecran="grandGagnant" hidden>
-      <div class="ceremonie-tete">
-        <div id="ceremonie-champion" class="rebond"></div>
-        <h1 class="titre">Victoire finale</h1>
-        <p class="grand-gagnant rebond" id="grand-gagnant"></p>
+      <div class="ceremonie-scene">
+        <div class="ceremonie-tete">
+          <h1 class="titre">Victoire finale</h1>
+          <div id="ceremonie-champion"></div>
+          <p class="grand-gagnant" id="grand-gagnant"></p>
+        </div>
+        <ul class="titres" id="titres"></ul>
       </div>
-      <ul class="titres" id="titres"></ul>
       <div class="barnabe" id="barnabe-ceremonie" hidden></div>
       <p class="attente">L'hôte peut lancer une nouvelle aventure. Personne ne l'en empêchera.</p>
     </main>
@@ -823,6 +826,11 @@
       <p id="code-coin"></p>
     </aside>
 
+    <p id="derniere-manche" class="derniere-manche" hidden>Dernière manche</p>
+    <div id="barnabe-direct" class="barnabe barnabe-direct" hidden></div>
+    <div id="reactions" class="reactions-tv" aria-hidden="true"></div>
+    <div id="confettis" class="confettis" aria-hidden="true"></div>
+
     <div id="pause" class="pause" hidden>
       <p class="pause-titre">Pause</p>
       <p class="attente">Personne ne bouge. Surtout pas le chrono.</p>
@@ -838,7 +846,10 @@
   <script src="/commun/nuancier.js"></script>
   <script src="/tv/planche-nuancier.js"></script>
   <script src="/commun/animaux.js"></script>
+  <script src="/commun/reactions.js"></script>
   <script src="/tv/tv.js"></script>
+  <script src="/tv/barnabe.js"></script>
+  <script src="/tv/mise-en-scene.js"></script>
   <script src="/tv/aventure.js"></script>
   <script src="/tv/modes/quiz.js"></script>
   <script src="/tv/modes/estimation.js"></script>
