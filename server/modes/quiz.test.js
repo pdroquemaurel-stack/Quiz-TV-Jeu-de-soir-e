@@ -730,11 +730,26 @@ test('transition : un joueur arrivé pendant la transition joue la question', ()
   assert.equal(enregistrerReponse(salle, tardif.id, 0), true);
 });
 
+test('question en images : la TV reçoit l\'image, d\'avance dès la transition ; le téléphone jamais', () => {
+  const { salle, paul } = sallePrete();
+  const question = banqueQuestions.find(({ image }) => image);
+  salle.etatMode.questions[0] = question;
+  assert.deepEqual(vueTv(salle).etatMode.question.image, question.image);
+  assert.equal(vueTv(salle).etatMode.bonneReponse, undefined);
+  assert.ok(!JSON.stringify(vueJoueur(salle, paul)).includes(question.image.adresse));
+  reveler(salle);
+  assert.deepEqual(vueTv(salle).etatMode.question.image, question.image);
+  salle.etatMode.phase = 'transition';
+  assert.equal(vueTv(salle).etatMode.imageSuivante, question.image.adresse);
+  assert.ok(!JSON.stringify(vueJoueur(salle, paul)).includes(question.image.adresse));
+});
+
 test('transition : la TV reçoit la catégorie, sans le texte ni les réponses', () => {
   const salle = creerSalle('tv');
   const { joueur: paul } = ajouterJoueur(salle, 'Paul', 's1');
   demarrerPartie(salle);
-  const question = salle.etatMode.questions[0];
+  const question = banqueQuestions.find(({ image }) => !image);
+  salle.etatMode.questions[0] = question;
   const vue = vueTv(salle).etatMode;
 
   assert.deepEqual(Object.keys(vue).sort(), ['categorie', 'numero', 'phase', 'total']);

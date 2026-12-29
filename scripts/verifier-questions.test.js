@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { REPARTITIONS } from '../server/modes/quiz.js';
 import {
-  alertesQuestions, pairesVoisines, stocksInsuffisants, verifierQuestions,
+  alertesQuestions, pairesVoisines, stocksInsuffisants, verifierQuestions, verifierQuestionsImages,
 } from './verifier-questions.js';
+
+const banqueImages = JSON.parse(readFileSync(new URL('../data/questions-images.json', import.meta.url), 'utf8'));
 
 function questionValide(modifications = {}) {
   return {
@@ -160,4 +162,16 @@ test('alerte : thème seul sous 10 questions pour un niveau', () => {
     { categorie: 'sport', niveau: '1,2', nombre: 8 },
     { categorie: 'sport', niveau: '2,3', nombre: 4 },
   ]);
+});
+
+// --- Questions en images ---
+
+test('images : les fichiers existent, avec un crédit, et une adresse étrangère est refusée', () => {
+  assert.deepEqual(verifierQuestionsImages(banqueImages), []);
+  const [premiere] = banqueImages;
+  const ailleurs = { ...premiere, image: { ...premiere.image, adresse: 'https://exemple.fr/photo.jpg' } };
+  assert.match(verifierQuestionsImages([ailleurs])[0], /adresse de l'image/);
+  const absente = { ...premiere, image: { ...premiere.image, adresse: '/images-quiz/drapeaux/zz.svg' } };
+  assert.match(verifierQuestionsImages([absente])[0], /image absente/);
+  assert.match(verifierQuestionsImages([{ ...premiere, image: { ...premiere.image, credit: '' } }])[0], /crédit/);
 });

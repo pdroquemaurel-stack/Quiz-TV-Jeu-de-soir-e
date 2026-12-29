@@ -1,14 +1,17 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const CATEGORIES = [
   'geographie', 'histoire', 'sciences', 'nature', 'art-litterature',
-  'cinema-tv', 'musique', 'sport', 'gastronomie', 'langue-divers', 'maths-logique',
+  'cinema-tv', 'musique', 'sport', 'gastronomie', 'langue-divers', 'maths-logique', 'images',
 ];
 export const LONGUEUR_MAX_TEXTE = 110;
 export const LONGUEUR_MAX_REPONSE = 30;
 const NOMBRE_QUESTIONS = 10;
 const CHAMPS = ['id', 'texte', 'reponses', 'bonneReponse', 'categorie', 'difficulte'];
+
+export const GENRES_IMAGE = ['drapeau', 'silhouette', 'monument', 'tableau'];
+const DOSSIER_PUBLIC = fileURLToPath(new URL('../public', import.meta.url));
 
 const texteNonVide = (valeur) => typeof valeur === 'string' && valeur.trim() !== '';
 // Espace au début, à la fin, ou deux espaces d'affilée.
@@ -51,6 +54,38 @@ function erreursQuestion(question) {
     erreurs.push(`categorie inconnue : ${question.categorie}`);
   }
   if (![1, 2, 3].includes(question.difficulte)) erreurs.push('difficulte doit valoir 1, 2 ou 3');
+  return erreurs;
+}
+
+// L'image d'une question : un fichier de public/ qui existe, ou une photo de Wikimedia, avec son crédit.
+function erreursImage(image) {
+  const erreurs = [];
+  if (!GENRES_IMAGE.includes(image?.genre)) erreurs.push('genre d\'image inconnu');
+  if (!texteNonVide(image?.credit)) erreurs.push('crédit de l\'image absent');
+  const adresse = image?.adresse;
+  const locale = typeof adresse === 'string' && adresse.startsWith('/images-quiz/');
+  if (locale && !existsSync(`${DOSSIER_PUBLIC}${adresse}`)) erreurs.push(`image absente : ${adresse}`);
+  if (!locale && !/^https:\/\/(upload|thumb)\.wikimedia\.org\/wikipedia\/commons\//.test(adresse)) {
+    erreurs.push('adresse de l\'image inattendue');
+  }
+  return erreurs;
+}
+
+// Les questions en images (data/questions-images.json) : le même texte revient, seule l'image change.
+export function verifierQuestionsImages(liste) {
+  if (!Array.isArray(liste)) return ['le fichier doit contenir une liste de questions'];
+  const erreurs = [];
+  const adresses = new Set();
+  liste.forEach(({ image, id, ...reste }, index) => {
+    const nom = `question en image ${index + 1} (${id})`;
+    const propres = erreursQuestion({ ...reste, id: 'q0000' });
+    if (typeof id !== 'string' || !/^qi-[a-z0-9-]+$/.test(id)) propres.push('id doit être au format qi-…');
+    if (reste.categorie !== 'images') propres.push('categorie doit valoir images');
+    propres.push(...erreursImage(image));
+    if (adresses.has(image?.adresse)) propres.push('image en double');
+    adresses.add(image?.adresse);
+    for (const erreur of propres) erreurs.push(`${nom} : ${erreur}`);
+  });
   return erreurs;
 }
 
@@ -199,24 +234,27 @@ function compter(liste, champ) {
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const chemin = fileURLToPath(new URL('../data/questions.json', import.meta.url));
   let liste;
+  let images;
   try {
     liste = JSON.parse(readFileSync(chemin, 'utf8'));
+    images = JSON.parse(readFileSync(fileURLToPath(new URL('../data/questions-images.json', import.meta.url)), 'utf8'));
   } catch (e) {
-    console.error(`Lecture impossible de questions.json : ${e.message}`);
+    console.error(`Lecture impossible des questions : ${e.message}`);
     process.exit(1);
   }
 
-  const erreurs = verifierQuestions(liste);
+  const erreurs = [...verifierQuestions(liste), ...verifierQuestionsImages(images)];
   if (erreurs.length) {
     for (const erreur of erreurs) console.error(erreur);
     console.error(`\n${erreurs.length} erreur(s).`);
     process.exit(1);
   }
-  console.log(`${liste.length} questions OK`);
+  console.log(`${liste.length} questions OK, et ${images.length} en images`);
+  liste = [...liste, ...images];
   console.log(`Par catégorie (faciles / moyennes / difficiles) :\n${tableauCategories(liste)}`);
   console.log(`Par difficulté : ${compter(liste, 'difficulte')}`);
 
-  const voisines = pairesVoisines(liste);
+  const voisines = pairesVoisines(liste.filter(({ image }) => !image));
   if (voisines.length) {
     console.log(`\nAttention, ${voisines.length} paire(s) voisine(s) à relire (elles peuvent tomber dans la même partie) :`);
     for (const { ids, raison } of voisines) console.log(`  ${ids.join(' / ')} : ${raison}`);

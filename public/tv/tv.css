@@ -349,6 +349,76 @@ main[data-ecran="quiz-transition"] .numero {
   flex: 1;
 }
 
+/* Question en images : l'image à gauche, la question et les réponses à droite. */
+.image-question {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--panneau);
+  border: 6px solid var(--contour);
+  border-bottom-width: 14px;
+  border-radius: 32px;
+}
+
+.image-question[hidden] {
+  display: none;
+}
+
+.image-question img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.avec-image:not([hidden]) {
+  display: grid;
+  grid-template-columns: 900px 1fr;
+  grid-template-rows: 130px 190px auto 1fr;
+  column-gap: 32px;
+}
+
+.avec-image .tv-haut,
+.avec-image .ont-repondu {
+  grid-column: 1 / -1;
+}
+
+.avec-image .image-question {
+  grid-column: 1;
+  grid-row: 2 / 4;
+  min-height: 0;
+  height: 654px;
+}
+
+.avec-image .question {
+  grid-column: 2;
+  grid-row: 2;
+  height: 190px;
+  padding: 0 32px;
+  font-size: 52px;
+}
+
+.avec-image .reponses {
+  grid-column: 2;
+  grid-row: 3;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.avec-image .reponses li {
+  height: 98px;
+  gap: 24px;
+  padding: 0 28px;
+  font-size: 46px;
+}
+
+.avec-image .reponses .forme {
+  width: 56px;
+  height: 56px;
+}
+
 /* Arrivée des réponses l'une après l'autre. */
 .reponses li {
   animation: rebondir 550ms cubic-bezier(0.3, 1.6, 0.6, 1) both;
@@ -413,6 +483,52 @@ main[data-ecran="quiz-revelation"] .reponses li {
   font-size: 48px;
   line-height: 1;
   animation: none;
+}
+
+main[data-ecran="quiz-revelation"] .image-question {
+  padding-bottom: 92px;
+}
+
+/* À la révélation, l'image reste, en plus petit, à gauche de la question. */
+main[data-ecran="quiz-revelation"].avec-image {
+  grid-template-columns: 420px 1fr;
+  grid-template-rows: auto 110px 284px 1fr;
+}
+
+main[data-ecran="quiz-revelation"].avec-image .image-question {
+  height: 418px;
+}
+
+main[data-ecran="quiz-revelation"].avec-image .question {
+  height: 110px;
+}
+
+main[data-ecran="quiz-revelation"].avec-image .reponses {
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+main[data-ecran="quiz-revelation"].avec-image .reponses li {
+  height: 130px;
+  font-size: 40px;
+}
+
+main[data-ecran="quiz-revelation"].avec-image .classement {
+  grid-column: 1 / -1;
+}
+
+.image-question figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 92px;
+  padding: 4px 12px;
+  overflow: hidden;
+  font-size: 40px;
+  line-height: 42px;
+  text-align: center;
+  background: var(--panneau);
 }
 
 main[data-ecran="quiz-revelation"] .reponses .forme {

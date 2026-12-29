@@ -31,6 +31,7 @@ export const LIBELLES_CATEGORIE = {
   gastronomie: 'Gastronomie',
   'langue-divers': 'Langue et divers',
   'maths-logique': 'Maths et logique',
+  images: 'En images',
 };
 
 // Niveaux que l'hôte coche ou décoche : la difficulté (1 à 3) des questions.
@@ -53,9 +54,9 @@ export function libelleNiveaux(niveaux) {
   return niveaux.map((niveau) => NIVEAUX[niveau]).join(' + ');
 }
 
-export const banqueQuestions = JSON.parse(
-  readFileSync(new URL('../../data/questions.json', import.meta.url), 'utf8'),
-);
+const lireBanque = (fichier) => JSON.parse(readFileSync(new URL(`../../data/${fichier}`, import.meta.url), 'utf8'));
+// Les questions en images ont leur fichier, écrit par scripts/construire-questions-images.js.
+export const banqueQuestions = [...lireBanque('questions.json'), ...lireBanque('questions-images.json')];
 
 // points = arrondi(1000 × (1 - t / T)²), avec t le temps de réponse borné entre 0 et T, et T le
 // temps pour répondre (20 s par défaut). Répondre vite paie ; à la dernière seconde, presque
@@ -341,7 +342,7 @@ export function vueTv(salle) {
   return {};
 }
 
-// Ni le texte de la question ni ses réponses : seulement sa catégorie.
+// Ni le texte de la question ni ses réponses : seulement sa catégorie, et l'adresse de son image.
 function vueTransition(salle) {
   const { phase, questions, indexQuestion } = salle.etatMode;
   return {
@@ -349,17 +350,19 @@ function vueTransition(salle) {
     numero: indexQuestion + 1,
     total: questions.length,
     categorie: LIBELLES_CATEGORIE[questionCourante(salle).categorie],
+    // Pour que la TV la charge d'avance.
+    ...(questionCourante(salle).image && { imageSuivante: questionCourante(salle).image.adresse }),
   };
 }
 
 function vueQuestion(salle) {
   const { phase, questions, indexQuestion, reponses } = salle.etatMode;
-  const { texte, reponses: propositions } = questionCourante(salle);
+  const { texte, reponses: propositions, image } = questionCourante(salle);
   return {
     phase,
     numero: indexQuestion + 1,
     total: questions.length,
-    question: { texte, reponses: propositions },
+    question: { texte, reponses: propositions, ...(image && { image }) },
     ontRepondu: Object.keys(reponses),
     tempsRestantMs: tempsRestantMs(salle, echeance),
   };

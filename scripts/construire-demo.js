@@ -4,12 +4,14 @@
 // À relancer après l'ajout d'un mode ou un changement de ses vues.
 
 import { writeFileSync } from 'node:fs';
+import { LIBELLES_CATEGORIE } from '../server/modes/quiz.js';
 import { modes } from '../server/modes/index.js';
 import { jouerPartie } from './robots.js';
 
 const GRAINES = [1, 2, 3];
-// Les modes dont un format change les écrans : une série d'écrans par format.
+// Les modes dont un réglage change les écrans : une série d'écrans par réglage.
 const VARIANTES = {
+  quiz: [['', { categories: Object.keys(LIBELLES_CATEGORIE).filter((c) => c !== 'images') }], ['images', { categories: ['images'] }]],
   'blind-test': [['', {}], ['mix', { format: 'mix' }]],
   'wiki-course': [['', {}], ['manches', { format: 'manches' }]],
 };

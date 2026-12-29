@@ -2,9 +2,22 @@
 
 // « Question 5/10 » puis la catégorie, qui glisse en très grand.
 function afficherTransitionQuiz(salle) {
-  const { numero, total, categorie } = salle.etatMode;
+  const { numero, total, categorie, imageSuivante } = salle.etatMode;
+  if (imageSuivante) new Image().src = imageSuivante;
   document.getElementById('numero-transition').textContent = `Question ${numero}/${total}`;
   document.getElementById('categorie-transition').textContent = categorie;
+}
+
+// Une question en images : l'image prend la gauche de l'écran (CSS, classe avec-image).
+function afficherImageQuiz(id, image) {
+  const cadre = document.getElementById(id);
+  cadre.hidden = !image;
+  cadre.closest('main').classList.toggle('avec-image', Boolean(image));
+  if (!image) return;
+  cadre.dataset.genre = image.genre;
+  cadre.querySelector('img').src = image.adresse;
+  const credit = cadre.querySelector('figcaption');
+  if (credit) credit.textContent = image.credit;
 }
 
 function afficherQuestionQuiz(salle, nouvelleEtape) {
@@ -12,6 +25,7 @@ function afficherQuestionQuiz(salle, nouvelleEtape) {
   if (nouvelleEtape) {
     document.getElementById('numero-question').textContent = `Question ${numero}/${total}`;
     document.getElementById('texte-question').textContent = question.texte;
+    afficherImageQuiz('image-question', question.image);
     document.getElementById('reponses-question').replaceChildren(
       ...question.reponses.map((texte, index) => caseReponse(texte, index)),
     );
@@ -40,6 +54,7 @@ function afficherRevelationQuiz(salle, nouvelleEtape) {
     sonner('revelation');
     document.getElementById('numero-revelation').textContent = `Question ${numero}/${total}`;
     document.getElementById('texte-revelation').textContent = question.texte;
+    afficherImageQuiz('image-revelation', question.image);
     document.getElementById('reponses-revelation').replaceChildren(
       ...question.reponses.map((texte, index) => {
         const element = caseReponse(texte, index);

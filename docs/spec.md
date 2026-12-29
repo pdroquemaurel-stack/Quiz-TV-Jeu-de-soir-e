@@ -76,7 +76,8 @@ La fermeture après 30 min sans aucune connexion (ni TV ni joueur) peut arriver 
 - En réserve avec l'APK : touche Retour = « Quitter ? », touche OK = recréer une salle
 
 ### Contenu
-- Fichier JSON d'environ 1 200 questions en français, en 11 catégories dont `maths-logique`, texte uniquement, relues à la main. Un tiers environ porte sur la culture populaire et l'actualité depuis 2010
+- Fichier JSON d'environ 1 200 questions en français, en 11 catégories dont `maths-logique`, relues à la main. Un tiers environ porte sur la culture populaire et l'actualité depuis 2010
+- **En images** (tranche 49), douzième thème : environ 230 questions montrant un drapeau, la silhouette d'un pays, un monument ou un tableau (`data/questions-images.json`, écrit par `scripts/construire-questions-images.js`). Images libres seulement : drapeaux flag-icons (MIT) et silhouettes Natural Earth (domaine public) dans `public/images-quiz/`, photos et tableaux chargés depuis Wikimedia Commons, crédit affiché à la révélation. L'image n'est envoyée qu'à la TV, dès la transition pour être chargée d'avance.
 - Dictionnaire du Mot le plus long (`data/mots.txt`, tranche 28) : tiré de Lexique 3.83 (B. New et C. Pallier, www.lexique.org), sous licence CC BY-SA 4.0, comme `data/mots.txt` qui en dérive
 
 ## Hors périmètre
