@@ -17,6 +17,7 @@ const niveau = (valeur) => ([1, 2, 3].includes(valeur) ? null : 'doit être 1, 2
 // se répéter, et une fonction par champ qui renvoie un problème ou null.
 export const CONTENUS = {
   'dessin.json': { prefixe: 'ds', minimum: 90, unique: 'mot', champs: { mot: texte(34), niveau } },
+  'telephone-dessine.json': { prefixe: 'td', minimum: 90, unique: 'phrase', champs: { phrase: texte(70) } },
 };
 
 export function verifierContenu(liste, { prefixe, minimum, unique, champs }) {

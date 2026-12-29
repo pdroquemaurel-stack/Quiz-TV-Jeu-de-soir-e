@@ -1,0 +1,126 @@
+/* Menteur sur la TV. */
+
+.mt-centre {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.mt-enchere {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  padding: 20px 60px;
+  font-size: 84px;
+  background: var(--panneau);
+  border: 8px solid var(--contour);
+  border-bottom-width: 20px;
+  border-radius: 44px;
+  animation: rebondir 450ms cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+
+.mt-enchere strong {
+  font-size: 170px;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.mt-enchere .de {
+  width: 170px;
+  height: 170px;
+}
+
+.mt-pseudo {
+  font-size: 64px;
+}
+
+.mt-tour {
+  margin: 0;
+  font-size: 56px;
+}
+
+.mt-joueurs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  padding-right: 220px;
+}
+
+.mt-joueurs.deux {
+  flex: 1;
+  align-content: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 30px;
+  padding-right: 200px;
+}
+
+.mt-joueur {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 14px;
+  padding: 10px 16px;
+  font-size: 42px;
+  background: var(--panneau);
+  border: 5px solid var(--contour);
+  border-radius: 24px;
+}
+
+.mt-joueur.actif {
+  border-color: var(--accent);
+  border-bottom-width: 12px;
+}
+
+.mt-des {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  height: 52px;
+}
+
+.mt-des .de {
+  width: 52px;
+  height: 52px;
+}
+
+.deux .mt-joueur {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.deux .mt-des {
+  grid-column: auto;
+  height: 88px;
+}
+
+.deux .mt-des .de {
+  width: 88px;
+  height: 88px;
+  opacity: 0.3;
+}
+
+.deux .mt-des .de.compte {
+  opacity: 1;
+  animation: rebondir 500ms 700ms cubic-bezier(0.3, 1.6, 0.6, 1) backwards;
+}
+
+.mt-verdict {
+  text-align: center;
+}
+
+.mt-verdict h1 {
+  margin: 0;
+  font-size: 92px;
+  color: var(--accent);
+}
+
+.mt-verdict p {
+  margin: 0;
+  font-size: 48px;
+}

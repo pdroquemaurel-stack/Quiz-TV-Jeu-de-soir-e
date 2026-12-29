@@ -1,0 +1,127 @@
+/* Le téléphone dessiné sur la TV. */
+
+.td-auteur {
+  margin: 0;
+  font-size: 68px;
+}
+
+.td-scene {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.td-scene .ds-cadre,
+.td-bulle {
+  animation: rebondir 500ms cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+
+.td-bulle {
+  max-width: 1500px;
+  margin: 0;
+  padding: 60px 90px;
+  font-size: 104px;
+  line-height: 1.2;
+  text-align: center;
+  background: var(--panneau);
+  border: 8px solid var(--contour);
+  border-bottom-width: 20px;
+  border-radius: 60px;
+}
+
+.td-bulle[hidden],
+.td-scene .ds-cadre[hidden] {
+  display: none;
+}
+
+.td-bande {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  padding: 30px 0;
+  gap: 24px;
+}
+
+.td-vignette {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 560px;
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--panneau);
+  border: 6px solid var(--contour);
+  border-bottom-width: 14px;
+  border-radius: 24px;
+}
+
+.td-vignette.votee {
+  border-color: var(--accent);
+}
+
+.td-vignette canvas {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px 16px 0 0;
+}
+
+.td-phrase {
+  flex: 1;
+  margin: 0;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 50px;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.serree .td-phrase {
+  font-size: 40px;
+}
+
+.td-nom {
+  margin: 0;
+  padding: 6px 12px 10px;
+  font-size: 40px;
+  text-align: center;
+  color: var(--texte-doux);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.td-votes {
+  position: absolute;
+  top: -34px;
+  right: -10px;
+  margin: 0;
+  padding: 2px 22px;
+  font-size: 48px;
+  color: #fff;
+  background: var(--accent);
+  border: 5px solid var(--contour);
+  border-radius: 30px;
+}
+
+main .td-classement {
+  padding-right: 220px;
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.td-classement strong {
+  margin-left: auto;
+}
+
+.td-classement .td-gagne {
+  background: var(--juste);
+  color: #fff;
+}

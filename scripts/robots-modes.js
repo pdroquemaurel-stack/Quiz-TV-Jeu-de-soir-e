@@ -16,4 +16,18 @@ export const robotsNouveaux = {
     // Le robot triche un peu : sans cela, il ne trouverait jamais.
     deviner: (vue, salle) => ({ proposition: Math.random() < 0.3 ? salle?.etatMode.mot ?? 'Soleil' : ['Fraise', 'Un chat', 'Tour Eiffel'][entier(0, 2)] }),
   },
+  'telephone-dessine': {
+    ecrire: (vue) => ({ texte: vue.idees[entier(0, 2)] }),
+    dessiner: () => (Math.random() < 0.5 ? { direct: { operations: traits() } } : { fini: true }),
+    deviner: () => ({ texte: ['Un chat sur un tracteur', 'Une mamie en colère', 'Aucune idée, vraiment'][entier(0, 2)] }),
+    voter: (vue) => ({ vote: vue.candidats[entier(0, vue.candidats.length - 1)].index }),
+  },
+  menteur: {
+    jouer(vue) {
+      const valeurs = [1, 2, 3, 4, 5, 6].filter((valeur) => vue.minimums[valeur - 1] !== null);
+      if (vue.peutContester && (valeurs.length === 0 || Math.random() < 0.3)) return { menteur: true };
+      const valeur = valeurs[entier(0, valeurs.length - 1)];
+      return { valeur, quantite: vue.minimums[valeur - 1] };
+    },
+  },
 };

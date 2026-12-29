@@ -152,5 +152,11 @@ main .ds-classement {
   min-width: 0;
   width: auto;
   margin: 0;
-  padding-right: 0;
+  padding-right: 220px;
+}
+
+/* Le QR code reste visible en bas à droite : le dessin laisse la place au classement. */
+main[data-ecran="dessin-revelation"] .ds-cadre {
+  width: 860px;
+  height: 650px;
 }

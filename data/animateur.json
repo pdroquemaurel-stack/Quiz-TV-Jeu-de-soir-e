@@ -155,6 +155,19 @@
       "Il le dessine sur son téléphone",
       "Les autres écrivent ce qu'ils voient",
       "Trouver vite rapporte plus, au dessinateur aussi"
+    ],
+    "telephone-dessine": [
+      "Chacun écrit une phrase",
+      "Le suivant la dessine, sans un mot",
+      "Le suivant devine le dessin, et ainsi de suite",
+      "La TV repasse tout, et on vote"
+    ],
+    "menteur": [
+      "Chacun lance ses dés et les cache",
+      "On annonce : « au moins trois 4 sur la table »",
+      "Le suivant monte, ou crie « Menteur ! »",
+      "Les étoiles comptent pour toutes les valeurs",
+      "Le premier sans dé arrête la partie"
     ]
   }
 }

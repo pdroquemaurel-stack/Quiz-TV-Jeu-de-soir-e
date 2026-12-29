@@ -126,3 +126,72 @@ main.ecran-dessin::after {
   width: 100%;
   max-width: 420px;
 }
+
+/* ---------- Le téléphone dessiné ---------- */
+
+.td-idee {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.td-idee small {
+  font-size: 15px;
+  color: var(--texte-doux);
+}
+
+.feuille-tel {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 3;
+  border: 4px solid var(--contour);
+  border-radius: 14px;
+  background: #fff;
+}
+
+/* ---------- Menteur ---------- */
+
+.mt-main {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.mt-main .de {
+  width: 58px;
+  height: 58px;
+}
+
+.mt-valeurs {
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.mt-valeurs button {
+  padding: 4px;
+  background: none;
+  border: 4px solid transparent;
+  border-radius: 14px;
+}
+
+.mt-valeurs button.choisi { border-color: var(--accent); }
+.mt-valeurs button:disabled { opacity: 0.25; }
+.mt-valeurs .de { display: block; width: 100%; }
+
+.mt-quantite {
+  display: grid;
+  grid-template-columns: 84px 110px 84px;
+  align-items: center;
+  justify-items: center;
+  gap: 8px;
+}
+
+.mt-quantite strong {
+  font-size: 56px;
+  line-height: 1;
+}
