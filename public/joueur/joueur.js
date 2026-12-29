@@ -398,7 +398,7 @@ function afficherEcran(nom) {
 }
 
 // L'hôte passe par deux étapes : le format (puis « Démarrer »), puis le mode et ses options.
-// Les autres voient le format, et le mode choisi une fois le format validé.
+// Les autres voient le format et le mode choisi une fois le format validé.
 function afficherAttente(vue) {
   document.getElementById('mon-pseudo').textContent = vue.pseudo;
   document.getElementById('grande-pastille').style.setProperty('--couleur', `var(--joueur-${vue.couleur})`);
@@ -416,7 +416,7 @@ function afficherAttente(vue) {
   afficherFormat(vue);
   afficherReglages(vue);
   document.getElementById('reglage-format').hidden = !etapeFormat;
-  document.getElementById('format-choisi').hidden = etapeFormat;
+  document.getElementById('format-choisi').hidden = !vue.formatValide;
   if (!vue.formatValide) {
     document.querySelector('main[data-ecran="attente"] .mode-choisi').hidden = true;
     document.querySelector('main[data-ecran="attente"] .reglages-choisis').hidden = true;
@@ -487,15 +487,15 @@ function boutonReglage(texte, choisi, envoyer) {
 }
 
 // L'hôte règle le format à la première étape, puis le voit en rappel comme les autres.
+// « Jeu unique » n'est jamais marqué : c'est la valeur de départ du serveur, pas un choix, et un
+// appui dessus passe tout de suite à l'étape suivante.
 function afficherFormat(vue) {
   formatRecu = vue.format;
   const { type, jeux, duree } = vue.format;
   document.getElementById('format-choisi').textContent = type === 'petite'
     ? 'Jeu unique'
     : `Aventure — ${jeux} jeux, durée ${duree}`;
-  for (const bouton of document.querySelectorAll('[data-format]')) {
-    bouton.classList.toggle('choisi', bouton.dataset.format === type);
-  }
+  document.querySelector('.choix-type[data-format="aventure"]').classList.toggle('choisi', type === 'aventure');
   for (const bouton of document.querySelectorAll('[data-duree]')) {
     bouton.classList.toggle('choisi', bouton.dataset.duree === duree);
   }

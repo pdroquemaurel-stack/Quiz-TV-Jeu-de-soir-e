@@ -46,22 +46,13 @@
   </main>
 
   <main data-ecran="attente" hidden>
-    <span id="grande-pastille" class="pastille grande-pastille rebond" hidden></span>
-    <button id="coucou" class="coucou-animal rebond" aria-label="Saluer sur la TV"></button>
-    <p id="mon-pseudo" class="gros-texte"></p>
     <p id="est-hote" hidden><span class="forme couronne"></span> Tu es l'hôte. Tout repose sur toi. Courage.</p>
-    <p id="attente-hote" class="discret">L'hôte va lancer la partie. Un jour.</p>
-    <p class="mode-choisi discret"></p>
-    <p id="format-choisi" class="discret"></p>
-    <p class="reglages-choisis discret" hidden></p>
-    <p id="mon-animal" class="discret"></p>
-    <div id="animaux" class="choix-animaux outils-manette"></div>
-    <div class="choix-accessoires outils-manette" hidden></div>
-    <!-- Hôte, étape 1 : jeu unique, ou aventure et ses deux réglages. -->
-    <div id="reglage-format" class="reglage-format en-bas" hidden>
+    <!-- Hôte, étape 1 : jeu unique, ou aventure et ses deux réglages.
+         Avant les animaux : les deux choix se voient sans défiler, même sur un petit écran. -->
+    <div id="reglage-format" class="reglage-format" hidden>
       <p class="titre-etape">On joue comment ?</p>
-      <button class="bouton choix-type" data-format="petite">Jeu unique</button>
-      <button class="bouton choix-type" data-format="aventure">Aventure</button>
+      <button class="bouton choix-type" data-format="petite">Jeu unique<small>Un seul jeu, choisi par toi ou par la roue</small></button>
+      <button class="bouton choix-type" data-format="aventure">Aventure<small>Plusieurs jeux à la suite, un grand gagnant</small></button>
       <div id="reglage-aventure" class="reglage-aventure" hidden>
         <p class="titre-onglet">Nombre de jeux</p>
         <div class="reglage-objectif">
@@ -78,6 +69,17 @@
         <button id="bouton-demarrer" class="bouton">Lancer l'aventure</button>
       </div>
     </div>
+    <span id="grande-pastille" class="pastille grande-pastille rebond" hidden></span>
+    <button id="coucou" class="coucou-animal rebond" aria-label="Saluer sur la TV"></button>
+    <p id="mon-pseudo" class="gros-texte"></p>
+    <p id="attente-hote" class="discret">L'hôte va lancer la partie. Un jour.</p>
+    <p class="mode-choisi discret"></p>
+    <p id="format-choisi" class="discret"></p>
+    <button id="changer-format-attente" class="lien bouton-changer-format" hidden>Changer de format</button>
+    <p class="reglages-choisis discret" hidden></p>
+    <p id="mon-animal" class="discret"></p>
+    <div id="animaux" class="choix-animaux outils-manette"></div>
+    <div class="choix-accessoires outils-manette" hidden></div>
     <div id="outils-roue-attente" class="outils-roue outils-manette en-bas" hidden>
       <button class="bouton tourner">🎡 Tourner la roue</button>
       <details>
@@ -104,7 +106,6 @@
       </div>
       <button id="bouton-lancer" class="bouton en-bas" hidden>Lancer la partie</button>
     </details>
-    <button id="changer-format-attente" class="bouton secondaire en-bas bouton-changer-format" hidden>Changer de format</button>
   </main>
 
   <main data-ecran="quiz-repondre" hidden>

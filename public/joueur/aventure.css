@@ -334,6 +334,16 @@ main > .accroche {
   background: var(--panneau);
 }
 
+.choix-type small {
+  display: block;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+#changer-format-attente {
+  padding: 8px 16px;
+}
+
 .reglage-aventure {
   display: flex;
   flex-direction: column;

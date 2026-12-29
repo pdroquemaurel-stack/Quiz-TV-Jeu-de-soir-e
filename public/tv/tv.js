@@ -218,13 +218,14 @@ function afficherLobby(salle) {
   if (arrivees > 0) sonner('arrivee');
   afficherModeChoisi(salle.modeChoisi);
   document.getElementById('format-tv').textContent = texteFormat(salle.format);
+  document.getElementById('format-tv').hidden = false;
   const reglages = document.getElementById('reglages-tv');
   reglages.hidden = !salle.reglages;
   if (salle.reglages) reglages.textContent = `${salle.reglages.titre} : ${salle.reglages.resume}`;
-  // Première étape de l'hôte : le mode n'est pas encore choisi.
+  // Première étape de l'hôte : ni le format ni le mode ne sont encore choisis.
   if (!salle.formatValide) {
     document.getElementById('nom-mode').textContent = 'L\'hôte choisit le format. Laissons-le réfléchir.';
-    for (const id of ['regle-mode', 'minimum-mode', 'reglages-tv']) document.getElementById(id).hidden = true;
+    for (const id of ['regle-mode', 'minimum-mode', 'reglages-tv', 'format-tv']) document.getElementById(id).hidden = true;
   }
 }
 
