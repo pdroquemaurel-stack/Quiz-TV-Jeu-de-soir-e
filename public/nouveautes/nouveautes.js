@@ -9,7 +9,7 @@ const pages = [
   { chapitre: 'La soirée', titre: 'Réactions et confettis', scene: 'Podium', legende: 'Depuis son téléphone, chacun envoie un émoji : son animal s’envole avec, sur la TV.', actions: [
     ['👏', () => reagir(0)], ['😂', () => reagir(1)], ['😱', () => reagir(2)], ['🔥', () => reagir(4)], ['Confettis', () => cadreTv.lancerConfettis()]], arrivee: () => [0, 1, 2, 4].forEach((numero, i) => setTimeout(() => reagir(numero), i * 350)) },
   { chapitre: 'La soirée', titre: 'Une musique par famille de jeux', scene: 'Roue', legende: 'Clique sur une ambiance pour l’écouter. Dans les autres pages, la touche S met le son du jeu.', actions: [
-    ['Réflexion', () => ecouter('reflexion')], ['Vitesse', () => ecouter('vitesse')], ['Mystère', () => ecouter('mystere')], ['Rêverie', () => ecouter('reverie')], ['Stop', () => ecouter(null)]] },
+    ['Attente', () => ecouter('attente')], ['Réflexion', () => ecouter('reflexion')], ['Vitesse', () => ecouter('vitesse')], ['Mystère', () => ecouter('mystere')], ['Rêverie', () => ecouter('reverie')], ['Podium (4 s)', () => ecouter('podium')], ['Stop', () => ecouter(null)]] },
 
   { chapitre: 'Nouveau jeu : Dessine et devine', titre: 'Le dessinateur choisit entre 3 mots', tv: 'dessin-choix', tel: 'dessin-choisir', legende: 'Du plus facile au plus dur.' },
   { chapitre: 'Nouveau jeu : Dessine et devine', titre: 'Il dessine au doigt', tv: 'dessin-dessin', tel: 'dessin-dessiner', legende: 'Essaie à la souris sur le téléphone : ton dessin apparaît en direct sur la TV. Couleurs, tailles, gomme, pot de peinture.', arrivee: chargerMaison },

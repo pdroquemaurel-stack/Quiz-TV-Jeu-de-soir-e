@@ -10,7 +10,7 @@ La tranche se code en deux temps, chacun testé avant de passer au suivant :
 ## Choix de départ (validés)
 
 - Les sons sont joués **par la TV seulement**. Les téléphones restent silencieux.
-- Les sons sont **synthétisés par le navigateur** (Web Audio API) : aucun fichier audio, aucune dépendance, aucun droit à vérifier, très léger pour le Mi TV Stick.
+- Les sons (pas la musique, depuis le 29/12/2026) sont **synthétisés par le navigateur** (Web Audio API) : aucun fichier audio, aucune dépendance, aucun droit à vérifier, très léger pour le Mi TV Stick.
 - Une **musique de fond en salle d'attente**, synthétisée elle aussi.
 - Depuis la tranche 48, l'hôte règle le volume de la musique et des sons (`hote:ambiance`), et il y a une musique par famille de jeux (voir « Musiques »).
 - Le reste du son est de l'affichage : rien d'autre ne change côté serveur.
@@ -26,18 +26,21 @@ Règles communes :
 - **Un seul son d'étape à la fois** : quand une étape en appelle deux (lancement de la partie et première question), seul le plus important joue (voir « Quand jouer quoi »).
 - Le temps reste mesuré par le serveur : le tic-tac suit le chrono affiché par `lancerChrono`, qui vient de `tempsRestantMs`.
 
-## Musiques (tranche 48)
+## Musiques (tranche 48, vrais morceaux depuis le 29/12/2026)
 
-| Morceau | Jeux |
-|---|---|
-| `attente` | Salle d'attente et plateau |
-| `reflexion` | Quiz, Estimation, GéoQuiz, Qui suis-je ?, Dans l'ordre, Nuancier, Mot le plus long, Le compte est bon, Cherche & trouve |
-| `vitesse` | La rafale, Vrai ou faux éclair, Wiki course, Même réponse, Le sondage, Le défi des enchères, Petit bac |
-| `mystere` | Undercover, Le bluff, Menteur, Deux vérités, un mensonge |
-| `reverie` | Dessine et devine, Le téléphone dessiné, La légende, Qui de nous ? |
-| Aucune | Blind test, Le chapeau, Le mot interdit (il faut écouter), pause, podium, cérémonie |
+Paul a choisi six morceaux de Kevin MacLeod (incompetech.com), sous licence CC BY 4.0 : l'auteur doit être cité. Il l'est dans `public/tv/musiques/CREDITS.txt` et sur la page d'accueil du téléphone.
 
-En jeu, la musique joue à 55 % de son niveau de salle d'attente. Un mode absent des familles de `sons.js` reçoit `reflexion`. Tout s'écoute sur `/tv?sons`.
+| Morceau | Titre | Jeux |
+|---|---|---|
+| `attente` | Carefree | Salle d'attente et plateau |
+| `reflexion` | Marty Gots a Plan | Quiz, Estimation, GéoQuiz, Qui suis-je ?, Dans l'ordre, Nuancier, Mot le plus long, Le compte est bon, Cherche & trouve |
+| `vitesse` | Run Amok | La rafale, Vrai ou faux éclair, Wiki course, Même réponse, Le sondage, Le défi des enchères, Petit bac |
+| `mystere` | Spy Glass | Undercover, Le bluff, Menteur, Deux vérités, un mensonge |
+| `reverie` | Dreamy Flashback | Dessine et devine, Le téléphone dessiné, La légende, Qui de nous ? |
+| `podium` | Winner Winner! | Podium et cérémonie, 4 s après l'écran : le roulement et la fanfare d'abord |
+| Aucune | | Blind test, Le chapeau, Le mot interdit (il faut écouter), pause |
+
+Les fichiers sont dans `public/tv/musiques/`, lus au fil de l'eau par un `<audio>` branché sur le même contexte audio, donc sur le même volume. Chaque morceau reprend où il s'était arrêté. Un fichier illisible : le jeu continue sans musique. En jeu, la musique joue à environ 55 % de son niveau de salle d'attente ; la « force » de chaque morceau rattrape aussi les écarts d'enregistrement. Un mode absent des familles de `sons.js` reçoit `reflexion`. Tout s'écoute sur `/tv?sons`.
 
 ## Catalogue des sons
 
@@ -178,6 +181,8 @@ Chaque mode joue ses sons dans ses fonctions d'affichage, sur `nouvelleEtape` ou
 Le son d'une étape ne joue qu'à son arrivée, jamais à chaque état reçu pendant l'étape.
 
 ## Musique de salle d'attente
+
+*Description d'origine (tranche 16), remplacée par « Musiques » ci-dessus.*
 
 - **Style** : boucle « jeu vidéo rétro » (chiptune) douce et entraînante, une basse et une petite mélodie, environ 100 battements par minute. La boucle dure une quinzaine de secondes, pour ne pas lasser pendant une salle d'attente de quelques minutes.
 - **Volume** : bas, environ le tiers du volume des sons, pour qu'on puisse parler par-dessus et que le « pop » des arrivées reste audible.

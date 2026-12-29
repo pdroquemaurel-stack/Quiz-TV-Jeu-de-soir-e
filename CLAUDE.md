@@ -74,7 +74,8 @@ public/
   commun/demo-etats.json # états de ces répétitions, écrits par scripts/construire-demo.js
   joueur/aventure.js # téléphone manette, choix de l'animal, roue, « Prêt ! » (avec joueur/aventure.css)
   commun/animaux.js # les dix animaux, un par couleur, et leurs trois humeurs
-  tv/sons.js        # sons et musique synthétisés par la TV (docs/sons.md)
+  tv/sons.js        # sons synthétisés par la TV, et lecture des musiques (docs/sons.md)
+  tv/musiques/      # six morceaux de Kevin MacLeod (CC BY 4.0, CREDITS.txt), un par ambiance
   tv/extraits.js    # lecture des extraits Deezer, planche /tv?extraits
   tv/planche-nuancier.js # planche /tv?nuancier : les logos du Nuancier, masqués puis à la couleur cible
   nouveautes/       # visite guidée des nouveautés (/nouveautes/), flèches ← → : TV et téléphone côte à côte, sur les répétitions générales

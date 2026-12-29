@@ -48,6 +48,14 @@ main::after {
   color: var(--texte-doux);
 }
 
+.credits {
+  font-size: 13px;
+}
+
+.credits a {
+  color: inherit;
+}
+
 /* Contour épais et relief par une bordure basse plus large (pas d'ombre). */
 .carte,
 .bouton,
