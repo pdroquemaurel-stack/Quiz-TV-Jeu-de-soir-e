@@ -638,7 +638,10 @@ test('pendant la question, la TV ne reçoit ni la bonne réponse ni les question
 
   assert.ok(!texteVue.includes('bonneReponse'));
   assert.ok(texteVue.includes(JSON.stringify(questions[0].texte)));
-  assert.ok(!texteVue.includes(JSON.stringify(questions[1].texte)));
+  // Plusieurs questions en images ont le même texte (« À quel pays appartient ce drapeau ? »).
+  for (const { texte } of questions.slice(1).filter((question) => question.texte !== questions[0].texte)) {
+    assert.ok(!texteVue.includes(JSON.stringify(texte)));
+  }
 });
 
 test('la TV reçoit le temps restant mesuré par le serveur', (t) => {

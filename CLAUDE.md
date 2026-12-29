@@ -24,6 +24,7 @@ server/
   durees.js         # durée d'un jeu (courte, moyenne, longue) → options de chaque mode en aventure
   aventure.js       # statistiques de la soirée et titres de la cérémonie (docs/aventure.md)
   annonce.js        # roue des jeux, explication et « Prêt ! », soirée en un bouton
+  presents.js       # les joueurs de la salle, sans ceux que l'hôte vient d'exclure
   journal.js        # journal des événements et des erreurs (logs Render)
   extraits.js       # extraits Deezer du blind test : route /extrait/:id et son cache
   wikipedia.js      # Wiki course : résumé de la cible, vérification des clics, article au hasard (API de Wikipédia FR)
@@ -56,6 +57,10 @@ server/
   modes/telephone-dessine.js # mode Le téléphone dessiné (docs/modes/telephone-dessine.md)
   modes/menteur.js  # mode Menteur (docs/modes/menteur.md)
   modes/rafale.js   # mode La rafale (docs/modes/rafale.md), ses défis dans modes/defis-eclair.js
+  modes/suite-infernale.js # mode La suite infernale (docs/modes/suite-infernale.md)
+  modes/plus-ou-moins.js # mode Plus ou moins (docs/modes/plus-ou-moins.md), ses équations dans modes/equations.js
+  modes/rebus.js    # mode Rébus d'emojis (docs/modes/rebus.md)
+  modes/village-endormi.js # mode Le village endormi (docs/modes/village-endormi.md), ses compositions de cartes dans modes/village-composition.js
   modes/manches.js  # déroulé commun de vrai-faux.js, sondage.js et dans-l-ordre.js (docs/modes/jeux-rapides.md)
   modes/deux-verites.js, modes/mot-interdit.js # les deux autres jeux rapides (même mini-spec)
 public/
@@ -63,22 +68,25 @@ public/
   joueur/           # page téléphone (portrait), joueur/modes/<mode>.js idem
   tv/aventure.js    # Barnabé, roue, explication, carte et cérémonie (avec tv/aventure.css)
   tv/demo.js        # répétition générale /tv?demo : l'expédition et tous les écrans des jeux, à 10 joueurs ; controlerDebordements() dans la console
+  tv/hibou.js       # Barnabé : dessin SVG, expressions, gestes, clignements (animations dans tv/hibou.css) ; planche dans /tv?demo
   tv/barnabe.js     # Barnabé pendant la soirée : humeurs, voix, commentaires (docs/soiree-vivante.md)
   tv/mise-en-scene.js # dernière manche, dépassements au classement, confettis
   joueur/nouveaux-modes.css # styles des modes de décembre 2026
   commun/ecrans.js  # ces modes écrivent leurs écrans dans leur script, sans toucher aux index.html
+  commun/cartes-village.js # illustrations des cartes du Village endormi (TV et téléphone)
   commun/dessin.js  # affichage des dessins et planche à dessin du téléphone
   commun/reactions.js # réactions des téléphones
   images-quiz/      # drapeaux et silhouettes de pays du quiz (SVG)
   joueur/demo.js    # répétition générale /joueur?demo : tous les écrans du téléphone ; controlerTelephone()
   commun/demo-etats.json # états de ces répétitions, écrits par scripts/construire-demo.js
+  joueur/exclusion.js # l'hôte exclut un joueur : liste et confirmation
   joueur/aventure.js # téléphone manette, choix de l'animal, roue, « Prêt ! » (avec joueur/aventure.css)
   commun/animaux.js # les dix animaux, un par couleur, et leurs trois humeurs
   tv/sons.js        # sons synthétisés par la TV, et lecture des musiques (docs/sons.md)
   tv/musiques/      # six morceaux de Kevin MacLeod (CC BY 4.0, CREDITS.txt), un par ambiance
   tv/extraits.js    # lecture des extraits Deezer, planche /tv?extraits
   tv/planche-nuancier.js # planche /tv?nuancier : les logos du Nuancier, masqués puis à la couleur cible
-  nouveautes/       # visite guidée des nouveautés (/nouveautes/), flèches ← → : TV et téléphone côte à côte, sur les répétitions générales
+  nouveautes/       # visite guidée des nouveautés (/nouveautes/), flèches ← → : TV et téléphone côte à côte, sur les répétitions générales ; /nouveautes/?avant : la visite précédente
   commun/           # CSS et JS partagés, dont commun/nuancier.js (affichage des logos du Nuancier) et commun/cherche-trouve.js (visionneuse OpenSeadragon)
   cherche-trouve/   # scènes SVG de Cherche & trouve, écrites par scripts/construire-cherche-trouve.js
   gifs/             # vidéos MP4 de La légende (<id Imgflip>.mp4, 1 Mo max)
@@ -86,6 +94,9 @@ public/
 data/questions.json
 data/questions-images.json # questions en images du quiz, écrites par scripts/construire-questions-images.js
 data/dessin.json, data/telephone-dessine.json, data/vrai-faux.json, data/sondage.json, data/dans-l-ordre.json, data/mot-interdit.json # contenu des modes de décembre 2026
+data/plus-ou-moins.json # valeurs réelles de Plus ou moins, en séries, chacune avec sa source
+data/rebus.json        # rébus : catégorie, emojis (antérieurs à 2019), réponse et variantes acceptées
+data/village-endormi.json # cartes du Village endormi : nom, camp et règle de chaque rôle
 data/animateur.json    # répliques de Barnabé par moment, et les trois cartes de règles de chaque mode
 data/estimation.json
 data/qui-de-nous.json
@@ -109,7 +120,11 @@ scripts/robots-modes.js # réponses des robots pour les modes de décembre 2026
 scripts/construire-demo.js # écrans de la répétition générale, joués par les robots
 scripts/construire-questions-images.js # questions en images : drapeaux, silhouettes, photos et tableaux de Commons
 scripts/robots-en-ligne.js # faux joueurs dans une vraie salle
+scripts/admin-compteurs.js # compteurs de contenu d'admin.html : ce qui est compté pour chaque jeu (script classique)
 scripts/verifier-nouveaux-modes.js # contenu des modes de décembre 2026
+scripts/verifier-plus-ou-moins.js
+scripts/verifier-rebus.js
+scripts/verifier-village-endormi.js
 scripts/verifier-questions.js
 scripts/verifier-estimation.js
 scripts/verifier-qui-de-nous.js
@@ -138,6 +153,7 @@ scripts/verifier-cherche-trouve.js
 docs/spec.md
 docs/aventure.md   # la grande expédition (tranche 43)
 docs/modes/        # une mini-spec par mode de jeu
+docs/exclure-un-joueur.md # exclusion d'un joueur par l'hôte (tranche 51)
 docs/soiree-vivante.md # Barnabé qui commente, accessoires, musiques, réactions (tranche 48)
 docs/sons.md       # mini-spec des sons (tranche 16)
 ```
@@ -152,6 +168,9 @@ docs/sons.md       # mini-spec des sons (tranche 16)
 - `node scripts/robots-en-ligne.js <CODE> [nombre] [adresse]` : de faux joueurs rejoignent la salle affichée par la TV, pour essayer un jeu seul
 - `node scripts/construire-questions-images.js` : réécrit `questions-images.json` et télécharge les images manquantes
 - `node scripts/verifier-nouveaux-modes.js` : vérifie le contenu des modes de décembre 2026
+- `node scripts/verifier-plus-ou-moins.js` : vérifie le format de `plus-ou-moins.json` et que chaque valeur a assez de voisines à comparer
+- `node scripts/verifier-rebus.js` : vérifie `rebus.json` : 30 rébus par catégorie au moins, emojis affichables sur le stick, aucune réponse acceptée par deux rébus
+- `node scripts/verifier-village-endormi.js` : vérifie `village-endormi.json` : une carte par rôle connu du serveur, camp et règle
 - `node scripts/verifier-questions.js` : vérifie le format de `questions.json` et de `questions-images.json`
 - `node scripts/verifier-estimation.js` : vérifie le format de `estimation.json`
 - `node scripts/verifier-qui-de-nous.js` : vérifie le format de `qui-de-nous.json`
@@ -181,14 +200,14 @@ docs/sons.md       # mini-spec des sons (tranche 16)
 
 Après la mini-spec `docs/modes/<mode>.md` validée :
 
-1. `server/modes/<mode>.js` : le contrat du registre (`id`, `nom`, `regleCourte`, `joueursMin`, `demarrerPartie`, `enregistrerReponse`, `verifierFinAnticipee`, `suivant`, `echeance`, `avancer`, `decalerHeures`, `vueTv`, `vueJoueur`), avec les aides de `modes/commun.js` (`questionCourante`, `questionSuivanteOuPodium`, `echeanceDePhase`, `tempsRestantMs`, `decalerHeures` pour la pause…), ses options de l'hôte (longueur et temps pour répondre, avec `creerOptions`) et ses tests.
+1. `server/modes/<mode>.js` : le contrat du registre (`id`, `nom`, `regleCourte`, `joueursMin`, `demarrerPartie`, `enregistrerReponse`, `verifierFinAnticipee`, `suivant`, `echeance`, `avancer`, `decalerHeures`, `vueTv`, `vueJoueur`, et `exclure` si un joueur a un rôle clé : voir `docs/exclure-un-joueur.md`), avec les aides de `modes/commun.js` (`questionCourante`, `questionSuivanteOuPodium`, `echeanceDePhase`, `tempsRestantMs`, `decalerHeures` pour la pause…), ses options de l'hôte (longueur et temps pour répondre, avec `creerOptions`) et ses tests.
 2. `server/modes/index.js` : le mode entre dans le registre. `server/fiches.js` : sa vignette sur le téléphone de l'hôte.
 3. TV : les écrans dans `public/tv/index.html`, `public/tv/modes/<mode>.js` (avec `afficherAttenteReponses` de `tv.js` pour les écrans d'attente) et `public/tv/modes/<mode>.css`, tous deux chargés par `tv/index.html`.
 4. Téléphone : les écrans dans `public/joueur/index.html`, `public/joueur/modes/<mode>.js`, et leurs styles dans `joueur.css`.
 5. Contenu : `data/<mode>.json` et `scripts/verifier-<mode>.js`, avec leurs tests.
 6. Barnabé : les trois cartes de règles du mode dans `data/animateur.json` (`regles`). Le téléphone ne doit avoir aucun écran `avant_jeu`.
 7. Sons : la table « Quand jouer quoi » de `docs/sons.md`, et la famille de musique du mode dans `public/tv/sons.js`.
-8. Doc : `docs/spec.md` (« Modes de jeu supplémentaires », tranches), ce fichier (structure, commandes) et la fiche du mode dans `admin.html` (liste `JEUX`).
+8. Doc : `docs/spec.md` (« Modes de jeu supplémentaires », tranches), ce fichier (structure, commandes) et la fiche du mode dans `admin.html` (liste `JEUX`) et son compteur dans `scripts/admin-compteurs.js` (un test le vérifie).
 
 ## Règles d'architecture (non négociables)
 

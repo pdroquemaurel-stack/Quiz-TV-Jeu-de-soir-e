@@ -148,6 +148,10 @@ Dans l'onglet « Options » de la salle d'attente, l'hôte règle pour le mode c
 | Cherche & trouve | 4 / **6** / 8 détails | 45 / **60** / 90 s par détail |
 | Le chapeau | Mots **écrits par les joueurs** (3 chacun) / tous au hasard | **30** / 45 / 60 s par tour |
 | Blind test | Classique : 1 à 20 chansons (curseur, **10**) ; Mix : chacun maître **1** ou 2 fois ; catégories (**toutes** cochées, tranche 42) | Mix : 90 / **120** / 180 s d'écoute |
+| La suite infernale | 5 / **8** / 12 manches | 10 / **15** / 20 s |
+| Plus ou moins | 10 / **15** / 25 questions, variante (**les deux** / plus ou moins / exact ou faux), niveaux des équations (Facile, Moyen, Difficile, **tous**) | 6 / **8** / 12 s |
+| Rébus d'emojis | 5 / **8** / 12 rébus, catégories (**toutes** cochées) | 30 / **45** / 60 s |
+| Le village endormi | Nombre de chaque carte (**automatique**) | Débats de 60 / **90** / 150 s |
 
 Au quiz, la répartition des niveaux et le plafond par catégorie sont mis à l'échelle du nombre de questions (arrondis en dessous, le reste aux niveaux les plus faciles : 15 questions de tous niveaux = 6 faciles, 6 moyennes, 3 difficiles), et le barème des points suit le temps choisi. Au Blind test classique, quand le nombre de chansons ne se partage pas également, les joueurs les plus hauts au classement global sont maîtres une fois de plus.
 
@@ -217,6 +221,10 @@ Résumés seulement. Les règles détaillées de chaque mode sont écrites dans 
 | 24 | **Dans l'ordre** (disponible, voir `docs/modes/jeux-rapides.md`) | 2 à 10 | Quatre éléments à ranger du premier au dernier. |
 | 25 | **Deux vérités, un mensonge** (disponible, voir `docs/modes/jeux-rapides.md`) | 3 à 10 | Chacun écrit trois phrases sur lui-même, les autres cherchent la fausse. |
 | 26 | **Le mot interdit** (disponible, voir `docs/modes/jeux-rapides.md`) | 3 à 10 | Faire deviner un mot à voix haute sans dire les trois mots interdits, sous l'œil d'un censeur. |
+| 27 | **La suite infernale** (disponible, voir `docs/modes/suite-infernale.md`) | 2 à 10 | La TV joue une suite de couleurs, de formes et de notes qui s'allonge à chaque manche. Chacun la refait sur son téléphone. |
+| 28 | **Plus ou moins** (disponible, voir `docs/modes/plus-ou-moins.md`) | 2 à 10 | La deuxième valeur est-elle plus haute ou plus basse que la première ? Cette équation est-elle exacte ? Deux boutons, la vitesse et les séries paient. |
+| 29 | **Rébus d'emojis** (disponible, voir `docs/modes/rebus.md`) | 2 à 10 | Des emojis font deviner un film, un lieu, une expression, un personnage, un métier ou un plat. Réponse tapée, fautes pardonnées, essais illimités, deux indices. |
+| 30 | **Le village endormi** (disponible, voir `docs/modes/village-endormi.md`) | 5 à 10 | Rôles cachés : loups, villageois, voyante, sorcière, chasseur, garde de nuit, bouffon. L'hôte choisit les cartes, Barnabé mène les nuits et les jours. |
 
 ## Cas limites
 
@@ -228,6 +236,7 @@ Résumés seulement. Les règles détaillées de chaque mode sont écrites dans 
 | Joueur qui revient | Retrouve pseudo et score grâce à son identifiant et sa clé mémorisés, et reprend à l'écran en cours. |
 | Reconnexion avec l'identifiant d'un autre joueur, sans sa clé | Refusée : traitée comme une nouvelle arrivée (« Pseudo déjà pris » ou pseudo invalide). Le vrai joueur garde sa place, sa connexion et son rôle d'hôte. |
 | Joueur retiré de la salle d'attente qui revient | Réinscrit automatiquement avec son pseudo mémorisé, comme un nouveau joueur. Si ce pseudo a été pris entre-temps, il revient au formulaire avec « Pseudo déjà pris ». |
+| Joueur exclu par l'hôte | Son téléphone revient à l'écran de connexion et ne se reconnecte pas tout seul. Il peut revenir en nouveau joueur, à 0 point. Le jeu en cours continue sans lui, ou passe au podium s'il n'y a plus assez de joueurs (voir `docs/exclure-un-joueur.md`). |
 | Hôte déconnecté plus de 10 s | Dans tous les états, le rôle passe au joueur connecté arrivé le plus tôt (`arriveeA`). Si aucun autre joueur n'est connecté, l'hôte ne change pas, et le rôle passe au premier joueur qui se connecte ensuite. L'ancien hôte ne récupère pas le rôle à son retour. En salle d'attente, l'hôte seul est retiré comme les autres, et le prochain joueur qui arrive devient l'hôte. |
 | Arrivée en cours de partie | Acceptée avec 0 point, joue à partir de la question suivante. Le QR code reste visible dans un coin. Il en va de même pour un joueur déconnecté au début d'une manche qui revient pendant celle-ci. |
 | Reconnexion alors que 10 joueurs sont connectés | Toujours acceptée : un joueur ne perd jamais sa place. |
@@ -344,9 +353,10 @@ Règle simple : les clients envoient des actions, le serveur répond en diffusan
 | `hote:reprendre` | téléphone de l'hôte → serveur | rien. Accepté pendant une pause : les chronos repartent avec le temps qui leur restait. |
 | `tv:extraits` | TV → serveur | Blind test mix (tranche 42) : `{ numero, prets, echecs }`, l'état du chargement des extraits pendant le relais. Seul le socket de la TV de la salle est écouté, et le mode décide (remplacement d'un extrait en échec, voir `docs/modes/blind-test.md`). |
 | `hote:modifierScore` | téléphone de l'hôte → serveur | `{ joueurId, score }`. Accepté pendant une pause, pour un joueur de la salle, avec un entier de 0 à 999 999 : remplace son score de la partie. |
+| `hote:exclure` | téléphone de l'hôte → serveur | l'`id` d'un joueur, jamais le sien. Accepté dans tous les états (voir `docs/exclure-un-joueur.md`). Le téléphone exclu reçoit l'erreur `exclu`. |
 | `salle:etat` | serveur → TV | état complet de la salle, avec le texte des questions et le `jetonTv`. `bonneReponse` n'y figure qu'à partir de la révélation. Hors partie, aussi `tableau` (joueurs triés par points globaux, avec rang, médailles et `ecartAuLeader`), `departage` et `reglages` (voir `joueur:etat`). Jamais la `cle` d'un joueur. |
 | `joueur:etat` | serveur → un téléphone | vue personnalisée : mode, écran à afficher, a déjà répondu, résultat, rang, est hôte, `peutTerminer` (hôte pendant une partie), `pause` (vrai pendant une pause de l'hôte ; l'hôte reçoit en plus `scoresPause`, la liste des joueurs avec leur score), `etape` (la même chaîne que l'étape repérée par la TV, `etat:phase:numero`, à renvoyer avec `hote:suivant`). Toujours sa propre `cle`. Hors partie, aussi `format`, `formatValide`, `pointsGlobaux` et `reglages` (pour le quiz : thèmes et niveaux choisis, leur résumé « Cinéma et TV · Facile », le nombre de questions jamais vues pour ce choix et les options proposées ; `null` pour un mode sans réglages) ; au podium `medaille` et `gain` ; au tableau et au grand gagnant `rangGlobal`, `numeroPartie`, `grandGagnant` et `estGrandGagnant`. |
-| `erreur` | serveur → client | code + message (pseudo pris, salle pleine, salle introuvable) |
+| `erreur` | serveur → client | code + message (pseudo pris, salle pleine, salle introuvable, exclu) |
 
 Ni le téléphone ni la TV ne reçoivent la bonne réponse avant la révélation, pour éviter la triche via les outils du navigateur.
 
@@ -735,6 +745,20 @@ Validée en bloc par Paul le 29/12/2026 et codée en autonomie, règles tranché
 - **50. Images** : neuf scènes de plus pour Cherche & trouve, 448 personnages pour Qui suis-je ?, 131 logos pour le Nuancier. ✅ Codée le 29/12/2026, à valider par Paul sur Render.
 
   *Test : ceux des mini-specs ; relire en plus les nouveaux logos sur `/tv?nuancier`.*
+
+### Les grands chantiers (tranches 51 à 57)
+
+Demandés par Paul le 29/12/2026 et codés en autonomie sur la branche `soiree-grands-chantiers`, règles tranchées par Claude. Tout reste à valider par Paul.
+
+- **51. Exclure un joueur.** ✅ Codée le 29/12/2026. Mini-spec : `docs/exclure-un-joueur.md`.
+- **52. Compteurs de contenu dans `admin.html`.** ✅ Codée le 29/12/2026. L'hôte choisit le dossier `data/` et la page compte ce que chaque jeu a en réserve, avec le détail par thème, niveau ou catégorie. Aucun nombre n'est écrit en dur : tout vient des fichiers choisis, lus sur l'ordinateur sans rien envoyer.
+  - Choix faits : seul ce qui peut sortir en jeu compte (les GIF et chansons mis de côté et les lieux exclus sont retirés) ; une chanson de deux catégories compte dans les deux ; un jeu sans fichier de contenu dit pourquoi ; un fichier absent ou mal écrit est signalé. Les répliques de Barnabé sont comptées aussi.
+  - *Test : ouvrir `admin.html` par double-clic, « Compteurs de contenu », choisir le dossier `data`. Ajouter une question, choisir de nouveau le dossier : le nombre augmente.*
+- **53. Mode « La suite infernale ».** ✅ Codée le 29/12/2026. Mini-spec : `docs/modes/suite-infernale.md`.
+- **54. Mode « Plus ou moins ».** ✅ Codée le 29/12/2026. Mini-spec : `docs/modes/plus-ou-moins.md`.
+- **55. Mode « Rébus d'emojis ».** ✅ Codée le 29/12/2026. Mini-spec : `docs/modes/rebus.md`.
+- **56. Barnabé redessiné.** ✅ Codée le 29/12/2026. Nouveau hibou en volume, huit expressions, neuf gestes, respiration et clignements irréguliers. Voir `docs/soiree-vivante.md`.
+- **57. Mode « Le village endormi ».** ✅ Codée le 29/12/2026. Mini-spec : `docs/modes/village-endormi.md`.
 
 ### En réserve
 

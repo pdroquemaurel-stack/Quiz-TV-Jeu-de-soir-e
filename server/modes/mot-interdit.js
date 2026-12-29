@@ -94,6 +94,19 @@ function commencer(salle) {
   Object.assign(salle.etatMode, { phase: 'parole', debutPhaseA: Date.now() });
 }
 
+// L'hôte a exclu ce joueur : il ne devine plus et n'est plus censeur. L'orateur exclu passe
+// son tour, comme un orateur déconnecté (verifierFinAnticipee).
+export function exclure(salle, joueurId) {
+  const { etatMode } = salle;
+  if (joueurId === etatMode.orateur) return;
+  etatMode.attendus = etatMode.attendus.filter((autre) => autre !== joueurId);
+  // Plus personne pour deviner : le censeur devine à son tour, ou le tour s'arrête.
+  if (joueurId === etatMode.censeur || devineurs(salle).length === 0) etatMode.censeur = null;
+  if (devineurs(salle).length > 0) return;
+  if (etatMode.phase === 'parole') ouvrirBilan(salle);
+  else if (etatMode.phase === 'preparation') tourSuivant(salle);
+}
+
 function pointsGagnes(salle, joueurId) {
   const { phase, faites, orateur } = salle.etatMode;
   if (phase !== 'bilan') return 0;

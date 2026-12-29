@@ -97,6 +97,14 @@ export function verifierFinAnticipee(salle) {
   }
 }
 
+// L'hôte a exclu ce joueur : ses séries ne passent pas, celle à l'écran s'arrête sans points.
+export function exclure(salle, joueurId) {
+  const { etatMode } = salle;
+  delete etatMode.reponses[joueurId];
+  etatMode.passages = etatMode.passages.filter(({ auteur }, i) => i <= etatMode.indexPassage || auteur !== joueurId);
+  if (etatMode.phase === 'vote' && passageEnCours(salle).auteur === joueurId) passageSuivant(salle);
+}
+
 function pointsGagnes(salle, joueurId) {
   const { phase, reponses } = salle.etatMode;
   if (phase !== 'revelation') return 0;

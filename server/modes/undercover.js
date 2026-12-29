@@ -204,12 +204,14 @@ function finirManche(salle, gagnant) {
 }
 
 function apresElimination(salle) {
-  const { dernierVote, roles, elimines } = salle.etatMode;
-  if (dernierVote.departageAVenir) return demarrerVote(salle, dernierVote.departageAVenir);
-  if (!dernierVote.elimine) return demarrerTour(salle);
-  if (roles[dernierVote.elimine] === 'mister_white') return demarrerDevinette(salle, dernierVote.elimine);
-  const gagnant = vainqueur(roles, elimines);
+  const { dernierVote, roles, elimines, participants } = salle.etatMode;
+  const { elimine } = dernierVote;
+  const devine = roles[elimine] === 'mister_white' && !salle.joueurs.find((joueur) => joueur.id === elimine).exclu;
+  if (devine) return demarrerDevinette(salle, elimine);
+  // Même sans élimination par le vote : l'hôte a pu exclure quelqu'un pendant cet écran.
+  const gagnant = participants.length >= 2 ? vainqueur(roles, elimines) : null;
   if (gagnant) finirManche(salle, gagnant);
+  else if (dernierVote.departageAVenir) demarrerVote(salle, dernierVote.departageAVenir);
   else demarrerTour(salle);
 }
 
@@ -256,6 +258,26 @@ function enregistrerProposition(salle, joueurId, contenu) {
 // Appelée après chaque réponse et chaque déconnexion.
 export function verifierFinAnticipee(salle) {
   if (phaseEnCours(salle) === 'vote' && tousOntRepondu(salle)) terminerVote(salle);
+}
+
+// L'hôte a exclu ce joueur : il est éliminé, son rôle est montré, et son camp peut avoir perdu.
+// Un vote en cours recommence sans lui. Mister White exclu ne propose pas de mot.
+export function exclure(salle, joueurId) {
+  const { etatMode } = salle;
+  const { phase, participants, elimines, roles, dernierVote, devinette } = etatMode;
+  if (phase === 'devinette' && devinette.misterWhite === joueurId && devinette.recuA === null) fermerDevinette(salle, null);
+  if (phase === 'fin_manche' || !participants.includes(joueurId) || elimines.includes(joueurId)) return;
+  elimines.push(joueurId);
+  if (phase === 'elimination') {
+    const restants = (dernierVote.departageAVenir ?? []).filter((autre) => autre !== joueurId);
+    dernierVote.departageAVenir = restants.length > 1 ? restants : null;
+    return;
+  }
+  if (phase === 'devinette') return;
+  const gagnant = vainqueur(roles, elimines);
+  if (gagnant) finirManche(salle, gagnant);
+  else if (phase === 'vote') demarrerVote(salle, null);
+  else etatMode.ordreParole = etatMode.ordreParole.filter((autre) => autre !== joueurId);
 }
 
 // « Passer au vote » ou « Suivant » de l'hôte. Renvoie true si quelque chose a changé.

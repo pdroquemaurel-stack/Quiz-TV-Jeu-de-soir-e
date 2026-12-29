@@ -1,6 +1,7 @@
 // Réponses des robots pour les modes ajoutés en décembre 2026 (voir robots.js).
 // { direct: … } passe par l'événement « direct » (dessins en cours) au lieu de joueur:repondre.
 
+const auHasard = (liste) => liste[Math.floor(Math.random() * liste.length)];
 const entier = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
 
 function traits() {
@@ -30,6 +31,18 @@ export const robotsNouveaux = {
       return { valeur, quantite: vue.minimums[valeur - 1] };
     },
   },
+  'village-endormi': {
+    carte: () => ({ vu: true }),
+    nuit: (vue) => ({ cible: Math.random() < 0.1 ? null : auHasard(vue.joueurs).id }),
+    voter: (vue) => ({ cible: Math.random() < 0.15 ? null : auHasard(vue.joueurs).id }),
+    viser: (vue) => ({ cible: auHasard(vue.joueurs).id }),
+    debattre: () => ({ pret: true }),
+  },
+  rebus: {
+    // Le robot triche un peu : au hasard, il ne trouverait jamais.
+    deviner: (vue, salle) => ({ texte: Math.random() < 0.3 ? salle?.etatMode.questions[salle.etatMode.indexQuestion].reponse ?? 'Titanic' : ['Titanic', 'Un chat', 'Boulanger', 'Paris', 'Aucune idée'][entier(0, 4)] }),
+  },
+  'plus-ou-moins': { repondre: () => ({ choix: entier(0, 1) }) },
   'vrai-faux': { repondre: () => ({ vrai: Math.random() < 0.5 }) },
   sondage: { repondre: () => ({ essais: [['Téléphone', 'Clés', 'Café', 'Voisins', 'Chat'][entier(0, 4)], 'Dormir', 'Rien du tout'].slice(0, entier(1, 3)) }) },
   'dans-l-ordre': { repondre: () => ({ ordre: [[0, 1, 2, 3], [3, 1, 0, 2], [2, 3, 1, 0]][entier(0, 2)] }) },
@@ -39,8 +52,12 @@ export const robotsNouveaux = {
   },
   'mot-interdit': {
     preparation: (vue) => (vue.role === 'parler' ? { commencer: true } : undefined),
-    parler: (vue) => ({ carte: vue.carte, ...(Math.random() < 0.7 ? { trouvePar: vue.devineurs[entier(0, vue.devineurs.length - 1)].id } : { passer: true }) }),
+    parler: (vue) => ({ carte: vue.carte, ...(Math.random() < 0.7 ? { trouvePar: vue.devineurs[entier(0, vue.devineurs.length - 1)]?.id } : { passer: true }) }),
     censurer: (vue) => (Math.random() < 0.1 ? { carte: vue.carte, interdit: true } : undefined),
+  },
+  // Le robot triche un peu : au hasard, il ne dépasserait jamais trois couleurs.
+  'suite-infernale': {
+    jouer: (vue, salle) => ({ place: vue.nombre, couleur: Math.random() < 0.93 ? salle?.etatMode.suite[vue.nombre] ?? entier(0, 3) : entier(0, 3) }),
   },
   rafale: {
     observer: (vue) => (vue.type === 'reflexe' && Math.random() < 0.1 ? { appui: true } : undefined),

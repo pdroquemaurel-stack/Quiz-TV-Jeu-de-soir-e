@@ -1,9 +1,10 @@
 import { ambianceParDefaut } from './ambiance.js';
 import { randomBytes } from 'node:crypto';
-import { passerAuPodium, trouverGrandGagnant } from './medailles.js';
+import { classementGlobal, passerAuPodium, trouverGrandGagnant } from './medailles.js';
 import { journaliser, journaliserErreur } from './journal.js';
 import { modes } from './modes/index.js';
 import { DUREES, appliquerDuree } from './durees.js';
+import { joueursPresents } from './presents.js';
 
 export const JOUEURS_MAX = 10;
 export const DELAI_ABSENCE_MS = 10000;
@@ -23,6 +24,7 @@ const ERREURS = {
   salle_introuvable: 'Salle introuvable. Vérifie le code.',
   pseudo_pris: 'Pseudo déjà pris. Sois original.',
   salle_pleine: `Salle pleine (${JOUEURS_MAX} max). Il fallait venir plus tôt.`,
+  exclu: 'L\'hôte t\'a retiré de la salle. Tu peux revenir, si on te pardonne.',
   pseudo_invalide: `Pseudo de 1 à ${PSEUDO_MAX} caractères. Pas un roman.`,
 };
 
@@ -77,6 +79,8 @@ export function creerSalle(tvSocketId) {
     tvSocketId,
     jetonTv: 't_' + randomBytes(16).toString('hex'),
     joueurs: [],
+    // Id et clé des joueurs exclus : leur ancien téléphone ne revient pas tout seul.
+    exclusions: [],
     questionsVues: [],
     derniereActiviteA: Date.now(),
     // « petite » : un jeu unique. « aventure » : un nombre de jeux, d'une durée choisie.
@@ -173,7 +177,8 @@ export function reglerMode(salle, donnees) {
   // Après la roue, l'hôte peut encore changer les options pendant l'explication.
   const enExplication = salle.etat === 'annonce' && salle.annonce.etape === 'explication';
   if ((salle.etat !== 'lobby' && salle.etat !== 'tableau' && !enExplication) || !mode.validerReglages) return false;
-  const reglages = mode.validerReglages(donnees);
+  // La salle : un réglage peut dépendre du nombre de joueurs (Le village endormi).
+  const reglages = mode.validerReglages(donnees, salle);
   if (!reglages) return false;
   salle.reglagesMode[salle.mode] = reglages;
   return true;
@@ -232,7 +237,7 @@ export function modifierScore(salle, donnees) {
   const { joueurId, score } = donnees ?? {};
   if (salle.etat !== 'partie' || !salle.pause) return false;
   if (!Number.isInteger(score) || score < 0 || score > SCORE_MAX) return false;
-  const joueur = salle.joueurs.find((j) => j.id === joueurId);
+  const joueur = joueursPresents(salle).find((j) => j.id === joueurId);
   if (!joueur) return false;
   journaliser(salle.code, `score ${joueur.pseudo} corrigé : ${joueur.score} → ${score}`);
   joueur.score = score;
@@ -244,9 +249,11 @@ export function modifierScore(salle, donnees) {
 export function reprendrePartie(salle) {
   if (salle.etat !== 'partie' || !salle.pause) return false;
   const dureeMs = Date.now() - salle.pause.depuisA;
+  const exclus = salle.pause.exclus ?? [];
   salle.pause = null;
   modeDe(salle).decalerHeures(salle, dureeMs);
-  modeDe(salle).verifierFinAnticipee(salle);
+  for (const id of exclus) sortirDuJeu(salle, id);
+  if (salle.etat === 'partie') modeDe(salle).verifierFinAnticipee(salle);
   journaliser(salle.code, `reprise après ${Math.round(dureeMs / 1000)} s de pause`);
   return true;
 }
@@ -292,11 +299,12 @@ export function changerFormat(salle) {
 }
 
 // Plus de couleur libre (11e joueur pendant qu'un autre est déconnecté) :
-// on reprend celle d'un joueur déconnecté.
+// on reprend celle d'un joueur exclu, sinon celle d'un joueur déconnecté.
 function couleurPourNouveauJoueur(salle) {
   const prises = salle.joueurs.map((joueur) => joueur.couleur);
   const libre = COULEURS_JOUEURS.find((couleur) => !prises.includes(couleur));
-  return libre ?? salle.joueurs.find((joueur) => !joueur.connecte).couleur;
+  const absent = salle.joueurs.find((joueur) => joueur.exclu) ?? salle.joueurs.find((joueur) => !joueur.connecte);
+  return libre ?? absent.couleur;
 }
 
 // Un animal par couleur : en salle d'attente, le joueur prend un animal libre.
@@ -323,7 +331,7 @@ export function ajouterJoueur(salle, pseudoSaisi, socketId) {
   if (pseudo.length < 1 || pseudo.length > PSEUDO_MAX) {
     return { erreur: erreur('pseudo_invalide') };
   }
-  const pseudoPris = salle.joueurs.some(
+  const pseudoPris = joueursPresents(salle).some(
     (joueur) => joueur.pseudo.toLowerCase() === pseudo.toLowerCase(),
   );
   if (pseudoPris) return { erreur: erreur('pseudo_pris') };
@@ -397,6 +405,52 @@ export function retirerJoueur(salle, id) {
     salle.hoteId = null;
     transfererHote(salle);
   }
+}
+
+// L'ancien téléphone d'un joueur exclu, qui revient avec son id et sa clé.
+export function estExclu(salle, id, cle) {
+  return salle.exclusions.some((exclu) => exclu.id === id && exclu.cle === cle);
+}
+
+// Il manquerait des joueurs au jeu en cours : l'exclusion le terminerait. Le téléphone de
+// l'hôte l'annonce dans sa confirmation.
+export function exclusionTermine(salle) {
+  const minimum = modeDev() ? 1 : modeDe(salle).joueursMin;
+  return salle.etat === 'partie' && joueursPresents(salle).length - 1 < minimum;
+}
+
+// L'hôte exclut un joueur (docs/exclure-un-joueur.md). Hors d'une partie, il quitte la salle.
+// Pendant une partie, il est marqué « exclu » et ne sera vraiment retiré qu'au podium.
+// Renvoie le socket de son téléphone à prévenir ({ socketId }, null s'il est déconnecté), ou null.
+export function exclureJoueur(salle, joueurId) {
+  const joueur = joueursPresents(salle).find((j) => j.id === joueurId);
+  if (!joueur || joueur.id === salle.hoteId) return null;
+  const { socketId } = joueur;
+  const terminer = exclusionTermine(salle);
+  salle.exclusions.push({ id: joueur.id, cle: joueur.cle });
+  journaliser(salle.code, `${joueur.pseudo} exclu par l'hôte`);
+  if (salle.etat === 'partie') {
+    annuler(cleAbsence(salle, joueur.id));
+    Object.assign(joueur, { exclu: true, connecte: false, socketId: null, score: 0 });
+    if (terminer) terminerPartie(salle);
+    else if (salle.pause) salle.pause.exclus = [...(salle.pause.exclus ?? []), joueur.id];
+    else sortirDuJeu(salle, joueur.id);
+  } else {
+    retirerJoueur(salle, joueur.id);
+  }
+  if (salle.etat === 'annonce') salle.annonce.prets = salle.annonce.prets.filter((id) => id !== joueur.id);
+  // La cérémonie continue avec le premier de ceux qui restent.
+  if (salle.grandGagnantId === joueur.id) salle.grandGagnantId = classementGlobal(salle.joueurs)[0].id;
+  surveillerFermeture(salle);
+  return { socketId };
+}
+
+// Le mode passe la main d'un joueur clé (orateur, enchérisseur…), puis la manche se termine
+// s'il était le dernier attendu.
+function sortirDuJeu(salle, joueurId) {
+  if (salle.etat !== 'partie') return;
+  modeDe(salle).exclure?.(salle, joueurId);
+  if (salle.etat === 'partie') modeDe(salle).verifierFinAnticipee(salle);
 }
 
 // Le rôle passe au joueur connecté arrivé le plus tôt. S'il n'y en a aucun, rien ne change.

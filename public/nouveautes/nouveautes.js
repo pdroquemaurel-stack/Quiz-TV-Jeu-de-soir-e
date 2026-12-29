@@ -1,8 +1,36 @@
 // Visite guidée des nouveautés (/nouveautes) : flèches ← →. Les écrans sont ceux des
 // répétitions générales de la TV et du téléphone, dans deux cadres.
+// /nouveautes/?avant montre la visite précédente, celle de la grande mise à jour de décembre.
 
 // tv et tel : clés de commun/demo-etats.json. scene : bouton de la répétition de l'expédition.
-const pages = [
+const pagesChantiers = [
+  { chapitre: '1. Exclure un joueur', titre: 'L’hôte choisit qui sort', scene: 'Arrivée', tel: 'quiz-attente_question', legende: 'Bouton 👥 en salle d’attente et entre les jeux, menu de pause pendant une partie. Le jeu continue sans attendre l’absent.', arrivee: () => montrerExclusion(false) },
+  { chapitre: '1. Exclure un joueur', titre: 'Une confirmation avant', scene: 'Arrivée', tel: 'quiz-attente_question', legende: 'Le téléphone exclu revient à l’écran de connexion, avec un message. Il ne se reconnecte pas tout seul, mais peut rejoindre à neuf.', arrivee: () => montrerExclusion(true) },
+  { chapitre: '2. Compteurs de contenu', titre: 'Combien de questions reste-t-il ?', legende: 'Dans admin.html : choisis le dossier data, la page compte tout, avec le détail par catégorie ou par niveau.', images: ['/nouveautes/compteurs.jpg'], colonnes: 1 },
+
+  { chapitre: '3. La suite infernale', titre: 'Regarde et écoute', tv: 'suite-infernale-ecoute', tel: 'suite-infernale-ecouter', legende: 'La TV joue une suite de couleurs et de notes. Elle s’allonge à chaque manche. Chaque couleur a aussi sa forme. (Dans la visite, la TV et le téléphone ne montrent pas toujours la même manche.)' },
+  { chapitre: '3. La suite infernale', titre: 'Refais-la de mémoire', tv: 'suite-infernale-jeu', tel: 'suite-infernale-jouer', legende: 'Le serveur vérifie chaque touche. Personne n’est éliminé.' },
+  { chapitre: '4. Plus ou moins', titre: 'Plus haut ou plus bas ?', tv: 'plus-ou-moins-question (valeurs)', tel: 'plus-ou-moins-repondre (valeurs)', legende: '305 valeurs vérifiées, chacune avec sa source : altitudes, dates, superficies…' },
+  { chapitre: '4. Plus ou moins', titre: 'Exacte ou fausse ?', tv: 'plus-ou-moins-question (equation)', tel: 'plus-ou-moins-repondre (equation)', legende: 'Des équations inventées par le serveur, sur trois niveaux. Une variante, l’autre, ou les deux.' },
+  { chapitre: '4. Plus ou moins', titre: 'La vitesse paie', tv: 'plus-ou-moins-revelation (valeurs)', tel: 'plus-ou-moins-resultat (valeurs)', legende: 'Répondre au dernier moment ne rapporte presque rien. Les séries de bonnes réponses donnent un bonus.' },
+  { chapitre: '5. Rébus d’emojis', titre: 'Des emojis, une réponse', tv: 'rebus-question', tel: 'rebus-deviner', legende: '267 rébus en six catégories. Autant d’essais que tu veux, et deux indices en route.' },
+  { chapitre: '5. Rébus d’emojis', titre: 'La réponse, et les perles', tv: 'rebus-revelation', tel: 'rebus-resultat', legende: 'Fautes, accents et articles pardonnés. Les réponses ratées sont montrées à la fin.' },
+
+  { chapitre: '6. Barnabé', titre: 'Un nouveau Barnabé', scene: 'Barnabé', legende: 'Il respire, cligne des yeux au hasard, penche la tête. Huit expressions, neuf gestes.', actions: [
+    ['Saluer', () => gesteDeBarnabe('saluer')], ['Applaudir', () => gesteDeBarnabe('applaudir')], ['Sauter', () => gesteDeBarnabe('sauter')], ['Ricaner', () => gesteDeBarnabe('ricaner')], ['Chercher', () => gesteDeBarnabe('chercher')], ['Hausser les ailes', () => gesteDeBarnabe('hausser')], ['Sursauter', () => gesteDeBarnabe('sursaut')]] },
+  { chapitre: '6. Barnabé', titre: 'Il réagit en pleine partie', tv: 'quiz-revelation', tel: 'quiz-resultat', legende: 'Son bec bouge quand il parle. Bavard, discret et muet marchent toujours.', actions: [
+    ['Remontée', () => commenter('remontee')], ['Déconnexion', () => commenter('deconnexion')], ['Le dernier', () => commenter('dernier')], ['Tous faux', () => commenter('tousRates')], ['Tous justes', () => commenter('tousJustes')]], arrivee: () => commenter('remontee') },
+
+  { chapitre: '7. Le village endormi', titre: 'Sept cartes, dessinées pour le jeu', legende: 'L’hôte choisit lesquelles, et combien. Le serveur refuse une composition injouable et en propose une.', cartes: ['villageois', 'loup', 'voyante', 'sorciere', 'chasseur', 'garde', 'bouffon', null], colonnes: 4 },
+  { chapitre: '7. Le village endormi', titre: 'Les cartes volent vers les joueurs', tv: 'village-endormi-distribution (distribution)', tel: 'village-endormi-carte', legende: 'Sur le téléphone, maintiens la carte pour la retourner. Lâche, elle se cache.' },
+  { chapitre: '7. Le village endormi', titre: 'La nuit, tous les téléphones se ressemblent', tv: 'village-endormi-nuit (nuit1)', tel: 'village-endormi-nuit', legende: 'Tout le monde touche un nom, au même moment, deux fois. Impossible de repérer un loup.' },
+  { chapitre: '7. Le village endormi', titre: 'Au matin…', tv: 'village-endormi-jour (aube)', tel: 'village-endormi-ecouter', legende: 'La carte d’un éliminé se retourne. Celles des vivants, jamais.' },
+  { chapitre: '7. Le village endormi', titre: 'Débat, puis vote', tv: 'village-endormi-jour (verdict)', tel: 'village-endormi-voter', legende: 'On voit ensuite qui a voté contre qui.' },
+  { chapitre: '7. Le village endormi', titre: 'Éliminé, mais pas perdu', tv: 'village-endormi-jour (debat)', tel: 'village-endormi-elimine', legende: 'On suit la partie sans agir. En maintenant le bouton, on voit qui est qui.' },
+  { chapitre: '7. Le village endormi', titre: 'La fin : tout le monde se dévoile', tv: 'village-endormi-fin (fin)', tel: 'village-endormi-resultat', legende: 'C’est la dernière page : → revient au début. La visite de décembre est à l’adresse /nouveautes/?avant.' },
+];
+
+const pagesDeDecembre = [
   { chapitre: 'La soirée', titre: 'Un plateau plus vivant', scene: 'Plateau', legende: 'Les animaux portent les accessoires gagnés à la fin de chaque partie : couronne, moustache, bonnet… (Dans la visite, la TV et le téléphone ne montrent pas toujours la même manche.)' },
   { chapitre: 'La soirée', titre: 'Barnabé commente en direct', tv: 'quiz-revelation', tel: 'quiz-resultat', legende: 'Il remarque les remontées, les séries, les ratés. Sa voix se règle sur le téléphone de l’hôte.', actions: [
     ['Nouveau leader', () => commenter('nouveauLeader')], ['Remontée', () => commenter('remontee')], ['Raté', () => commenter('serieRatee')], ['Dernière manche', montrerDerniereManche]], arrivee: () => commenter('nouveauLeader') },
@@ -38,6 +66,8 @@ const pages = [
   { chapitre: 'Contenu : Qui suis-je ?', titre: '448 personnages, tous avec photo', tv: 'qui-suis-je-jeu', tel: 'qui-suis-je-repondre', legende: 'Contre 211 avant. C’est la dernière page : → revient au début.' },
 ];
 
+const pages = new URLSearchParams(location.search).has('avant') ? pagesDeDecembre : pagesChantiers;
+
 const $ = (id) => document.getElementById(id);
 const cadreTv = $('tv').firstElementChild.contentWindow;
 const cadreTelephone = $('telephone').firstElementChild.contentWindow;
@@ -49,6 +79,16 @@ let numeroCommentaire = 0;
 
 function commenter(moment) {
   cadreTv.intervenir({ animateur: 'bavard', ambiance: { voix: true, musique: 2, sons: 2 } }, moment, `visite${numeroCommentaire++}`, { pseudo: 'Léa', animal: 'le renard' });
+}
+
+const gesteDeBarnabe = (geste) => cadreTv.document.querySelectorAll('.planche-barnabe .hibou').forEach((hibou) => cadreTv.faireGeste(hibou, geste));
+
+function montrerExclusion(confirmer) {
+  const noms = ['Sam', 'Noa', 'Paul', 'Inès', 'Hugo'];
+  cadreTelephone.afficherExclusion({ joueursSalle: noms.map((pseudo, i) => ({ id: pseudo, pseudo, couleur: i + 2, connecte: pseudo !== 'Paul' })), peutTerminer: true });
+  const document = cadreTelephone.document;
+  document.getElementById('panneau-joueurs').hidden = false;
+  if (confirmer) document.querySelectorAll('.bouton-exclure')[2].click();
 }
 
 const bandeauDerniereManche = () => cadreTv.document.getElementById('derniere-manche');
@@ -132,10 +172,12 @@ function montrer(index) {
     return bouton;
   }));
 
-  $('galerie').hidden = !page.images;
-  $('tv').hidden = Boolean(page.images);
+  const enGalerie = Boolean(page.images || page.cartes);
+  $('galerie').hidden = !enGalerie;
+  $('tv').hidden = enGalerie;
   $('telephone').hidden = !page.tel;
-  if (page.images) remplirGalerie(page);
+  cadreTelephone.fermerExclusion();
+  if (enGalerie) remplirGalerie(page);
   if (page.scene) cadreTv.montrerScene(page.scene);
   if (page.tv) cadreTv.montrerEcranDeJeu(page.tv);
   // Beaucoup d'écrans sont pris à la dernière manche : son bandeau cacherait la nouveauté.
@@ -147,10 +189,11 @@ function montrer(index) {
   setTimeout(() => { if (pages[courante] === page) page.arrivee?.(); }, 300);
 }
 
-function remplirGalerie({ images, colonnes, pleines }) {
+function remplirGalerie({ images, cartes, colonnes, pleines }) {
   $('galerie').className = pleines ? 'pleines' : '';
-  $('galerie').style.gridTemplate = `repeat(${Math.ceil(images.length / colonnes)}, minmax(0, 1fr)) / repeat(${colonnes}, minmax(0, 1fr))`;
-  $('galerie').replaceChildren(...images.map((adresse) => Object.assign(new Image(), { src: adresse, alt: adresse.split('/').pop().replace('.svg', '') })));
+  $('galerie').style.gridTemplate = `repeat(${Math.ceil((images ?? cartes).length / colonnes)}, minmax(0, 1fr)) / repeat(${colonnes}, minmax(0, 1fr))`;
+  if (cartes) $('galerie').innerHTML = cartes.map((role) => (role ? cadreTv.carteVillage(role) : cadreTv.dosVillage())).join('');
+  else $('galerie').replaceChildren(...images.map((adresse) => Object.assign(new Image(), { src: adresse, alt: adresse.split('/').pop().replace('.svg', '') })));
 }
 
 // La TV garde ses 1920 × 1080 et le téléphone ses 390 × 780 : seuls les cadres changent d'échelle.

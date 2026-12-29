@@ -162,6 +162,17 @@ export function verifierFinAnticipee(salle) {
   if (!etatMode.arbitre || !estConnecte(salle, etatMode.arbitre)) nommerArbitre(salle);
 }
 
+// L'hôte a exclu celui qui tenait l'enchère : elle repart à 1, au nom d'un autre. Si c'était
+// adjugé, personne d'autre ne peut relever le défi : on passe au suivant, sans points.
+export function exclure(salle, joueurId) {
+  const phase = phaseEnCours(salle);
+  if (joueurId !== salle.etatMode.auteur) return;
+  if (phase === 'encheres') {
+    const autres = salle.etatMode.attendus.filter((autre) => estConnecte(salle, autre));
+    Object.assign(salle.etatMode, { enchere: ENCHERE_OUVERTURE, auteur: melanger(autres)[0] ?? null, debutPhaseA: Date.now() });
+  } else if (phase === 'annonce' || phase === 'defi') passerALaSuite(salle);
+}
+
 function pointsGagnes(salle, joueurId) {
   return salle.etatMode.phase === 'revelation' ? pointsDeLaManche(salle.etatMode, joueurId) : 0;
 }

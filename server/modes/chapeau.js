@@ -206,7 +206,42 @@ function choisirActif(salle) {
   return false;
 }
 
+// Après une exclusion : autant de joueurs dans chaque équipe, à un près. S'il en reste trop peu,
+// ceux arrivés en cours de partie entrent. Renvoie false si une équipe n'a plus personne pour deviner.
+function reequilibrer(salle) {
+  const { equipes } = salle.etatMode;
+  const petiteEtGrande = () => [...equipes].sort((a, b) => a.length - b.length);
+  for (const joueurId of listerAttendus(salle)) {
+    if (participants(salle).length >= joueursMin) break;
+    if (!participants(salle).includes(joueurId)) petiteEtGrande()[0].push(joueurId);
+  }
+  const [petite, grande] = petiteEtGrande();
+  while (grande.length - petite.length > 1) petite.push(grande.pop());
+  salle.etatMode.aReequilibrer = false;
+  return petite.length >= 2;
+}
+
+// L'hôte a exclu ce joueur : il quitte son équipe. Son tour s'arrête, les mots trouvés comptent.
+// Le tour d'un joueur resté seul dans son équipe s'arrête aussi. Les équipes sont rééquilibrées
+// avant le tour suivant, pas pendant un bilan : les points affichés ne bougent pas.
+export function exclure(salle, joueurId) {
+  const { etatMode } = salle;
+  const equipe = equipeDe(salle, joueurId);
+  if (equipe === -1) return;
+  etatMode.equipes[equipe] = etatMode.equipes[equipe].filter((autre) => autre !== joueurId);
+  etatMode.aReequilibrer = true;
+  delete etatMode.saisies[joueurId];
+  const tourPerdu = joueurId === etatMode.actif
+    || (equipe === etatMode.equipeActive && etatMode.equipes[equipe].length < 2);
+  if (tourPerdu && etatMode.phase === 'jeu') terminerTour(salle);
+  else if (tourPerdu && etatMode.phase === 'preparation') demarrerPreparation(salle);
+}
+
 function demarrerPreparation(salle) {
+  if (salle.etatMode.aReequilibrer && !reequilibrer(salle)) {
+    passerAuPodium(salle);
+    return;
+  }
   if (!choisirActif(salle)) {
     passerAuPodium(salle);
     return;

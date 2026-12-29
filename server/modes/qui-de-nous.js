@@ -68,6 +68,15 @@ export function verifierFinAnticipee(salle) {
   if (phaseEnCours(salle) === 'vote' && tousOntRepondu(salle)) montrerResultats(salle);
 }
 
+// L'hôte a exclu ce joueur : on ne peut plus voter pour lui, et ceux qui l'avaient fait revotent.
+export function exclure(salle, joueurId) {
+  const { etatMode } = salle;
+  if (etatMode.phase !== 'vote') return;
+  etatMode.attendus = etatMode.attendus.filter((autre) => autre !== joueurId);
+  etatMode.reponses = Object.fromEntries(Object.entries(etatMode.reponses)
+    .filter(([votant, { vote }]) => votant !== joueurId && vote !== joueurId));
+}
+
 function resultats(salle) {
   return compterVotes(salle.etatMode.reponses, salle.etatMode.attendus);
 }
@@ -128,6 +137,7 @@ export function classement(salle) {
 // Le ou les joueurs les plus désignés de la partie, pour le podium.
 export function plusDesignes(salle) {
   const lignes = Object.entries(salle.etatMode.votesRecus)
+    .filter(([joueurId]) => salle.joueurs.some((joueur) => joueur.id === joueurId))
     .map(([joueurId, votes]) => ({ id: joueurId, votes }));
   const maximum = Math.max(0, ...lignes.map((ligne) => ligne.votes));
   if (maximum === 0) return [];

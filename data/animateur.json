@@ -314,6 +314,97 @@
       "J'en profite pour lisser mes plumes.",
       "Pause. Les conversations sont autorisées. Brèves.",
       "On reprend quand l'hôte le voudra. C'est ça, le pouvoir."
+    ],
+    "villageCartes": [
+      "Chacun sa carte. Celui qui la montre à son voisin a déjà perdu.",
+      "Regardez votre carte. Puis prenez un air innocent. Mieux que ça.",
+      "Je distribue. Je ne triche jamais, j'aurais trop de travail.",
+      "Une carte chacun. Ne souriez pas, tout le monde vous regarde.",
+      "Voici vos secrets. Prenez-en soin pendant au moins une minute."
+    ],
+    "villageNuit": [
+      "Le village dort. Enfin, presque tout le village.",
+      "Bonne nuit. Pour certains, ce sera la dernière.",
+      "Fermez les volets. Ça ne sert à rien, mais ça rassure.",
+      "La nuit tombe. Moi, je suis de service, comme toujours.",
+      "Dormez bien. Quelqu'un veille. Je n'ai pas dit qui.",
+      "Chut. On entend des pas, et ce ne sont pas les miens."
+    ],
+    "villageRonde": [
+      "Minuit. Tout le monde se retourne dans son lit.",
+      "Encore un effort. Après, promis, il fera jour.",
+      "Quelqu'un fouille dans ses fioles. Ou dans le frigo.",
+      "Je fais ma ronde. Je vois tout, je ne dis rien.",
+      "Touchez un nom, n'importe qui. Votre voisin ne doit rien savoir."
+    ],
+    "villageMort": [
+      "Triste réveil : {pseudo}. Les volets n'ont pas suffi.",
+      "{pseudo} avait pourtant fermé à clé. Condoléances.",
+      "Le café va refroidir pour {pseudo}.",
+      "J'ai une mauvaise nouvelle pour {pseudo}. Une bonne pour les loups.",
+      "{pseudo}, fini pour cette partie. On gardera un bon souvenir, sans doute."
+    ],
+    "villageCalme": [
+      "Tout le monde est là. Quelqu'un a bien travaillé cette nuit.",
+      "Aucune victime. Je ne savais plus que c'était possible.",
+      "Une nuit calme. Quelque part, un loup a très faim.",
+      "Tous debout ! Profitez-en, ça ne durera pas."
+    ],
+    "villageChasseur": [
+      "{pseudo} n'est pas du genre à partir seul.",
+      "Attention, {pseudo} vise. Baissez la tête.",
+      "Un dernier geste de {pseudo}. Personne ne respire.",
+      "{pseudo} s'en va, mais pas les mains vides."
+    ],
+    "villageTir": [
+      "Voilà. Il ne fallait pas énerver le chasseur.",
+      "C'est fait. On rangera plus tard.",
+      "Une décision rapide. On verra si elle était bonne.",
+      "Je note la trajectoire. Impressionnante."
+    ],
+    "villageDebat": [
+      "Accusez-vous poliment. Ou pas.",
+      "Celui qui parle trop est louche. Celui qui se tait aussi.",
+      "Un loup est assis parmi vous. Regardez les chaussures.",
+      "C'est le moment de mentir avec aplomb. Certains ont déjà commencé.",
+      "Discutez. J'écoute, mais je ne dirai rien. C'est très drôle."
+    ],
+    "villageVote": [
+      "Votez avec votre tête. Ou votre rancune, ça marche aussi.",
+      "Un nom, un doigt, et on assume.",
+      "Choisissez bien. Les excuses sont pour après.",
+      "Le village juge. Il s'est déjà trompé, remarquez."
+    ],
+    "villageCondamne": [
+      "Adieu {pseudo}. La carte dira si vous avez bien fait.",
+      "{pseudo} s'en va. Regardez bien qui a l'air soulagé.",
+      "La justice est passée. Elle ne s'est pas attardée.",
+      "C'est décidé pour {pseudo}. Pas de réclamation après minuit."
+    ],
+    "villageGrace": [
+      "Personne ? Les loups vous remercient.",
+      "Le village hésite. Les loups, eux, jamais.",
+      "Pas de décision. Une belle journée pour rien.",
+      "Tout ce débat pour ça. Bonne nuit, donc."
+    ],
+    "villageBouffon": [
+      "C'était le bouffon. Il voulait partir, vous l'avez aidé.",
+      "{pseudo} jubile. Vous venez de lui faire plaisir.",
+      "Bravo, le seul qui voulait être éliminé, c'était {pseudo}."
+    ],
+    "villageVictoire": [
+      "Plus un loup au village. On peut rouvrir les volets.",
+      "Le village gagne. Je n'y croyais pas une seconde.",
+      "Les loups sont démasqués. Gardez les masques, ils serviront."
+    ],
+    "villageLoups": [
+      "Les loups gagnent. Ils vous l'avaient presque dit.",
+      "Le village est à eux. Ils prennent aussi le café.",
+      "Vous avez dîné avec des loups toute la soirée. Bravo à eux."
+    ],
+    "villageDesert": [
+      "Plus personne. Enfin un village calme.",
+      "Tout le monde a perdu. C'est rare, et assez beau."
     ]
   },
   "regles": {
@@ -467,6 +558,30 @@
       "Trois mots sont interdits à chaque carte",
       "Un censeur écoute, et buzze",
       "Un mot trouvé rapporte à celui qui parle et à celui qui trouve"
+    ],
+    "village-endormi": [
+      "Une carte secrète chacun : loup ou village",
+      "La nuit, tout le monde touche un nom",
+      "Le jour, débattez puis votez",
+      "Plus un loup : le village gagne"
+    ],
+    "rebus": [
+      "Des emojis cachent une réponse",
+      "Tape-la, autant d'essais que tu veux",
+      "Fautes et accents : on ferme les yeux",
+      "Deux indices arrivent, mais les points filent"
+    ],
+    "plus-ou-moins": [
+      "Une valeur, puis une autre : plus ou moins ?",
+      "Ou une équation : exacte ou fausse ?",
+      "Plus tu réponds vite, plus tu marques",
+      "Les bonnes réponses de suite rapportent un bonus"
+    ],
+    "suite-infernale": [
+      "La TV joue une suite de couleurs",
+      "Refais-la sur ton téléphone, dans l'ordre",
+      "À chaque manche, une couleur de plus",
+      "Suite entière et vite : le gros lot"
     ],
     "rafale": [
       "Des défis de quelques secondes, à la chaîne",

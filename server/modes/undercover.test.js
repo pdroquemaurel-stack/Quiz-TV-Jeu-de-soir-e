@@ -443,6 +443,8 @@ test('secret : un civil et un undercover reçoivent exactement les mêmes champs
   const { salle, joueurs } = sallePrete(5);
   imposerRoles(salle, joueurs, 'u...m');
   const [undercover, civil] = [joueurs[0], joueurs[1]];
+  // Ni l'un ni l'autre n'est l'hôte, qui reçoit ses propres champs en plus.
+  salle.hoteId = joueurs[2].id;
   const cles = (vue) => Object.keys(vue).sort();
   assert.deepEqual(cles(vueJoueur(salle, undercover)), cles(vueJoueur(salle, civil)));
   suivant(salle);

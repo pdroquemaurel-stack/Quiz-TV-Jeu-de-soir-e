@@ -16,10 +16,13 @@ const VARIANTES = {
   'wiki-course': [['', {}], ['manches', { format: 'manches' }]],
 };
 
-// La rafale change d'écran à chaque type de défi : un écran par type.
+// La rafale et Plus ou moins changent d'écran à chaque type de défi : un écran par type.
 const parType = (cle, vue) => {
+  // Le village endormi a un écran de jour pour plusieurs moments.
+  const { moment, evenement } = vue.etatMode ?? {};
+  if (moment) return `${cle} (${evenement?.type ?? moment})`;
   const type = vue.etatMode?.type ?? vue.type;
-  return cle.startsWith('rafale-') && type ? `${cle} (${type})` : cle;
+  return /^(rafale|plus-ou-moins)-/.test(cle) && type ? `${cle} (${type})` : cle;
 };
 
 const etats = { tv: {}, joueur: {} };

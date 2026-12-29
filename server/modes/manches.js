@@ -17,6 +17,7 @@ export function lecteurDeBanque(fichier) {
 }
 
 // - choix : longueurs, unité et temps des options de l'hôte ;
+// - options : pour un mode qui a d'autres réglages que ces deux-là, { lire(salle) } à la place de choix ;
 // - tirer(salle, nombre) : les questions (par défaut, au hasard dans la banque) ;
 // - preparer(question) : ce qui change à chaque partie (éléments mélangés…), gardé dans etatMode.prepare ;
 // - lireReponse(contenu, question, prepare) : la réponse propre, ou null si elle est refusée ;
@@ -25,10 +26,8 @@ export function lecteurDeBanque(fichier) {
 // - vueSolution(question, salle) : ce qui s'ajoute à la révélation ;
 // - vueTvEnPlus(salle) : facultatif, pour la TV seulement, pendant la révélation.
 export function creerModeQuestions({
-  id, choix, dureeRevelationMs, banque, tirer, preparer = () => null, lireReponse, calculer, vueQuestion, vueSolution, vueTvEnPlus = () => ({}),
+  id, choix, options = creerOptions(id, choix), dureeRevelationMs, banque, tirer, preparer = () => null, lireReponse, calculer, vueQuestion, vueSolution, vueTvEnPlus = () => ({}),
 }) {
-  const options = creerOptions(id, choix);
-
   function demarrerPartie(salle) {
     for (const joueur of salle.joueurs) joueur.score = 0;
     const { longueur, temps } = options.lire(salle);

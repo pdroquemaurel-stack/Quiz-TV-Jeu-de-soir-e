@@ -12,8 +12,8 @@
 
 .barnabe svg {
   flex: none;
-  width: 120px;
-  height: 130px;
+  width: 144px;
+  height: 138px;
 }
 
 .barnabe p {
@@ -36,8 +36,9 @@
 
 /* Au podium, la place est comptée : Barnabé se fait petit. */
 main[data-ecran="podium"] .barnabe svg {
-  width: 72px;
-  height: 78px;
+  width: 116px;
+  height: 118px;
+  margin: -34px 0 -16px;
 }
 
 main[data-ecran="podium"] .barnabe p {
@@ -494,33 +495,6 @@ main[data-ecran="grandGagnant"] {
 }
 
 /* ---------- Barnabé vivant ---------- */
-
-.hibou .aile {
-  transform-origin: 88px 60px;
-  animation: saluer 900ms ease-in-out 3;
-}
-
-@keyframes saluer {
-  50% { transform: rotate(-70deg); }
-}
-
-.hibou .pupilles {
-  animation: cligner 4s infinite;
-}
-
-@keyframes cligner {
-  0%, 94%, 100% { opacity: 1; }
-  95%, 98% { opacity: 0; }
-}
-
-.hibou-surpris .bec {
-  transform-origin: 50px 60px;
-  animation: caqueter 260ms ease-in-out 6;
-}
-
-@keyframes caqueter {
-  50% { transform: scaleY(0.6); }
-}
 
 /* En direct, pendant une partie : il descend du haut de l'écran et remonte. */
 .barnabe-direct {

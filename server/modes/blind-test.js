@@ -372,6 +372,15 @@ export function verifierFinAnticipee(salle) {
   }
 }
 
+// L'hôte a exclu le maître en pleine manche : plus personne ne peut désigner, on révèle.
+// Pendant le relais, la manche passe au maître suivant (verifierFinAnticipee).
+export function exclure(salle, joueurId) {
+  const phase = phaseEnCours(salle);
+  if (joueurId !== maitreCourant(salle) || (phase !== 'ecoute' && phase !== 'designation')) return;
+  if (salle.etatMode.format === 'mix') salle.etatMode.chansonEnDesignation = null;
+  montrerRevelation(salle);
+}
+
 // Classique : points ajoutés à la révélation. Mix : ajoutés dès la désignation de chaque chanson.
 function pointsGagnes(salle, joueurId) {
   const { format, phase, designation, trouvees } = salle.etatMode;
