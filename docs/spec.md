@@ -732,7 +732,7 @@ Validée en bloc par Paul le 29/12/2026 et codée en autonomie, règles tranché
 - **47. Mode « La rafale ».** ✅ Codée le 29/12/2026, à valider par Paul sur Render. Mini-spec : `docs/modes/rafale.md`.
 - **48. La soirée vivante** : Barnabé commente et parle, accessoires des animaux, réactions, une musique par famille de jeux, mise en scène de la TV, téléphone repensé. ✅ Codée le 29/12/2026, à valider par Paul sur Render. Mini-spec : `docs/soiree-vivante.md`.
 - **49. Contenu** : 1 200 questions de quiz, 230 questions en images, 342 estimations, banques de textes étoffées. ✅ Codée le 29/12/2026, à valider par Paul sur Render.
-- **50. Images** : neuf scènes de plus pour Cherche & trouve, 448 personnages pour Qui suis-je ?, 66 logos pour le Nuancier. ✅ Codée le 29/12/2026, à valider par Paul sur Render.
+- **50. Images** : neuf scènes de plus pour Cherche & trouve, 448 personnages pour Qui suis-je ?, 131 logos pour le Nuancier. ✅ Codée le 29/12/2026, à valider par Paul sur Render.
 
   *Test : ceux des mini-specs ; relire en plus les nouveaux logos sur `/tv?nuancier`.*
 
