@@ -459,7 +459,7 @@ Limites connues (doc Render) :
 | Variable d'environnement | Rôle | Par défaut |
 |---|---|---|
 | `URL_PUBLIQUE` | Adresse de base encodée dans le QR code et affichée sous celui-ci | L'IP locale du PC sur le Wi-Fi (par exemple `http://192.168.1.20:3000`), pour que les téléphones puissent l'ouvrir |
-| `MODE_DEV` | `1` autorise une partie à 1 joueur dans tous les modes (lancer, rejouer, choisir le mode) | Désactivé |
+| `MODE_DEV` | `1` autorise une partie à 1 joueur dans tous les modes (lancer, rejouer, choisir le mode). Ignoré sur Render | Désactivé |
 | `CLE_CARTO` | Clé des fonds de carte CARTO du GéoQuiz (gratuite, carto.com/basemaps/apikey). Variable et non constante : le dépôt est public | Vide : les tuiles portent « API KEY REQUIRED » |
 
 Dépendance validée pour le QR code : `qrcode`.

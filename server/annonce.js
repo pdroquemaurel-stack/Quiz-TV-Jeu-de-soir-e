@@ -42,12 +42,15 @@ export function lancerAvecAnnonce(salle) {
   return true;
 }
 
-// Les jeux que la roue peut tirer : jouables, non décochés, pas encore joués.
+// Assez de joueurs, et pas décochés par l'hôte.
+const jouablesRoue = (salle) => Object.values(modes)
+  .filter((mode) => modeDisponible(salle, mode) && !salle.roue.exclus.includes(mode.id))
+  .map((mode) => mode.id);
+
+// Les jeux que la roue peut tirer : jouables et pas encore joués.
 // Quand tous l'ont été, on repart pour un tour.
 export function candidatsRoue(salle) {
-  const jouables = Object.values(modes)
-    .filter((mode) => modeDisponible(salle, mode) && !salle.roue.exclus.includes(mode.id))
-    .map((mode) => mode.id);
+  const jouables = jouablesRoue(salle);
   const neufs = jouables.filter((id) => !salle.roue.joues.includes(id));
   if (neufs.length === 0 && jouables.length > 0) {
     salle.roue.joues = [];
@@ -58,8 +61,9 @@ export function candidatsRoue(salle) {
 
 function tirer(salle, candidats) {
   const [tire, ...autres] = melanger(candidats);
-  // Les quartiers se complètent avec d'autres jeux, même déjà joués : la roue reste fournie.
-  const decor = melanger(Object.keys(modes).filter((id) => id !== tire && !autres.includes(id)));
+  // Les quartiers se complètent avec des jeux déjà joués : la roue reste fournie. Jamais avec
+  // un jeu injouable à ce nombre de joueurs : on croirait qu'il peut sortir.
+  const decor = melanger(jouablesRoue(salle).filter((id) => id !== tire && !autres.includes(id)));
   salle.mode = tire;
   ouvrirAnnonce(salle, 'roue', {
     quartiers: melanger([tire, ...[...autres, ...decor].slice(0, QUARTIERS_MAX - 1)]),

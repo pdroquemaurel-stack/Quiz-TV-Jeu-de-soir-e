@@ -376,6 +376,9 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (process.env.RENDER && !process.env.URL_PUBLIQUE) {
     console.warn('ATTENTION : URL_PUBLIQUE n\'est pas définie sur Render, le QR code sera inutilisable.');
   }
+  if (process.env.RENDER && process.env.MODE_DEV) {
+    console.warn('MODE_DEV est défini sur Render : il y est ignoré, tu peux le supprimer.');
+  }
   const port = Number(process.env.PORT) || 3000;
   const serveur = await demarrerServeur(port);
   console.log(`Serveur lancé sur http://localhost:${port}`);

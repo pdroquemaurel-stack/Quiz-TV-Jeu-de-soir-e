@@ -88,6 +88,10 @@ test('il faut 2 joueurs connectés pour lancer, 1 seul en mode développeur', ()
 
   process.env.MODE_DEV = '1';
   assert.equal(assezDeJoueurs(salle), true);
+  // Oublié sur Render, le mode développeur ne fait pas sauter les minimums.
+  process.env.RENDER = 'true';
+  assert.equal(assezDeJoueurs(salle), false);
+  delete process.env.RENDER;
   delete process.env.MODE_DEV;
 
   const { joueur: b } = ajouterJoueur(salle, 'B', 's2');

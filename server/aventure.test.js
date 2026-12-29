@@ -6,7 +6,7 @@ import {
   relancerRoue, retenirAnnonce, tournerRoue, DUREE_ROUE_MS,
 } from './annonce.js';
 import {
-  ajouterJoueur, avancerAnnonce, choisirAnimal, reglerMode, configurerFormat, creerSalle, demarrerPartie, fermerSalle, nouvelleAventure,
+  ajouterJoueur, avancerAnnonce, choisirAnimal, choisirMode, reglerMode, configurerFormat, creerSalle, demarrerPartie, fermerSalle, nouvelleAventure,
   ouvrirCeremonie, passerApresPodium, salles, synchroniserMinuteur, terminerPartie, validerFormat,
 } from './salles.js';
 import { passerAuPodium } from './medailles.js';
@@ -51,6 +51,49 @@ test('la roue tire un jeu jouable, pas décoché, et sans répétition', () => {
   assert.ok(salle.annonce.quartiers.includes(salle.mode));
   assert.equal(salle.annonce.quartiers.length, 6);
   assert.equal(new Set(salle.annonce.quartiers).size, 6);
+});
+
+test('de 1 à 10 joueurs, ni la roue ni l\'hôte ne peuvent prendre un jeu sans assez de joueurs', () => {
+  for (let nombre = 1; nombre <= 10; nombre++) {
+    const { salle, joueurs } = sallePrete(nombre);
+    validerFormat(salle);
+    const interdits = Object.values(modes).filter((mode) => mode.joueursMin > nombre).map((mode) => mode.id);
+
+    // Même quand presque tout a déjà été joué, la roue ne montre et ne tire que des jeux jouables.
+    for (const joues of [[], Object.keys(modes)]) {
+      for (let essai = 0; essai < 30; essai++) {
+        Object.assign(salle, { etat: 'lobby', annonce: null, roue: { exclus: [], joues: [...joues], refusUtilise: false } });
+        assert.ok(tournerRoue(salle));
+        for (const id of salle.annonce.quartiers) assert.ok(!interdits.includes(id), `${id} sur la roue à ${nombre}`);
+        if (relancerRoue(salle)) for (const id of salle.annonce.quartiers) assert.ok(!interdits.includes(id), `${id} après « Autre jeu » à ${nombre}`);
+        assert.ok(!interdits.includes(salle.mode));
+      }
+    }
+
+    for (const etat of ['lobby', 'tableau']) {
+      for (const id of interdits) {
+        Object.assign(salle, { etat, annonce: null, mode: 'cherche-trouve' });
+        assert.equal(choisirMode(salle, id), false, `${id} choisi à ${nombre}`);
+        const vignette = vueJoueur(salle, joueurs[0]).modes.find((mode) => mode.id === id);
+        assert.equal(vignette.disponible, false);
+        // Choisi quand on était plus nombreux : le lancement est refusé aussi.
+        salle.mode = id;
+        assert.equal(lancerAvecAnnonce(salle), false, `${id} lancé à ${nombre}`);
+        assert.equal(salle.etat, etat);
+      }
+    }
+    fermerSalle(salle);
+  }
+});
+
+test('un joueur part pendant l\'annonce : le jeu ne démarre pas sans lui', () => {
+  const { salle, joueurs } = sallePrete(4);
+  validerFormat(salle);
+  assert.ok(choisirMode(salle, 'undercover'));
+  assert.ok(lancerAvecAnnonce(salle));
+  joueurs[3].connecte = false;
+  avancerAnnonce(salle);
+  assert.equal(salle.etat, 'lobby');
 });
 
 test('quand tous les jeux ont été joués, la roue repart pour un tour', () => {

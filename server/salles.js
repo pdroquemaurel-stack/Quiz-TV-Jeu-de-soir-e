@@ -117,9 +117,13 @@ export function modeDe(salle) {
   return modes[salle.mode];
 }
 
-// Le minimum dépend du mode. Avec MODE_DEV=1, on peut jouer seul à tous les modes.
+// MODE_DEV=1 : jouer seul à tous les modes, pour essayer sur le PC. Jamais sur Render, où cette
+// variable oubliée laisserait passer n'importe quel jeu en pleine soirée.
+export const modeDev = () => process.env.MODE_DEV === '1' && !process.env.RENDER;
+
+// Le minimum dépend du mode.
 export function modeDisponible(salle, mode) {
-  const minimum = process.env.MODE_DEV === '1' ? 1 : mode.joueursMin;
+  const minimum = modeDev() ? 1 : mode.joueursMin;
   return joueursConnectes(salle).length >= minimum;
 }
 
