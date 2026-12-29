@@ -146,10 +146,6 @@ document.getElementById('bouton-lancer').addEventListener('click', () => {
   socket.emit('hote:lancer', { annonce: true });
 });
 
-document.getElementById('bouton-demarrer').addEventListener('click', () => {
-  socket.emit('hote:validerFormat');
-});
-
 document.getElementById('bouton-rejouer').addEventListener('click', () => {
   socket.emit('hote:rejouer', { annonce: true });
 });
@@ -166,24 +162,36 @@ for (const bouton of document.querySelectorAll('.bouton-changer-format')) {
 
 // Format reçu du serveur, que l'hôte modifie. Les bornes sont vérifiées par le serveur :
 // ici, elles ne servent qu'à griser − et +.
-const OBJECTIF_MIN = 3;
-const OBJECTIF_MAX = 15;
-let formatRecu = { type: 'petite', objectif: 5 };
+const JEUX_MIN = 2;
+const JEUX_MAX = 15;
+let formatRecu = { type: 'petite', jeux: 5, duree: 'moyenne' };
 
 function configurerFormat(changement) {
   socket.emit('hote:configurer', { ...formatRecu, ...changement });
 }
 
+// « Jeu unique » n'a rien à régler : on passe tout de suite au choix du jeu.
 for (const bouton of document.querySelectorAll('[data-format]')) {
-  bouton.addEventListener('click', () => configurerFormat({ type: bouton.dataset.format }));
+  bouton.addEventListener('click', () => {
+    configurerFormat({ type: bouton.dataset.format });
+    if (bouton.dataset.format === 'petite') socket.emit('hote:validerFormat');
+  });
 }
 
-document.getElementById('objectif-moins').addEventListener('click', () => {
-  configurerFormat({ objectif: formatRecu.objectif - 1 });
+for (const bouton of document.querySelectorAll('[data-duree]')) {
+  bouton.addEventListener('click', () => configurerFormat({ duree: bouton.dataset.duree }));
+}
+
+document.getElementById('jeux-moins').addEventListener('click', () => {
+  configurerFormat({ jeux: formatRecu.jeux - 1 });
 });
 
-document.getElementById('objectif-plus').addEventListener('click', () => {
-  configurerFormat({ objectif: formatRecu.objectif + 1 });
+document.getElementById('jeux-plus').addEventListener('click', () => {
+  configurerFormat({ jeux: formatRecu.jeux + 1 });
+});
+
+document.getElementById('bouton-demarrer').addEventListener('click', () => {
+  socket.emit('hote:validerFormat');
 });
 
 // Réglages du mode (thèmes du quiz, format du blind test), que l'hôte modifie.
@@ -193,11 +201,14 @@ const panneauReglages = document.getElementById('panneau-reglages');
 for (const bouton of document.querySelectorAll('.bouton-reglages')) {
   bouton.addEventListener('click', () => {
     panneauReglages.hidden = false;
+    // Pendant l'explication, le jeu attend que le panneau soit refermé.
+    socket.emit('hote:retenir', true);
   });
 }
 
 document.getElementById('fermer-reglages').addEventListener('click', () => {
   panneauReglages.hidden = true;
+  socket.emit('hote:retenir', false);
 });
 
 const confirmation = document.getElementById('confirmation');
@@ -286,7 +297,7 @@ socket.on('joueur:etat', (vue) => {
   afficherEntete(vue);
   relacherAppuis();
   vibrerAuResultat(vue.ecran);
-  if (vue.ecran !== 'attente' && vue.ecran !== 'tableau') panneauReglages.hidden = true;
+  if (!['attente', 'tableau', 'avant_jeu'].includes(vue.ecran)) panneauReglages.hidden = true;
   if (affichagesCommuns[vue.ecran]) {
     afficherEcran(vue.ecran);
     affichagesCommuns[vue.ecran](vue);
@@ -377,7 +388,6 @@ function afficherAttente(vue) {
   document.getElementById('attente-hote').hidden = vue.estHote;
   const etapeFormat = vue.estHote && !vue.formatValide;
   const etapeMode = vue.estHote && vue.formatValide;
-  document.getElementById('bouton-demarrer').hidden = !etapeFormat;
   document.getElementById('etape-mode').hidden = !etapeMode;
   document.getElementById('changer-format-attente').hidden = !etapeMode;
   const boutonLancer = document.getElementById('bouton-lancer');
@@ -460,16 +470,20 @@ function boutonReglage(texte, choisi, envoyer) {
 // L'hôte règle le format à la première étape, puis le voit en rappel comme les autres.
 function afficherFormat(vue) {
   formatRecu = vue.format;
-  const { type, objectif } = vue.format;
-  const texte = document.getElementById('format-choisi');
-  texte.textContent = type === 'petite' ? 'Petite partie' : `Aventure — premier à ${objectif} points`;
+  const { type, jeux, duree } = vue.format;
+  document.getElementById('format-choisi').textContent = type === 'petite'
+    ? 'Jeu unique'
+    : `Aventure — ${jeux} jeux, durée ${duree}`;
   for (const bouton of document.querySelectorAll('[data-format]')) {
     bouton.classList.toggle('choisi', bouton.dataset.format === type);
   }
-  document.getElementById('reglage-objectif').hidden = type !== 'aventure';
-  document.getElementById('objectif').textContent = objectif;
-  document.getElementById('objectif-moins').disabled = objectif <= OBJECTIF_MIN;
-  document.getElementById('objectif-plus').disabled = objectif >= OBJECTIF_MAX;
+  for (const bouton of document.querySelectorAll('[data-duree]')) {
+    bouton.classList.toggle('choisi', bouton.dataset.duree === duree);
+  }
+  document.getElementById('reglage-aventure').hidden = type !== 'aventure';
+  document.getElementById('jeux').textContent = jeux;
+  document.getElementById('jeux-moins').disabled = jeux <= JEUX_MIN;
+  document.getElementById('jeux-plus').disabled = jeux >= JEUX_MAX;
 }
 
 // Salle d'attente et tableau : l'hôte choisit le mode, les autres voient le mode choisi.
@@ -523,9 +537,9 @@ const MEDAILLES = { or: '🥇 Médaille d\'or', argent: '🥈 Médaille d\'argen
 function afficherFin(vue) {
   document.getElementById('rang-fin').textContent = texteRang(vue.rang);
   document.getElementById('score-fin').textContent = vue.score;
-  document.getElementById('medaille-fin').textContent = vue.medaille
-    ? `${MEDAILLES[vue.medaille]}, +${vue.gain}`
-    : 'Pas de médaille. Tu as participé, c\'est déjà ça.';
+  let gain = 'Zéro point. Tu as participé, c\'est déjà ça.';
+  if (vue.gain > 0) gain = vue.medaille ? `${MEDAILLES[vue.medaille]}, +${vue.gain} points` : `+${vue.gain} points`;
+  document.getElementById('medaille-fin').textContent = gain;
   document.getElementById('bouton-suivant-fin').hidden = !vue.estHote;
 }
 

@@ -1,5 +1,7 @@
 # Tranche 38 — Cherche & trouve
 
+> **Retours du 28/12/2026** : le barème en vigueur est celui de « Barèmes » dans `docs/spec.md`, et les points globaux vont à tous selon le rang dans le jeu.
+
 Mini-spec de la tranche 38, cinquième des nouveaux jeux prioritaires. Écrite le 01/11/2026 ; Paul a demandé de tout faire d'un coup avec OpenSeadragon : les choix sont ceux de Claude (voir « Choix faits » à la fin), à revoir après son test. Elle complète `docs/spec.md`.
 
 La demande parlait d'un jeu autonome existant à brancher. Il n'a été trouvé ni sur le PC ni dans les dépôts GitHub publics de Paul : le jeu est donc écrit de zéro, avec des **scènes générées par un script**.

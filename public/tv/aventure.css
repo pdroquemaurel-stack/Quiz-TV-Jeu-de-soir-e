@@ -145,7 +145,18 @@ main[data-ecran="roue"] {
 main[data-ecran="explication"] {
   align-items: center;
   justify-content: center;
-  gap: 48px;
+  gap: 32px;
+}
+
+.explication-options {
+  max-width: 1600px;
+  margin: 0;
+  padding: 10px 40px;
+  text-align: center;
+  font-size: 44px;
+  background: var(--panneau);
+  border: 5px solid var(--contour);
+  border-radius: 40px;
 }
 
 #explication-titre {
@@ -155,7 +166,9 @@ main[data-ecran="explication"] {
 
 .explication-cartes {
   display: flex;
-  gap: 40px;
+  justify-content: center;
+  gap: 32px;
+  width: 1800px;
   padding: 0;
   list-style: none;
   counter-reset: etape;
@@ -163,11 +176,14 @@ main[data-ecran="explication"] {
 
 .explication-cartes li {
   counter-increment: etape;
-  width: 520px;
+  flex: 1;
+  max-width: 520px;
   min-height: 300px;
-  padding: 40px;
+  padding: 32px 20px;
   text-align: center;
-  font-size: 52px;
+  font-size: 48px;
+  hyphens: auto;
+  overflow-wrap: break-word;
   line-height: 1.2;
   background: var(--panneau);
   border: 6px solid var(--contour);
@@ -178,6 +194,14 @@ main[data-ecran="explication"] {
 
 .explication-cartes li:nth-child(2) { animation-delay: 700ms; }
 .explication-cartes li:nth-child(3) { animation-delay: 1400ms; }
+.explication-cartes li:nth-child(4) { animation-delay: 2100ms; }
+.explication-cartes li:nth-child(5) { animation-delay: 2800ms; }
+
+/* 4 ou 5 cartes : le texte se resserre, 40 px au moins. */
+.explication-cartes li:first-child:nth-last-child(n + 4),
+.explication-cartes li:first-child:nth-last-child(n + 4) ~ li {
+  font-size: 40px;
+}
 
 .explication-cartes li::before {
   content: counter(etape);
@@ -210,75 +234,120 @@ main[data-ecran="explication"] {
   visibility: hidden;
 }
 
-/* ---------- Carte ---------- */
+/* ---------- Le plateau TV ---------- */
 
-main[data-ecran="tableau"].avec-carte {
+/* Un studio : fond de nuit et trois projecteurs, sans flou ni animation de fond. */
+main[data-ecran="tableau"] {
+  align-items: center;
   gap: 16px;
   padding-top: 24px;
   padding-bottom: 24px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse 360px 900px at 18% 0, rgba(255, 255, 255, 0.2), transparent 70%),
+    radial-gradient(ellipse 420px 900px at 50% 0, rgba(255, 255, 255, 0.24), transparent 70%),
+    radial-gradient(ellipse 360px 900px at 82% 0, rgba(255, 255, 255, 0.2), transparent 70%),
+    linear-gradient(#2A1A5E, #100826);
 }
 
-.carte {
-  position: relative;
-  width: 1760px;
-  height: 500px;
+main[data-ecran="tableau"] > .titre,
+main[data-ecran="tableau"] .sous-titre-tableau,
+main[data-ecran="tableau"] .prochain-mode,
+main[data-ecran="tableau"] .attente {
+  margin: 0;
+  color: #fff;
 }
 
-.carte svg {
-  display: block;
-}
-
-.numero-case {
-  font-size: 44px;
-  text-anchor: middle;
-  fill: var(--contour);
-}
-
-.carte .pion {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 80px;
-  height: 80px;
-  transition: transform 1.8s cubic-bezier(0.4, 0, 0.3, 1.2);
-}
-
-.pion svg {
-  width: 100%;
-  height: 100%;
-}
-
-.pion.deconnecte::after {
-  content: none;
-}
-
-/* À côté du petit QR code, en bas à droite. */
-.carte-joueurs {
+.pupitres {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 16px;
-  width: 1480px;
+  justify-content: center;
+  align-content: center;
+  gap: 16px 24px;
+  width: 1820px;
+  height: 640px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.carte-joueurs li {
+.pupitres li {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
-  padding: 2px 20px;
-  font-size: 40px;
+  width: 340px;
+  animation: rebondir 500ms both;
+}
+
+.pupitres .candidat {
+  width: 190px;
+  height: 190px;
+  margin-bottom: -24px;
+}
+
+.pupitres .candidat svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* La face du pupitre, évasée vers le haut, à la couleur du joueur sur la tranche. */
+.pupitres .face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 250px;
+  padding: 18px 12px 0;
+  color: var(--texte);
   background: var(--panneau);
-  border: 4px solid var(--contour);
-  border-radius: 40px;
+  border-top: 18px solid var(--couleur);
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%);
 }
 
-.carte-joueurs .score {
-  color: var(--accent);
+.pupitres .pseudo {
+  flex: none;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 44px;
 }
 
-main[data-ecran="tableau"].avec-carte .barnabe {
+.pupitres .score {
+  font-size: 100px;
+  line-height: 1.1;
+}
+
+.pupitres .gain {
+  font-size: 40px;
+  color: #fff;
+}
+
+.pupitres .en-tete .face {
+  background: var(--choix-2);
+}
+
+/* Plus de 5 joueurs : deux rangées, pupitres plus bas. */
+.pupitres.serre .candidat {
+  width: 110px;
+  height: 110px;
+  margin-bottom: -14px;
+}
+
+.pupitres.serre .face {
+  height: 196px;
+  padding-top: 2px;
+}
+
+.pupitres.serre .score {
+  font-size: 68px;
+}
+
+main[data-ecran="tableau"] .barnabe {
   width: 1480px;
+  align-self: flex-start;
+  color: var(--texte);
 }
 
 /* ---------- Cérémonie ---------- */

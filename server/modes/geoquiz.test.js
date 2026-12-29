@@ -37,7 +37,7 @@ test('distance : Paris → New York ≈ 5 837 km, même point → 0, antipodes �
 });
 
 test('points : le barème de la mini-spec', () => {
-  const bareme = { 0: 5000, 100: 4756, 500: 3894, 1000: 3033, 2000: 1839, 5000: 410, 10000: 34, 20000: 0 };
+  const bareme = { 0: 5000, 100: 4524, 500: 3033, 1000: 1839, 2000: 677, 5000: 34, 10000: 0, 20000: 0 };
   for (const [km, points] of Object.entries(bareme)) assert.equal(calculerPoints(Number(km)), points, `${km} km`);
 });
 

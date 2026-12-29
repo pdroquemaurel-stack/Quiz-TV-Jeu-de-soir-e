@@ -1,5 +1,7 @@
 # Tranche 32 — Nuancier
 
+> **Retours du 28/12/2026** : le barème en vigueur est celui de « Barèmes » dans `docs/spec.md`, et les points globaux vont à tous selon le rang dans le jeu.
+
 Mini-spec de la tranche 32, à faire avant la tranche 31 (Menteur). Elle a été validée le 30/09/2026. Elle complète `docs/spec.md` et s'appuie sur le socle multi-modes (`docs/modes/estimation.md`), sur le GéoQuiz (brouillon envoyé en continu, `docs/modes/geoquiz.md`) et sur `docs/sons.md`.
 
 La TV montre le logo d'une marque connue dont une zone de couleur a été retirée. Chacun recrée la couleur sur son téléphone avec deux curseurs ; le plus ressemblant marque le plus.

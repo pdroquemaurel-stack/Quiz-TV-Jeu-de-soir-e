@@ -1,5 +1,7 @@
 # Tranche 11 — Choix du mode + Estimation
 
+> **Retours du 28/12/2026** : le barème en vigueur est celui de « Barèmes » dans `docs/spec.md`, et les points globaux vont à tous selon le rang dans le jeu. Le mode se joue à 2.
+
 Mini-spec de la tranche 11. Elle complète `docs/spec.md` et reprend les conclusions de la revue d'architecture faite avant l'étape « Modes de jeu ». Elle a été validée le 24/09/2026.
 
 > **Tranche 27** : le nombre de questions (5, 8 ou 12) et le temps pour répondre (20, 30 ou 45 s) sont des options de l'hôte, choisies dans l'onglet « Options » de la salle d'attente (voir « Options de l'hôte » dans `docs/spec.md`). Les valeurs données ici sont celles par défaut.

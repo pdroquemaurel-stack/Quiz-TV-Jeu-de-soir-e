@@ -28,11 +28,11 @@ export const { reglagesParDefaut, validerReglages, vueReglages } = options;
 
 // ---------- Règles pures ----------
 
-// Points d'une manche : 1 000 moins 5 par seconde entière (200 au moins), moins 100 par tap
-// raté, jamais négatif. Pas trouvé : 0.
-export function pointsDetail(ms, rates) {
+// Points d'une manche : 1 000 × (1 - temps mis / temps de la manche)², 10 au moins, moins 100
+// par tap raté, jamais négatif. Pas trouvé : 0.
+export function pointsDetail(ms, rates, dureeMs = 60000) {
   if (ms === null) return 0;
-  const parLeTemps = Math.max(200, 1000 - 5 * Math.floor(ms / 1000));
+  const parLeTemps = Math.max(10, Math.round(1000 * Math.max(0, 1 - ms / dureeMs) ** 2));
   return Math.max(0, parLeTemps - 100 * rates);
 }
 
@@ -95,7 +95,7 @@ function tempsMis(salle, joueurId) {
 }
 
 function pointsDe(salle, joueurId) {
-  return pointsDetail(tempsMis(salle, joueurId), salle.etatMode.reponses[joueurId]?.rates ?? 0);
+  return pointsDetail(tempsMis(salle, joueurId), salle.etatMode.reponses[joueurId]?.rates ?? 0, options.lire(salle).temps * 1000);
 }
 
 function reveler(salle) {

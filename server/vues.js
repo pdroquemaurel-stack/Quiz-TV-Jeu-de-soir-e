@@ -1,6 +1,6 @@
 // Ce que reçoivent la TV (salle:etat) et chaque téléphone (joueur:etat).
 // Le contenu propre à un mode vient de son vueTv / vueJoueur.
-import { POINTS_MEDAILLE, classementGlobal, estDepartage } from './medailles.js';
+import { classementGlobal, estDepartage } from './medailles.js';
 import { rangDe } from './modes/commun.js';
 import { attribuerTitres } from './aventure.js';
 import { modes, modesAVenir } from './modes/index.js';
@@ -50,11 +50,10 @@ export function vueTv(salle) {
     ...vue,
     modeChoisi: { id, nom, regleCourte, joueursMin, assezDeJoueurs: assezDeJoueurs(salle) },
     reglages: vueReglages(salle),
-    pointsMedaille: POINTS_MEDAILLE,
     tableau: classementGlobal(salle.joueurs),
     titres: salle.etat === 'grandGagnant' ? attribuerTitres(salle.joueurs) : null,
     annonceVue: salle.etat === 'annonce' ? vueAnnonce(salle) : null,
-    departage: salle.format.type === 'aventure' && estDepartage(salle.joueurs, salle.format.objectif),
+    departage: salle.format.type === 'aventure' && estDepartage(salle.joueurs, salle.numeroPartie, salle.format.jeux),
   };
 }
 
@@ -120,7 +119,7 @@ function vueAnnonce(salle) {
     jeu: nom(salle.mode),
     quartiers: quartiers.map(nom),
     peutRefuser: parRoue && !salle.roue.refusUtilise,
-    tempsRestantMs: Math.max(0, finA - Date.now()),
+    tempsRestantMs: finA === null ? null : Math.max(0, finA - Date.now()),
   };
 }
 
@@ -135,7 +134,7 @@ function vueFin(salle, joueur) {
     ecran: 'fin',
     rang: rangDe(salle, joueur),
     medaille,
-    gain: medaille ? salle.gainsPartie?.[joueur.id] ?? POINTS_MEDAILLE[medaille] : 0,
+    gain: salle.gainsPartie?.[joueur.id] ?? 0,
   };
 }
 

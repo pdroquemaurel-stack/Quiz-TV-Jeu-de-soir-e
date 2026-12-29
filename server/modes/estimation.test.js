@@ -41,17 +41,17 @@ const reponses = (nombres) => Object.fromEntries(
 
 // --- Points ---
 
-test('points : les 3 plus proches marquent 1000, 600, 300, les autres 0', () => {
+test('points : les 3 plus proches marquent 1000, 400, 150, le plus loin 0', () => {
   const lignes = calculerEstimations(reponses({ a: 110, b: 75, c: 130, d: 500 }), 100);
   assert.deepEqual(lignes.map((l) => [l.id, l.ecart, l.rangEcart, l.points]), [
-    ['a', 10, 1, 1000], ['b', 25, 2, 600], ['c', 30, 3, 300], ['d', 400, 4, 0],
+    ['a', 10, 1, 1000], ['b', 25, 2, 400], ['c', 30, 3, 150], ['d', 400, 4, 0],
   ]);
 });
 
 test('points : ex æquo, même rang et mêmes points, rang suivant sauté', () => {
   const lignes = calculerEstimations(reponses({ a: 90, b: 110, c: 125, d: 140 }), 100);
   assert.deepEqual(lignes.map((l) => l.rangEcart), [1, 1, 3, 4]);
-  assert.deepEqual(lignes.map((l) => l.points), [1000, 1000, 300, 0]);
+  assert.deepEqual(lignes.map((l) => l.points), [1000, 1000, 150, 0]);
 });
 
 test('points : une seule réponse donne 1000, aucune réponse ne donne rien', () => {
@@ -72,7 +72,7 @@ test('reveler ajoute les points au score', () => {
   enregistrerReponse(salle, b.id, juste + 10);
   enregistrerReponse(salle, c.id, juste + 20);
   reveler(salle);
-  assert.deepEqual([a.score, b.score, c.score], [1000, 600, 300]);
+  assert.deepEqual([a.score, b.score, c.score], [1000, 400, 0]);
 });
 
 // --- Réponses ---
@@ -191,7 +191,7 @@ test('à la révélation, la TV reçoit la bonne réponse, les estimations et le
   reveler(salle);
   const vue = vueTv(salle).etatMode;
   assert.equal(vue.bonneReponse, bonneReponse(salle));
-  assert.deepEqual(vue.estimations.map((l) => [l.id, l.points]), [[b.id, 1000], [a.id, 600]]);
+  assert.deepEqual(vue.estimations.map((l) => [l.id, l.points]), [[b.id, 1000], [a.id, 0]]);
   assert.deepEqual(vue.sansReponse, [c.id]);
   assert.equal(vue.classement[0].points, 1000);
 });

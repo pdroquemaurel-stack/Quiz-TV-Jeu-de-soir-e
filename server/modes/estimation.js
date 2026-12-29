@@ -7,8 +7,8 @@ import {
 
 export const id = 'estimation';
 export const nom = 'Estimation';
-export const regleCourte = 'Saisis un nombre : les 3 plus proches marquent. Les autres méditent.';
-export const joueursMin = 3;
+export const regleCourte = 'Saisis un nombre : les plus proches marquent, le plus loin n\'a rien.';
+export const joueursMin = 2;
 // Reprise après une pause de l'hôte : toutes les heures de etatMode avancent d'autant.
 export { decalerHeures } from './commun.js';
 
@@ -23,8 +23,9 @@ const options = creerOptions(id, {
 });
 export const { reglagesParDefaut, validerReglages, vueReglages } = options;
 
-// Points selon le rang d'écart : 1er, 2e, 3e. Au-delà, 0.
-const POINTS_PAR_RANG = [1000, 600, 300];
+// Points selon le rang d'écart : 1er, 2e, 3e. Au-delà, 0. Le plus loin ne marque rien non plus,
+// sauf s'il est seul à avoir répondu ou à égalité avec le premier.
+const POINTS_PAR_RANG = [1000, 400, 150];
 
 export const banqueEstimation = JSON.parse(
   readFileSync(new URL('../../data/estimation.json', import.meta.url), 'utf8'),
@@ -41,7 +42,8 @@ export function calculerEstimations(reponses, bonneReponse) {
   return lignes
     .map((ligne) => {
       const rangEcart = 1 + lignes.filter((autre) => autre.ecart < ligne.ecart).length;
-      return { ...ligne, rangEcart, points: POINTS_PAR_RANG[rangEcart - 1] ?? 0 };
+      const dernier = rangEcart > 1 && !lignes.some((autre) => autre.ecart > ligne.ecart);
+      return { ...ligne, rangEcart, points: dernier ? 0 : POINTS_PAR_RANG[rangEcart - 1] ?? 0 };
     })
     .sort((a, b) => a.ecart - b.ecart);
 }

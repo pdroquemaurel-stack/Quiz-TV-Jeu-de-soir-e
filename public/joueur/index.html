@@ -51,29 +51,27 @@
     <p class="reglages-choisis discret" hidden></p>
     <p id="mon-animal" class="discret"></p>
     <div id="animaux" class="choix-animaux outils-manette"></div>
-    <!-- Hôte, étape 1 : la soirée en un bouton, ou les réglages détaillés. -->
-    <div id="soiree" class="soiree en-bas" hidden>
-      <p class="titre-etape">La soirée en un bouton</p>
-      <button class="bouton" data-soiree="courte">Courte · 5 cases</button>
-      <button class="bouton" data-soiree="normale">Normale · 9 cases</button>
-      <button class="bouton" data-soiree="longue">Longue · 15 cases</button>
-      <button id="personnaliser" class="bouton secondaire">Personnaliser</button>
-    </div>
-    <!-- Hôte, étape 1 personnalisée : le format seul, puis « Démarrer ». -->
+    <!-- Hôte, étape 1 : jeu unique, ou aventure et ses deux réglages. -->
     <div id="reglage-format" class="reglage-format en-bas" hidden>
-      <p class="titre-etape">Format</p>
-      <div class="choix-format">
-        <button class="bouton-mode" data-format="petite">Petite partie</button>
-        <button class="bouton-mode" data-format="aventure">Aventure</button>
-      </div>
-      <div id="reglage-objectif" class="reglage-objectif">
-        <button id="objectif-moins" class="bouton-mode">−</button>
-        <span>Premier à <strong id="objectif"></strong> points</span>
-        <button id="objectif-plus" class="bouton-mode">+</button>
+      <p class="titre-etape">On joue comment ?</p>
+      <button class="bouton choix-type" data-format="petite">Jeu unique</button>
+      <button class="bouton choix-type" data-format="aventure">Aventure</button>
+      <div id="reglage-aventure" class="reglage-aventure" hidden>
+        <p class="titre-onglet">Nombre de jeux</p>
+        <div class="reglage-objectif">
+          <button id="jeux-moins" class="bouton-mode" aria-label="Un jeu de moins">−</button>
+          <span><strong id="jeux"></strong> jeux</span>
+          <button id="jeux-plus" class="bouton-mode" aria-label="Un jeu de plus">+</button>
+        </div>
+        <p class="titre-onglet">Durée de chaque jeu</p>
+        <div class="choix-duree">
+          <button class="bouton-mode" data-duree="courte">Courte</button>
+          <button class="bouton-mode" data-duree="moyenne">Moyenne</button>
+          <button class="bouton-mode" data-duree="longue">Longue</button>
+        </div>
+        <button id="bouton-demarrer" class="bouton">Lancer l'aventure</button>
       </div>
     </div>
-    <button id="bouton-demarrer" class="bouton en-bas" hidden>Démarrer</button>
-    <button id="retour-soiree" class="bouton secondaire en-bas" hidden>Retour à la soirée en un bouton</button>
     <div id="outils-roue-attente" class="outils-roue outils-manette en-bas" hidden>
       <button class="bouton tourner">🎡 Tourner la roue</button>
       <details>
@@ -115,6 +113,13 @@
   <main data-ecran="avant_jeu" hidden>
     <p id="annonce-titre" class="carte-resultat rebond"></p>
     <p id="annonce-texte" class="discret"></p>
+    <p class="reglages-choisis discret" hidden></p>
+    <div class="onglet-options" hidden>
+      <button class="bouton-mode bouton-reglages" hidden>
+        <span class="resume-reglages"></span><small>Changer les options</small>
+      </button>
+      <p class="sans-option discret" hidden>Pas d'option pour ce jeu.</p>
+    </div>
     <button id="bouton-pret" class="bouton bouton-pret en-bas">Prêt !</button>
     <button id="bouton-passer" class="bouton secondaire en-bas" hidden>Passer</button>
     <button id="bouton-refuser" class="bouton secondaire en-bas" hidden>Autre jeu (une fois)</button>
@@ -867,7 +872,7 @@
           <input id="bt-curseur-chansons" class="curseur" type="range" step="1" aria-label="Nombre de chansons">
         </div>
         <div id="bt-reglages-mix">
-          <p class="titre-option">Chacun est maître du jeu</p>
+          <p id="bt-titre-tours" class="titre-option">Chacun est maître du jeu</p>
           <div id="bt-choix-tours" class="choix-reglages"></div>
           <p class="titre-option">Temps d'écoute de chaque mix</p>
           <div id="bt-choix-ecoute" class="choix-reglages"></div>
@@ -905,6 +910,8 @@
         <div id="ch-choix-origines" class="choix-reglages"></div>
         <p class="titre-option">Durée d'un tour</p>
         <div id="ch-choix-temps" class="choix-reglages"></div>
+        <p class="titre-option">Manches</p>
+        <div id="ch-choix-manches" class="choix-reglages"></div>
       </div>
       <div data-reglages="petit-bac" hidden>
         <p class="titre-option">Lettres rares (K, Q, W, X, Y, Z)</p>
@@ -912,7 +919,7 @@
       </div>
       <!-- Options communes à presque tous les modes : longueur de la partie et temps pour répondre. -->
       <div id="options-communes" hidden>
-        <p class="titre-option">Longueur de la partie</p>
+        <p id="titre-longueur" class="titre-option">Longueur de la partie</p>
         <div id="choix-longueur" class="choix-reglages"></div>
         <p class="titre-option" id="titre-choix-temps">Temps pour répondre</p>
         <div id="choix-temps" class="choix-reglages"></div>

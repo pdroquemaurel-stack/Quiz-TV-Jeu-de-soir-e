@@ -1,11 +1,9 @@
 // La grande expédition sur le téléphone (docs/aventure.md) : la manette (animal, score,
-// consigne), le choix de l'animal, la roue, « Prêt ! » et la soirée en un bouton.
+// consigne), le choix de l'animal, la roue et « Prêt ! ».
 // Chargé après joueur.js : son écouteur de joueur:etat passe en second.
 
 const element = (id) => document.getElementById(id);
 let vueRecue = null;
-// L'hôte a demandé les réglages détaillés au lieu de la soirée en un bouton.
-let personnalise = false;
 
 affichagesCommuns.avant_jeu = afficherAnnonce;
 
@@ -87,13 +85,6 @@ function afficherAnimaux(vue) {
 
 function afficherSalle(vue) {
   afficherAnimaux(vue);
-  const etapeFormat = vue.estHote && !vue.formatValide;
-  element('soiree').hidden = !etapeFormat || personnalise;
-  element('retour-soiree').hidden = !etapeFormat || !personnalise;
-  if (etapeFormat && !personnalise) {
-    element('reglage-format').hidden = true;
-    element('bouton-demarrer').hidden = true;
-  }
   const etapeMode = vue.estHote && vue.formatValide;
   element('outils-roue-attente').hidden = !etapeMode;
   if (etapeMode) afficherOutilsRoue('outils-roue-attente', vue);
@@ -128,6 +119,11 @@ function afficherAnnonce(vue) {
   pret.hidden = roue;
   pret.disabled = vue.pret;
   pret.textContent = vue.pret ? 'Prêt ✓' : 'Prêt !';
+  // Les options du jeu, une fois la roue arrêtée : l'hôte peut encore les changer.
+  if (roue) {
+    for (const zone of document.querySelectorAll('main[data-ecran="avant_jeu"] :is(.reglages-choisis, .onglet-options)')) zone.hidden = true;
+    panneauReglages.hidden = true;
+  } else afficherReglages(vue);
   element('bouton-passer').hidden = !vue.estHote;
   element('bouton-refuser').hidden = !vue.estHote || !annonce.peutRefuser;
 }
@@ -158,21 +154,6 @@ element('coucou').addEventListener('click', () => {
   vibrer(30);
   socket.emit('joueur:coucou');
 });
-
-for (const bouton of document.querySelectorAll('[data-soiree]')) {
-  bouton.addEventListener('click', () => socket.emit('hote:soiree', { duree: bouton.dataset.soiree }));
-}
-
-function basculerPersonnaliser(valeur) {
-  personnalise = valeur;
-  element('soiree').hidden = valeur;
-  element('retour-soiree').hidden = !valeur;
-  element('reglage-format').hidden = !valeur;
-  element('bouton-demarrer').hidden = !valeur;
-}
-
-element('personnaliser').addEventListener('click', () => basculerPersonnaliser(true));
-element('retour-soiree').addEventListener('click', () => basculerPersonnaliser(false));
 
 for (const bouton of document.querySelectorAll('.tourner')) {
   bouton.addEventListener('click', () => {

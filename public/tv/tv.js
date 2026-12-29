@@ -191,8 +191,8 @@ function afficherLobby(salle) {
 }
 
 function texteFormat(format) {
-  if (format.type === 'petite') return 'Petite partie';
-  return `Aventure — ${format.objectif} points pour gagner`;
+  if (format.type === 'petite') return 'Jeu unique';
+  return `Aventure — ${format.jeux} jeux, durée ${format.duree}`;
 }
 
 function afficherModeChoisi(mode) {
@@ -357,10 +357,8 @@ function afficherPodium(salle) {
   document.getElementById('classement-podium').replaceChildren(
     ...classement.map((ligne) => {
       const element = ligneClassement(ligne, false);
-      const medaille = salle.medaillesPartie[ligne.id];
-      if (medaille) {
-        element.append(texte('gain', `${EMOJI_MEDAILLE[medaille]} +${salle.pointsMedaille[medaille]}`));
-      }
+      const gain = salle.gainsPartie?.[ligne.id];
+      if (gain) element.append(texte('gain', `${EMOJI_MEDAILLE[salle.medaillesPartie[ligne.id]] ?? ''} +${gain}`.trim()));
       return element;
     }),
   );
@@ -381,34 +379,14 @@ function afficherPodium(salle) {
 
 function afficherTableau(salle) {
   const { format, numeroPartie } = salle;
-  const partie = `Après la partie ${numeroPartie}`;
-  document.getElementById('sous-titre-tableau').textContent = format.type === 'aventure'
-    ? `${partie} — ${format.objectif} points pour gagner`
-    : partie;
+  let sousTitre = `Après le jeu ${numeroPartie}`;
+  if (format.type === 'aventure') {
+    sousTitre = numeroPartie <= format.jeux ? `Jeu ${numeroPartie} sur ${format.jeux} terminé` : `Jeu ${numeroPartie}, en plus`;
+  }
+  document.getElementById('sous-titre-tableau').textContent = sousTitre;
   document.getElementById('departage').hidden = !salle.departage;
-  remplirTableau(document.getElementById('tableau-global'), salle.tableau, format.type === 'aventure');
   document.getElementById('prochain-mode').textContent = salle.modeChoisi.nom;
   completerTableau(salle);
-}
-
-// Une ligne par joueur : rang, pseudo, médailles obtenues, points globaux, écart au leader.
-function remplirTableau(liste, tableau, avecEcart) {
-  liste.replaceChildren(...tableau.map((ligne) => {
-    const element = document.createElement('li');
-    const medailles = Object.entries(EMOJI_MEDAILLE)
-      .filter(([nom]) => ligne.medailles[nom] > 0)
-      .map(([nom, emoji]) => `${emoji}${ligne.medailles[nom]}`)
-      .join(' ');
-    element.append(
-      texte('rang', `${ligne.rang}.`), pastille(ligne.couleur), texte('pseudo', ligne.pseudo),
-      texte('medailles', medailles), texte('score', `${ligne.pointsGlobaux} pts`),
-    );
-    if (avecEcart) {
-      element.append(texte('ecart', ligne.ecartAuLeader > 0 ? `−${ligne.ecartAuLeader}` : 'en tête'));
-    }
-    griserSiDeconnecte(element, ligne);
-    return element;
-  }));
 }
 
 // Avec le gain de la manche : flèche de changement de rang, et score qui monte
@@ -451,9 +429,9 @@ let compteurScores = null;
 // une fois le classement apparu (son animation-delay dans tv.css).
 function lancerCompteursDeScore() {
   const ecran = document.querySelector('main:not([hidden])');
-  const scores = [...ecran.querySelectorAll('.classement .score[data-depart]')];
+  const scores = [...ecran.querySelectorAll('.classement .score[data-depart], .pupitres .score[data-depart]')];
   if (scores.length === 0) return;
-  const delai = parseFloat(getComputedStyle(scores[0].closest('.classement')).animationDelay) || 0;
+  const delai = parseFloat(getComputedStyle(scores[0].closest('.classement, .pupitres')).animationDelay) || 0;
   const debut = performance.now() + delai * 1000;
   const afficher = (maintenant) => {
     const avancement = Math.min(1, Math.max(0, (maintenant - debut) / DUREE_COMPTEUR_MS));

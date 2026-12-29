@@ -1,34 +1,37 @@
-// Médailles de fin de partie et points globaux, communs à tous les modes.
+// Points de fin de jeu, médailles et points globaux, communs à tous les modes.
 
 import { noterStatistiques } from './aventure.js';
 
-export const POINTS_MEDAILLE = { or: 3, argent: 2, bronze: 1 };
+// Points globaux selon le rang dans le jeu : chaque place rapporte moins que la précédente.
+export const BAREME = [15, 12, 10, 8, 6, 5, 4, 3, 2, 1];
 const MEDAILLE_DU_RANG = { 1: 'or', 2: 'argent', 3: 'bronze' };
 
-// Classement « olympique » : les ex æquo partagent la médaille et le rang suivant
-// est sauté (1, 1, 3 → or, or, bronze). Un score de 0 ne rapporte rien.
-// Entrée : [{ id, score }]. Sortie : { id: 'or' | 'argent' | 'bronze' }.
+// Classement « olympique » : les ex æquo partagent le rang et le suivant est sauté (1, 1, 3).
+// Un score de 0 n'est pas classé. Entrée : [{ id, score }]. Sortie : { id: rang }.
+export function rangsDuJeu(joueurs) {
+  return Object.fromEntries(joueurs.filter((joueur) => joueur.score > 0).map((joueur) => [
+    joueur.id, 1 + joueurs.filter((autre) => autre.score > joueur.score).length,
+  ]));
+}
+
+export const pointsDuRang = (rang) => BAREME[Math.min(rang, BAREME.length) - 1];
+
+// { id: 'or' | 'argent' | 'bronze' } pour les trois premiers rangs.
 export function attribuerMedailles(joueurs) {
-  const medailles = {};
-  for (const joueur of joueurs) {
-    if (joueur.score <= 0) continue;
-    const rang = 1 + joueurs.filter((autre) => autre.score > joueur.score).length;
-    if (MEDAILLE_DU_RANG[rang]) medailles[joueur.id] = MEDAILLE_DU_RANG[rang];
-  }
-  return medailles;
+  return Object.fromEntries(Object.entries(rangsDuJeu(joueurs))
+    .filter(([, rang]) => MEDAILLE_DU_RANG[rang])
+    .map(([id, rang]) => [id, MEDAILLE_DU_RANG[rang]]));
 }
 
-// Le seul joueur en tête des points globaux, s'il atteint l'objectif. Sinon null.
-export function trouverGrandGagnant(joueurs, objectif) {
+// Le vainqueur d'une aventure : une fois tous les jeux joués, le seul joueur en tête. Sinon null.
+export function trouverGrandGagnant(joueurs, numeroPartie, jeux) {
   const enTete = joueursEnTete(joueurs);
-  if (enTete.length !== 1 || enTete[0].pointsGlobaux < objectif) return null;
-  return enTete[0].id;
+  return numeroPartie >= jeux && enTete.length === 1 ? enTete[0].id : null;
 }
 
-// Plusieurs joueurs à égalité en tête, au moins à l'objectif : on joue une partie de plus.
-export function estDepartage(joueurs, objectif) {
-  const enTete = joueursEnTete(joueurs);
-  return enTete.length > 1 && enTete[0].pointsGlobaux >= objectif;
+// Plusieurs joueurs à égalité en tête après le dernier jeu : on en joue un de plus.
+export function estDepartage(joueurs, numeroPartie, jeux) {
+  return numeroPartie >= jeux && joueursEnTete(joueurs).length > 1;
 }
 
 function joueursEnTete(joueurs) {
@@ -59,16 +62,18 @@ export function classementGlobal(joueurs) {
 export function passerAuPodium(salle) {
   salle.etat = 'podium';
   salle.debutPodiumA = Date.now();
+  const rangs = rangsDuJeu(salle.joueurs);
   salle.medaillesPartie = attribuerMedailles(salle.joueurs);
   salle.gainsPartie = {};
   const avant = Object.fromEntries(salle.joueurs.map((joueur) => [joueur.id, joueur.pointsGlobaux]));
   for (const joueur of salle.joueurs) {
-    joueur.casesAvant = joueur.pointsGlobaux;
+    joueur.pointsAvant = joueur.pointsGlobaux;
+    if (rangs[joueur.id]) {
+      salle.gainsPartie[joueur.id] = pointsDuRang(rangs[joueur.id]);
+      joueur.pointsGlobaux += salle.gainsPartie[joueur.id];
+    }
     const medaille = salle.medaillesPartie[joueur.id];
-    if (!medaille) continue;
-    salle.gainsPartie[joueur.id] = POINTS_MEDAILLE[medaille];
-    joueur.pointsGlobaux += salle.gainsPartie[joueur.id];
-    joueur.medailles[medaille]++;
+    if (medaille) joueur.medailles[medaille]++;
   }
   noterStatistiques(salle, avant);
 }

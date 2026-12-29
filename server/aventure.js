@@ -11,7 +11,7 @@ export function noterStatistiques(salle, avant) {
     joueur.stats ??= { remontee: 0, plusGrosGain: 0, parties: 0, sansMedaille: 0 };
     const gain = joueur.pointsGlobaux - avant[joueur.id];
     joueur.stats.parties++;
-    if (gain === 0) joueur.stats.sansMedaille++;
+    if (!salle.medaillesPartie[joueur.id]) joueur.stats.sansMedaille++;
     joueur.stats.plusGrosGain = Math.max(joueur.stats.plusGrosGain, gain);
     if (!premiere) {
       const montee = rang((id) => avant[id], joueur.id) - rang((id) => apres[id], joueur.id);

@@ -1,5 +1,7 @@
 # Tranche 35 — Wiki course
 
+> **Retours du 28/12/2026** : le barème en vigueur est celui de « Barèmes » dans `docs/spec.md`, et les points globaux vont à tous selon le rang dans le jeu.
+
 Mini-spec de la tranche 35, troisième des 8 nouveaux jeux (tranches 33 à 40, prioritaires). Validée par Paul le 31/10/2026 (voir « Choix validés » à la fin). Elle complète `docs/spec.md`.
 
 Tous les joueurs partent de la même page Wikipédia et doivent atteindre une page cible en ne cliquant que sur les liens internes des articles. La TV affiche la cible et où en est chacun ; chaque téléphone affiche l'article sur lequel se trouve son joueur.

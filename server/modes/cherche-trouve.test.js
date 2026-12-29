@@ -62,11 +62,11 @@ test('cherche & trouve : réglages, 4, 6 ou 8 détails, 45, 60 ou 90 s', () => {
   assert.equal(vueReglages(creerSalle('tv')).resume, '6 détails · 60 s');
 });
 
-test('cherche & trouve : points, 1 000 moins 5 par seconde, 200 au moins, 100 par tap raté, jamais négatifs', () => {
+test('cherche & trouve : points, chute avec le temps, 10 au moins, 100 par tap raté, jamais négatifs', () => {
   assert.equal(pointsDetail(0, 0), 1000);
-  assert.equal(pointsDetail(30999, 0), 850);
-  assert.equal(pointsDetail(200000, 0), 200);
-  assert.equal(pointsDetail(10000, 2), 750);
+  assert.equal(pointsDetail(30999, 0), 234);
+  assert.equal(pointsDetail(200000, 0), 10);
+  assert.equal(pointsDetail(10000, 2), 494);
   assert.equal(pointsDetail(200000, 5), 0);
   assert.equal(pointsDetail(null, 3), 0);
 });
@@ -128,13 +128,13 @@ test('cherche & trouve : tous ont trouvé → révélation, points ajoutés au s
   t.mock.timers.tick(10000);
   toucher(salle, b.id, { x: position.x, y: position.y });
   assert.equal(salle.etatMode.phase, 'revelation');
-  assert.equal(a.score, 950);
-  // b : 20 s et un tap raté → 900 − 100.
-  assert.equal(b.score, 800);
+  assert.equal(a.score, 694);
+  // b : 20 s et un tap raté → 444 − 100.
+  assert.equal(b.score, 344);
   const tv = vueTv(salle);
   assert.deepEqual(tv.position, { x: position.x, y: position.y });
-  assert.deepEqual(tv.resultats.map((r) => [r.id, r.secondes, r.points]), [[a.id, 10, 950], [b.id, 20, 800]]);
-  assert.equal(vueJoueur(salle, b).points, 800);
+  assert.deepEqual(tv.resultats.map((r) => [r.id, r.secondes, r.points]), [[a.id, 10, 694], [b.id, 20, 344]]);
+  assert.equal(vueJoueur(salle, b).points, 344);
   assert.equal(vueJoueur(salle, b).secondes, 20);
   assert.equal(echeance(salle), 20000 + DUREE_REVELATION_MS);
 });

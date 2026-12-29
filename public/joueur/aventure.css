@@ -77,7 +77,6 @@
   opacity: 0.25;
 }
 
-.soiree,
 .outils-roue {
   display: flex;
   flex-direction: column;
@@ -124,3 +123,29 @@
   color: #fff;
   background: var(--accent);
 }
+
+/* Jeu unique ou aventure. */
+.choix-type:not(.choisi) {
+  color: var(--texte);
+  background: var(--panneau);
+}
+
+.reglage-aventure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.reglage-aventure[hidden] {
+  display: none;
+}
+
+.choix-duree {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+

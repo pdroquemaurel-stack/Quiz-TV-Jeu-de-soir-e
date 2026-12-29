@@ -8,19 +8,20 @@ function lancerDemo() {
   document.getElementById('bandeau-connexion').hidden = true;
 
   const pseudos = ['Léa', 'Sam', 'Noa', 'Paul', 'Inès', 'Hugo', 'Zoé', 'Malik', 'Jade', 'Tom'];
-  const points = [7, 5, 5, 3, 2, 2, 1, 1, 0, 0];
+  const points = [42, 35, 35, 28, 22, 20, 15, 11, 8, 0];
+  const gains = [15, 10, 10, 12, 4, 5, 2, 3, 1, 0];
   const joueurs = pseudos.map((pseudo, i) => ({
     id: `j${i}`, pseudo, couleur: i + 1, connecte: true, score: 0,
-    pointsGlobaux: points[i], casesAvant: Math.max(0, points[i] - 2), medailles: { or: 0, argent: 0, bronze: 0 },
+    pointsGlobaux: points[i], medailles: { or: 0, argent: 0, bronze: 0 },
   }));
   const tableau = joueurs.map((j) => ({ ...j, rang: 1 + points.filter((p) => p > j.pointsGlobaux).length }));
   const jeux = ['Quiz', 'Le bluff', 'GéoQuiz', 'Blind test', 'Petit bac', 'Nuancier'].map((nom, i) => ({ id: ['quiz', 'bluff', 'geoquiz', 'blind-test', 'petit-bac', 'nuancier'][i], nom }));
   const base = {
     code: 'DEMO', mode: 'bluff', hoteId: 'j0', joueurs, tableau, animateur: 'bavard', numeroPartie: 1,
-    format: { type: 'aventure', objectif: 9 }, formatValide: true,
+    format: { type: 'aventure', jeux: 5, duree: 'moyenne' }, formatValide: true,
     modeChoisi: { nom: 'Le bluff', regleCourte: 'Mentez bien.', joueursMin: 4, assezDeJoueurs: true },
     etatMode: {}, reglages: null,
-    pointsMedaille: { or: 3, argent: 2, bronze: 1 }, medaillesPartie: {}, departage: false, pause: null,
+    gainsPartie: Object.fromEntries(joueurs.map((j, i) => [j.id, gains[i]])), medaillesPartie: {}, departage: false, pause: null,
     urlJoueur: `${location.origin}/joueur?code=DEMO`, grandGagnantId: 'j0',
     titres: Object.fromEntries(joueurs.map((j) => [j.id, { titre: 'Toujours à deux doigts', raison: 'Démonstration' }])),
   };
@@ -29,7 +30,7 @@ function lancerDemo() {
     ['Arrivée', { etat: 'lobby' }],
     ['Roue', { etat: 'annonce', annonceVue: { ...annonce, etape: 'roue', numero: 1 } }],
     ['Explication', { etat: 'annonce', annonceVue: { ...annonce, etape: 'explication', numero: 1 } }],
-    ['Carte', { etat: 'tableau' }],
+    ['Plateau', { etat: 'tableau' }],
     ['Cérémonie', { etat: 'grandGagnant' }],
   ];
 

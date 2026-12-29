@@ -35,15 +35,17 @@ export const banqueMots = JSON.parse(
 
 const ORIGINES = { joueurs: 'Écrits par les joueurs', hasard: 'Tous au hasard' };
 const TEMPS = [30, 45, 60];
+// Les manches jouées : les deux premières consignes, ou les trois.
+const MANCHES = [2, NOMBRE_MANCHES];
 
 export function reglagesParDefaut() {
-  return { mots: 'joueurs', temps: 30 };
+  return { mots: 'joueurs', temps: 30, manches: NOMBRE_MANCHES };
 }
 
 export function validerReglages(donnees) {
-  const { mots, temps } = donnees ?? {};
-  if (!Object.hasOwn(ORIGINES, mots) || !TEMPS.includes(temps)) return null;
-  return { mots, temps };
+  const { mots, temps, manches = NOMBRE_MANCHES } = donnees ?? {};
+  if (!Object.hasOwn(ORIGINES, mots) || !TEMPS.includes(temps) || !MANCHES.includes(manches)) return null;
+  return { mots, temps, manches };
 }
 
 function reglagesDe(salle) {
@@ -55,10 +57,11 @@ export function vueReglages(salle) {
   return {
     titre: 'Options',
     valeurs: reglages,
-    resume: `${reglages.mots === 'hasard' ? 'Mots au hasard' : 'Mots écrits par les joueurs'} · ${reglages.temps} s par tour`,
+    resume: `${reglages.mots === 'hasard' ? 'Mots au hasard' : 'Mots écrits par les joueurs'} · ${reglages.temps} s par tour · ${reglages.manches} manches`,
     options: {
       origines: Object.entries(ORIGINES).map(([idOrigine, libelle]) => ({ id: idOrigine, libelle })),
       tempsTour: TEMPS.map((secondes) => ({ id: secondes, libelle: `${secondes} s` })),
+      manches: MANCHES.map((nombre) => ({ id: nombre, libelle: `${nombre} manches` })),
     },
   };
 }
@@ -141,9 +144,10 @@ function motCourant(salle) {
 
 export function demarrerPartie(salle) {
   for (const joueur of salle.joueurs) joueur.score = 0;
-  const { mots, temps } = reglagesDe(salle);
+  const { mots, temps, manches = NOMBRE_MANCHES } = reglagesDe(salle);
   salle.etatMode = {
     duree: temps * 1000,
+    manches,
     equipes: formerEquipes(listerAttendus(salle)),
     scores: [0, 0],
     prochains: [0, 0],
@@ -226,7 +230,7 @@ function terminerTour(salle) {
 }
 
 function apresFinManche(salle) {
-  if (salle.etatMode.manche >= NOMBRE_MANCHES) passerAuPodium(salle);
+  if (salle.etatMode.manche >= salle.etatMode.manches) passerAuPodium(salle);
   else demarrerAnnonce(salle, salle.etatMode.manche + 1);
 }
 
@@ -343,7 +347,7 @@ export function vueTv(salle) {
     phase,
     numero: etatMode.numeroTour,
     manche: etatMode.manche,
-    mancheMax: NOMBRE_MANCHES,
+    mancheMax: etatMode.manches,
     consigne: CONSIGNES[etatMode.manche - 1],
     equipes: vueEquipes(salle),
     tempsRestantMs: echeance(salle) === null ? null : tempsRestantMs(salle, echeance),
@@ -366,7 +370,7 @@ export function vueJoueur(salle, joueur) {
   const pseudoActif = joueurDe(salle, etatMode.actif)?.pseudo ?? '?';
   const base = {
     manche: etatMode.manche,
-    mancheMax: NOMBRE_MANCHES,
+    mancheMax: etatMode.manches,
     consigne: CONSIGNES[etatMode.manche - 1],
     monEquipe: NOMS_EQUIPES[equipe],
     equipes: vueEquipes(salle).map(({ nom: nomEquipe, score }) => ({ nom: nomEquipe, score })),
@@ -397,7 +401,7 @@ export function vueJoueur(salle, joueur) {
     ...tour,
     ecran: 'bilan',
     finManche: phase === 'finManche',
-    derniereManche: etatMode.manche >= NOMBRE_MANCHES,
+    derniereManche: etatMode.manche >= etatMode.manches,
     trouvesDuTour: textesTrouves(salle),
     points: pointsGagnes(salle, joueur.id),
     rang: rangDe(salle, joueur),

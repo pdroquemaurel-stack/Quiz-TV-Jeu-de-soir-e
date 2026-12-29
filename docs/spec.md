@@ -162,11 +162,23 @@ Les options se règlent en salle d'attente et au tableau, après une partie (ong
 
 ### Format et médailles (tous les modes)
 
-- **Format**, choisi par l'hôte en salle d'attente : « Petite partie » (par défaut) ou « Aventure », avec un objectif de 3 à 15 points globaux (5 par défaut).
-- **Médailles** à la fin de chaque partie, quel que soit le mode, y compris quand l'hôte la termine avant la fin (sur les scores du moment) : or = 3 points globaux, argent = 2, bronze = 1. Classement « olympique » : les ex æquo partagent la même médaille et le rang suivant est sauté (1, 1, 3 → or, or, bronze ; 1, 2, 2 → or, argent, argent). Un joueur à 0 point dans la partie n'a pas de médaille, même s'il est sur le podium.
+- **Format**, choisi par l'hôte en salle d'attente : « Jeu unique » (par défaut) ou « Aventure », avec un nombre de jeux (2 à 15, 5 par défaut) et une durée par jeu (courte, moyenne, longue) qui fixe les options de tous les jeux (`server/durees.js`).
+- **Points globaux** à la fin de chaque partie, quel que soit le mode, y compris quand l'hôte la termine avant la fin : selon le rang dans le jeu, 15, 12, 10, 8, 6, 5, 4, 3, 2, 1. Les ex æquo partagent le rang et le suivant est sauté (1, 1, 3). Les trois premiers rangs ont la médaille d'or, d'argent ou de bronze. Un joueur à 0 point dans la partie n'a ni médaille ni point global.
 - **Points globaux** : ils s'additionnent de partie en partie dans la salle, avec le nombre de médailles de chaque sorte. « Rejouer » et « Changer de format » les gardent. Un joueur qui arrive en cours de route part de 0.
-- **Fin d'une aventure** : après les médailles, si un seul joueur a le plus de points globaux et au moins l'objectif, il est le grand gagnant. Si plusieurs joueurs sont à égalité en tête à l'objectif ou au-delà, on joue une partie de plus (« Départage ! » sur le tableau).
-- **Nouvelle aventure** (ou « Changer de format » après un grand gagnant) : points globaux, médailles et numéro de partie remis à 0, même objectif.
+- **Fin d'une aventure** : après le dernier jeu, le joueur seul en tête est le grand gagnant. En cas d'égalité en tête, on joue un jeu de plus (« Départage ! »).
+- **Nouvelle aventure** (ou « Changer de format » après un grand gagnant, ou le passage d'un jeu unique à une aventure) : points globaux, médailles et numéro de partie remis à 0.
+
+### Barèmes (score dans la partie)
+
+| Mode | Points |
+|---|---|
+| Quiz | 1 000 × (1 − temps/durée)², 10 au moins ; faux : 0 |
+| Cherche & trouve | même courbe, moins 100 par toucher raté, jamais négatif |
+| Wiki course libre | 1 000, 600, 350, 200, 100, puis 50 |
+| Wiki course en manches | 1 000 × 0,85^(manche − 1) |
+| GéoQuiz | 5 000 × e^(−km / 1 000) |
+| Nuancier | ressemblance² / 10 |
+| Estimation (2 joueurs au moins) | 1 000, 400, 150 ; le plus loin n'a rien, sauf seul ou ex æquo premier |
 
 ### La grande expédition (tous les modes, tranche 43)
 
@@ -270,7 +282,7 @@ Toutes les salles vivent en mémoire sur le serveur, dans un objet `salles` inde
   "joueurs": ["...objets Joueur..."],
   "questionsVues": ["q0042", "q0107"],
   "derniereActiviteA": 1758641200000,
-  "format": { "type": "aventure", "objectif": 5 },
+  "format": { "type": "aventure", "jeux": 5, "duree": "moyenne" },
   "formatValide": true,
   "numeroPartie": 3,
   "grandGagnantId": null,
@@ -292,7 +304,7 @@ Toutes les salles vivent en mémoire sur le serveur, dans un objet `salles` inde
 
 `etat` vaut `lobby`, `partie`, `podium`, `tableau` ou `grandGagnant`. Pendant une partie, `etatMode.phase` vaut `transition`, `question` ou `revelation` pour le quiz. `etatMode.attendus` liste les `id` des joueurs attendus pour la manche en cours (voir « Fin anticipée ») : tous les modes l'utilisent, via `server/modes/commun.js`. Les timers (2,5 s de transition, 20 s, 8 s, 20 s de podium, 10 s pour l'hôte et pour le retrait d'un joueur en salle d'attente) sont gérés par le serveur. Dans tous les modes, `debutPhaseA` est l'heure de début de la phase en cours, d'où part son chrono ; le quiz garde en plus `debutQuestionA`, qui sert à mesurer le temps de chaque réponse (points, réponse la plus rapide, prix).
 
-`format.type` vaut `petite` ou `aventure`, et `format.objectif` va de 3 à 15. `formatValide` dit à quelle étape de la salle d'attente en est l'hôte : `false` pour le choix du format (à la création et après « Changer de format »), `true` pour le choix du mode (après « Démarrer »), et il le reste pendant la partie et au tableau. `numeroPartie` compte les parties lancées depuis la création de la salle ou la dernière nouvelle aventure. `medaillesPartie` donne la médaille (`or`, `argent`, `bronze`) de chaque joueur médaillé de la dernière partie. `grandGagnantId` n'est rempli qu'à l'état `grandGagnant`. Ces champs sont communs à tous les modes : le code commun (`server/salles.js`, `server/medailles.js`) les gère sans jamais lire `etatMode`.
+`format.type` vaut `petite` (jeu unique) ou `aventure`, `format.jeux` va de 2 à 15 et `format.duree` vaut `courte`, `moyenne` ou `longue`. `formatValide` dit à quelle étape de la salle d'attente en est l'hôte : `false` pour le choix du format (à la création et après « Changer de format »), `true` pour le choix du mode (après « Démarrer »), et il le reste pendant la partie et au tableau. `numeroPartie` compte les parties lancées depuis la création de la salle ou la dernière nouvelle aventure. `medaillesPartie` donne la médaille (`or`, `argent`, `bronze`) de chaque joueur médaillé de la dernière partie. `grandGagnantId` n'est rempli qu'à l'état `grandGagnant`. Ces champs sont communs à tous les modes : le code commun (`server/salles.js`, `server/medailles.js`) les gère sans jamais lire `etatMode`.
 
 `reglagesMode` range les réglages choisis par l'hôte pour chaque mode, par id de mode : thèmes et niveaux du quiz, format du Blind test (`{ "blind-test": { "format": "mix" } }`). Le mode les valide et les lit, le code commun les range sans les lire. Ils sont gardés d'une partie à l'autre, comme le format.
 
@@ -313,7 +325,8 @@ Règle simple : les clients envoient des actions, le serveur répond en diffusan
 | `joueur:repondre` | téléphone → serveur | la réponse, interprétée par le mode : index du choix (Quiz, vote du bluff), nombre entier (Estimation), texte (Même réponse, bluff en saisie, devinette de Mister White), `id` d'un joueur (Qui de nous ?, vote d'Undercover), `{ lancer: true }` et `{ passer: true }` du maître du Blind test (relais, tranche 27), un objet pour les modes suivants (pin du GéoQuiz, mot, calcul, cases du Petit bac, couleur du Nuancier, enchère, gestes du Qui suis-je ?, lien ou retour de la Wiki course). Le détail et les refus sont dans la mini-spec de chaque mode. |
 | `hote:suivant` | téléphone de l'hôte → serveur | `{ etape }` : l'étape affichée par le téléphone (reçue dans `joueur:etat`). Si ce n'est plus l'étape en cours (double appui, chrono écoulé entre-temps), l'action est ignorée. Pendant une partie, le « Suivant » du mode. Au podium, passe au tableau (ou au grand gagnant). |
 | `hote:rejouer` | téléphone de l'hôte → serveur | rien. Accepté au tableau et au grand gagnant. Relance le mode choisi ; depuis le grand gagnant, remet d'abord les points globaux à 0 (« Nouvelle aventure »). |
-| `hote:configurer` | téléphone de l'hôte → serveur | `{ type: "petite" \| "aventure", objectif }`. Accepté seulement en salle d'attente, avec un objectif entier de 3 à 15. |
+| `hote:configurer` | téléphone de l'hôte → serveur | `{ type: "petite" \| "aventure", jeux, duree }`. Accepté seulement en salle d'attente, avec un nombre de jeux de 2 à 15 et une durée `courte`, `moyenne` ou `longue`. |
+| `hote:retenir` | téléphone de l'hôte → serveur | `true` quand l'hôte ouvre les options pendant l'explication (le chrono s'arrête), `false` quand il les ferme. |
 | `hote:reglerMode` | téléphone de l'hôte → serveur | `{ categories, niveaux }` pour le quiz : une liste non vide de catégories connues, et une liste non vide de niveaux (1, 2, 3 : les difficultés des questions). `{ format, chansons, tours, ecoute, categories }` pour le Blind test (voir `docs/modes/blind-test.md`). `{ longueur, temps }` pour les autres modes, et en plus pour le quiz (voir « Options de l'hôte ») ; avec `lettresRares` au Petit bac et `niveaux` à Qui suis-je ?, `{ format, longueur, temps, departHasard, niveaux }` à la Wiki course, et `{ longueur }` seul au Défi des enchères. Toujours le réglage complet : le téléphone renvoie les valeurs reçues avec le seul changement. Accepté en salle d'attente et au tableau (après une partie, comme le choix du mode). |
 | `hote:changerFormat` | téléphone de l'hôte → serveur | rien. Accepté au tableau, au grand gagnant et en salle d'attente au choix du mode : retour en salle d'attente, au choix du format. |
 | `hote:choisirMode` | téléphone de l'hôte → serveur | `id` du mode. Accepté seulement en salle d'attente ou au tableau, pour un mode jouable avec assez de joueurs connectés (voir `docs/modes/estimation.md`). |
@@ -322,7 +335,7 @@ Règle simple : les clients envoient des actions, le serveur répond en diffusan
 | `hote:reprendre` | téléphone de l'hôte → serveur | rien. Accepté pendant une pause : les chronos repartent avec le temps qui leur restait. |
 | `tv:extraits` | TV → serveur | Blind test mix (tranche 42) : `{ numero, prets, echecs }`, l'état du chargement des extraits pendant le relais. Seul le socket de la TV de la salle est écouté, et le mode décide (remplacement d'un extrait en échec, voir `docs/modes/blind-test.md`). |
 | `hote:modifierScore` | téléphone de l'hôte → serveur | `{ joueurId, score }`. Accepté pendant une pause, pour un joueur de la salle, avec un entier de 0 à 999 999 : remplace son score de la partie. |
-| `salle:etat` | serveur → TV | état complet de la salle, avec le texte des questions et le `jetonTv`. `bonneReponse` n'y figure qu'à partir de la révélation. Hors partie, aussi `tableau` (joueurs triés par points globaux, avec rang, médailles et `ecartAuLeader`), `departage`, `pointsMedaille` et `reglages` (voir `joueur:etat`). Jamais la `cle` d'un joueur. |
+| `salle:etat` | serveur → TV | état complet de la salle, avec le texte des questions et le `jetonTv`. `bonneReponse` n'y figure qu'à partir de la révélation. Hors partie, aussi `tableau` (joueurs triés par points globaux, avec rang, médailles et `ecartAuLeader`), `departage` et `reglages` (voir `joueur:etat`). Jamais la `cle` d'un joueur. |
 | `joueur:etat` | serveur → un téléphone | vue personnalisée : mode, écran à afficher, a déjà répondu, résultat, rang, est hôte, `peutTerminer` (hôte pendant une partie), `pause` (vrai pendant une pause de l'hôte ; l'hôte reçoit en plus `scoresPause`, la liste des joueurs avec leur score), `etape` (la même chaîne que l'étape repérée par la TV, `etat:phase:numero`, à renvoyer avec `hote:suivant`). Toujours sa propre `cle`. Hors partie, aussi `format`, `formatValide`, `pointsGlobaux` et `reglages` (pour le quiz : thèmes et niveaux choisis, leur résumé « Cinéma et TV · Facile », le nombre de questions jamais vues pour ce choix et les options proposées ; `null` pour un mode sans réglages) ; au podium `medaille` et `gain` ; au tableau et au grand gagnant `rangGlobal`, `numeroPartie`, `grandGagnant` et `estGrandGagnant`. |
 | `erreur` | serveur → client | code + message (pseudo pris, salle pleine, salle introuvable) |
 

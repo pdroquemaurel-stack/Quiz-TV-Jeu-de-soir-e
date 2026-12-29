@@ -260,7 +260,7 @@ test('vues du téléphone : brouillon retrouvé, couleur validée, résultat san
   verifierFinAnticipee(salle);
   const resultat = vueJoueur(salle, a);
   assert.equal(resultat.ecran, 'resultat');
-  assert.equal(resultat.points, resultat.ressemblance * 10);
+  assert.equal(resultat.points, Math.round(resultat.ressemblance ** 2 / 10));
   assert.equal(resultat.rang, 1, 'mêmes couleurs : ex æquo');
   assert.equal(vueJoueur(salle, b).rang, 1);
   assert.ok(!('couleur' in resultat));

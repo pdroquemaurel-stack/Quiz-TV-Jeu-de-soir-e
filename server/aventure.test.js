@@ -2,11 +2,11 @@ import { afterEach, beforeEach, mock, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { attribuerTitres } from './aventure.js';
 import {
-  basculerExclusion, candidatsRoue, lancerAvecAnnonce, lancerSoiree, marquerPret,
-  relancerRoue, tournerRoue, DUREE_ROUE_MS,
+  basculerExclusion, candidatsRoue, lancerAvecAnnonce, marquerPret,
+  relancerRoue, retenirAnnonce, tournerRoue, DUREE_ROUE_MS,
 } from './annonce.js';
 import {
-  ajouterJoueur, choisirAnimal, configurerFormat, creerSalle, demarrerPartie, fermerSalle, nouvelleAventure,
+  ajouterJoueur, avancerAnnonce, choisirAnimal, reglerMode, configurerFormat, creerSalle, demarrerPartie, fermerSalle, nouvelleAventure,
   ouvrirCeremonie, passerApresPodium, salles, synchroniserMinuteur, terminerPartie, validerFormat,
 } from './salles.js';
 import { passerAuPodium } from './medailles.js';
@@ -27,13 +27,13 @@ function sallePrete(nombre = 4) {
 
 test('une médaille vaut toujours le même nombre de points, où que l\'on soit sur la carte', () => {
   const { salle, joueurs: [a, b, c] } = sallePrete(3);
-  salle.format = { type: 'aventure', objectif: 10 };
+  salle.format = { type: 'aventure', jeux: 5, duree: 'moyenne' };
   Object.assign(a, { score: 30 });
   Object.assign(b, { score: 20 });
   Object.assign(c, { score: 0 });
   for (let partie = 1; partie <= 3; partie++) {
     passerAuPodium(salle);
-    assert.deepEqual([a.pointsGlobaux, b.pointsGlobaux, c.pointsGlobaux], [3 * partie, 2 * partie, 0]);
+    assert.deepEqual([a.pointsGlobaux, b.pointsGlobaux, c.pointsGlobaux], [15 * partie, 12 * partie, 0]);
   }
 });
 
@@ -80,7 +80,7 @@ test('roue, explication puis jeu, au rythme du serveur', () => {
   mock.timers.tick(DUREE_ROUE_MS);
   assert.equal(salle.annonce.etape, 'explication');
   assert.notEqual(etapeCourante(salle), etapeRoue);
-  mock.timers.tick(20000);
+  mock.timers.tick(30000);
   assert.equal(salle.etat, 'partie');
   assert.equal(salle.annonce, null);
 });
@@ -107,19 +107,9 @@ test('s\'il n\'y a plus assez de joueurs à la fin de l\'annonce, on revient en 
   lancerAvecAnnonce(salle);
   b.connecte = false;
   synchroniserMinuteur(salle, () => {});
-  mock.timers.tick(20000);
+  mock.timers.tick(30000);
   assert.equal(salle.etat, 'lobby');
   assert.equal(salle.annonce, null);
-});
-
-test('soirée en un bouton : format, longueurs courtes et roue', () => {
-  const { salle } = sallePrete();
-  assert.equal(lancerSoiree(salle, { duree: 'eternelle' }), false);
-  assert.equal(lancerSoiree(salle, null), false);
-  assert.ok(lancerSoiree(salle, { duree: 'courte' }));
-  assert.deepEqual(salle.format, { type: 'aventure', objectif: 5 });
-  assert.equal(salle.reglagesMode.quiz.longueur, 5);
-  assert.equal(salle.etat, 'annonce');
 });
 
 test('animal : un libre seulement, en salle d\'attente', () => {
@@ -169,8 +159,31 @@ test('après n\'importe quel jeu, la roue peut en tirer un autre : les vues tien
 
 test('la vue de la TV n\'emporte pas la clé des joueurs pendant l\'annonce', () => {
   const { salle } = sallePrete();
-  configurerFormat(salle, { type: 'aventure', objectif: 5 });
+  configurerFormat(salle, { type: 'aventure', jeux: 5 });
   validerFormat(salle);
   tournerRoue(salle);
   assert.ok(!JSON.stringify(vueTv(salle)).includes('"cle"'));
+});
+
+test('après la roue, les options se voient et se changent avant le jeu, même déjà expliqué', () => {
+  const { salle } = sallePrete(2);
+  configurerFormat(salle, { type: 'aventure', jeux: 3, duree: 'courte' });
+  validerFormat(salle);
+  salle.modesExpliques = Object.keys(modes);
+  salle.roue.exclus = Object.keys(modes).filter((id) => id !== 'quiz');
+  tournerRoue(salle);
+  mock.timers.tick(DUREE_ROUE_MS);
+  synchroniserMinuteur(salle, () => {});
+  avancerAnnonce(salle);
+  assert.equal(salle.annonce.etape, 'explication');
+  assert.equal(vueTv(salle).reglages.valeurs.longueur, 5);
+
+  assert.ok(retenirAnnonce(salle, true));
+  assert.equal(vueTv(salle).annonceVue.tempsRestantMs, null);
+  assert.ok(reglerMode(salle, { ...vueTv(salle).reglages.valeurs, longueur: 15 }));
+  assert.equal(vueTv(salle).reglages.valeurs.longueur, 15, 'le choix de l\'hôte n\'est pas écrasé');
+  for (const joueur of salle.joueurs) marquerPret(salle, joueur.id);
+  assert.equal(salle.etat, 'annonce', 'retenu : le jeu ne démarre pas');
+  retenirAnnonce(salle, false);
+  assert.equal(salle.etat, 'partie');
 });

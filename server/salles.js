@@ -2,15 +2,16 @@ import { randomBytes } from 'node:crypto';
 import { passerAuPodium, trouverGrandGagnant } from './medailles.js';
 import { journaliser, journaliserErreur } from './journal.js';
 import { modes } from './modes/index.js';
+import { DUREES, appliquerDuree } from './durees.js';
 
 export const JOUEURS_MAX = 10;
 export const DELAI_ABSENCE_MS = 10000;
 export const DELAI_FERMETURE_MS = 30 * 60 * 1000;
 export const DUREE_PODIUM_MS = 20000;
-export const OBJECTIF_MIN = 3;
-export const OBJECTIF_MAX = 15;
+export const JEUX_MIN = 2;
+export const JEUX_MAX = 15;
 export const SCORE_MAX = 999999;
-const DUREE_EXPLICATION_MS = 20000;
+const DUREE_EXPLICATION_MS = 30000;
 const PSEUDO_MAX = 12;
 const LETTRES = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
@@ -77,7 +78,9 @@ export function creerSalle(tvSocketId) {
     joueurs: [],
     questionsVues: [],
     derniereActiviteA: Date.now(),
-    format: { type: 'petite', objectif: 5 },
+    // « petite » : un jeu unique. « aventure » : un nombre de jeux, d'une durée choisie.
+    format: { type: 'petite', jeux: 5, duree: 'moyenne' },
+    aventureEnCours: false,
     // Salle d'attente en deux étapes : l'hôte valide d'abord le format, puis choisit le mode.
     formatValide: false,
     numeroPartie: 0,
@@ -133,10 +136,10 @@ export function choisirMode(salle, id) {
 
 // Format choisi par l'hôte en salle d'attente. Renvoie true s'il est accepté.
 export function configurerFormat(salle, format) {
-  const { type, objectif } = format ?? {};
+  const { type, jeux = salle.format.jeux, duree = salle.format.duree } = format ?? {};
   if (salle.etat !== 'lobby' || (type !== 'petite' && type !== 'aventure')) return false;
-  if (!Number.isInteger(objectif) || objectif < OBJECTIF_MIN || objectif > OBJECTIF_MAX) return false;
-  salle.format = { type, objectif };
+  if (!Number.isInteger(jeux) || jeux < JEUX_MIN || jeux > JEUX_MAX || !DUREES.includes(duree)) return false;
+  salle.format = { type, jeux, duree };
   return true;
 }
 
@@ -144,6 +147,11 @@ export function configurerFormat(salle, format) {
 export function validerFormat(salle) {
   if (salle.etat !== 'lobby' || salle.formatValide) return false;
   salle.formatValide = true;
+  const aventure = salle.format.type === 'aventure';
+  // Une nouvelle aventure part de zéro ; en changer les réglages en cours de route garde les points.
+  if (aventure && !salle.aventureEnCours) nouvelleAventure(salle);
+  salle.aventureEnCours = aventure;
+  if (aventure) appliquerDuree(salle);
   return true;
 }
 
@@ -156,7 +164,9 @@ export function peutLancer(salle) {
 // (thèmes du quiz, longueur de la partie…). Le mode les valide. Renvoie true s'ils sont acceptés.
 export function reglerMode(salle, donnees) {
   const mode = modeDe(salle);
-  if ((salle.etat !== 'lobby' && salle.etat !== 'tableau') || !mode.validerReglages) return false;
+  // Après la roue, l'hôte peut encore changer les options pendant l'explication.
+  const enExplication = salle.etat === 'annonce' && salle.annonce.etape === 'explication';
+  if ((salle.etat !== 'lobby' && salle.etat !== 'tableau' && !enExplication) || !mode.validerReglages) return false;
   const reglages = mode.validerReglages(donnees);
   if (!reglages) return false;
   salle.reglagesMode[salle.mode] = reglages;
@@ -179,7 +189,8 @@ export function demarrerPartie(salle) {
 // S'il n'y a plus assez de joueurs, on revient d'où l'on venait.
 export function avancerAnnonce(salle) {
   const { annonce } = salle;
-  if (annonce.etape === 'roue' && annonce.explication) {
+  // Après la roue, toujours : tout le monde voit les options avant de jouer.
+  if (annonce.etape === 'roue' && (annonce.explication || annonce.parRoue)) {
     annonce.etape = 'explication';
     annonce.finA = Date.now() + DUREE_EXPLICATION_MS;
     return;
@@ -238,21 +249,21 @@ export function reprendrePartie(salle) {
 export function passerApresPodium(salle) {
   if (salle.etat !== 'podium') return false;
   const gagnant = salle.format.type === 'aventure'
-    ? trouverGrandGagnant(salle.joueurs, salle.format.objectif)
+    ? trouverGrandGagnant(salle.joueurs, salle.numeroPartie, salle.format.jeux)
     : null;
   salle.grandGagnantId = gagnant;
   salle.etat = gagnant ? 'grandGagnant' : 'tableau';
   return true;
 }
 
-// Après un grand gagnant : tout repart de zéro, avec le même objectif.
+// Après un grand gagnant : tout repart de zéro, avec les mêmes réglages.
 export function nouvelleAventure(salle) {
   salle.numeroPartie = 0;
   salle.grandGagnantId = null;
   salle.roue.refusUtilise = false;
   for (const joueur of salle.joueurs) {
     delete joueur.stats;
-    delete joueur.casesAvant;
+    delete joueur.pointsAvant;
     joueur.pointsGlobaux = 0;
     joueur.medailles = { or: 0, argent: 0, bronze: 0 };
   }

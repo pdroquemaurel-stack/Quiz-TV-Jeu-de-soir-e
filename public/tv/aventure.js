@@ -144,7 +144,15 @@ function afficherExplication(salle) {
       element.append(tete, texte('pseudo', pret ? `${joueur.pseudo} ✓` : joueur.pseudo));
       return element;
     }));
-  lancerChrono(document.getElementById('explication-chrono'), annonce.tempsRestantMs);
+  const options = document.getElementById('explication-options');
+  options.hidden = !salle.reglages;
+  if (salle.reglages) options.textContent = `${salle.reglages.titre} : ${salle.reglages.resume}`;
+  const chrono = document.getElementById('explication-chrono');
+  // L'hôte a les options ouvertes : rien ne presse.
+  if (annonce.tempsRestantMs === null) {
+    chrono.textContent = '⏸';
+    chrono.classList.remove('urgent');
+  } else lancerChrono(chrono, annonce.tempsRestantMs);
 }
 
 function afficherAnnonce(salle) {
@@ -154,104 +162,56 @@ function afficherAnnonce(salle) {
   else afficherExplication(salle);
 }
 
-// ---------- Carte ----------
+// ---------- Le plateau ----------
 
-const LARGEUR_CARTE = 1760;
-const HAUTEUR_CARTE = 500;
+let plateauDessine = '';
 
-// Les cases en serpentin : de gauche à droite en bas, puis de droite à gauche en haut.
-function positionsCases(objectif) {
-  const total = objectif + 1;
-  const parRang = Math.ceil(total / 2);
-  const pas = (LARGEUR_CARTE - 240) / Math.max(1, parRang - 1);
-  return Array.from({ length: total }, (_, index) => {
-    const haut = index >= parRang;
-    const rang = haut ? parRang * 2 - 1 - index : index;
-    const vague = rang % 2 ? -30 : 30;
-    return { x: 120 + rang * pas, y: (haut ? 170 : 420) + vague };
-  });
+// Un candidat derrière son pupitre : son animal, son nom, ses points et ce qu'il vient de gagner.
+function pupitre(salle, ligne) {
+  const gain = salle.gainsPartie?.[ligne.id] ?? 0;
+  const element = document.createElement('li');
+  element.style.setProperty('--couleur', `var(--joueur-${ligne.couleur})`);
+  element.classList.toggle('en-tete', ligne.rang === 1 && ligne.pointsGlobaux > 0);
+  const candidat = document.createElement('div');
+  candidat.className = 'candidat';
+  candidat.innerHTML = animalSvg(ligne.couleur, gain > 0 ? 'ravi' : 'depite');
+  const face = document.createElement('div');
+  face.className = 'face';
+  const score = texte('score', ligne.pointsGlobaux);
+  score.dataset.depart = ligne.pointsGlobaux - gain;
+  score.dataset.arrivee = ligne.pointsGlobaux;
+  face.append(texte('pseudo', ligne.pseudo), score, texte('gain', gain > 0 ? `+${gain}` : '+0'));
+  element.append(candidat, face);
+  griserSiDeconnecte(element, ligne);
+  return element;
 }
 
-function dessinerCases(positions) {
-  const chemin = positions.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join('');
-  const cases = positions.map((p, index) => {
-    const arrivee = index === positions.length - 1;
-    const fond = arrivee ? '#FF4F8B' : '#fff';
-    const libelle = arrivee ? '★' : index;
-    return `<circle cx="${p.x}" cy="${p.y}" r="46" fill="${fond}" stroke="${CONTOUR}" stroke-width="8"/>`
-      + `<text x="${p.x}" y="${p.y + 15}" class="numero-case">${libelle}</text>`;
-  }).join('');
-  return `<path d="${chemin}" fill="none" stroke="${CONTOUR}" stroke-width="14" stroke-dasharray="4 30" stroke-linecap="round"/>${cases}`;
+// Les pupitres ne sont reconstruits que si quelque chose change : le compteur n'est pas relancé
+// par une simple rediffusion.
+function afficherPlateau(salle) {
+  const cle = JSON.stringify([salle.code, salle.numeroPartie, salle.tableau.map((l) => [l.id, l.pointsGlobaux, l.connecte, l.couleur])]);
+  if (cle === plateauDessine) return;
+  plateauDessine = cle;
+  const liste = document.getElementById('pupitres');
+  liste.classList.toggle('serre', salle.tableau.length > 5);
+  liste.replaceChildren(...salle.tableau.map((ligne) => pupitre(salle, ligne)));
 }
 
-// Les animaux d'une même case se serrent sur elle, sans se cacher.
-function placePion(positions, numero, index, total) {
-  const { x, y } = positions[Math.min(numero, positions.length - 1)];
-  const colonnes = Math.min(total, 5);
-  const colonne = index % 5;
-  const ligne = Math.floor(index / 5);
-  return `translate(${x - 40 + (colonne - (colonnes - 1) / 2) * 38}px, ${y - 100 - ligne * 56}px)`;
-}
-
-let carteDessinee = '';
-
-function afficherCarte(salle) {
-  const { objectif } = salle.format;
-  const positions = positionsCases(objectif);
-  const caseDe = (joueur, points) => Math.min(points ?? joueur.pointsGlobaux, objectif);
-  const placer = (joueur, champ) => {
-    const numero = caseDe(joueur, champ(joueur));
-    const memeCase = salle.joueurs.filter((autre) => caseDe(autre, champ(autre)) === numero);
-    return placePion(positions, numero, memeCase.indexOf(joueur), memeCase.length);
-  };
-  const cle = `${salle.code}:${salle.numeroPartie}`;
-  const pions = document.getElementById('carte-pions');
-  document.getElementById('carte-cases').innerHTML = dessinerCases(positions);
-  const redessiner = carteDessinee !== cle;
-  carteDessinee = cle;
-  pions.replaceChildren(...salle.joueurs.map((joueur) => {
-    const pion = document.createElement('div');
-    pion.className = 'pion';
-    pion.classList.toggle('deconnecte', !joueur.connecte);
-    pion.innerHTML = animalSvg(joueur.couleur, joueur.pointsGlobaux > (joueur.casesAvant ?? 0) ? 'ravi' : 'neutre');
-    pion.style.transform = placer(joueur, redessiner ? (j) => j.casesAvant ?? j.pointsGlobaux : (j) => j.pointsGlobaux);
-    pion.dataset.arrivee = placer(joueur, (j) => j.pointsGlobaux);
-    return pion;
-  }));
-  if (!redessiner) return;
-  setTimeout(() => {
-    for (const pion of pions.children) pion.style.transform = pion.dataset.arrivee;
-  }, 900);
-}
-
-// Sous la carte : un mot sur le premier, et une fois sur deux sur le dernier.
-function commenterCarte(salle) {
-  const parId = (id) => salle.joueurs.find((joueur) => joueur.id === id);
+// Barnabé, en présentateur : un mot sur le premier, et une fois sur deux sur le dernier.
+function commenterPlateau(salle) {
   const cle = `${salle.code}:${salle.numeroPartie}`;
   const ordre = salle.tableau;
-  const enQueue = salle.numeroPartie % 2 === 0 && ordre.length > 1;
-  faireParler('barnabe-tableau', salle, enQueue ? 'dernier' : 'carte', cle, valeursDe(enQueue ? ordre.at(-1) : ordre[0]));
+  // Pas de « dernier » quand tout le monde est à égalité.
+  const enQueue = salle.numeroPartie % 2 === 0 && ordre.at(-1).rang > 1;
+  faireParler('barnabe-tableau', salle, enQueue ? 'dernier' : 'plateau', cle, valeursDe(enQueue ? ordre.at(-1) : ordre[0]));
 }
 
 function completerTableau(salle) {
-  const aventure = salle.format.type === 'aventure';
-  document.querySelector('main[data-ecran="tableau"]').classList.toggle('avec-carte', aventure);
-  document.getElementById('carte').hidden = !aventure;
-  document.getElementById('carte-joueurs').hidden = !aventure;
-  document.getElementById('tableau-global').hidden = aventure;
-  if (aventure) {
-    afficherCarte(salle);
-    document.getElementById('carte-joueurs').replaceChildren(...salle.tableau.map((ligne) => {
-      const element = document.createElement('li');
-      element.append(pastille(ligne.couleur), texte('pseudo', ligne.pseudo), texte('score', ligne.pointsGlobaux));
-      griserSiDeconnecte(element, ligne);
-      return element;
-    }));
-  }
-  commenterCarte(salle);
+  afficherPlateau(salle);
+  commenterPlateau(salle);
   const muet = salle.animateur !== 'bavard';
   document.querySelector('main[data-ecran="tableau"] .attente').hidden = !muet;
-  document.querySelector('main[data-ecran="tableau"] .prochain-mode').hidden = aventure && !muet;
+  document.querySelector('main[data-ecran="tableau"] .prochain-mode').hidden = !muet;
 }
 
 // ---------- Cérémonie ----------

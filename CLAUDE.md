@@ -21,6 +21,7 @@ server/
   salles.js         # création, recherche, fermeture des salles, joueurs, hôte
   vues.js           # ce que reçoivent la TV (salle:etat) et chaque téléphone (joueur:etat)
   medailles.js      # médailles de fin de partie, points globaux, grand gagnant
+  durees.js         # durée d'un jeu (courte, moyenne, longue) → options de chaque mode en aventure
   aventure.js       # statistiques de la soirée et titres de la cérémonie (docs/aventure.md)
   annonce.js        # roue des jeux, explication et « Prêt ! », soirée en un bouton
   journal.js        # journal des événements et des erreurs (logs Render)

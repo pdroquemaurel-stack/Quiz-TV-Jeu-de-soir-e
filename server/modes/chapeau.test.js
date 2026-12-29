@@ -61,13 +61,13 @@ test('chapeau : le registre contient le mode, 4 joueurs minimum', () => {
 });
 
 test('chapeau : réglages, mots écrits ou au hasard, 30, 45 ou 60 s', () => {
-  assert.deepEqual(reglagesParDefaut(), { mots: 'joueurs', temps: 30 });
-  assert.deepEqual(validerReglages({ mots: 'hasard', temps: 60 }), { mots: 'hasard', temps: 60 });
-  for (const mauvais of [{ mots: 'aucun', temps: 30 }, { mots: 'joueurs', temps: 20 }, null]) {
+  assert.deepEqual(reglagesParDefaut(), { mots: 'joueurs', temps: 30, manches: 3 });
+  assert.deepEqual(validerReglages({ mots: 'hasard', temps: 60 }), { mots: 'hasard', temps: 60, manches: 3 });
+  for (const mauvais of [{ mots: 'aucun', temps: 30, manches: 3 }, { mots: 'joueurs', temps: 20 }, null]) {
     assert.equal(validerReglages(mauvais), null, JSON.stringify(mauvais));
   }
   const salle = creerSalle('tv');
-  assert.equal(vueReglages(salle).resume, 'Mots écrits par les joueurs · 30 s par tour');
+  assert.equal(vueReglages(salle).resume, 'Mots écrits par les joueurs · 30 s par tour · 3 manches');
 });
 
 test('chapeau : deux équipes tirées au sort, une de plus d\'un côté si impair', () => {

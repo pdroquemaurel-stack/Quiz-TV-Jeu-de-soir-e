@@ -301,7 +301,7 @@ test('données malformées sur chaque événement, dans chaque mode : le serveur
 test('chaque action hote:* est refusée à un non-hôte', { timeout: 10000 }, async (t) => {
   const { salle, clients: [hote, autre] } = await ouvrirSalle(t, ['Hôte', 'Autre']);
 
-  autre.emettre('hote:configurer', { type: 'aventure', objectif: 5 });
+  autre.emettre('hote:configurer', { type: 'aventure', jeux: 5 });
   autre.emettre('hote:reglerMode', { categories: ['sport'], niveaux: [1, 2], longueur: 10, temps: 20 });
   autre.emettre('hote:validerFormat');
   autre.emettre('hote:lancer');

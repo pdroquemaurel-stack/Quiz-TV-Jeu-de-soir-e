@@ -183,5 +183,5 @@ test('scores : un score corrigé compte pour les médailles et les points globau
   terminerPartie(salle);
   assert.deepEqual(salle.medaillesPartie, { [c.id]: 'or', [a.id]: 'argent', [b.id]: 'bronze' });
   passerApresPodium(salle);
-  assert.deepEqual([c.pointsGlobaux, a.pointsGlobaux, b.pointsGlobaux], [3, 2, 1]);
+  assert.deepEqual([c.pointsGlobaux, a.pointsGlobaux, b.pointsGlobaux], [15, 12, 10]);
 });

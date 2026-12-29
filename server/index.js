@@ -14,7 +14,7 @@ import {
   trouverHoteParSocket, trouverJoueurParSocket, trouverSalle, trouverSalleParTv, validerFormat,
 } from './salles.js';
 import {
-  basculerExclusion, lancerAvecAnnonce, lancerSoiree, marquerPret, relancerRoue,
+  basculerExclusion, lancerAvecAnnonce, marquerPret, relancerRoue, retenirAnnonce,
   tournerRoue, verifierPrets,
 } from './annonce.js';
 import { etapeCourante, vueJoueur, vueTv } from './vues.js';
@@ -184,7 +184,6 @@ export function demarrerServeur(port) {
       ['hote:roue', tournerRoue],
       ['hote:relancerRoue', relancerRoue],
       ['hote:exclureMode', basculerExclusion],
-      ['hote:soiree', lancerSoiree],
       ['hote:ceremonie', ouvrirCeremonie],
       ['hote:ambiance', reglerAmbiance],
     ]) {
@@ -202,6 +201,12 @@ export function demarrerServeur(port) {
     surEvenement('joueur:pret', () => {
       const trouve = trouverJoueurParSocket(socket.id);
       if (trouve && marquerPret(trouve.salle, trouve.joueur.id)) apresAnnonce(trouve.salle);
+    });
+
+    // L'hôte ouvre ou referme les options pendant l'explication.
+    surEvenement('hote:retenir', (retenir) => {
+      const trouve = trouverHoteParSocket(socket.id);
+      if (trouve && retenirAnnonce(trouve.salle, retenir)) apresAnnonce(trouve.salle);
     });
 
     // En salle d'attente, son animal saute sur la TV. Un par seconde au plus.
@@ -319,6 +324,8 @@ export function demarrerServeur(port) {
       if (!trouve) return;
       const { salle, joueur } = trouve;
       deconnecterJoueur(salle, joueur, diffuser);
+      // Un hôte parti avec les options ouvertes ne doit pas bloquer le jeu.
+      if (salle.hoteId === joueur.id) retenirAnnonce(salle, false);
       // Il était peut-être le dernier à ne pas être « Prêt ».
       verifierPrets(salle);
       // Le joueur parti ne doit pas bloquer la manche. Pendant une pause, c'est vérifié à la reprise.

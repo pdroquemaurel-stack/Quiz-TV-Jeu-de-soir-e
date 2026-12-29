@@ -140,14 +140,14 @@ export function ressemblance(hex, cible) {
 }
 
 // Couleurs validées ({ joueurId: { teinte, luminosite } }) triées de la plus ressemblante
-// à la moins ressemblante. Points = ressemblance × 10.
+// à la moins ressemblante. Points = ressemblance² / 10 : l'à-peu-près rapporte peu.
 export function calculerResultats(reponses, logo) {
   const saturation = saturationDe(logo.cible);
   return Object.entries(reponses)
     .map(([joueurId, { teinte, luminosite }]) => {
       const couleur = couleurTsl(teinte, saturation, luminosite);
       const pourcentage = ressemblance(couleur, logo.cible);
-      return { id: joueurId, couleur, ressemblance: pourcentage, points: pourcentage * 10 };
+      return { id: joueurId, couleur, ressemblance: pourcentage, points: Math.round(pourcentage ** 2 / 10) };
     })
     .sort((a, b) => b.ressemblance - a.ressemblance);
 }

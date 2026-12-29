@@ -1,4 +1,4 @@
-// Ce qui précède un jeu : la roue, l'explication et « Prêt ! », et la soirée en un bouton.
+// Ce qui précède un jeu : la roue, l'explication et « Prêt ! ».
 // Le serveur tire et mesure le temps ; la TV ne fait qu'animer.
 
 import { journaliser } from './journal.js';
@@ -9,9 +9,8 @@ import {
 } from './salles.js';
 
 export const DUREE_ROUE_MS = 5500;
-const DUREE_EXPLICATION_MS = 20000;
+const DUREE_EXPLICATION_MS = 30000;
 const QUARTIERS_MAX = 6;
-export const DUREES_SOIREE = { courte: 5, normale: 9, longue: 15 };
 
 // L'hôte peut préparer un jeu en salle d'attente (format validé) ou au tableau.
 const peutPreparer = (salle) => (salle.etat === 'lobby' && salle.formatValide) || salle.etat === 'tableau';
@@ -104,32 +103,19 @@ export function marquerPret(salle, joueurId) {
 
 // Tous les connectés sont prêts : le jeu démarre sans attendre.
 export function verifierPrets(salle) {
-  if (salle.etat !== 'annonce' || salle.annonce.etape !== 'explication') return;
+  if (salle.etat !== 'annonce' || salle.annonce.etape !== 'explication' || salle.annonce.finA === null) return;
   const connectes = salle.joueurs.filter((joueur) => joueur.connecte);
   if (connectes.length > 0 && connectes.every((joueur) => salle.annonce.prets.includes(joueur.id))) {
     avancerAnnonce(salle);
   }
 }
 
-// Longueur de chaque jeu : la plus courte, celle du milieu ou la plus longue de ses options.
-function reglerLongueurs(salle, rang) {
-  for (const mode of Object.values(modes)) {
-    const vue = mode.vueReglages?.(salle);
-    const longueurs = vue?.options?.longueurs;
-    if (!longueurs) continue;
-    const choix = longueurs[Math.round((longueurs.length - 1) * rang)];
-    const reglages = mode.validerReglages({ ...vue.valeurs, longueur: choix.id });
-    if (reglages) salle.reglagesMode[mode.id] = reglages;
-  }
-}
 
-// Un seul bouton : format et longueur des jeux, puis la roue.
-export function lancerSoiree(salle, donnees) {
-  const duree = donnees?.duree;
-  if (salle.etat !== 'lobby' || salle.formatValide || !Object.hasOwn(DUREES_SOIREE, duree)) return false;
-  salle.format = { type: 'aventure', objectif: DUREES_SOIREE[duree] };
-  salle.formatValide = true;
-  reglerLongueurs(salle, Object.keys(DUREES_SOIREE).indexOf(duree) / 2);
-  tournerRoue(salle);
+// Pendant que l'hôte a les options ouvertes, le jeu ne démarre pas tout seul (finA à null).
+// En les refermant, le délai repart en entier.
+export function retenirAnnonce(salle, retenir) {
+  if (salle.etat !== 'annonce' || salle.annonce.etape !== 'explication' || typeof retenir !== 'boolean') return false;
+  salle.annonce.finA = retenir ? null : Date.now() + DUREE_EXPLICATION_MS;
+  if (!retenir) verifierPrets(salle);
   return true;
 }

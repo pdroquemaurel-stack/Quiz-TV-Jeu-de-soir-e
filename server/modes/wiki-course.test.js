@@ -151,9 +151,9 @@ test('wiki course : tirage de couples distincts parmi les niveaux cochés', () =
 // --- Points ---
 
 test('wiki course : points par rang d\'arrivée et par manche', () => {
-  assert.deepEqual([1, 2, 3, 4, 5, 6, 7].map(pointsCourseLibre), [1000, 850, 700, 550, 400, 250, 250]);
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 7].map(pointsCourseLibre), [1000, 600, 350, 200, 100, 50, 50]);
   assert.equal(pointsManche(1), 1000);
-  assert.equal(pointsManche(MANCHES_MAX), 300);
+  assert.equal(pointsManche(2), 850);
   const etatMode = {
     parcours: {
       a: { arriveeA: 500, arriveeManche: null },
@@ -163,7 +163,7 @@ test('wiki course : points par rang d\'arrivée et par manche', () => {
     },
   };
   assert.deepEqual(pointsDeLaCourse(etatMode), {
-    a: 850, b: 1000, c: 850, d: 0,
+    a: 600, b: 1000, c: 600, d: 0,
   });
 });
 
@@ -309,11 +309,11 @@ test('wiki course libre : tous arrivés → bilan, points ajoutés au bilan', as
   await cliquer(salle, a.id, { aller: 'Pizzas' });
   assert.equal(salle.etatMode.phase, 'bilan');
   assert.equal(b.score, 1000);
-  assert.equal(a.score, 850);
+  assert.equal(a.score, 600);
   const { parcours } = vueTv(salle);
   assert.deepEqual(parcours.map((ligne) => ligne.id), [b.id, a.id]);
   assert.deepEqual(parcours[0].pages, ['Départ', 'Italie', 'Pizza']);
-  assert.equal(vueJoueur(salle, a).points, 850);
+  assert.equal(vueJoueur(salle, a).points, 600);
 });
 
 test('wiki course libre : fin du chrono → bilan, sans points pour qui n\'est pas arrivé', (t) => {
@@ -437,9 +437,9 @@ test('wiki course manches : tous ont choisi → révélation ; points selon la m
   await cliquer(salle, b.id, { aller: 'Pizzas' });
   avancer(salle);
   assert.equal(salle.etatMode.phase, 'bilan');
-  assert.equal(a.score, 950);
+  assert.equal(a.score, 850);
   // b arrive à la manche 4 (Italie, retour, Italie, Pizza).
-  assert.equal(b.score, 850);
+  assert.equal(b.score, 614);
 });
 
 test('wiki course manches : arrêt après la manche 15', (t) => {

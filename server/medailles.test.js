@@ -34,21 +34,21 @@ test('médailles : à 2 joueurs, or et argent', () => {
   assert.deepEqual(attribuerMedailles(scores(700, 900)), { j2: 'or', j1: 'argent' });
 });
 
-test('grand gagnant : seul en tête et à l\'objectif', () => {
-  assert.equal(trouverGrandGagnant(globaux(5, 3, 1), 5), 'j1');
-  assert.equal(trouverGrandGagnant(globaux(7, 6), 5), 'j1');
+test('grand gagnant : seul en tête, une fois tous les jeux joués', () => {
+  assert.equal(trouverGrandGagnant(globaux(5, 3, 1), 3, 3), 'j1');
+  assert.equal(trouverGrandGagnant(globaux(5, 3, 1), 4, 3), 'j1');
 });
 
-test('grand gagnant : personne sous l\'objectif ou à égalité en tête', () => {
-  assert.equal(trouverGrandGagnant(globaux(4, 3), 5), null);
-  assert.equal(trouverGrandGagnant(globaux(6, 6, 2), 5), null);
-  assert.equal(trouverGrandGagnant(globaux(0, 0), 3), null);
+test('grand gagnant : personne avant le dernier jeu ou à égalité en tête', () => {
+  assert.equal(trouverGrandGagnant(globaux(40, 3), 2, 3), null);
+  assert.equal(trouverGrandGagnant(globaux(6, 6, 2), 3, 3), null);
+  assert.equal(trouverGrandGagnant(globaux(0, 0), 3, 3), null);
 });
 
-test('départage : égalité en tête au-dessus de l\'objectif seulement', () => {
-  assert.equal(estDepartage(globaux(6, 6, 2), 5), true);
-  assert.equal(estDepartage(globaux(4, 4), 5), false);
-  assert.equal(estDepartage(globaux(6, 5), 5), false);
+test('départage : égalité en tête après le dernier jeu seulement', () => {
+  assert.equal(estDepartage(globaux(6, 6, 2), 3, 3), true);
+  assert.equal(estDepartage(globaux(6, 6, 2), 2, 3), false);
+  assert.equal(estDepartage(globaux(6, 5), 3, 3), false);
 });
 
 test('classement global : trié, ex æquo au même rang, écart au leader', () => {
@@ -66,6 +66,15 @@ test('passer au podium : points globaux et médailles ajoutés aux joueurs', () 
   passerAuPodium(salle);
   assert.equal(salle.etat, 'podium');
   assert.deepEqual(salle.medaillesPartie, { a: 'or', b: 'or' });
-  assert.deepEqual(salle.joueurs.map((j) => j.pointsGlobaux), [7, 3, 1]);
+  assert.deepEqual(salle.joueurs.map((j) => j.pointsGlobaux), [19, 15, 1]);
   assert.deepEqual(salle.joueurs[0].medailles, { or: 1, argent: 0, bronze: 0 });
+});
+
+test('points globaux : dégressifs pour tous ceux qui ont marqué, ex æquo au même rang', () => {
+  const joueurs = [1200, 1100, 900, 900, 800, 700, 600, 500, 400, 0].map((score, i) => (
+    { id: `j${i}`, score, pointsGlobaux: 0, medailles: { or: 0, argent: 0, bronze: 0 } }
+  ));
+  const salle = { etat: 'partie', joueurs };
+  passerAuPodium(salle);
+  assert.deepEqual(joueurs.map((j) => j.pointsGlobaux), [15, 12, 10, 10, 6, 5, 4, 3, 2, 0]);
 });

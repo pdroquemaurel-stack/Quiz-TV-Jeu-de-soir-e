@@ -57,11 +57,14 @@ export const banqueQuestions = JSON.parse(
   readFileSync(new URL('../../data/questions.json', import.meta.url), 'utf8'),
 );
 
-// points = arrondi(1000 - 500 × t / T), avec t le temps de réponse borné entre 0 et T,
-// et T le temps pour répondre (20 s par défaut, une option de l'hôte).
+// points = arrondi(1000 × (1 - t / T)²), avec t le temps de réponse borné entre 0 et T, et T le
+// temps pour répondre (20 s par défaut). Répondre vite paie ; à la dernière seconde, presque
+// rien : POINTS_MIN, pour qu'une bonne réponse vaille toujours mieux qu'une mauvaise.
+const POINTS_MIN = 10;
+
 export function calculerPoints(dureeMs, dureeQuestionMs = DUREE_QUESTION_MS) {
   const t = Math.min(Math.max(dureeMs, 0), dureeQuestionMs);
-  return Math.round(1000 - (500 * t) / dureeQuestionMs);
+  return Math.max(POINTS_MIN, Math.round(1000 * (1 - t / dureeQuestionMs) ** 2));
 }
 
 // Copie de la question avec les réponses dans un nouvel ordre,

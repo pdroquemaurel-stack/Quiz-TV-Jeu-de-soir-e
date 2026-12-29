@@ -656,6 +656,7 @@
     <main data-ecran="explication" hidden>
       <h1 id="explication-titre"></h1>
       <ol class="explication-cartes" id="explication-cartes"></ol>
+      <p class="explication-options" id="explication-options" hidden></p>
       <div class="explication-bas">
         <ul class="etiquettes" id="explication-prets"></ul>
         <p class="chrono" id="explication-chrono"></p>
@@ -680,17 +681,12 @@
     </main>
 
     <main data-ecran="tableau" hidden>
-      <h1 class="titre">Points globaux</h1>
+      <h1 class="titre">Le plateau</h1>
       <p class="sous-titre-tableau">
         <span id="sous-titre-tableau"></span>
         <span class="departage rebond" id="departage" hidden>Départage. Enfin du suspense.</span>
       </p>
-      <ol class="classement tableau-global" id="tableau-global"></ol>
-      <div class="carte" id="carte" hidden>
-        <svg id="carte-cases" viewBox="0 0 1760 500" width="1760" height="500" role="img" aria-label="Carte de l'expédition"></svg>
-        <div id="carte-pions"></div>
-      </div>
-      <ul class="carte-joueurs" id="carte-joueurs" hidden></ul>
+      <ol class="pupitres" id="pupitres"></ol>
       <div class="barnabe" id="barnabe-tableau" hidden></div>
       <p class="prochain-mode">Prochain mode : <strong id="prochain-mode"></strong></p>
       <p class="attente">L'hôte peut relancer. Il le fera, je le connais.</p>

@@ -59,7 +59,7 @@ export function distanceKm(a, b) {
 }
 
 export function calculerPoints(km) {
-  return Math.round(5000 * Math.exp(-km / 2000));
+  return Math.round(5000 * Math.exp(-km / 1000));
 }
 
 // La carte du téléphone se répète vers l'est et l'ouest : 190 → −170.

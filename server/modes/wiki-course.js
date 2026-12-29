@@ -98,12 +98,14 @@ export function vueReglages(salle) {
 // ---------- Règles pures ----------
 
 // Course libre : rang d'arrivée à l'heure du serveur, mêmes points à la même milliseconde.
+const POINTS_PAR_ARRIVEE = [1000, 600, 350, 200, 100];
+
 export function pointsCourseLibre(rang) {
-  return Math.max(1000 - 150 * (rang - 1), 250);
+  return POINTS_PAR_ARRIVEE[rang - 1] ?? 50;
 }
 
 export function pointsManche(manche) {
-  return 1000 - 50 * (manche - 1);
+  return Math.round(1000 * 0.85 ** (manche - 1));
 }
 
 // Rang d'arrivée de chaque joueur arrivé : { joueurId: rang }, ex æquo à la même heure.

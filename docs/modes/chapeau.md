@@ -1,5 +1,7 @@
 # Tranche 36 — Le chapeau
 
+> **Retours du 28/12/2026** : le barème en vigueur est celui de « Barèmes » dans `docs/spec.md`, et les points globaux vont à tous selon le rang dans le jeu. Le nombre de manches (2 ou 3) est une option.
+
 Mini-spec de la tranche 36, quatrième des 8 nouveaux jeux (tranches 33 à 40, prioritaires). Écrite le 01/11/2026 ; Paul a demandé de faire toutes les étapes d'un coup : les choix ci-dessous sont ceux de Claude (voir « Choix faits » à la fin), à revoir après son test. Elle complète `docs/spec.md`.
 
 La demande s'appelait « Time's Up », qui est le nom déposé d'un jeu du commerce. Le mode reprend le jeu de soirée traditionnel dont il s'inspire, le **jeu du chapeau** : chacun met des mots dans un chapeau, deux équipes les font deviner en trois manches, avec les mêmes mots à chaque manche.

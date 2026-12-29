@@ -1,5 +1,7 @@
 # Tranche 26 — GéoQuiz
 
+> **Retours du 28/12/2026** : le barème en vigueur est celui de « Barèmes » dans `docs/spec.md`, et les points globaux vont à tous selon le rang dans le jeu.
+
 Mini-spec de la tranche 26. Elle a été validée le 28/09/2026 (voir « Choix validés » à la fin). Elle complète `docs/spec.md` et s'appuie sur le socle multi-modes (`docs/modes/estimation.md`) et sur `docs/sons.md`.
 
 > **Tranche 27** : le nombre de manches (3, 5 ou 10) et le temps pour poser son pin (30, 60 ou 90 s) sont des options de l'hôte, choisies dans l'onglet « Options » de la salle d'attente (voir « Options de l'hôte » dans `docs/spec.md`). Les valeurs données ici sont celles par défaut.

@@ -47,15 +47,15 @@ const mauvaiseReponse = (salle) => (bonneReponse(salle) + 1) % 4;
 
 // --- Points ---
 
-test('points : 0 s donne 1000, 10 s donne 750, 20 s donne 500', () => {
+test('points : 0 s donne 1000, 10 s donne 250, 20 s presque rien', () => {
   assert.equal(calculerPoints(0), 1000);
-  assert.equal(calculerPoints(10000), 750);
-  assert.equal(calculerPoints(20000), 500);
+  assert.equal(calculerPoints(10000), 250);
+  assert.equal(calculerPoints(20000), 10);
 });
 
-test('points : arrondi, et bornés entre 500 et 1000', () => {
-  assert.equal(calculerPoints(5200), 870);
-  assert.equal(calculerPoints(25000), 500);
+test('points : arrondi, et bornés entre 10 et 1000', () => {
+  assert.equal(calculerPoints(5200), 548);
+  assert.equal(calculerPoints(25000), 10);
   assert.equal(calculerPoints(-50), 1000);
 });
 
@@ -69,7 +69,7 @@ test('reveler donne des points dégressifs aux bonnes réponses seulement', (t) 
   reveler(salle);
 
   assert.equal(etape(salle), 'revelation');
-  assert.equal(paul.score, 750);
+  assert.equal(paul.score, 250);
   assert.equal(lea.score, 0);
 });
 
@@ -237,9 +237,9 @@ test('5 ou 15 questions : répartition des niveaux et plafond par catégorie mis
 
 test('temps pour répondre : les points et le prix « Suspense » suivent la durée choisie', () => {
   assert.equal(calculerPoints(0, 10000), 1000);
-  assert.equal(calculerPoints(5000, 10000), 750);
-  assert.equal(calculerPoints(30000, 30000), 500);
-  assert.equal(calculerPoints(15000, 30000), 750);
+  assert.equal(calculerPoints(5000, 10000), 250);
+  assert.equal(calculerPoints(30000, 30000), 10);
+  assert.equal(calculerPoints(15000, 30000), 250);
   const historique = [{ texte: 'Q', attendus: ['a', 'b'], reponses: { a: { juste: true, dureeMs: 2000 }, b: { juste: true, dureeMs: 8000 } } }];
   assert.ok(calculerPrix(historique, ['a', 'b'], 10000).some((prix) => prix.type === 'suspense'), '8 s sur 10 : suspense');
   assert.ok(!calculerPrix(historique, ['a', 'b']).some((prix) => prix.type === 'suspense'), '8 s sur 20 : pas de suspense');

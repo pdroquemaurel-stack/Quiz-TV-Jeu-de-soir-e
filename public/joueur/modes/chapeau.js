@@ -173,6 +173,9 @@ function remplirReglagesCh(reglages) {
   document.getElementById('ch-choix-temps').replaceChildren(...options.tempsTour.map(({ id, libelle }) => (
     boutonReglage(libelle, id === valeurs.temps, id === valeurs.temps ? null : () => envoyerReglages({ temps: id }))
   )));
+  document.getElementById('ch-choix-manches').replaceChildren(...options.manches.map(({ id, libelle }) => (
+    boutonReglage(libelle, id === valeurs.manches, id === valeurs.manches ? null : () => envoyerReglages({ manches: id }))
+  )));
 }
 
 modesJoueur.chapeau = {

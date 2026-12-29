@@ -255,7 +255,7 @@ test('choix du mode : seul l\'hôte reçoit le sélecteur, avec les modes à ven
   assert.deepEqual(
     liste.slice(1).map((m) => [m.id, m.disponible, m.bientot]),
     [
-      ['estimation', false, false], ['qui-de-nous', false, false], ['undercover', false, false],
+      ['estimation', true, false], ['qui-de-nous', false, false], ['undercover', false, false],
       ['meme-reponse', false, false], ['bluff', false, false], ['legende', false, false], ['blind-test', false, false], ['geoquiz', true, false],
       ['mot-le-plus-long', true, false], ['le-compte-est-bon', true, false], ['petit-bac', true, false], ['nuancier', true, false],
       ['defi-encheres', false, false], ['qui-suis-je', true, false], ['wiki-course', true, false], ['chapeau', false, false], ['cherche-trouve', true, false],
@@ -290,20 +290,47 @@ function finirPartieAvec(salle, ...scores) {
   terminerPartie(salle);
 }
 
-test('format : petite partie par défaut, objectif de 3 à 15 en salle d\'attente seulement', () => {
+test('format : jeu unique par défaut, aventure de 2 à 15 jeux, en salle d\'attente seulement', () => {
   const { salle } = salleAvec(2);
-  assert.deepEqual(salle.format, { type: 'petite', objectif: 5 });
-  assert.equal(configurerFormat(salle, { type: 'aventure', objectif: 3 }), true);
-  assert.deepEqual(salle.format, { type: 'aventure', objectif: 3 });
+  assert.deepEqual(salle.format, { type: 'petite', jeux: 5, duree: 'moyenne' });
+  assert.equal(configurerFormat(salle, { type: 'aventure', jeux: 3, duree: 'courte' }), true);
+  assert.deepEqual(salle.format, { type: 'aventure', jeux: 3, duree: 'courte' });
   for (const format of [
-    { type: 'aventure', objectif: 2 }, { type: 'aventure', objectif: 16 }, { type: 'aventure', objectif: 4.5 },
-    { type: 'marathon', objectif: 5 }, { type: 'petite' }, null,
+    { type: 'aventure', jeux: 1 }, { type: 'aventure', jeux: 16 }, { type: 'aventure', jeux: 4.5 },
+    { type: 'marathon' }, { type: 'aventure', duree: 'eternelle' }, null,
   ]) {
     assert.equal(configurerFormat(salle, format), false, JSON.stringify(format));
   }
   demarrerPartie(salle);
-  assert.equal(configurerFormat(salle, { type: 'petite', objectif: 5 }), false);
-  assert.deepEqual(salle.format, { type: 'aventure', objectif: 3 });
+  assert.equal(configurerFormat(salle, { type: 'petite' }), false);
+  assert.deepEqual(salle.format, { type: 'aventure', jeux: 3, duree: 'courte' });
+});
+
+test('aventure : la durée choisie fixe la longueur des jeux, et les points repartent de zéro', () => {
+  const { salle, joueurs: [a] } = salleAvec(2);
+  validerFormat(salle);
+  finirPartieAvec(salle, 300, 100);
+  passerApresPodium(salle);
+  changerFormat(salle);
+  configurerFormat(salle, { type: 'aventure', jeux: 3, duree: 'longue' });
+  validerFormat(salle);
+  assert.equal(a.pointsGlobaux, 0);
+  assert.equal(salle.numeroPartie, 0);
+  assert.equal(salle.reglagesMode.quiz.longueur, 15);
+  assert.equal(salle.reglagesMode.geoquiz.longueur, 10);
+  assert.equal(salle.reglagesMode['blind-test'].chansons, 15);
+  assert.equal(salle.reglagesMode.chapeau.manches, 3);
+  assert.equal(salle.reglagesMode['wiki-course'].temps, 300);
+
+  // Changer la durée en cours d'aventure garde les points.
+  finirPartieAvec(salle, 300, 100);
+  passerApresPodium(salle);
+  changerFormat(salle);
+  configurerFormat(salle, { type: 'aventure', duree: 'courte' });
+  validerFormat(salle);
+  assert.equal(a.pointsGlobaux, 15);
+  assert.equal(salle.reglagesMode.quiz.longueur, 5);
+  assert.equal(salle.reglagesMode.chapeau.manches, 2);
 });
 
 test('salle d\'attente en deux étapes : format validé avant de lancer, « Changer de format » y revient', () => {
@@ -351,11 +378,11 @@ test('fin de partie : médailles, points globaux et numéro de partie', () => {
   finirPartieAvec(salle, 900, 900, 0);
   assert.equal(salle.numeroPartie, 1);
   assert.deepEqual(salle.medaillesPartie, { [a.id]: 'or', [b.id]: 'or' });
-  assert.deepEqual([a.pointsGlobaux, b.pointsGlobaux, c.pointsGlobaux], [3, 3, 0]);
+  assert.deepEqual([a.pointsGlobaux, b.pointsGlobaux, c.pointsGlobaux], [15, 15, 0]);
   assert.deepEqual(a.medailles, { or: 1, argent: 0, bronze: 0 });
   assert.deepEqual(
     [vueJoueur(salle, a).medaille, vueJoueur(salle, a).gain, vueJoueur(salle, c).medaille],
-    ['or', 3, null],
+    ['or', 15, null],
   );
 });
 
@@ -368,13 +395,16 @@ test('petite partie : podium, tableau, et « Rejouer » garde les points globaux
   assert.equal(peutRejouer(salle), true);
   assert.deepEqual(vueJoueur(salle, a).rangGlobal, 2);
   finirPartieAvec(salle, 800, 500);
-  assert.deepEqual([a.pointsGlobaux, b.pointsGlobaux], [5, 5]);
+  assert.deepEqual([a.pointsGlobaux, b.pointsGlobaux], [27, 27]);
   assert.equal(salle.numeroPartie, 2);
 });
 
-test('aventure : grand gagnant seul en tête à l\'objectif', () => {
+test('aventure : le grand gagnant est le premier après le dernier jeu', () => {
   const { salle, joueurs: [a] } = salleAvec(3);
-  configurerFormat(salle, { type: 'aventure', objectif: 3 });
+  configurerFormat(salle, { type: 'aventure', jeux: 2 });
+  finirPartieAvec(salle, 300, 200, 100);
+  passerApresPodium(salle);
+  assert.equal(salle.etat, 'tableau');
   finirPartieAvec(salle, 300, 200, 100);
   passerApresPodium(salle);
   assert.equal(salle.etat, 'grandGagnant');
@@ -382,34 +412,36 @@ test('aventure : grand gagnant seul en tête à l\'objectif', () => {
   assert.equal(vueJoueur(salle, a).estGrandGagnant, true);
 });
 
-test('aventure : égalité en tête à l\'objectif, départage au tableau', () => {
+test('aventure : égalité en tête après le dernier jeu, départage au tableau', () => {
   const { salle } = salleAvec(3);
-  configurerFormat(salle, { type: 'aventure', objectif: 3 });
-  finirPartieAvec(salle, 300, 300, 100);
+  configurerFormat(salle, { type: 'aventure', jeux: 2 });
+  finirPartieAvec(salle, 300, 200, 100);
+  passerApresPodium(salle);
+  finirPartieAvec(salle, 200, 300, 100);
   passerApresPodium(salle);
   assert.equal(salle.etat, 'tableau');
   assert.equal(vueTv(salle).departage, true);
 });
 
-test('aventure : sous l\'objectif, tableau sans départage', () => {
+test('aventure : avant le dernier jeu, tableau sans départage', () => {
   const { salle } = salleAvec(2);
-  configurerFormat(salle, { type: 'aventure', objectif: 5 });
+  configurerFormat(salle, { type: 'aventure', jeux: 3 });
   finirPartieAvec(salle, 300, 100);
   passerApresPodium(salle);
   assert.equal(salle.etat, 'tableau');
   assert.equal(vueTv(salle).departage, false);
-  assert.deepEqual(vueTv(salle).tableau.map((ligne) => ligne.ecartAuLeader), [0, 1]);
+  assert.deepEqual(vueTv(salle).tableau.map((ligne) => ligne.ecartAuLeader), [0, 3]);
 });
 
-test('nouvelle aventure : points, médailles et numéro de partie remis à 0, même objectif', () => {
+test('nouvelle aventure : points, médailles et numéro de partie remis à 0, mêmes réglages', () => {
   const { salle, joueurs: [a] } = salleAvec(2);
-  configurerFormat(salle, { type: 'aventure', objectif: 3 });
+  configurerFormat(salle, { type: 'aventure', jeux: 2, duree: 'courte' });
   finirPartieAvec(salle, 300, 100);
   passerApresPodium(salle);
   nouvelleAventure(salle);
   assert.deepEqual([a.pointsGlobaux, a.medailles, salle.numeroPartie, salle.grandGagnantId],
     [0, { or: 0, argent: 0, bronze: 0 }, 0, null]);
-  assert.deepEqual(salle.format, { type: 'aventure', objectif: 3 });
+  assert.deepEqual(salle.format, { type: 'aventure', jeux: 2, duree: 'courte' });
 });
 
 test('changer de format : retour en salle d\'attente, points gardés sauf après un grand gagnant', () => {
@@ -419,9 +451,9 @@ test('changer de format : retour en salle d\'attente, points gardés sauf après
   passerApresPodium(salle);
   assert.equal(changerFormat(salle), true);
   assert.equal(salle.etat, 'lobby');
-  assert.equal(a.pointsGlobaux, 3);
+  assert.equal(a.pointsGlobaux, 15);
 
-  configurerFormat(salle, { type: 'aventure', objectif: 3 });
+  configurerFormat(salle, { type: 'aventure', jeux: 2 });
   finirPartieAvec(salle, 300, 100);
   passerApresPodium(salle);
   assert.equal(salle.etat, 'grandGagnant');
@@ -437,6 +469,6 @@ test('points globaux : un nouveau venu part de 0, un joueur reconnecté garde le
   assert.deepEqual([nouveau.pointsGlobaux, nouveau.medailles], [0, { or: 0, argent: 0, bronze: 0 }]);
   deconnecterJoueur(salle, a, () => {});
   reconnecterJoueur(salle, a.id, a.cle, 's1-bis');
-  assert.equal(vueJoueur(salle, a).pointsGlobaux, 3);
+  assert.equal(vueJoueur(salle, a).pointsGlobaux, 15);
   fermerSalle(salle);
 });
