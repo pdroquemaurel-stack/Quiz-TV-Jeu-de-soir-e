@@ -9,7 +9,7 @@ import { journaliser, journaliserErreur } from './journal.js';
 import { banqueNuancier } from './modes/nuancier.js';
 import {
   ajouterJoueur, changerFormat, choisirMode, configurerFormat, creerSalle, deconnecterJoueur,
-  deconnecterTv, demarrerPartie, erreur, mettreEnPause, modifierScore, nouvelleAventure, passerApresPodium, peutLancer,
+  deconnecterTv, demarrerPartie, erreur, estExclu, exclureJoueur, mettreEnPause, modifierScore, nouvelleAventure, passerApresPodium, peutLancer,
   avancerAnnonce, choisirAnimal, ouvrirCeremonie, peutRejouer, reconnecterJoueur, reglerMode, reconnecterTv, reprendrePartie, statistiques, synchroniserMinuteur, terminerPartie,
   trouverHoteParSocket, trouverJoueurParSocket, trouverSalle, trouverSalleParTv, validerFormat,
 } from './salles.js';
@@ -162,6 +162,9 @@ export function demarrerServeur(port) {
       // Ce socket joue déjà dans la salle (double appui sur « Entrer ») : pas de 2e joueur.
       if (trouverJoueurParSocket(socket.id)?.salle === salle) return diffuser(salle);
 
+      // Exclu par l'hôte : ce téléphone doit redemander à entrer, sans son ancien id.
+      if (estExclu(salle, id, cle)) return socket.emit('erreur', erreur('exclu'));
+
       if (!reconnecterJoueur(salle, id, cle, socket.id)) {
         const resultat = ajouterJoueur(salle, pseudo, socket.id);
         if (resultat.erreur) return socket.emit('erreur', resultat.erreur);
@@ -309,6 +312,18 @@ export function demarrerServeur(port) {
       const trouve = trouverHoteParSocket(socket.id);
       if (!trouve || !reprendrePartie(trouve.salle)) return;
       diffuser(trouve.salle);
+    });
+
+    surEvenement('hote:exclure', (joueurId) => {
+      const trouve = trouverHoteParSocket(socket.id);
+      const exclu = trouve && exclureJoueur(trouve.salle, joueurId);
+      if (!exclu) return;
+      if (exclu.socketId) io.to(exclu.socketId).emit('erreur', erreur('exclu'));
+      // Il était peut-être le dernier à ne pas être « Prêt » : le jeu a alors pu démarrer.
+      const enAnnonce = trouve.salle.etat === 'annonce';
+      verifierPrets(trouve.salle);
+      if (enAnnonce) apresAnnonce(trouve.salle);
+      else diffuser(trouve.salle);
     });
 
     surEvenement('hote:modifierScore', (donnees) => {

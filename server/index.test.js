@@ -382,6 +382,30 @@ test('double « Entrer » puis autre pseudo depuis le même socket : un seul jou
 
 // --- Clé de reconnexion (tranche 22) ---
 
+test('hote:exclure : réservé à l\'hôte ; le téléphone exclu est prévenu, ne revient pas avec son id, mais peut rejoindre à neuf', { timeout: 5000 }, async (t) => {
+  const { port, salle, clients } = await ouvrirSalle(t, ['Hôte', 'Ana', 'Bob']);
+  const [hote, ana, bob] = clients;
+  const { id, cle } = derniereVue(ana);
+  bob.emettre('hote:exclure', id);
+  await synchroniser(bob, salle);
+  assert.equal(salle.joueurs.length, 3);
+
+  hote.emettre('hote:exclure', id);
+  await attendre(ana, 'erreur');
+  assert.equal(ana.evenements.at(-1)[1].code, 'exclu');
+  assert.deepEqual(salle.joueurs.map((joueur) => joueur.pseudo), ['Hôte', 'Bob']);
+
+  // Son téléphone se recharge avec ce qu'il avait en mémoire : refusé.
+  const retour = await connecterClient(port);
+  clients.push(retour);
+  retour.emettre('joueur:rejoindre', { code: salle.code, id, cle, pseudo: 'Ana' });
+  await attendre(retour, 'erreur');
+  assert.equal(retour.evenements.at(-1)[1].code, 'exclu');
+  retour.emettre('joueur:rejoindre', { code: salle.code, pseudo: 'Ana' });
+  await attendre(retour, 'joueur:etat');
+  assert.notEqual(derniereVue(retour).id, id);
+});
+
 test('un intrus qui envoie l\'id d\'un autre joueur est refusé, et ce joueur garde sa place', { timeout: 5000 }, async (t) => {
   const { port, salle, clients } = await ouvrirSalle(t, ['Léa', 'Autre']);
   const [lea] = clients;

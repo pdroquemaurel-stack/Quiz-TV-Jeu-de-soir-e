@@ -11,7 +11,7 @@ import { pathToFileURL } from 'node:url';
 import { modes } from '../server/modes/index.js';
 import { remplacerChercher } from '../server/wikipedia.js';
 import {
-  ajouterJoueur, creerSalle, demarrerPartie, fermerSalle, mettreEnPause, passerApresPodium, reprendrePartie, transfererHote,
+  ajouterJoueur, creerSalle, demarrerPartie, exclureJoueur, fermerSalle, mettreEnPause, passerApresPodium, reprendrePartie, transfererHote,
 } from '../server/salles.js';
 import { vueJoueur, vueTv } from '../server/vues.js';
 import { robotsNouveaux } from './robots-modes.js';
@@ -222,6 +222,12 @@ export async function jouerPartie(idMode, nombreJoueurs, graine, { turbulences =
     if (mode.enregistrerReponse(salle, joueur.id, contenu)) mode.verifierFinAnticipee(salle);
   }
 
+  // L'hôte exclut quelqu'un, qui revient parfois aussitôt sous un nouvel id.
+  function exclure(joueur) {
+    if (!exclureJoueur(salle, joueur.id)) return;
+    if (Math.random() < 0.3) ajouterJoueur(salle, joueur.pseudo, `robot-${graine}-retour-${heure}`);
+  }
+
   function perturber(joueur) {
     if (Math.random() < 0.03) envoyer(joueur, auHasard(N_IMPORTE_QUOI));
     if (salle.etat === 'partie' && Math.random() < 0.03) mode.recevoirDirect?.(salle, joueur.id, auHasard(N_IMPORTE_QUOI));
@@ -233,10 +239,13 @@ export async function jouerPartie(idMode, nombreJoueurs, graine, { turbulences =
         if (salle.hoteId === joueur.id) transfererHote(salle);
         mode.verifierFinAnticipee(salle);
       }
-    } else if (!joueur.connecte && Math.random() < 0.2) joueur.connecte = true;
+    } else if (!joueur.connecte && !joueur.exclu && Math.random() < 0.2) joueur.connecte = true;
+    if (Math.random() < 0.006) exclure(joueur);
     if (salle.etat === 'partie' && Math.random() < 0.01 && mettreEnPause(salle)) {
       vueTv(salle);
       heure += entier(1000, 100000);
+      if (Math.random() < 0.3) exclure(auHasard(salle.joueurs));
+      vueTv(salle);
       reprendrePartie(salle);
     }
   }

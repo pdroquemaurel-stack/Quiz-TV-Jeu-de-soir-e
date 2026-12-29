@@ -2,6 +2,8 @@
 // Logique pure, commune à tous les modes : on compare seulement les scores d'avant et d'après,
 // rien ici ne lit etatMode. La phrase, elle, est choisie par la TV (data/animateur.json).
 
+import { joueursPresents } from './presents.js';
+
 const SERIE_MIN = 3;
 
 function rangs(scores) {
@@ -53,7 +55,8 @@ export function observer(salle, etape) {
     salle.suivi = null;
     return null;
   }
-  const scores = Object.fromEntries(salle.joueurs.map(({ id, score }) => [id, score]));
+  const joueurs = joueursPresents(salle);
+  const scores = Object.fromEntries(joueurs.map(({ id, score }) => [id, score]));
   // Une correction de score par l'hôte n'est pas un exploit.
   if (!salle.suivi || salle.pause) {
     salle.suivi = { scores, series: salle.suivi?.series ?? {}, etape, dernier: salle.suivi?.dernier ?? null, numero: salle.suivi?.numero ?? 0 };
@@ -63,16 +66,16 @@ export function observer(salle, etape) {
   if (suivi.etape !== etape) suivi.dernier = null;
   const revelee = /:revelation:/.test(etape) && suivi.etape !== etape;
   suivi.etape = etape;
-  const aBouge = salle.joueurs.some(({ id, score }) => score !== (suivi.scores[id] ?? 0));
+  const aBouge = joueurs.some(({ id, score }) => score !== (suivi.scores[id] ?? 0));
   if (!aBouge && !revelee) return suivi.dernier;
 
-  for (const { id, score } of salle.joueurs) {
+  for (const { id, score } of joueurs) {
     const serie = suivi.series[id] ?? 0;
     const marque = score > (suivi.scores[id] ?? 0);
     suivi.series[id] = marque ? Math.max(serie, 0) + 1 : Math.min(serie, 0) - 1;
   }
   const trouves = aBouge
-    ? constats(salle.joueurs, suivi.scores, scores, suivi.series)
+    ? constats(joueurs, suivi.scores, scores, suivi.series)
     : [{ moment: 'tousRates' }];
   suivi.scores = scores;
   // Jamais deux fois de suite le même constat : Barnabé radote déjà assez.

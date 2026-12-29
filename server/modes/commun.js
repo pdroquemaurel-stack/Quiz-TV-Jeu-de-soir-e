@@ -1,8 +1,9 @@
 // Ce qui sert à plusieurs modes de jeu.
 
 import { passerAuPodium } from '../medailles.js';
+import { joueursPresents } from '../presents.js';
 
-export { passerAuPodium };
+export { joueursPresents, passerAuPodium };
 
 // Phase du mode en cours (« question »…), ou null hors partie.
 export function phaseEnCours(salle) {
@@ -189,7 +190,7 @@ export function tousOntRepondu(salle) {
 
 // Ex æquo : même rang, et le rang suivant est sauté (1, 1, 3).
 export function rangDe(salle, joueur) {
-  return 1 + salle.joueurs.filter((autre) => autre.score > joueur.score).length;
+  return 1 + joueursPresents(salle).filter((autre) => autre.score > joueur.score).length;
 }
 
 // Le tri est stable : à égalité, l'ordre d'arrivée est conservé.
@@ -197,8 +198,9 @@ export function rangDe(salle, joueur) {
 // rangAvant : le rang avant ces points, pour les flèches ▲▼ de la TV. null tant que
 // tout le monde était à 0 : il n'y avait pas encore de classement.
 export function classement(salle, pointsGagnes) {
+  const joueurs = joueursPresents(salle);
   const scoreAvant = new Map(
-    salle.joueurs.map((joueur) => [joueur.id, joueur.score - pointsGagnes(salle, joueur.id)]),
+    joueurs.map((joueur) => [joueur.id, joueur.score - pointsGagnes(salle, joueur.id)]),
   );
   const personneNAvaitDePoints = [...scoreAvant.values()].every((score) => score === 0);
   const rangAvant = (joueur) => {
@@ -206,7 +208,7 @@ export function classement(salle, pointsGagnes) {
     const monScore = scoreAvant.get(joueur.id);
     return 1 + [...scoreAvant.values()].filter((score) => score > monScore).length;
   };
-  return [...salle.joueurs]
+  return joueurs
     .sort((a, b) => b.score - a.score)
     .map((joueur) => ({
       id: joueur.id,

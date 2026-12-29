@@ -81,7 +81,7 @@ function ouvrirManche(salle, premier) {
 function donnerLaMain(salle, joueurId) {
   const { etatMode } = salle;
   const { attendus } = etatMode;
-  const depart = attendus.indexOf(joueurId);
+  const depart = Math.max(0, attendus.indexOf(joueurId));
   const ordre = attendus.map((_, i) => attendus[(depart + i) % attendus.length]);
   etatMode.tour = ordre.find((candidat) => estConnecte(salle, candidat)) ?? joueurId;
   etatMode.debutPhaseA = Date.now();
@@ -119,7 +119,7 @@ function pointsGagnes(salle, joueurId) {
 
 function mancheSuivante(salle) {
   const { bilan } = salle.etatMode;
-  if (bilan.fin) passerAuPodium(salle);
+  if (bilan.fin || salle.etatMode.plusQuUn) passerAuPodium(salle);
   else ouvrirManche(salle, bilan.perdant);
 }
 
@@ -144,6 +144,20 @@ export function verifierFinAnticipee(salle) {
   const { etatMode } = salle;
   if (phaseEnCours(salle) !== 'encheres' || estConnecte(salle, etatMode.tour)) return;
   if (etatMode.attendus.some((joueurId) => estConnecte(salle, joueurId))) donnerLaMain(salle, etatMode.tour);
+}
+
+// L'hôte a exclu ce joueur : il part avec ses dés. Les enchères en cours ne veulent plus rien
+// dire, tout le monde relance.
+export function exclure(salle, joueurId) {
+  const { etatMode } = salle;
+  if (!participe(salle, joueurId)) return;
+  const premier = etatMode.tour === joueurId ? joueurApres(etatMode, joueurId) : etatMode.tour;
+  etatMode.attendus = etatMode.attendus.filter((autre) => autre !== joueurId);
+  delete etatMode.nbDes[joueurId];
+  etatMode.plusQuUn = etatMode.attendus.length < 2;
+  if (etatMode.phase !== 'encheres') return;
+  if (etatMode.plusQuUn) passerAuPodium(salle);
+  else ouvrirManche(salle, premier);
 }
 
 export function suivant(salle) {

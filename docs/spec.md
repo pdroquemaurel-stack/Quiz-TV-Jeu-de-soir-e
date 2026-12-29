@@ -228,6 +228,7 @@ Résumés seulement. Les règles détaillées de chaque mode sont écrites dans 
 | Joueur qui revient | Retrouve pseudo et score grâce à son identifiant et sa clé mémorisés, et reprend à l'écran en cours. |
 | Reconnexion avec l'identifiant d'un autre joueur, sans sa clé | Refusée : traitée comme une nouvelle arrivée (« Pseudo déjà pris » ou pseudo invalide). Le vrai joueur garde sa place, sa connexion et son rôle d'hôte. |
 | Joueur retiré de la salle d'attente qui revient | Réinscrit automatiquement avec son pseudo mémorisé, comme un nouveau joueur. Si ce pseudo a été pris entre-temps, il revient au formulaire avec « Pseudo déjà pris ». |
+| Joueur exclu par l'hôte | Son téléphone revient à l'écran de connexion et ne se reconnecte pas tout seul. Il peut revenir en nouveau joueur, à 0 point. Le jeu en cours continue sans lui, ou passe au podium s'il n'y a plus assez de joueurs (voir `docs/exclure-un-joueur.md`). |
 | Hôte déconnecté plus de 10 s | Dans tous les états, le rôle passe au joueur connecté arrivé le plus tôt (`arriveeA`). Si aucun autre joueur n'est connecté, l'hôte ne change pas, et le rôle passe au premier joueur qui se connecte ensuite. L'ancien hôte ne récupère pas le rôle à son retour. En salle d'attente, l'hôte seul est retiré comme les autres, et le prochain joueur qui arrive devient l'hôte. |
 | Arrivée en cours de partie | Acceptée avec 0 point, joue à partir de la question suivante. Le QR code reste visible dans un coin. Il en va de même pour un joueur déconnecté au début d'une manche qui revient pendant celle-ci. |
 | Reconnexion alors que 10 joueurs sont connectés | Toujours acceptée : un joueur ne perd jamais sa place. |
@@ -344,9 +345,10 @@ Règle simple : les clients envoient des actions, le serveur répond en diffusan
 | `hote:reprendre` | téléphone de l'hôte → serveur | rien. Accepté pendant une pause : les chronos repartent avec le temps qui leur restait. |
 | `tv:extraits` | TV → serveur | Blind test mix (tranche 42) : `{ numero, prets, echecs }`, l'état du chargement des extraits pendant le relais. Seul le socket de la TV de la salle est écouté, et le mode décide (remplacement d'un extrait en échec, voir `docs/modes/blind-test.md`). |
 | `hote:modifierScore` | téléphone de l'hôte → serveur | `{ joueurId, score }`. Accepté pendant une pause, pour un joueur de la salle, avec un entier de 0 à 999 999 : remplace son score de la partie. |
+| `hote:exclure` | téléphone de l'hôte → serveur | l'`id` d'un joueur, jamais le sien. Accepté dans tous les états (voir `docs/exclure-un-joueur.md`). Le téléphone exclu reçoit l'erreur `exclu`. |
 | `salle:etat` | serveur → TV | état complet de la salle, avec le texte des questions et le `jetonTv`. `bonneReponse` n'y figure qu'à partir de la révélation. Hors partie, aussi `tableau` (joueurs triés par points globaux, avec rang, médailles et `ecartAuLeader`), `departage` et `reglages` (voir `joueur:etat`). Jamais la `cle` d'un joueur. |
 | `joueur:etat` | serveur → un téléphone | vue personnalisée : mode, écran à afficher, a déjà répondu, résultat, rang, est hôte, `peutTerminer` (hôte pendant une partie), `pause` (vrai pendant une pause de l'hôte ; l'hôte reçoit en plus `scoresPause`, la liste des joueurs avec leur score), `etape` (la même chaîne que l'étape repérée par la TV, `etat:phase:numero`, à renvoyer avec `hote:suivant`). Toujours sa propre `cle`. Hors partie, aussi `format`, `formatValide`, `pointsGlobaux` et `reglages` (pour le quiz : thèmes et niveaux choisis, leur résumé « Cinéma et TV · Facile », le nombre de questions jamais vues pour ce choix et les options proposées ; `null` pour un mode sans réglages) ; au podium `medaille` et `gain` ; au tableau et au grand gagnant `rangGlobal`, `numeroPartie`, `grandGagnant` et `estGrandGagnant`. |
-| `erreur` | serveur → client | code + message (pseudo pris, salle pleine, salle introuvable) |
+| `erreur` | serveur → client | code + message (pseudo pris, salle pleine, salle introuvable, exclu) |
 
 Ni le téléphone ni la TV ne reçoivent la bonne réponse avant la révélation, pour éviter la triche via les outils du navigateur.
 
@@ -735,6 +737,12 @@ Validée en bloc par Paul le 29/12/2026 et codée en autonomie, règles tranché
 - **50. Images** : neuf scènes de plus pour Cherche & trouve, 448 personnages pour Qui suis-je ?, 131 logos pour le Nuancier. ✅ Codée le 29/12/2026, à valider par Paul sur Render.
 
   *Test : ceux des mini-specs ; relire en plus les nouveaux logos sur `/tv?nuancier`.*
+
+### Les grands chantiers (tranches 51 à 57)
+
+Demandés par Paul le 29/12/2026 et codés en autonomie sur la branche `soiree-grands-chantiers`, règles tranchées par Claude. Tout reste à valider par Paul.
+
+- **51. Exclure un joueur.** ✅ Codée le 29/12/2026. Mini-spec : `docs/exclure-un-joueur.md`.
 
 ### En réserve
 

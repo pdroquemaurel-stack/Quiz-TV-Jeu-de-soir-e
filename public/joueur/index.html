@@ -22,6 +22,7 @@
     <span id="ma-pastille" class="pastille"></span>
     <span id="mon-pseudo-entete" class="pseudo-entete"></span>
     <strong id="mon-score" class="score-entete"></strong>
+    <button id="bouton-joueurs" class="bouton-terminer" aria-label="Joueurs de la salle" hidden>👥</button>
     <button id="bouton-pause" class="bouton-terminer" aria-label="Pause" hidden>⏸</button>
     <button id="bouton-terminer" class="bouton-terminer" hidden>Terminer</button>
   </header>
@@ -948,8 +949,28 @@
         <button id="ouvrir-scores" class="bouton secondaire">Modifier les scores</button>
         <ul id="scores-pause" class="scores-pause" hidden></ul>
         <details class="ambiance-pause"><summary>Barnabé et volume</summary><div class="reglages-ambiance"></div></details>
+        <button id="ouvrir-joueurs" class="bouton secondaire">Exclure un joueur</button>
         <button id="terminer-pause" class="bouton secondaire">Terminer la partie</button>
       </div>
+    </div>
+  </div>
+
+  <!-- L'hôte exclut un joueur, à tout moment (joueur/exclusion.js). -->
+  <div id="panneau-joueurs" class="voile" hidden>
+    <div class="carte boite">
+      <p class="gros-texte">Joueurs</p>
+      <ul id="liste-joueurs" class="scores-pause"></ul>
+      <button id="fermer-joueurs" class="bouton secondaire">Fermer</button>
+    </div>
+  </div>
+
+  <div id="confirmation-exclusion" class="voile" hidden>
+    <div class="carte boite rebond">
+      <p id="question-exclusion" class="gros-texte"></p>
+      <p class="discret">Son score et ses points de la soirée sont perdus. La salle peut toujours être rejointe, avec un compteur à zéro.</p>
+      <p id="exclusion-termine" class="discret" hidden><strong>Vous ne serez plus assez pour ce jeu : on passera au podium.</strong></p>
+      <button id="confirmer-exclusion" class="bouton danger">Oui, exclure</button>
+      <button id="annuler-exclusion" class="bouton secondaire">Annuler</button>
     </div>
   </div>
 
@@ -972,6 +993,7 @@
   <script src="/commun/animaux.js"></script>
   <script src="/commun/reactions.js"></script>
   <script src="/joueur/joueur.js"></script>
+  <script src="/joueur/exclusion.js"></script>
   <script src="/joueur/aventure.js"></script>
   <script src="/joueur/modes/quiz.js"></script>
   <script src="/joueur/modes/estimation.js"></script>

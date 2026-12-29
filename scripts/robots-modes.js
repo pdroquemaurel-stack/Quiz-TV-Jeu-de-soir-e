@@ -39,7 +39,7 @@ export const robotsNouveaux = {
   },
   'mot-interdit': {
     preparation: (vue) => (vue.role === 'parler' ? { commencer: true } : undefined),
-    parler: (vue) => ({ carte: vue.carte, ...(Math.random() < 0.7 ? { trouvePar: vue.devineurs[entier(0, vue.devineurs.length - 1)].id } : { passer: true }) }),
+    parler: (vue) => ({ carte: vue.carte, ...(Math.random() < 0.7 ? { trouvePar: vue.devineurs[entier(0, vue.devineurs.length - 1)]?.id } : { passer: true }) }),
     censurer: (vue) => (Math.random() < 0.1 ? { carte: vue.carte, interdit: true } : undefined),
   },
   rafale: {

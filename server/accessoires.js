@@ -39,6 +39,6 @@ export function porterAccessoire(salle, joueur, id) {
 // { numéro d'animal: accessoire porté } : de quoi habiller toutes les têtes d'un écran.
 export function tenues(salle) {
   return Object.fromEntries(salle.joueurs
-    .filter((joueur) => joueur.accessoire)
+    .filter((joueur) => joueur.accessoire && !joueur.exclu)
     .map((joueur) => [joueur.couleur, joueur.accessoire]));
 }

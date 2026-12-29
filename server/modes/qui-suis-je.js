@@ -295,6 +295,11 @@ export function verifierFinAnticipee(salle) {
   if (phase === 'jeu' && etatMode.tempsEcoule && !valideurDe(salle)) terminerTour(salle, true);
 }
 
+// L'hôte a exclu le joueur actif en plein jeu : son tour s'arrête. Ses tours suivants sont sautés.
+export function exclure(salle, joueurId) {
+  if (phaseEnCours(salle) === 'jeu' && joueurId === actifDe(salle)) terminerTour(salle, true);
+}
+
 function pointsGagnes(salle, joueurId) {
   const { etatMode } = salle;
   return etatMode.phase === 'bilan' && joueurId === actifDe(salle) ? pointsDuTour(etatMode) : 0;

@@ -1,6 +1,7 @@
 // Points de fin de jeu, médailles et points globaux, communs à tous les modes.
 
 import { noterStatistiques } from './aventure.js';
+import { joueursPresents } from './presents.js';
 
 // Points globaux selon le rang dans le jeu : chaque place rapporte moins que la précédente.
 export const BAREME = [15, 12, 10, 8, 6, 5, 4, 3, 2, 1];
@@ -61,6 +62,8 @@ export function classementGlobal(joueurs) {
 // Fin d'une partie, quel que soit le mode : podium, médailles et points globaux.
 export function passerAuPodium(salle) {
   salle.etat = 'podium';
+  // Les joueurs exclus pendant la partie quittent la salle pour de bon.
+  salle.joueurs = joueursPresents(salle);
   salle.debutPodiumA = Date.now();
   const rangs = rangsDuJeu(salle.joueurs);
   salle.medaillesPartie = attribuerMedailles(salle.joueurs);

@@ -267,7 +267,10 @@ document.getElementById('confirmer-terminer').addEventListener('click', () => {
 
 socket.on('erreur', (erreur) => {
   boutonEntrer.disabled = false;
-  if (erreur.code === 'salle_introuvable') oublierSalle();
+  if (erreur.code === 'salle_introuvable' || erreur.code === 'exclu') oublierSalle();
+  fermerExclusion();
+  // Exclu par l'hôte : le code reste écrit, mais c'est au joueur de redemander à entrer.
+  if (erreur.code === 'exclu') champCode.value = codeEnCours;
   document.getElementById('entete').hidden = true;
   document.getElementById('voile-pause').hidden = true;
   confirmation.hidden = true;
@@ -335,6 +338,7 @@ function afficherEntete(vue) {
   document.getElementById('bouton-terminer').hidden = !vue.peutTerminer || vue.pause;
   if (!vue.peutTerminer) confirmation.hidden = true;
   afficherPause(vue);
+  afficherExclusion(vue);
 }
 
 // Par-dessus l'écran du jeu, qui reste tel quel pour la reprise.

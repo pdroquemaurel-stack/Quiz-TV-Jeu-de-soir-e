@@ -6,7 +6,8 @@ import { FICHES } from './fiches.js';
 import { rangDe } from './modes/commun.js';
 import { attribuerTitres } from './aventure.js';
 import { modes, modesAVenir } from './modes/index.js';
-import { assezDeJoueurs, modeDe, modeDisponible } from './salles.js';
+import { joueursPresents } from './presents.js';
+import { assezDeJoueurs, exclusionTermine, modeDe, modeDisponible } from './salles.js';
 
 // Tous les modes pour le sélecteur de l'hôte : les jouables, puis ceux à venir.
 function listeModes(salle) {
@@ -44,9 +45,9 @@ function vueDuMode(salle) {
 }
 
 export function vueTv(salle) {
-  // La clé de chaque joueur ne part jamais vers la TV.
+  // La clé de chaque joueur ne part jamais vers la TV, celle des exclus non plus.
   const joueurs = salle.joueurs.map(({ cle, ...joueur }) => joueur);
-  const { suivi, ...partagee } = salle;
+  const { suivi, exclusions, ...partagee } = salle;
   const vue = { ...partagee, joueurs, etatMode: vueDuMode(salle), commentaire: suivi?.dernier ?? null, tenues: tenues(salle) };
   if (salle.etat === 'partie') return vue;
   const { id, nom, regleCourte, joueursMin } = modeDe(salle);
@@ -76,6 +77,7 @@ export function vueJoueur(salle, joueur) {
     peutTerminer: estHote && salle.etat === 'partie',
     pause: Boolean(salle.pause),
     etape: etapeCourante(salle),
+    ...(estHote ? joueursAExclure(salle) : {}),
   };
   if (salle.etat === 'partie') {
     const scores = estHote && salle.pause ? {
@@ -135,7 +137,17 @@ function vueAnnonce(salle) {
 
 // Pour le menu pause de l'hôte : tous les joueurs de la partie, dans l'ordre d'arrivée.
 function scoresACorriger(salle) {
-  return salle.joueurs.map(({ id, pseudo, couleur, score }) => ({ id, pseudo, couleur, score }));
+  return joueursPresents(salle).map(({ id, pseudo, couleur, score }) => ({ id, pseudo, couleur, score }));
+}
+
+// Pour l'hôte seul : les joueurs qu'il peut exclure, à tout moment de la soirée.
+function joueursAExclure(salle) {
+  return {
+    joueursSalle: joueursPresents(salle)
+      .filter((joueur) => joueur.id !== salle.hoteId)
+      .map(({ id, pseudo, couleur, connecte }) => ({ id, pseudo, couleur, connecte })),
+    exclusionTermine: exclusionTermine(salle),
+  };
 }
 
 function vueFin(salle, joueur) {
