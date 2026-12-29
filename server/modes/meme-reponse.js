@@ -31,9 +31,14 @@ export function banqueMemeReponse() {
 
 // ---------- Règles pures ----------
 
-// Clé de chaque forme connue (réponse ou variante) → libellé de sa réponse connue.
+// Clé de chaque forme connue (réponse ou variante) → libellé de sa réponse connue. Gardé par
+// question : les groupes sont recalculés pour chaque téléphone à chaque diffusion.
+const libellesParQuestion = new WeakMap();
+
 function libellesConnus(question) {
+  if (libellesParQuestion.has(question)) return libellesParQuestion.get(question);
   const libelles = new Map();
+  libellesParQuestion.set(question, libelles);
   for (const connue of question.reponses) {
     for (const forme of [connue.reponse, ...connue.variantes]) libelles.set(cleReponse(forme), connue.reponse);
   }

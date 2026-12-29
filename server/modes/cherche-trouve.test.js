@@ -91,7 +91,9 @@ test('cherche & trouve : toucher dans le rayon trouve, au-delà rate', (t) => {
   simulerTemps(t);
   const { salle, joueurs: [a] } = rechercheLancee();
   const { x, y } = detail(salle);
-  assert.equal(toucher(salle, a.id, { x: x + RAYON + 5, y }), true);
+  // Vers le centre de l'image : un détail au bord ne doit pas faire sortir le toucher.
+  const versLeCentre = x > 1800 ? -1 : 1;
+  assert.equal(toucher(salle, a.id, { x: x + versLeCentre * (RAYON + 5), y }), true);
   assert.equal(vueJoueur(salle, a).dernierToucher, 'rate');
   assert.equal(vueJoueur(salle, a).rates, 1);
   t.mock.timers.tick(12000);

@@ -449,7 +449,8 @@ test('double « Suivant » à la 10e révélation du quiz : le podium n\'est pas
   await attendre(hote, 'joueur:etat');
   hote.emettre('hote:lancer');
 
-  for (let numero = 1; numero <= 10; numero++) {
+  // La 1re question, puis les deux dernières : chaque transition dure 2,5 s pour de vrai.
+  for (const numero of [1, 9, 10]) {
     await attendreQue(() => salle.etat === 'partie' && salle.etatMode.phase === 'question');
     for (const client of clients) client.emettre('joueur:repondre', 0);
     await attendreQue(() => salle.etatMode.phase === 'revelation');
@@ -461,7 +462,8 @@ test('double « Suivant » à la 10e révélation du quiz : le podium n\'est pas
       await synchroniser(hote, salle);
       assert.equal(derniereVue(hote).etape, etape);
     }
-    hote.emettre('hote:suivant', { etape });
+    if (numero === 1) salle.etatMode.indexQuestion = 7;
+    hote.emettre('hote:suivant', { etape: numero === 1 ? 'partie:revelation:8' : etape });
     if (numero === 10) hote.emettre('hote:suivant', { etape });
   }
 

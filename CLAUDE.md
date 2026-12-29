@@ -80,6 +80,8 @@ data/qui-suis-je.json  # personnages de Qui suis-je ? : nom, catégorie, niveau,
 data/wiki-course.json  # couples départ → cible de la Wiki course (titres d'articles de Wikipédia FR), avec leur niveau
 data/chapeau.json      # mots à piocher du chapeau : id et mot
 data/cherche-trouve.json # scènes de Cherche & trouve et position des détails (connue du serveur seul), écrit par le script
+scripts/robots.js      # robots joueurs : des parties complètes de chaque mode, avec coupures, pauses et messages absurdes
+scripts/robots-modes.js # réponses des robots pour les modes de décembre 2026
 scripts/verifier-questions.js
 scripts/verifier-estimation.js
 scripts/verifier-qui-de-nous.js
@@ -116,6 +118,7 @@ docs/sons.md       # mini-spec des sons (tranche 16)
 - `npm install`
 - `npm run dev` : lance le serveur en rechargement auto (`node --watch`)
 - `npm test` : tests avec `node:test`, fichiers `*.test.js` seulement (sinon `blind-test.js` serait pris pour un fichier de test)
+- `node scripts/robots.js [parties] [mode]` : joue des parties complètes avec de faux joueurs (une erreur donne la graine à rejouer) ; `npm test` en joue une par nombre de joueurs
 - `node scripts/verifier-questions.js` : vérifie le format de `questions.json`
 - `node scripts/verifier-estimation.js` : vérifie le format de `estimation.json`
 - `node scripts/verifier-qui-de-nous.js` : vérifie le format de `qui-de-nous.json`
