@@ -19,7 +19,7 @@ const ecransVe = {
   viser: ecranVe('viser', `<p class="ve-consigne">Tu es éliminé. Qui emportes-tu ?</p>${GRILLE_VE}`),
   debattre: ecranVe('debattre', `<p class="ve-consigne">Débattez à voix haute.</p>${CARTE_VE}<button class="bouton" data-champ="valider">Prêt à voter</button>`),
   ecouter: ecranVe('ecouter', `<p class="ve-consigne" data-champ="texte"></p>${CARTE_VE}`),
-  elimine: ecranVe('elimine', `<p class="ve-consigne">Tu es éliminé. Regarde, et tais-toi.</p><p class="discret" data-champ="texte"></p>
+  elimine: ecranVe('elimine', `<p class="ve-consigne">Éliminé. Regarde, sans un mot.</p><p class="discret" data-champ="texte"></p>
     <div class="pour-voir ve-curieux"><p class="ve-secrets" data-champ="secrets"></p><button class="bouton secondaire" data-champ="curieux">Maintiens : qui est qui ?</button></div>`),
   spectateur: ecranVe('spectateur', '<p class="ve-consigne">Tu joueras la prochaine partie.</p><p class="discret" data-champ="texte"></p>'),
 };

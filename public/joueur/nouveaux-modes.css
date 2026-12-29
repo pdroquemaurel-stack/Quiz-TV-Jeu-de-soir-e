@@ -441,7 +441,7 @@ main[data-ecran="village-endormi-nuit"] { --texte: #FFF8E2; --texte-doux: #C9BEE
 .ve-case .ve-marque { position: absolute; top: -6px; right: -3px; width: 22px; height: 22px; }
 .ve-confirmation { min-height: 26px; margin: 0; font-size: 18px; }
 .ve-curieux { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.ve-secrets { min-height: 200px; margin: 0; font-size: 19px; line-height: 1.3; white-space: pre-line; opacity: 0; }
+.ve-secrets { min-height: 190px; margin: 0; font-size: 18px; line-height: 1.25; white-space: pre-line; opacity: 0; }
 .ve-secrets.visible { opacity: 1; }
 
 .ve-ligne { display: grid; grid-template-columns: 1fr 44px 28px 44px; align-items: center; gap: 6px; font-size: 18px; text-align: left; }

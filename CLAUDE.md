@@ -86,7 +86,7 @@ public/
   tv/musiques/      # six morceaux de Kevin MacLeod (CC BY 4.0, CREDITS.txt), un par ambiance
   tv/extraits.js    # lecture des extraits Deezer, planche /tv?extraits
   tv/planche-nuancier.js # planche /tv?nuancier : les logos du Nuancier, masqués puis à la couleur cible
-  nouveautes/       # visite guidée des nouveautés (/nouveautes/), flèches ← → : TV et téléphone côte à côte, sur les répétitions générales
+  nouveautes/       # visite guidée des nouveautés (/nouveautes/), flèches ← → : TV et téléphone côte à côte, sur les répétitions générales ; /nouveautes/?avant : la visite précédente
   commun/           # CSS et JS partagés, dont commun/nuancier.js (affichage des logos du Nuancier) et commun/cherche-trouve.js (visionneuse OpenSeadragon)
   cherche-trouve/   # scènes SVG de Cherche & trouve, écrites par scripts/construire-cherche-trouve.js
   gifs/             # vidéos MP4 de La légende (<id Imgflip>.mp4, 1 Mo max)
