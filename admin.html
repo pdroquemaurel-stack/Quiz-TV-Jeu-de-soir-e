@@ -75,6 +75,16 @@
     .grille-jeux a:hover { border-color: var(--accent); background: var(--accent-doux); }
     .grille-jeux small { display: block; color: var(--doux); }
 
+    .grille-compteurs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; align-items: start; }
+    .compteur { border: 1px solid var(--bord); border-radius: 8px; padding: 12px 14px; }
+    .compteur h3 { margin: 0; }
+    .compteur h3 a { color: inherit; text-decoration: none; }
+    .compteur .nombre { font-size: 28px; font-weight: 700; line-height: 1.2; color: var(--accent); }
+    .compteur p { margin: 4px 0; }
+    .compteur summary { cursor: pointer; font-size: 14px; color: var(--doux); }
+    .compteur dl { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin: 4px 0 8px; font-size: 14px; }
+    .compteur dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
     .fichiers { list-style: none; padding: 0; }
     .fichiers li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .etiquette { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; background: var(--accent-doux); color: var(--accent); }
@@ -93,6 +103,7 @@
   <nav id="nav">
     <div class="titre-nav">Tableau de bord</div>
     <a href="#soiree">🎉 Avant la soirée</a>
+    <a href="#compteurs">📊 Compteurs de contenu</a>
     <a href="#ajouter">➕ Ajouter sans écrire de JSON</a>
     <a href="#repetition">🎬 Répétition générale</a>
     <div class="titre-nav">Commencer</div>
@@ -122,6 +133,17 @@
         <li><label><input type="checkbox" data-etape="telephone"> Un téléphone rejoint la salle</label></li>
       </ul>
       <button type="button" id="decocher">Tout décocher pour la prochaine fois</button>
+    </section>
+
+    <section id="compteurs">
+      <h2>📊 Compteurs de contenu</h2>
+      <p class="intro">Combien de questions, de mots, de chansons… chaque jeu a en réserve, compté dans tes fichiers.</p>
+      <p><button type="button" id="choisir-data">Choisir le dossier <code>data</code> du projet</button>
+        <input type="file" id="dossier-data" webkitdirectory multiple hidden></p>
+      <p class="aide">Le navigateur parle d'« importer » les fichiers : ils sont seulement lus sur ton ordinateur, rien n'est envoyé. Après une modification, choisis de nouveau le dossier.</p>
+      <div id="erreurs-compteurs" class="encadre attention" hidden></div>
+      <p id="total-compteurs" class="aide"></p>
+      <div id="grille-compteurs" class="grille-compteurs"></div>
     </section>
 
     <section id="ajouter">
@@ -322,6 +344,7 @@
   </main>
 </div>
 
+<script src="scripts/admin-compteurs.js"></script>
 <script>
 // ---------- Contenu des fiches : un objet par jeu ----------
 // fichiers : [chemin, rôle]. commandes : [commande, explication]. Les textes peuvent contenir du HTML.
@@ -859,6 +882,58 @@ function installerAjouts() {
   afficherFormulaire();
 }
 
+// ---------- Compteurs de contenu ----------
+// Les règles de comptage sont dans scripts/admin-compteurs.js.
+
+const nombreLisible = (nombre) => nombre.toLocaleString('fr-FR');
+
+// Le dossier data/ du projet, ou le projet entier : seuls les fichiers directement dans data/ comptent.
+async function lireDossierData(evenement) {
+  const contenus = {};
+  const erreurs = [];
+  const connus = new Set(Object.values(COMPTEURS).flatMap(({ fichiers = [] }) => fichiers));
+  const choisis = [...evenement.target.files].filter((fichier) => connus.has(fichier.name) && /(^|\/)data\/[^/]+$/.test(fichier.webkitRelativePath));
+  for (const fichier of choisis) {
+    try {
+      contenus[fichier.name] = lireContenu(fichier.name, await fichier.text());
+    } catch {
+      erreurs.push(`data/${fichier.name} n'est pas un JSON valide : corrige-le, puis choisis de nouveau le dossier.`);
+    }
+  }
+  if (!choisis.length) erreurs.push('Aucun fichier de contenu trouvé. Choisis le dossier « data », à côté d\'admin.html.');
+  // Le même dossier peut être choisi deux fois de suite, après une modification.
+  evenement.target.value = '';
+  afficherCompteurs(contenus, erreurs, choisis.length > 0);
+}
+
+function afficherCompteurs(contenus, erreurs, trouves) {
+  const zone = document.getElementById('erreurs-compteurs');
+  zone.hidden = !erreurs.length;
+  zone.innerHTML = erreurs.map((texte) => `<p>⚠️ ${echapper(texte)}</p>`).join('');
+  const jeux = [...JEUX, { id: 'barnabe', nom: 'Barnabé', icone: '🦉' }];
+  document.getElementById('total-compteurs').textContent = trouves ? `${JEUX.length} jeux. Compté le ${new Date().toLocaleString('fr-FR')}.` : '';
+  document.getElementById('grille-compteurs').innerHTML = trouves ? jeux.map((jeu) => carteCompteur(jeu, compterJeu(jeu.id, contenus))).join('') : '';
+}
+
+function carteCompteur({ id, nom, icone }, { nombre, unite, details, sansContenu, manquants }) {
+  const lien = id === 'barnabe' ? '#ajouter' : `#jeu-${id}`;
+  let html = `<div class="compteur"><h3><a href="${lien}">${icone} ${nom}</a></h3>`;
+  if (sansContenu) html += `<p class="aide">Rien à compter. ${sansContenu}</p>`;
+  else if (manquants) html += `<p class="aide">⚠️ Fichier absent ou illisible : ${manquants.join(', ')}</p>`;
+  else {
+    html += `<p><span class="nombre">${nombreLisible(nombre)}</span> ${unite}</p>`;
+    html += details.filter(({ lignes }) => lignes.length).map(({ titre, lignes }) => `<details${lignes.length <= 3 ? ' open' : ''}><summary>${titre}</summary><dl>`
+      + lignes.map((ligne) => `<dt>${echapper(ligne.nom)}</dt><dd>${nombreLisible(ligne.nombre)}</dd>`).join('') + '</dl></details>').join('');
+  }
+  return `${html}</div>`;
+}
+
+function installerCompteurs() {
+  const champ = document.getElementById('dossier-data');
+  document.getElementById('choisir-data').addEventListener('click', () => champ.click());
+  champ.addEventListener('change', lireDossierData);
+}
+
 // ---------- Avant la soirée ----------
 
 function installerListeSoiree() {
@@ -883,6 +958,7 @@ const TACHES_GENERALES = [
   ['Préparer la soirée', 'soiree'],
   ['Ajouter une question ou un mot avec un formulaire', 'ajouter'],
   ['Ajouter une réplique à Barnabé', 'ajouter'],
+  ['Voir combien de contenu il reste par jeu', 'compteurs'],
   ['Voir les écrans TV sans joueurs', 'repetition'],
   ['Tester mes changements sur mon ordinateur', 'tester'],
   ['Mettre en ligne sur GitHub (branche main)', 'publier'],
@@ -1017,6 +1093,7 @@ function afficherLiensRender() {
 }
 
 installerListeSoiree();
+installerCompteurs();
 installerAjouts();
 afficherJeux();
 afficherDossier();

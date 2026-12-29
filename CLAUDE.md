@@ -111,6 +111,7 @@ scripts/robots-modes.js # réponses des robots pour les modes de décembre 2026
 scripts/construire-demo.js # écrans de la répétition générale, joués par les robots
 scripts/construire-questions-images.js # questions en images : drapeaux, silhouettes, photos et tableaux de Commons
 scripts/robots-en-ligne.js # faux joueurs dans une vraie salle
+scripts/admin-compteurs.js # compteurs de contenu d'admin.html : ce qui est compté pour chaque jeu (script classique)
 scripts/verifier-nouveaux-modes.js # contenu des modes de décembre 2026
 scripts/verifier-questions.js
 scripts/verifier-estimation.js
@@ -191,7 +192,7 @@ Après la mini-spec `docs/modes/<mode>.md` validée :
 5. Contenu : `data/<mode>.json` et `scripts/verifier-<mode>.js`, avec leurs tests.
 6. Barnabé : les trois cartes de règles du mode dans `data/animateur.json` (`regles`). Le téléphone ne doit avoir aucun écran `avant_jeu`.
 7. Sons : la table « Quand jouer quoi » de `docs/sons.md`, et la famille de musique du mode dans `public/tv/sons.js`.
-8. Doc : `docs/spec.md` (« Modes de jeu supplémentaires », tranches), ce fichier (structure, commandes) et la fiche du mode dans `admin.html` (liste `JEUX`).
+8. Doc : `docs/spec.md` (« Modes de jeu supplémentaires », tranches), ce fichier (structure, commandes) et la fiche du mode dans `admin.html` (liste `JEUX`) et son compteur dans `scripts/admin-compteurs.js` (un test le vérifie).
 
 ## Règles d'architecture (non négociables)
 

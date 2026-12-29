@@ -743,6 +743,9 @@ Validée en bloc par Paul le 29/12/2026 et codée en autonomie, règles tranché
 Demandés par Paul le 29/12/2026 et codés en autonomie sur la branche `soiree-grands-chantiers`, règles tranchées par Claude. Tout reste à valider par Paul.
 
 - **51. Exclure un joueur.** ✅ Codée le 29/12/2026. Mini-spec : `docs/exclure-un-joueur.md`.
+- **52. Compteurs de contenu dans `admin.html`.** ✅ Codée le 29/12/2026. L'hôte choisit le dossier `data/` et la page compte ce que chaque jeu a en réserve, avec le détail par thème, niveau ou catégorie. Aucun nombre n'est écrit en dur : tout vient des fichiers choisis, lus sur l'ordinateur sans rien envoyer.
+  - Choix faits : seul ce qui peut sortir en jeu compte (les GIF et chansons mis de côté et les lieux exclus sont retirés) ; une chanson de deux catégories compte dans les deux ; un jeu sans fichier de contenu dit pourquoi ; un fichier absent ou mal écrit est signalé. Les répliques de Barnabé sont comptées aussi.
+  - *Test : ouvrir `admin.html` par double-clic, « Compteurs de contenu », choisir le dossier `data`. Ajouter une question, choisir de nouveau le dossier : le nombre augmente.*
 
 ### En réserve
 
