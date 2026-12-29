@@ -66,6 +66,7 @@ const COMPTEURS = {
   'dans-l-ordre': { fichiers: ['dans-l-ordre.json'], unite: 'séries à ranger' },
   'deux-verites': { sansContenu: 'Les joueurs écrivent tout eux-mêmes.' },
   'mot-interdit': { fichiers: ['mot-interdit.json'], unite: 'cartes' },
+  rebus: { fichiers: ['rebus.json'], unite: 'rébus', details: [{ titre: 'Par catégorie', cle: (e) => e.categorie }] },
   'plus-ou-moins': {
     fichiers: ['plus-ou-moins.json'], unite: 'valeurs à comparer',
     elements: (series) => series.flatMap(({ id, titre, elements }) => elements.map(() => `${titre} (${id.slice(3)})`)),

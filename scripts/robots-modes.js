@@ -30,6 +30,10 @@ export const robotsNouveaux = {
       return { valeur, quantite: vue.minimums[valeur - 1] };
     },
   },
+  rebus: {
+    // Le robot triche un peu : au hasard, il ne trouverait jamais.
+    deviner: (vue, salle) => ({ texte: Math.random() < 0.3 ? salle?.etatMode.questions[salle.etatMode.indexQuestion].reponse ?? 'Titanic' : ['Titanic', 'Un chat', 'Boulanger', 'Paris', 'Aucune idée'][entier(0, 4)] }),
+  },
   'plus-ou-moins': { repondre: () => ({ choix: entier(0, 1) }) },
   'vrai-faux': { repondre: () => ({ vrai: Math.random() < 0.5 }) },
   sondage: { repondre: () => ({ essais: [['Téléphone', 'Clés', 'Café', 'Voisins', 'Chat'][entier(0, 4)], 'Dormir', 'Rien du tout'].slice(0, entier(1, 3)) }) },

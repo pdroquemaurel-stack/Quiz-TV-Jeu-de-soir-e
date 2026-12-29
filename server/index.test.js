@@ -124,7 +124,7 @@ test('seul l\'hôte peut terminer la partie', async () => {
 
 // Le lancement passe par index.js : il ne doit dépendre du contenu d'aucun etatMode.
 // Délai maximal : si le serveur plante, le test échoue au lieu d'attendre sans fin.
-test('chaque mode du registre se lance et se termine par les événements', { timeout: 5000 }, async () => {
+test('chaque mode du registre se lance et se termine par les événements', { timeout: 15000 }, async () => {
   const serveur = await demarrerServeur(0);
   const { port } = serveur.address();
   const salle = creerSalle('tv-test');

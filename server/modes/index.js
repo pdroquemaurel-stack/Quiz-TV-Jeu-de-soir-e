@@ -26,6 +26,7 @@ import * as dansLOrdre from './dans-l-ordre.js';
 import * as deuxVerites from './deux-verites.js';
 import * as motInterdit from './mot-interdit.js';
 import * as rafale from './rafale.js';
+import * as rebus from './rebus.js';
 import * as plusOuMoins from './plus-ou-moins.js';
 import * as suiteInfernale from './suite-infernale.js';
 
@@ -33,7 +34,7 @@ export const modes = {
   quiz, estimation, 'qui-de-nous': quiDeNous, undercover, 'meme-reponse': memeReponse, bluff, legende, 'blind-test': blindTest, geoquiz,
   'mot-le-plus-long': motLePlusLong, 'le-compte-est-bon': leCompteEstBon, 'petit-bac': petitBac, nuancier, 'defi-encheres': defiEncheres,
   'qui-suis-je': quiSuisJe, 'wiki-course': wikiCourse, chapeau, 'cherche-trouve': chercheTrouve, dessin, 'telephone-dessine': telephoneDessine, menteur, 'vrai-faux': vraiFaux, sondage, 'dans-l-ordre': dansLOrdre, 'deux-verites': deuxVerites, 'mot-interdit': motInterdit, rafale,
-  'suite-infernale': suiteInfernale, 'plus-ou-moins': plusOuMoins,
+  'suite-infernale': suiteInfernale, 'plus-ou-moins': plusOuMoins, rebus,
 };
 
 // Modes prévus mais pas encore codés : affichés grisés (« Bientôt »), jamais choisis.

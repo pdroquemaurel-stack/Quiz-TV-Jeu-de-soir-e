@@ -33,7 +33,7 @@ Paul a choisi six morceaux de Kevin MacLeod (incompetech.com), sous licence CC B
 | Morceau | Titre | Jeux |
 |---|---|---|
 | `attente` | Carefree | Salle d'attente et plateau |
-| `reflexion` | Marty Gots a Plan | Quiz, Estimation, GéoQuiz, Qui suis-je ?, Dans l'ordre, Nuancier, Mot le plus long, Le compte est bon, Cherche & trouve |
+| `reflexion` | Marty Gots a Plan | Quiz, Estimation, GéoQuiz, Qui suis-je ?, Dans l'ordre, Nuancier, Mot le plus long, Le compte est bon, Cherche & trouve, Rébus d'emojis |
 | `vitesse` | Run Amok | La rafale, Plus ou moins, Vrai ou faux éclair, Wiki course, Même réponse, Le sondage, Le défi des enchères, Petit bac |
 | `mystere` | Spy Glass | Undercover, Le bluff, Menteur, Deux vérités, un mensonge |
 | `reverie` | Dreamy Flashback | Dessine et devine, Le téléphone dessiné, La légende, Qui de nous ? |
@@ -179,6 +179,9 @@ Chaque mode joue ses sons dans ses fonctions d'affichage, sur `nouvelleEtape` ou
 | | Début du défi | `lancement` |
 | | Un joueur répond | `reponse` |
 | | Résultat | `revelation` |
+| Rébus d'emojis | Nouveau rébus, indice | `etape` |
+| | Un joueur a trouvé | `reponse` |
+| | Révélation | `revelation`, `rate` si personne n'a trouvé |
 | La suite infernale | Chaque couleur de la suite | `touche` (une note par couleur) |
 | | Aux joueurs de la refaire | `lancement` |
 | | Un joueur a fini | `reponse` |
