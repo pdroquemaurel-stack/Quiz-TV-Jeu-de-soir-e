@@ -81,6 +81,11 @@ const SONS = {
     note(midi(67), t, 0.3, { forme: 'sawtooth', volume: 0.3, glisseVers: midi(66) });
     note(midi(65), t + 0.3, 0.7, { forme: 'sawtooth', volume: 0.3, glisseVers: midi(60) });
   },
+  // La suite infernale : une note par couleur.
+  touche(t, { couleur = 0 } = {}) {
+    note(midi([60, 64, 67, 72][couleur]), t, 0.34, { forme: 'triangle' });
+    note(midi([72, 76, 79, 84][couleur]), t, 0.2, { forme: 'sine', volume: 0.35 });
+  },
   // Barnabé babille : quelques syllabes graves, jamais tout à fait les mêmes.
   blabla(t) {
     for (let i = 0; i < 6; i++) {
@@ -129,7 +134,7 @@ const MORCEAUX = {
 };
 
 // Pas de musique là où il faut écouter la TV ou les autres.
-const JEUX_SANS_MUSIQUE = ['blind-test', 'chapeau', 'mot-interdit'];
+const JEUX_SANS_MUSIQUE = ['blind-test', 'chapeau', 'mot-interdit', 'suite-infernale'];
 const FAMILLES = {
   vitesse: ['rafale', 'vrai-faux', 'wiki-course', 'meme-reponse', 'sondage', 'defi-encheres', 'petit-bac'],
   mystere: ['undercover', 'bluff', 'menteur', 'deux-verites'],

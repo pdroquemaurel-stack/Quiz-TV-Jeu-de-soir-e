@@ -57,6 +57,7 @@ server/
   modes/telephone-dessine.js # mode Le téléphone dessiné (docs/modes/telephone-dessine.md)
   modes/menteur.js  # mode Menteur (docs/modes/menteur.md)
   modes/rafale.js   # mode La rafale (docs/modes/rafale.md), ses défis dans modes/defis-eclair.js
+  modes/suite-infernale.js # mode La suite infernale (docs/modes/suite-infernale.md)
   modes/manches.js  # déroulé commun de vrai-faux.js, sondage.js et dans-l-ordre.js (docs/modes/jeux-rapides.md)
   modes/deux-verites.js, modes/mot-interdit.js # les deux autres jeux rapides (même mini-spec)
 public/

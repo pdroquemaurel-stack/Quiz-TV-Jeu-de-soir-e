@@ -38,7 +38,7 @@ Paul a choisi six morceaux de Kevin MacLeod (incompetech.com), sous licence CC B
 | `mystere` | Spy Glass | Undercover, Le bluff, Menteur, Deux vérités, un mensonge |
 | `reverie` | Dreamy Flashback | Dessine et devine, Le téléphone dessiné, La légende, Qui de nous ? |
 | `podium` | Winner Winner! | Podium et cérémonie, 4 s après l'écran : le roulement et la fanfare d'abord |
-| Aucune | | Blind test, Le chapeau, Le mot interdit (il faut écouter), pause |
+| Aucune | | Blind test, Le chapeau, Le mot interdit, La suite infernale (il faut écouter), pause |
 
 Les fichiers sont dans `public/tv/musiques/`, lus au fil de l'eau par un `<audio>` branché sur le même contexte audio, donc sur le même volume. Chaque morceau reprend où il s'était arrêté. Un fichier illisible : le jeu continue sans musique. En jeu, la musique joue à environ 55 % de son niveau de salle d'attente ; la « force » de chaque morceau rattrape aussi les écarts d'enregistrement. Un mode absent des familles de `sons.js` reçoit `reflexion`. Tout s'écoute sur `/tv?sons`.
 
@@ -52,6 +52,7 @@ Neuf sons courts, communs à tous les modes.
 | `lancement` | Petit jingle montant (4 notes) | 1 s |
 | `etape` | « Ding » léger | 0,4 s |
 | `reponse` | « Tic » très discret, nettement moins fort que les autres | 0,1 s |
+| `touche` | Une note par couleur (La suite infernale) | 0,3 s |
 | `tictac` | Tic-tac sec. Le dernier (à 1 s) est plus aigu | 0,1 s |
 | `revelation` | Accord de « tadam » | 0,8 s |
 | `victoire` | Arpège montant | 1 s |
@@ -178,6 +179,10 @@ Chaque mode joue ses sons dans ses fonctions d'affichage, sur `nouvelleEtape` ou
 | | Début du défi | `lancement` |
 | | Un joueur répond | `reponse` |
 | | Résultat | `revelation` |
+| La suite infernale | Chaque couleur de la suite | `touche` (une note par couleur) |
+| | Aux joueurs de la refaire | `lancement` |
+| | Un joueur a fini | `reponse` |
+| | Révélation | `revelation`, `rate` si personne n'a réussi |
 
 Le son d'une étape ne joue qu'à son arrivée, jamais à chaque état reçu pendant l'étape.
 

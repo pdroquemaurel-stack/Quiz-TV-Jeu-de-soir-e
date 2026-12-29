@@ -66,6 +66,7 @@ const COMPTEURS = {
   'dans-l-ordre': { fichiers: ['dans-l-ordre.json'], unite: 'séries à ranger' },
   'deux-verites': { sansContenu: 'Les joueurs écrivent tout eux-mêmes.' },
   'mot-interdit': { fichiers: ['mot-interdit.json'], unite: 'cartes' },
+  'suite-infernale': { sansContenu: 'Le serveur invente les suites de couleurs.' },
   rafale: { sansContenu: 'Les défis sont fabriqués par le serveur.' },
   // Pas un jeu : ce que dit Barnabé.
   barnabe: {

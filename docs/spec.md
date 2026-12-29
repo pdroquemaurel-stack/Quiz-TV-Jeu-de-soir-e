@@ -148,6 +148,7 @@ Dans l'onglet « Options » de la salle d'attente, l'hôte règle pour le mode c
 | Cherche & trouve | 4 / **6** / 8 détails | 45 / **60** / 90 s par détail |
 | Le chapeau | Mots **écrits par les joueurs** (3 chacun) / tous au hasard | **30** / 45 / 60 s par tour |
 | Blind test | Classique : 1 à 20 chansons (curseur, **10**) ; Mix : chacun maître **1** ou 2 fois ; catégories (**toutes** cochées, tranche 42) | Mix : 90 / **120** / 180 s d'écoute |
+| La suite infernale | 5 / **8** / 12 manches | 10 / **15** / 20 s |
 
 Au quiz, la répartition des niveaux et le plafond par catégorie sont mis à l'échelle du nombre de questions (arrondis en dessous, le reste aux niveaux les plus faciles : 15 questions de tous niveaux = 6 faciles, 6 moyennes, 3 difficiles), et le barème des points suit le temps choisi. Au Blind test classique, quand le nombre de chansons ne se partage pas également, les joueurs les plus hauts au classement global sont maîtres une fois de plus.
 
@@ -217,6 +218,7 @@ Résumés seulement. Les règles détaillées de chaque mode sont écrites dans 
 | 24 | **Dans l'ordre** (disponible, voir `docs/modes/jeux-rapides.md`) | 2 à 10 | Quatre éléments à ranger du premier au dernier. |
 | 25 | **Deux vérités, un mensonge** (disponible, voir `docs/modes/jeux-rapides.md`) | 3 à 10 | Chacun écrit trois phrases sur lui-même, les autres cherchent la fausse. |
 | 26 | **Le mot interdit** (disponible, voir `docs/modes/jeux-rapides.md`) | 3 à 10 | Faire deviner un mot à voix haute sans dire les trois mots interdits, sous l'œil d'un censeur. |
+| 27 | **La suite infernale** (disponible, voir `docs/modes/suite-infernale.md`) | 2 à 10 | La TV joue une suite de couleurs, de formes et de notes qui s'allonge à chaque manche. Chacun la refait sur son téléphone. |
 
 ## Cas limites
 
@@ -746,6 +748,7 @@ Demandés par Paul le 29/12/2026 et codés en autonomie sur la branche `soiree-g
 - **52. Compteurs de contenu dans `admin.html`.** ✅ Codée le 29/12/2026. L'hôte choisit le dossier `data/` et la page compte ce que chaque jeu a en réserve, avec le détail par thème, niveau ou catégorie. Aucun nombre n'est écrit en dur : tout vient des fichiers choisis, lus sur l'ordinateur sans rien envoyer.
   - Choix faits : seul ce qui peut sortir en jeu compte (les GIF et chansons mis de côté et les lieux exclus sont retirés) ; une chanson de deux catégories compte dans les deux ; un jeu sans fichier de contenu dit pourquoi ; un fichier absent ou mal écrit est signalé. Les répliques de Barnabé sont comptées aussi.
   - *Test : ouvrir `admin.html` par double-clic, « Compteurs de contenu », choisir le dossier `data`. Ajouter une question, choisir de nouveau le dossier : le nombre augmente.*
+- **53. Mode « La suite infernale ».** ✅ Codée le 29/12/2026. Mini-spec : `docs/modes/suite-infernale.md`.
 
 ### En réserve
 

@@ -42,6 +42,10 @@ export const robotsNouveaux = {
     parler: (vue) => ({ carte: vue.carte, ...(Math.random() < 0.7 ? { trouvePar: vue.devineurs[entier(0, vue.devineurs.length - 1)]?.id } : { passer: true }) }),
     censurer: (vue) => (Math.random() < 0.1 ? { carte: vue.carte, interdit: true } : undefined),
   },
+  // Le robot triche un peu : au hasard, il ne dépasserait jamais trois couleurs.
+  'suite-infernale': {
+    jouer: (vue, salle) => ({ place: vue.nombre, couleur: Math.random() < 0.93 ? salle?.etatMode.suite[vue.nombre] ?? entier(0, 3) : entier(0, 3) }),
+  },
   rafale: {
     observer: (vue) => (vue.type === 'reflexe' && Math.random() < 0.1 ? { appui: true } : undefined),
     jouer({ type, defi }) {
