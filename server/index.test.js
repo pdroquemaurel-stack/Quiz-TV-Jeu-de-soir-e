@@ -129,7 +129,7 @@ test('chaque mode du registre se lance et se termine par les événements', { ti
   const { port } = serveur.address();
   const salle = creerSalle('tv-test');
   const clients = [];
-  for (const pseudo of ['A', 'B', 'C', 'D']) {
+  for (const pseudo of ['A', 'B', 'C', 'D', 'E']) {
     const client = await connecterClient(port);
     client.emettre('joueur:rejoindre', { code: salle.code, pseudo });
     await attendre(client, 'joueur:etat');
@@ -252,9 +252,9 @@ const ACTIONS_SANS_DONNEES = [
   'hote:lancer', 'hote:terminer', 'hote:rejouer', 'hote:changerFormat', 'hote:validerFormat',
 ];
 
-test('données malformées sur chaque événement, dans chaque mode : le serveur tient', { timeout: 20000 }, async (t) => {
+test('données malformées sur chaque événement, dans chaque mode : le serveur tient', { timeout: 40000 }, async (t) => {
   const erreurs = t.mock.method(console, 'error', () => {});
-  const { port, salle, clients } = await ouvrirSalle(t, ['A', 'B', 'C', 'D']);
+  const { port, salle, clients } = await ouvrirSalle(t, ['A', 'B', 'C', 'D', 'E']);
   const [hote, autre] = clients;
 
   hote.emettre('hote:validerFormat');
@@ -279,7 +279,7 @@ test('données malformées sur chaque événement, dans chaque mode : le serveur
     await synchroniser(autre, salle);
     await synchroniser(hote, salle);
     assert.equal(salle.etat, 'partie', id);
-    assert.equal(salle.joueurs.length, 4, id);
+    assert.equal(salle.joueurs.length, 5, id);
 
     hote.emettre('hote:terminer');
     await attendre(hote, 'joueur:etat');
@@ -295,7 +295,7 @@ test('données malformées sur chaque événement, dans chaque mode : le serveur
   await attendreQue(() => gros.ferme);
 
   const sante = await (await fetch(`http://localhost:${port}/sante`)).json();
-  assert.equal(sante.joueursConnectes, 4);
+  assert.equal(sante.joueursConnectes, 5);
   assert.equal(erreurs.mock.callCount(), 0, 'aucune erreur imprévue, même rattrapée');
 });
 
@@ -429,8 +429,8 @@ test('un intrus qui envoie l\'id d\'un autre joueur est refusé, et ce joueur ga
   assert.equal(derniereVue(lea).estHote, true);
 });
 
-test('dans chaque mode, la clé d\'un joueur ne part ni vers la TV ni vers les autres', { timeout: 10000 }, async (t) => {
-  const { port, salle, clients } = await ouvrirSalle(t, ['A', 'B', 'C', 'D']);
+test('dans chaque mode, la clé d\'un joueur ne part ni vers la TV ni vers les autres', { timeout: 20000 }, async (t) => {
+  const { port, salle, clients } = await ouvrirSalle(t, ['A', 'B', 'C', 'D', 'E']);
   const joueurs = [...clients];
   const [hote] = joueurs;
   const tv = await connecterClient(port);

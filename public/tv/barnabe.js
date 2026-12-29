@@ -23,6 +23,21 @@ const JEU_DU_MOMENT = {
   echappee: ['blase', 'hausser'],
   derniereManche: ['sournois', 'montrer'],
   pause: ['endormi'],
+  villageCartes: ['sournois', 'montrer'],
+  villageNuit: ['endormi'],
+  villageRonde: ['sournois', 'chercher'],
+  villageMort: ['triste', 'soupirer'],
+  villageCalme: ['ravi', 'applaudir'],
+  villageChasseur: ['surpris', 'sursaut'],
+  villageTir: ['surpris', 'sursaut'],
+  villageDebat: ['neutre', 'montrer'],
+  villageVote: ['sournois', 'montrer'],
+  villageCondamne: ['blase', 'hausser'],
+  villageGrace: ['blase', 'soupirer'],
+  villageBouffon: ['sournois', 'ricaner'],
+  villageVictoire: ['ravi', 'sauter'],
+  villageLoups: ['sournois', 'ricaner'],
+  villageDesert: ['triste', 'chercher'],
 };
 
 // ---------- Les répliques ----------
@@ -58,7 +73,8 @@ function choisirReplique(moment, cle, valeurs) {
 // Remplit l'emplacement de l'écran. Bavard : les répliques ; discret et muet : rien ici.
 function faireParler(idEmplacement, salle, moment, cle, valeurs = {}) {
   const emplacement = document.getElementById(idEmplacement);
-  const parle = salle.animateur === 'bavard' && repliques?.moments[moment];
+  // Au Village endormi, il mène le jeu : discret, il raconte quand même.
+  const parle = (salle.animateur === 'bavard' || (salle.animateur === 'discret' && moment.startsWith('village'))) && repliques?.moments[moment];
   emplacement.hidden = !parle;
   if (!parle) return;
   const replique = choisirReplique(moment, cle, valeurs);

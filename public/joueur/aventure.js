@@ -58,7 +58,7 @@ function afficherConsigne() {
   }
   const aToi = [...ecran.querySelectorAll('button, input, canvas, .leaflet-container')]
     .some((controle) => !controle.disabled && controle.offsetParent !== null
-      && !/suivant|coucou/i.test(controle.id) && !controle.closest('.outils-manette'));
+      && !/suivant|coucou/i.test(controle.id) && !controle.closest('.outils-manette, .pour-voir'));
   consigne.textContent = aToi ? 'À toi de jouer' : 'Regarde la TV';
   consigne.classList.toggle('a-toi', aToi);
   consigne.hidden = false;

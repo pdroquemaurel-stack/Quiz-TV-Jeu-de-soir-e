@@ -60,6 +60,7 @@ server/
   modes/suite-infernale.js # mode La suite infernale (docs/modes/suite-infernale.md)
   modes/plus-ou-moins.js # mode Plus ou moins (docs/modes/plus-ou-moins.md), ses équations dans modes/equations.js
   modes/rebus.js    # mode Rébus d'emojis (docs/modes/rebus.md)
+  modes/village-endormi.js # mode Le village endormi (docs/modes/village-endormi.md), ses compositions de cartes dans modes/village-composition.js
   modes/manches.js  # déroulé commun de vrai-faux.js, sondage.js et dans-l-ordre.js (docs/modes/jeux-rapides.md)
   modes/deux-verites.js, modes/mot-interdit.js # les deux autres jeux rapides (même mini-spec)
 public/
@@ -72,6 +73,7 @@ public/
   tv/mise-en-scene.js # dernière manche, dépassements au classement, confettis
   joueur/nouveaux-modes.css # styles des modes de décembre 2026
   commun/ecrans.js  # ces modes écrivent leurs écrans dans leur script, sans toucher aux index.html
+  commun/cartes-village.js # illustrations des cartes du Village endormi (TV et téléphone)
   commun/dessin.js  # affichage des dessins et planche à dessin du téléphone
   commun/reactions.js # réactions des téléphones
   images-quiz/      # drapeaux et silhouettes de pays du quiz (SVG)
@@ -94,6 +96,7 @@ data/questions-images.json # questions en images du quiz, écrites par scripts/c
 data/dessin.json, data/telephone-dessine.json, data/vrai-faux.json, data/sondage.json, data/dans-l-ordre.json, data/mot-interdit.json # contenu des modes de décembre 2026
 data/plus-ou-moins.json # valeurs réelles de Plus ou moins, en séries, chacune avec sa source
 data/rebus.json        # rébus : catégorie, emojis (antérieurs à 2019), réponse et variantes acceptées
+data/village-endormi.json # cartes du Village endormi : nom, camp et règle de chaque rôle
 data/animateur.json    # répliques de Barnabé par moment, et les trois cartes de règles de chaque mode
 data/estimation.json
 data/qui-de-nous.json
@@ -121,6 +124,7 @@ scripts/admin-compteurs.js # compteurs de contenu d'admin.html : ce qui est comp
 scripts/verifier-nouveaux-modes.js # contenu des modes de décembre 2026
 scripts/verifier-plus-ou-moins.js
 scripts/verifier-rebus.js
+scripts/verifier-village-endormi.js
 scripts/verifier-questions.js
 scripts/verifier-estimation.js
 scripts/verifier-qui-de-nous.js
@@ -166,6 +170,7 @@ docs/sons.md       # mini-spec des sons (tranche 16)
 - `node scripts/verifier-nouveaux-modes.js` : vérifie le contenu des modes de décembre 2026
 - `node scripts/verifier-plus-ou-moins.js` : vérifie le format de `plus-ou-moins.json` et que chaque valeur a assez de voisines à comparer
 - `node scripts/verifier-rebus.js` : vérifie `rebus.json` : 30 rébus par catégorie au moins, emojis affichables sur le stick, aucune réponse acceptée par deux rébus
+- `node scripts/verifier-village-endormi.js` : vérifie `village-endormi.json` : une carte par rôle connu du serveur, camp et règle
 - `node scripts/verifier-questions.js` : vérifie le format de `questions.json` et de `questions-images.json`
 - `node scripts/verifier-estimation.js` : vérifie le format de `estimation.json`
 - `node scripts/verifier-qui-de-nous.js` : vérifie le format de `qui-de-nous.json`

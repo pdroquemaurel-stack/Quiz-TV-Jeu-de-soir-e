@@ -1,0 +1,11 @@
+{
+  "roles": [
+    { "id": "villageois", "nom": "Villageois", "camp": "village", "regle": "Pas de pouvoir. Écoute, soupçonne, vote." },
+    { "id": "loup", "nom": "Loup", "camp": "loups", "regle": "Chaque nuit, ta meute choisit une proie. Le jour, mens." },
+    { "id": "voyante", "nom": "Voyante", "camp": "village", "regle": "Chaque nuit, tu apprends si quelqu'un est un loup." },
+    { "id": "sorciere", "nom": "Sorcière", "camp": "village", "regle": "Deux fioles, une fois chacune : sauver la proie, ou empoisonner quelqu'un." },
+    { "id": "chasseur", "nom": "Chasseur", "camp": "village", "regle": "Si tu es éliminé, tu emportes quelqu'un avec toi." },
+    { "id": "garde", "nom": "Garde de nuit", "camp": "village", "regle": "Chaque nuit, tu protèges quelqu'un. Jamais le même deux nuits de suite." },
+    { "id": "bouffon", "nom": "Bouffon", "camp": "bouffon", "regle": "Tu joues pour toi : fais-toi éliminer par le vote du village." }
+  ]
+}

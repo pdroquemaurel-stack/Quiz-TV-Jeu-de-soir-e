@@ -66,6 +66,7 @@ const COMPTEURS = {
   'dans-l-ordre': { fichiers: ['dans-l-ordre.json'], unite: 'séries à ranger' },
   'deux-verites': { sansContenu: 'Les joueurs écrivent tout eux-mêmes.' },
   'mot-interdit': { fichiers: ['mot-interdit.json'], unite: 'cartes' },
+  'village-endormi': { fichiers: ['village-endormi.json'], unite: 'cartes de rôle', elements: ({ roles }) => roles, details: [{ titre: 'Par camp', cle: ({ camp }) => camp }] },
   rebus: { fichiers: ['rebus.json'], unite: 'rébus', details: [{ titre: 'Par catégorie', cle: (e) => e.categorie }] },
   'plus-ou-moins': {
     fichiers: ['plus-ou-moins.json'], unite: 'valeurs à comparer',

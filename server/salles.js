@@ -177,7 +177,8 @@ export function reglerMode(salle, donnees) {
   // Après la roue, l'hôte peut encore changer les options pendant l'explication.
   const enExplication = salle.etat === 'annonce' && salle.annonce.etape === 'explication';
   if ((salle.etat !== 'lobby' && salle.etat !== 'tableau' && !enExplication) || !mode.validerReglages) return false;
-  const reglages = mode.validerReglages(donnees);
+  // La salle : un réglage peut dépendre du nombre de joueurs (Le village endormi).
+  const reglages = mode.validerReglages(donnees, salle);
   if (!reglages) return false;
   salle.reglagesMode[salle.mode] = reglages;
   return true;

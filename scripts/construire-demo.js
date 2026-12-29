@@ -18,6 +18,9 @@ const VARIANTES = {
 
 // La rafale et Plus ou moins changent d'écran à chaque type de défi : un écran par type.
 const parType = (cle, vue) => {
+  // Le village endormi a un écran de jour pour plusieurs moments.
+  const { moment, evenement } = vue.etatMode ?? {};
+  if (moment) return `${cle} (${evenement?.type ?? moment})`;
   const type = vue.etatMode?.type ?? vue.type;
   return /^(rafale|plus-ou-moins)-/.test(cle) && type ? `${cle} (${type})` : cle;
 };

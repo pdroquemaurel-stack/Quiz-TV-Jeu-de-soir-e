@@ -35,6 +35,7 @@ Sans cette fonction, un mode traite l'exclu comme un joueur déconnecté : il n'
 | Le défi des enchères | Enchérisseur : l'enchère repart à 1. Défi adjugé : on passe au suivant, sans points. Arbitre : remplacé |
 | Menteur | Il part avec ses dés, tout le monde relance |
 | Undercover | Éliminé, son rôle est montré. Un vote en cours recommence, et un camp peut avoir gagné. Mister White exclu ne propose pas de mot |
+| Le village endormi | Éliminé, sa carte est montrée. Les choix qui le visaient sont effacés, un camp peut avoir gagné. Un chasseur exclu ne tire pas |
 | Deux vérités, un mensonge | Ses phrases ne passent pas |
 | Le mot interdit | Orateur : au suivant. Censeur : plus de censeur pour ce tour |
 | Qui de nous ? | On ne peut plus voter pour lui, ceux qui l'avaient fait revotent |

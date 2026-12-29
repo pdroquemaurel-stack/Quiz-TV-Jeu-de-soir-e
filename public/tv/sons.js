@@ -137,7 +137,7 @@ const MORCEAUX = {
 const JEUX_SANS_MUSIQUE = ['blind-test', 'chapeau', 'mot-interdit', 'suite-infernale'];
 const FAMILLES = {
   vitesse: ['rafale', 'plus-ou-moins', 'vrai-faux', 'wiki-course', 'meme-reponse', 'sondage', 'defi-encheres', 'petit-bac'],
-  mystere: ['undercover', 'bluff', 'menteur', 'deux-verites'],
+  mystere: ['undercover', 'bluff', 'menteur', 'deux-verites', 'village-endormi'],
   reverie: ['dessin', 'telephone-dessine', 'legende', 'qui-de-nous'],
 };
 

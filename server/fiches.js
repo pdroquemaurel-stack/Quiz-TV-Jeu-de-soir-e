@@ -28,6 +28,7 @@ export const FICHES = {
   'meme-reponse': fiche('👯', 6, 3),
   sondage: fiche('📊', 7, 3),
   legende: fiche('😂', 10, 3),
+  'village-endormi': fiche('🐺', 15, 2),
   rebus: fiche('🧩', 7, 3),
   chapeau: fiche('🎩', 15, 3),
   dessin: fiche('🎨', 12, 4),

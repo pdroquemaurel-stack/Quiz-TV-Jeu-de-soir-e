@@ -179,6 +179,9 @@ Chaque mode joue ses sons dans ses fonctions d'affichage, sur `nouvelleEtape` ou
 | | Début du défi | `lancement` |
 | | Un joueur répond | `reponse` |
 | | Résultat | `revelation` |
+| Le village endormi | Distribution, nuit, débat, vote, chasseur | `etape`, puis `reponse` à chaque carte distribuée |
+| | Aube, verdict | `rate` si quelqu'un est éliminé, sinon `revelation` |
+| | Fin | `victoire` si le village gagne, sinon `rate` |
 | Rébus d'emojis | Nouveau rébus, indice | `etape` |
 | | Un joueur a trouvé | `reponse` |
 | | Révélation | `revelation`, `rate` si personne n'a trouvé |
