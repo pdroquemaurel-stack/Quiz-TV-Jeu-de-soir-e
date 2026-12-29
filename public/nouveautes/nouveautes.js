@@ -10,7 +10,7 @@ const pagesChantiers = [
 
   { chapitre: '3. La suite infernale', titre: 'Regarde et écoute', tv: 'suite-infernale-ecoute', tel: 'suite-infernale-ecouter', legende: 'La TV joue une suite de couleurs et de notes. Elle s’allonge à chaque manche. Chaque couleur a aussi sa forme. (Dans la visite, la TV et le téléphone ne montrent pas toujours la même manche.)' },
   { chapitre: '3. La suite infernale', titre: 'Refais-la de mémoire', tv: 'suite-infernale-jeu', tel: 'suite-infernale-jouer', legende: 'Le serveur vérifie chaque touche. Personne n’est éliminé.' },
-  { chapitre: '4. Plus ou moins', titre: 'Plus haut ou plus bas ?', tv: 'plus-ou-moins-question (valeurs)', tel: 'plus-ou-moins-repondre (valeurs)', legende: '305 valeurs vérifiées, chacune avec sa source : altitudes, dates, populations…' },
+  { chapitre: '4. Plus ou moins', titre: 'Plus haut ou plus bas ?', tv: 'plus-ou-moins-question (valeurs)', tel: 'plus-ou-moins-repondre (valeurs)', legende: '305 valeurs vérifiées, chacune avec sa source : altitudes, dates, superficies…' },
   { chapitre: '4. Plus ou moins', titre: 'Exacte ou fausse ?', tv: 'plus-ou-moins-question (equation)', tel: 'plus-ou-moins-repondre (equation)', legende: 'Des équations inventées par le serveur, sur trois niveaux. Une variante, l’autre, ou les deux.' },
   { chapitre: '4. Plus ou moins', titre: 'La vitesse paie', tv: 'plus-ou-moins-revelation (valeurs)', tel: 'plus-ou-moins-resultat (valeurs)', legende: 'Répondre au dernier moment ne rapporte presque rien. Les séries de bonnes réponses donnent un bonus.' },
   { chapitre: '5. Rébus d’emojis', titre: 'Des emojis, une réponse', tv: 'rebus-question', tel: 'rebus-deviner', legende: '267 rébus en six catégories. Autant d’essais que tu veux, et deux indices en route.' },
