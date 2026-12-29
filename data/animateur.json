@@ -468,6 +468,12 @@
       "Un censeur écoute, et buzze",
       "Un mot trouvé rapporte à celui qui parle et à celui qui trouve"
     ],
+    "plus-ou-moins": [
+      "Une valeur, puis une autre : plus ou moins ?",
+      "Ou une équation : exacte ou fausse ?",
+      "Plus tu réponds vite, plus tu marques",
+      "Les bonnes réponses de suite rapportent un bonus"
+    ],
     "suite-infernale": [
       "La TV joue une suite de couleurs",
       "Refais-la sur ton téléphone, dans l'ordre",

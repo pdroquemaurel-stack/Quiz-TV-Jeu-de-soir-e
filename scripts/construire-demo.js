@@ -16,10 +16,10 @@ const VARIANTES = {
   'wiki-course': [['', {}], ['manches', { format: 'manches' }]],
 };
 
-// La rafale change d'écran à chaque type de défi : un écran par type.
+// La rafale et Plus ou moins changent d'écran à chaque type de défi : un écran par type.
 const parType = (cle, vue) => {
   const type = vue.etatMode?.type ?? vue.type;
-  return cle.startsWith('rafale-') && type ? `${cle} (${type})` : cle;
+  return /^(rafale|plus-ou-moins)-/.test(cle) && type ? `${cle} (${type})` : cle;
 };
 
 const etats = { tv: {}, joueur: {} };

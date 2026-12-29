@@ -34,7 +34,7 @@ Paul a choisi six morceaux de Kevin MacLeod (incompetech.com), sous licence CC B
 |---|---|---|
 | `attente` | Carefree | Salle d'attente et plateau |
 | `reflexion` | Marty Gots a Plan | Quiz, Estimation, GéoQuiz, Qui suis-je ?, Dans l'ordre, Nuancier, Mot le plus long, Le compte est bon, Cherche & trouve |
-| `vitesse` | Run Amok | La rafale, Vrai ou faux éclair, Wiki course, Même réponse, Le sondage, Le défi des enchères, Petit bac |
+| `vitesse` | Run Amok | La rafale, Plus ou moins, Vrai ou faux éclair, Wiki course, Même réponse, Le sondage, Le défi des enchères, Petit bac |
 | `mystere` | Spy Glass | Undercover, Le bluff, Menteur, Deux vérités, un mensonge |
 | `reverie` | Dreamy Flashback | Dessine et devine, Le téléphone dessiné, La légende, Qui de nous ? |
 | `podium` | Winner Winner! | Podium et cérémonie, 4 s après l'écran : le roulement et la fanfare d'abord |
@@ -166,9 +166,9 @@ Chaque mode joue ses sons dans ses fonctions d'affichage, sur `nouvelleEtape` ou
 | Menteur | Nouvelle manche (les dés roulent) | `lancement` |
 | | Enchère | `reponse` |
 | | « Menteur ! » | `revelation` |
-| Vrai ou faux éclair, Le sondage, Dans l'ordre | Nouvelle question | `etape` |
+| Vrai ou faux éclair, Plus ou moins, Le sondage, Dans l'ordre | Nouvelle question | `etape` |
 | | Un joueur répond | `reponse` |
-| | Révélation | `revelation` (`rate` en Vrai ou faux si tout le monde s'est trompé) |
+| | Révélation | `revelation` (`rate` en Vrai ou faux et Plus ou moins si tout le monde s'est trompé) |
 | Deux vérités, un mensonge | Écriture, nouvelle série de phrases | `etape` |
 | | Un joueur répond | `reponse` |
 | | Révélation | `revelation`, `victoire` si personne n'a trouvé le mensonge |

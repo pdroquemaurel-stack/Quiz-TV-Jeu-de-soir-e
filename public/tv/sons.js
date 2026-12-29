@@ -136,7 +136,7 @@ const MORCEAUX = {
 // Pas de musique là où il faut écouter la TV ou les autres.
 const JEUX_SANS_MUSIQUE = ['blind-test', 'chapeau', 'mot-interdit', 'suite-infernale'];
 const FAMILLES = {
-  vitesse: ['rafale', 'vrai-faux', 'wiki-course', 'meme-reponse', 'sondage', 'defi-encheres', 'petit-bac'],
+  vitesse: ['rafale', 'plus-ou-moins', 'vrai-faux', 'wiki-course', 'meme-reponse', 'sondage', 'defi-encheres', 'petit-bac'],
   mystere: ['undercover', 'bluff', 'menteur', 'deux-verites'],
   reverie: ['dessin', 'telephone-dessine', 'legende', 'qui-de-nous'],
 };

@@ -30,6 +30,7 @@ export const robotsNouveaux = {
       return { valeur, quantite: vue.minimums[valeur - 1] };
     },
   },
+  'plus-ou-moins': { repondre: () => ({ choix: entier(0, 1) }) },
   'vrai-faux': { repondre: () => ({ vrai: Math.random() < 0.5 }) },
   sondage: { repondre: () => ({ essais: [['Téléphone', 'Clés', 'Café', 'Voisins', 'Chat'][entier(0, 4)], 'Dormir', 'Rien du tout'].slice(0, entier(1, 3)) }) },
   'dans-l-ordre': { repondre: () => ({ ordre: [[0, 1, 2, 3], [3, 1, 0, 2], [2, 3, 1, 0]][entier(0, 2)] }) },

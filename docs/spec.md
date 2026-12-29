@@ -149,6 +149,7 @@ Dans l'onglet « Options » de la salle d'attente, l'hôte règle pour le mode c
 | Le chapeau | Mots **écrits par les joueurs** (3 chacun) / tous au hasard | **30** / 45 / 60 s par tour |
 | Blind test | Classique : 1 à 20 chansons (curseur, **10**) ; Mix : chacun maître **1** ou 2 fois ; catégories (**toutes** cochées, tranche 42) | Mix : 90 / **120** / 180 s d'écoute |
 | La suite infernale | 5 / **8** / 12 manches | 10 / **15** / 20 s |
+| Plus ou moins | 10 / **15** / 25 questions, variante (**les deux** / plus ou moins / exact ou faux), niveaux des équations (Facile, Moyen, Difficile, **tous**) | 6 / **8** / 12 s |
 
 Au quiz, la répartition des niveaux et le plafond par catégorie sont mis à l'échelle du nombre de questions (arrondis en dessous, le reste aux niveaux les plus faciles : 15 questions de tous niveaux = 6 faciles, 6 moyennes, 3 difficiles), et le barème des points suit le temps choisi. Au Blind test classique, quand le nombre de chansons ne se partage pas également, les joueurs les plus hauts au classement global sont maîtres une fois de plus.
 
@@ -219,6 +220,7 @@ Résumés seulement. Les règles détaillées de chaque mode sont écrites dans 
 | 25 | **Deux vérités, un mensonge** (disponible, voir `docs/modes/jeux-rapides.md`) | 3 à 10 | Chacun écrit trois phrases sur lui-même, les autres cherchent la fausse. |
 | 26 | **Le mot interdit** (disponible, voir `docs/modes/jeux-rapides.md`) | 3 à 10 | Faire deviner un mot à voix haute sans dire les trois mots interdits, sous l'œil d'un censeur. |
 | 27 | **La suite infernale** (disponible, voir `docs/modes/suite-infernale.md`) | 2 à 10 | La TV joue une suite de couleurs, de formes et de notes qui s'allonge à chaque manche. Chacun la refait sur son téléphone. |
+| 28 | **Plus ou moins** (disponible, voir `docs/modes/plus-ou-moins.md`) | 2 à 10 | La deuxième valeur est-elle plus haute ou plus basse que la première ? Cette équation est-elle exacte ? Deux boutons, la vitesse et les séries paient. |
 
 ## Cas limites
 
@@ -749,6 +751,7 @@ Demandés par Paul le 29/12/2026 et codés en autonomie sur la branche `soiree-g
   - Choix faits : seul ce qui peut sortir en jeu compte (les GIF et chansons mis de côté et les lieux exclus sont retirés) ; une chanson de deux catégories compte dans les deux ; un jeu sans fichier de contenu dit pourquoi ; un fichier absent ou mal écrit est signalé. Les répliques de Barnabé sont comptées aussi.
   - *Test : ouvrir `admin.html` par double-clic, « Compteurs de contenu », choisir le dossier `data`. Ajouter une question, choisir de nouveau le dossier : le nombre augmente.*
 - **53. Mode « La suite infernale ».** ✅ Codée le 29/12/2026. Mini-spec : `docs/modes/suite-infernale.md`.
+- **54. Mode « Plus ou moins ».** ✅ Codée le 29/12/2026. Mini-spec : `docs/modes/plus-ou-moins.md`.
 
 ### En réserve
 

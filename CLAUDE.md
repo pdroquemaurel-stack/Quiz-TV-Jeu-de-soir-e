@@ -58,6 +58,7 @@ server/
   modes/menteur.js  # mode Menteur (docs/modes/menteur.md)
   modes/rafale.js   # mode La rafale (docs/modes/rafale.md), ses défis dans modes/defis-eclair.js
   modes/suite-infernale.js # mode La suite infernale (docs/modes/suite-infernale.md)
+  modes/plus-ou-moins.js # mode Plus ou moins (docs/modes/plus-ou-moins.md), ses équations dans modes/equations.js
   modes/manches.js  # déroulé commun de vrai-faux.js, sondage.js et dans-l-ordre.js (docs/modes/jeux-rapides.md)
   modes/deux-verites.js, modes/mot-interdit.js # les deux autres jeux rapides (même mini-spec)
 public/
@@ -89,6 +90,7 @@ public/
 data/questions.json
 data/questions-images.json # questions en images du quiz, écrites par scripts/construire-questions-images.js
 data/dessin.json, data/telephone-dessine.json, data/vrai-faux.json, data/sondage.json, data/dans-l-ordre.json, data/mot-interdit.json # contenu des modes de décembre 2026
+data/plus-ou-moins.json # valeurs réelles de Plus ou moins, en séries, chacune avec sa source
 data/animateur.json    # répliques de Barnabé par moment, et les trois cartes de règles de chaque mode
 data/estimation.json
 data/qui-de-nous.json
@@ -114,6 +116,7 @@ scripts/construire-questions-images.js # questions en images : drapeaux, silhoue
 scripts/robots-en-ligne.js # faux joueurs dans une vraie salle
 scripts/admin-compteurs.js # compteurs de contenu d'admin.html : ce qui est compté pour chaque jeu (script classique)
 scripts/verifier-nouveaux-modes.js # contenu des modes de décembre 2026
+scripts/verifier-plus-ou-moins.js
 scripts/verifier-questions.js
 scripts/verifier-estimation.js
 scripts/verifier-qui-de-nous.js
@@ -157,6 +160,7 @@ docs/sons.md       # mini-spec des sons (tranche 16)
 - `node scripts/robots-en-ligne.js <CODE> [nombre] [adresse]` : de faux joueurs rejoignent la salle affichée par la TV, pour essayer un jeu seul
 - `node scripts/construire-questions-images.js` : réécrit `questions-images.json` et télécharge les images manquantes
 - `node scripts/verifier-nouveaux-modes.js` : vérifie le contenu des modes de décembre 2026
+- `node scripts/verifier-plus-ou-moins.js` : vérifie le format de `plus-ou-moins.json` et que chaque valeur a assez de voisines à comparer
 - `node scripts/verifier-questions.js` : vérifie le format de `questions.json` et de `questions-images.json`
 - `node scripts/verifier-estimation.js` : vérifie le format de `estimation.json`
 - `node scripts/verifier-qui-de-nous.js` : vérifie le format de `qui-de-nous.json`

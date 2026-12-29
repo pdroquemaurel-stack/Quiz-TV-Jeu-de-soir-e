@@ -66,6 +66,11 @@ const COMPTEURS = {
   'dans-l-ordre': { fichiers: ['dans-l-ordre.json'], unite: 'séries à ranger' },
   'deux-verites': { sansContenu: 'Les joueurs écrivent tout eux-mêmes.' },
   'mot-interdit': { fichiers: ['mot-interdit.json'], unite: 'cartes' },
+  'plus-ou-moins': {
+    fichiers: ['plus-ou-moins.json'], unite: 'valeurs à comparer',
+    elements: (series) => series.flatMap(({ id, titre, elements }) => elements.map(() => `${titre} (${id.slice(3)})`)),
+    details: [{ titre: 'Par série', cle: (serie) => serie, maximum: 20 }],
+  },
   'suite-infernale': { sansContenu: 'Le serveur invente les suites de couleurs.' },
   rafale: { sansContenu: 'Les défis sont fabriqués par le serveur.' },
   // Pas un jeu : ce que dit Barnabé.
