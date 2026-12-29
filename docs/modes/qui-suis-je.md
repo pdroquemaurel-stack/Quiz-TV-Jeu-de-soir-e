@@ -6,7 +6,7 @@ Chacun son tour, un joueur tourne le dos à la TV. La TV affiche un personnage (
 
 La tranche se code en **deux temps** :
 
-1. **Contenu** : `data/qui-suis-je.json` (environ 200 personnages, tous avec photo), `scripts/construire-qui-suis-je.py` (image principale des articles Wikipédia), `scripts/verifier-qui-suis-je.js`.
+1. **Contenu** : `data/qui-suis-je.json` (environ 200 personnages au départ, 448 depuis la tranche 50, tous avec photo), `scripts/construire-qui-suis-je.py` (image principale des articles Wikipédia), `scripts/verifier-qui-suis-je.js`.
 2. **Le mode** : serveur, écrans TV et téléphone, sons, doc et tests.
 
 
