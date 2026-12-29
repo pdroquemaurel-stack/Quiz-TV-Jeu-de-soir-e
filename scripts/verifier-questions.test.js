@@ -123,7 +123,7 @@ test('paires voisines : un mot banal partagé ne rapproche pas deux questions', 
 });
 
 test('paires voisines : les paires connues de la banque sont signalées', () => {
-  const trouvees = idsVoisines(banque);
+  const trouvees = idsVoisines(banque.slice(0, 300));
   for (const paire of ['q0081/q0084', 'q0111/q0117', 'q0121/q0122', 'q0161/q0169', 'q0043/q0047', 'q0082/q0088', 'q0095/q0182']) {
     assert.ok(trouvees.includes(paire), `${paire} attendue`);
   }

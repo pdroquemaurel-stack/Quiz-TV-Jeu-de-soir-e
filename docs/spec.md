@@ -76,7 +76,7 @@ La fermeture après 30 min sans aucune connexion (ni TV ni joueur) peut arriver 
 - En réserve avec l'APK : touche Retour = « Quitter ? », touche OK = recréer une salle
 
 ### Contenu
-- Fichier JSON d'environ 300 questions en français, en 11 catégories dont `maths-logique`, texte uniquement, relues à la main. Un tiers environ porte sur la culture populaire et l'actualité depuis 2010
+- Fichier JSON d'environ 1 200 questions en français, en 11 catégories dont `maths-logique`, texte uniquement, relues à la main. Un tiers environ porte sur la culture populaire et l'actualité depuis 2010
 - Dictionnaire du Mot le plus long (`data/mots.txt`, tranche 28) : tiré de Lexique 3.83 (B. New et C. Pallier, www.lexique.org), sous licence CC BY-SA 4.0, comme `data/mots.txt` qui en dérive
 
 ## Hors périmètre
