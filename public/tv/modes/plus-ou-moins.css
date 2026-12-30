@@ -23,7 +23,7 @@
   padding: 12px 30px;
   text-align: center;
   background: var(--panneau);
-  border: 8px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 20px;
   border-radius: 50px;
   animation: rebondir 400ms cubic-bezier(0.3, 1.6, 0.6, 1) both;

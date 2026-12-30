@@ -82,6 +82,6 @@ modesJoueur.menteur = {
     let titre = `${vue.perdant} perd un dé`;
     if (vue.perdu) titre = 'Tu perds un dé';
     if (vue.gagne) titre = 'Bien joué !';
-    resultatMt(vue, { titre: vue.points ? `${titre} +${vue.points}` : titre, juste: vue.gagne, detail: reste });
+    resultatMt(vue, { titre: vue.points ? `${titre} +${vue.points}` : titre, juste: vue.gagne, neutre: !vue.gagne && !vue.perdu, detail: reste });
   },
 };

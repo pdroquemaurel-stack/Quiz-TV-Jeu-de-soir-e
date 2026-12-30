@@ -198,4 +198,4 @@
 .planche-barnabe figure svg { flex: 1; min-height: 0; width: 100%; }
 .planche-barnabe figcaption { font-size: 40px; line-height: 1.1; text-align: center; }
 .planche-barnabe .gestes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.planche-barnabe .gestes button { padding: 4px 22px; font-size: 40px; background: var(--panneau); border: 5px solid var(--contour); border-radius: 24px; }
+.planche-barnabe .gestes button { padding: 4px 22px; font-size: 40px; background: var(--panneau); border: 0; border-radius: 24px; }

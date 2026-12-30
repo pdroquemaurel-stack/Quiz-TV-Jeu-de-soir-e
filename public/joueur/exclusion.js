@@ -2,7 +2,7 @@
 // À tout moment de la soirée : le serveur envoie joueursSalle à l'hôte seul.
 const panneauJoueurs = document.getElementById('panneau-joueurs');
 const confirmationExclusion = document.getElementById('confirmation-exclusion');
-// 👥 en haut hors d'une partie ; pendant, dans le menu de pause (l'en-tête est déjà plein).
+// Dans le menu de l'hôte, et dans le menu de pause.
 const boutonJoueurs = document.getElementById('bouton-joueurs');
 const boutonJoueursPause = document.getElementById('ouvrir-joueurs');
 let joueurAExclure = null;
@@ -14,8 +14,8 @@ function fermerExclusion() {
 }
 
 // À chaque état reçu : un joueur parti disparaît de la liste, et de la question en cours.
-function afficherExclusion({ joueursSalle = [], exclusionTermine, peutTerminer }) {
-  boutonJoueurs.hidden = joueursSalle.length === 0 || peutTerminer;
+function afficherExclusion({ joueursSalle = [], exclusionTermine }) {
+  boutonJoueurs.hidden = joueursSalle.length === 0;
   boutonJoueursPause.hidden = joueursSalle.length === 0;
   if (joueursSalle.length === 0) fermerExclusion();
   document.getElementById('liste-joueurs').replaceChildren(...joueursSalle.map(ligneJoueurSalle));

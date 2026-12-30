@@ -57,7 +57,7 @@ function cartePb(joueur, ligne, salle) {
   const element = document.createElement('li');
   const qui = document.createElement('p');
   qui.className = 'pb-qui';
-  qui.append(pastilleInitiale(joueur), texte('pb-pseudo-tv', joueur.pseudo));
+  qui.append(pastilleIsolee(joueur), texte('pb-pseudo-tv', joueur.pseudo));
   element.append(qui);
   const reponse = ligne?.textes[indexCategorie];
   if (!reponse) {
@@ -118,7 +118,7 @@ function lignePointsPb(joueur, points, ligne) {
     if (!reponse) return texte('pb-marque-vide', '—');
     return ligne.acceptees[i] ? texte('pb-marque-oui', '✓') : texte('pb-marque-non', '✗');
   }));
-  element.append(pastilleInitiale(joueur), texte('pb-pseudo-tv', joueur.pseudo), gain, marques);
+  element.append(pastilleIsolee(joueur), texte('pb-pseudo-tv', joueur.pseudo), gain, marques);
   return element;
 }
 

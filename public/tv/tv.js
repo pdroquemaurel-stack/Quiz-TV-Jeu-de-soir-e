@@ -77,11 +77,17 @@ function sonner(nom, options) {
 
 socket.on('salle:etat', afficherEtat);
 
-function afficherEtat(salle) {
+// Tous les textes de l'état avec leurs espaces insécables (ecrans.js), quel que soit l'écran.
+const avecInsecables = (etat) => JSON.parse(JSON.stringify(etat), (cle, valeur) => (typeof valeur === 'string' ? insecables(valeur) : valeur));
+
+function afficherEtat(etatRecu) {
+  const salle = avecInsecables(etatRecu);
   sessionStorage.setItem('codeSalle', salle.code);
   sessionStorage.setItem('jetonTv', salle.jetonTv);
   habillerAnimaux(salle.tenues);
   reglerVolumes(salle.ambiance);
+  const enJeu = salle.etat === 'partie' || (salle.etat === 'annonce' && salle.annonceVue.etape !== 'roue');
+  changerMonde(enJeu ? mondeDuJeu(salle.mode) : 'soiree');
   const { phase = '', numero = '' } = salle.etat === 'annonce'
     ? { phase: salle.annonceVue.etape, numero: salle.annonceVue.numero }
     : salle.etatMode;
@@ -117,6 +123,7 @@ function afficherEtat(salle) {
     afficherLobby(salle);
     animerLobby(salle);
   }
+  libererLeCoin(salle);
   resserrerListes();
   if (nouvelleEtape) {
     lancerCompteursDeScore();
@@ -183,9 +190,21 @@ function jouerSonsCommuns(salle, etatPrecedent, nouvelleEtape) {
   }
 }
 
+// Un écran de résultats a besoin de toute sa largeur : le QR code y laisse sa place et revient
+// à l'écran suivant. Le classement de deux colonnes se répartit selon le nombre de joueurs.
+function libererLeCoin(salle) {
+  const ecran = document.querySelector('main:not([hidden])');
+  const classement = ecran.querySelector('.classement');
+  const pleinEcran = Boolean(classement || ecran.querySelector('.td-classement, .pb-cartes'));
+  document.getElementById('qr-coin').hidden = salle.etat === 'lobby' || salle.etat === 'grandGagnant' || pleinEcran;
+  if (!classement) return;
+  const lignes = classement.children.length;
+  classement.style.setProperty('--rangees', Math.ceil(lignes / 2));
+  classement.classList.toggle('aere', lignes <= 6);
+}
+
 // Petit QR code dans un coin pendant la partie, pour les retardataires.
 function afficherQrCoin(salle) {
-  document.getElementById('qr-coin').hidden = salle.etat === 'lobby';
   document.getElementById('code-coin').textContent = salle.code;
   afficherQr(document.getElementById('qr-coin-image'), salle.code);
 }
@@ -201,8 +220,11 @@ function afficherEcran(nom) {
   }
 }
 
+const PLACES_MAX = 10;
+
 function afficherLobby(salle) {
-  document.getElementById('code').textContent = salle.code;
+  // Une tuile par lettre du code : on le dicte de loin sans se tromper.
+  document.getElementById('code').replaceChildren(...Array.from(salle.code, (lettre) => texte('lettre-code', lettre)));
   // URL courte : sans le protocole ni le code (affiché en grand juste dessous).
   // Si elle est trop longue, elle passe à la ligne avant « /joueur ».
   const url = salle.urlJoueur.replace(/^https?:\/\//, '').replace(/\?.*$/, '');
@@ -211,10 +233,15 @@ function afficherLobby(salle) {
     url.slice(0, coupure), document.createElement('wbr'), url.slice(coupure),
   );
   afficherQr(document.getElementById('qr'), salle.code);
-  const arrivees = remplirEtiquettes(
-    document.getElementById('liste-joueurs'),
-    salle.joueurs.map((joueur) => etiquetteJoueur(joueur, joueur.id === salle.hoteId)),
-  );
+  const liste = document.getElementById('liste-joueurs');
+  const arrivees = remplirEtiquettes(liste, salle.joueurs.map((joueur) => etiquetteJoueur(joueur, joueur.id === salle.hoteId)));
+  // Les places libres, sur la rangée en cours : on voit qu'il en reste.
+  const rangee = Math.max(5, Math.ceil((salle.joueurs.length + 1) / 5) * 5);
+  for (let place = salle.joueurs.length; place < Math.min(rangee, PLACES_MAX); place += 1) {
+    const libre = document.createElement('li');
+    libre.className = 'libre';
+    liste.append(libre);
+  }
   if (arrivees > 0) sonner('arrivee');
   afficherModeChoisi(salle.modeChoisi);
   document.getElementById('format-tv').textContent = texteFormat(salle.format);
@@ -247,9 +274,28 @@ function etiquetteJoueur(joueur, estHote) {
   const element = document.createElement('li');
   element.dataset.id = joueur.id;
   element.append(pastille(joueur.couleur), texte('pseudo', joueur.pseudo));
-  if (estHote) element.append(forme('couronne'));
+  if (estHote) element.append(texte('badge-hote', 'hôte'));
   griserSiDeconnecte(element, joueur);
   return element;
+}
+
+// Les joueurs de la salle, en bas de l'écran : ceux qui ont répondu en couleur, avec une coche,
+// les autres estompés. Renvoie le nombre de nouveaux.
+function remplirPresence(liste, joueurs, faits) {
+  const dejaFaits = [...liste.querySelectorAll('.fait')].map((element) => element.dataset.id);
+  const presents = joueurs.filter((joueur) => joueur.connecte || faits.includes(joueur.id));
+  liste.classList.add('presence');
+  // Au-delà de 5, les têtes seules : chacun connaît son animal.
+  liste.classList.toggle('tetes', presents.length > 5);
+  liste.replaceChildren(...presents.map((joueur) => {
+    const element = etiquetteJoueur(joueur, false);
+    const fait = faits.includes(joueur.id);
+    element.classList.toggle('fait', fait);
+    if (fait) element.querySelector('.pastille').classList.add('ravi');
+    if (fait && !dejaFaits.includes(joueur.id)) element.classList.add('nouveau');
+    return element;
+  }));
+  return faits.filter((id) => !dejaFaits.includes(id)).length;
 }
 
 // Seules les étiquettes qui n'étaient pas encore affichées arrivent en rebond.
@@ -273,23 +319,20 @@ function pastille(couleur) {
   return element;
 }
 
-// Pastille sans pseudo à côté : l'initiale la distingue, y compris pour un joueur daltonien.
-// Array.from ne coupe pas un émoji en deux.
-function pastilleInitiale(joueur) {
+// Tête sans pseudo à côté : chaque animal se reconnaît à sa silhouette, même sans la couleur.
+function pastilleIsolee(joueur) {
   const element = pastille(joueur.couleur);
-  element.classList.add('initiale');
-  element.style.setProperty('--couleur-initiale', `var(--texte-joueur-${joueur.couleur})`);
-  element.textContent = Array.from(joueur.pseudo)[0].toLocaleUpperCase('fr');
+  element.classList.add('isolee');
   return element;
 }
 
-// Pastilles à initiale, pour une liste d'étiquettes : au-delà de max, les premières puis « +N ».
+// Têtes seules, pour une liste d'étiquettes : au-delà de max, les premières puis « +N ».
 function pastillesSeules(joueurs, max = Infinity) {
   const visibles = joueurs.length > max ? joueurs.slice(0, max - 1) : joueurs;
   const elements = visibles.map((joueur) => {
     const element = document.createElement('li');
     element.className = 'seule';
-    element.append(pastilleInitiale(joueur));
+    element.append(pastilleIsolee(joueur));
     griserSiDeconnecte(element, joueur);
     return element;
   });
@@ -342,7 +385,8 @@ function lancerChrono(element, tempsRestantMs) {
 // Partie commune des écrans où l'on attend les réponses : son de la nouvelle étape, barre de
 // temps, chrono, et pastilles de ceux qui ont répondu. Le texte propre au mode est affiché avant.
 // ids : { barre, chrono, pastilles }, les identifiants des éléments de l'écran.
-function afficherAttenteReponses(salle, nouvelleEtape, ids, ontRepondu) {
+// concernes : les joueurs qui peuvent répondre, s'ils ne le peuvent pas tous.
+function afficherAttenteReponses(salle, nouvelleEtape, ids, ontRepondu, concernes = salle.joueurs) {
   const { tempsRestantMs } = salle.etatMode;
   const pastilles = document.getElementById(ids.pastilles);
   if (nouvelleEtape) {
@@ -352,12 +396,7 @@ function afficherAttenteReponses(salle, nouvelleEtape, ids, ontRepondu) {
   }
   lancerChrono(document.getElementById(ids.chrono), tempsRestantMs);
 
-  const joueursAyantRepondu = salle.joueurs.filter((joueur) => ontRepondu.includes(joueur.id));
-  const nouvelles = remplirEtiquettes(
-    pastilles,
-    joueursAyantRepondu.map((joueur) => etiquetteJoueur(joueur, false)),
-  );
-  if (nouvelles > 0) sonner('reponse');
+  if (remplirPresence(pastilles, concernes, ontRepondu) > 0) sonner('reponse');
 }
 
 // Une phrase parmi plusieurs, choisie d'après l'étape : la même pendant tout l'écran
@@ -386,22 +425,24 @@ function afficherPodium(salle) {
       const tete = pastille(ligne.couleur);
       if (ligne.score > 0) tete.classList.add('ravi');
       element.append(tete, texte('pseudo', ligne.pseudo));
-      const medaille = salle.medaillesPartie[ligne.id];
-      if (medaille) element.append(texte('medaille', EMOJI_MEDAILLE[medaille]));
       griserSiDeconnecte(element, ligne);
       return element;
     });
     const liste = document.getElementById(`podium-${rang}`);
     liste.replaceChildren(...noms);
-    liste.parentElement.classList.toggle('vide', noms.length === 0);
+    const marche = liste.parentElement;
+    marche.classList.toggle('vide', noms.length === 0);
+    // À égalité sur la marche : même score, même médaille, donc mêmes points gagnés.
+    const premier = classement.find((ligne) => ligne.rang === rang);
+    if (premier) marche.querySelector('.socle span').replaceChildren(`${premier.score} pts`, ...gainDePodium(salle, premier.id));
     // Trois ex æquo ou plus : les têtes rapetissent pour tenir sur la marche.
+    liste.classList.toggle('duo', noms.length === 2);
     liste.classList.toggle('nombreux', noms.length > 2);
   }
   document.getElementById('classement-podium').replaceChildren(
-    ...classement.map((ligne) => {
+    ...classement.filter((ligne) => ligne.rang > 3).map((ligne) => {
       const element = ligneClassement(ligne, false);
-      const gain = salle.gainsPartie?.[ligne.id];
-      if (gain) element.append(texte('gain', `${EMOJI_MEDAILLE[salle.medaillesPartie[ligne.id]] ?? ''} +${gain}`.trim()));
+      element.append(...gainDePodium(salle, ligne.id));
       return element;
     }),
   );
@@ -415,9 +456,12 @@ function afficherPodium(salle) {
   document.querySelector('main[data-ecran="podium"] .attente').hidden = salle.animateur === 'bavard';
   const { completerPodium } = modesTv[salle.mode];
   if (completerPodium) completerPodium(salle);
-  // Écran plein (10 joueurs et une ligne du mode) : Barnabé laisse la place.
-  const bulle = document.getElementById('barnabe-podium');
-  if (bulle.offsetTop + bulle.offsetHeight > 1080) bulle.hidden = true;
+}
+
+// Les points globaux gagnés à cette partie, avec la médaille.
+function gainDePodium(salle, id) {
+  const gain = salle.gainsPartie?.[id];
+  return gain ? [texte('gain', `${EMOJI_MEDAILLE[salle.medaillesPartie[id]] ?? ''} +${gain}`.trim())] : [];
 }
 
 function afficherTableau(salle) {
@@ -436,6 +480,7 @@ function afficherTableau(salle) {
 // depuis celui d'avant la manche (lancerCompteursDeScore).
 function ligneClassement(ligne, avecGain) {
   const element = document.createElement('li');
+  element.classList.toggle('en-tete', ligne.rang === 1 && ligne.score > 0);
   if (avecGain && ligne.rangAvant) element.dataset.rangAvant = ligne.rangAvant;
   const rang = texte('rang', `${ligne.rang}.`);
   const pseudo = texte('pseudo', ligne.pseudo);

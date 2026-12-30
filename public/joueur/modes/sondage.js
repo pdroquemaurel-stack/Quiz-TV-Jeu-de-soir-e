@@ -5,7 +5,7 @@ const repondreSo = ajouterEcran('sondage-repondre', `<p class="gros-texte" data-
   <button class="bouton">Valider</button></form>`);
 const envoyeSo = ecranPatience('sondage-envoye');
 const resultatSo = ajouterEcran('sondage-resultat', `<div class="carte-resultat" data-champ="carte"></div><ul class="so-essais" data-champ="essais"></ul>
-  <p data-champ="rang"></p><button class="bouton en-bas" data-champ="suivant">Suivant</button>`);
+  ${BILAN_JOUEUR}<button class="bouton en-bas" data-champ="suivant">Suivant</button>`);
 const champsSo = [...repondreSo.formulaire.querySelectorAll('input')];
 
 resultatSo.suivant.addEventListener('click', envoyerSuivant);
@@ -31,7 +31,7 @@ modesJoueur.sondage = {
     resultatSo.carte.textContent = vue.points ? `+${vue.points}` : 'Rien. Trop original.';
     resultatSo.carte.classList.toggle('juste', vue.points > 0);
     resultatSo.essais.replaceChildren(...(vue.essais ?? []).map(({ texte, place }) => creer('li', place >= 0 ? 'juste' : '', `${texte} : ${place >= 0 ? `n° ${place + 1}` : 'pas au classement'}`)));
-    resultatSo.rang.textContent = `${texteRang(vue.rang)} · ${vue.score} points`;
+    remplirBilan(resultatSo, vue);
     resultatSo.suivant.hidden = !vue.estHote;
   },
 };

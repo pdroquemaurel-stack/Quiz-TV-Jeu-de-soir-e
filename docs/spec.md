@@ -159,7 +159,7 @@ Les options se règlent en salle d'attente et au tableau, après une partie (ong
 
 ### Pause (tous les modes, tranche 42)
 
-- L'hôte peut mettre le jeu en pause à tout moment d'une partie (bouton « Pause » de son téléphone, à côté de « Terminer »). Pas au podium ni au tableau, qui attendent déjà l'hôte.
+- L'hôte peut mettre le jeu en pause à tout moment d'une partie (« Menu » en haut de son téléphone, puis « Mettre en pause »). Pas au podium ni au tableau, qui attendent déjà l'hôte.
 - Les chronos du serveur s'arrêtent et reprennent là où ils en étaient : à la reprise, le mode décale toutes ses heures de la durée de la pause (`decalerHeures` du contrat du registre), réponses déjà reçues comprises, pour que les points de rapidité restent justes. Le code commun ne lit jamais `etatMode`.
 - Pendant la pause, aucune réponse ni « Suivant » n'est pris, et un joueur qui se déconnecte ne fait pas avancer la manche : c'est vérifié à la reprise. « Terminer la partie » reste possible.
 - La TV affiche « Pause » par-dessus l'écran du jeu, figé : chrono et barres de temps arrêtés, extraits du Blind test et vidéo de La légende en pause, aucun son. Les téléphones affichent « Pause » par-dessus leur écran ; celui de l'hôte a le menu : « Reprendre », « Modifier les scores », « Terminer la partie ».
@@ -394,9 +394,9 @@ Principe : l'information est sur la TV, le téléphone ne montre que ce qu'il fa
 
 ### Couleurs
 
-Ambiance « Pop et coloré » (choisie à la tranche 7) : fond crème à pois, gros contours foncés, relief par une bordure basse épaisse, police Fredoka hébergée dans le dépôt. Toutes les couleurs sont des variables dans `public/commun/theme.css` : changer d'ambiance revient à modifier ce seul fichier. Les réponses ne sont jamais identifiées par la couleur seule : la forme (dessinée en SVG) les distingue toujours.
+Ambiance « Le plateau télé » (tranche 58, à la place de « Pop et coloré ») : fonds sombres et projecteurs, cartes blanches en relief sans contour, texte clair sur le plateau et foncé sur les cartes, police Fredoka hébergée dans le dépôt. Toutes les couleurs sont des variables dans `public/commun/theme.css` ; le décor est dans `decor.css` et `decor.js`, et `surfaces.css` liste les cartes claires. Les réponses ne sont jamais identifiées par la couleur seule : la forme (dessinée en SVG) les distingue toujours.
 
-Fond `#FFF1CC`, texte et contours `#1B1035`, accent `#FF4F8B`.
+Un monde de couleur par famille de jeux (culture bleu, vitesse orange, bluff violet, rire rose, mots vert, musique et images turquoise), violet hors des jeux. Rose `#F03A7E` pour les actions seulement, doré `#FFC01F` pour ce qui est choisi ou à faire, vert et rouge pour juste et faux.
 
 Réponses :
 
@@ -407,7 +407,7 @@ Réponses :
 | ● | Jaune `#FFC01F` (forme et texte foncés) |
 | ■ | Vert `#17A34A` |
 
-Joueurs, attribués dans cet ordre (première couleur libre). Le serveur n'envoie que le numéro. Sur la TV, une pastille qui n'a pas le pseudo à côté porte l'initiale du joueur (blanche ou foncée selon la couleur, `--texte-joueur-N`) : les joueurs restent distinguables pour un daltonien. Un joueur déconnecté est à 60 % d'opacité, avec une icône pause.
+Joueurs, attribués dans cet ordre (première couleur libre). Le serveur n'envoie que le numéro. Chaque couleur a son animal (`docs/aventure.md`) : les joueurs restent distinguables pour un daltonien. Un joueur déconnecté est à 60 % d'opacité, avec une icône pause.
 
 | # | Couleur |
 |---|---|
@@ -759,6 +759,11 @@ Demandés par Paul le 29/12/2026 et codés en autonomie sur la branche `soiree-g
 - **55. Mode « Rébus d'emojis ».** ✅ Codée le 29/12/2026. Mini-spec : `docs/modes/rebus.md`.
 - **56. Barnabé redessiné.** ✅ Codée le 29/12/2026. Nouveau hibou en volume, huit expressions, neuf gestes, respiration et clignements irréguliers. Voir `docs/soiree-vivante.md`.
 - **57. Mode « Le village endormi ».** ✅ Codée le 29/12/2026. Mini-spec : `docs/modes/village-endormi.md`.
+- **58. Refonte visuelle « Le plateau télé ».** ✅ Codée le 30/12/2026, à valider par Paul sur le stick et les téléphones. Aucune règle, aucun score, aucun chrono ne change, et le serveur n'est pas touché. Direction choisie parmi trois (`docs/propositions/refonte-visuelle.html`).
+  - TV : logo, projecteurs, un monde de couleur par famille de jeux ; en bas des questions, les animaux disent qui a répondu.
+  - Téléphone : en-tête avec l'animal, le pseudo et les points ; un seul bouton « Menu » pour l'hôte ; « À toi de jouer » en doré ; l'animal réagit au résultat ; trois jeux par ligne, « Lancer la partie » toujours visible ; un écran trop haut se resserre au lieu de défiler.
+  - `admin.html` et la visite guidée (`/nouveautes/`) reprennent la même identité.
+  - *Test : sur le stick, une partie courte de quatre jeux de familles différentes, à regarder à 3 mètres. Aucune saccade au changement de couleur, tous les textes lisibles.*
 
 ### En réserve
 

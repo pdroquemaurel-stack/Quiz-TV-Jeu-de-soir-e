@@ -51,7 +51,7 @@
   gap: 40px;
   padding: 32px;
   background: var(--panneau);
-  border: 6px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 14px;
   border-radius: 32px;
 }
@@ -61,7 +61,7 @@
   height: 320px;
   flex-shrink: 0;
   object-fit: cover;
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 20px;
 }
 
@@ -103,7 +103,7 @@ main[data-ecran="wiki-course-annonce"] .attente {
   width: 110px;
   height: 110px;
   object-fit: cover;
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 16px;
 }
 
@@ -125,10 +125,10 @@ main[data-ecran="wiki-course-annonce"] .attente {
   display: flex;
   align-items: center;
   gap: 24px;
-  padding: 8px 28px;
+  padding: 4px 28px;
   font-size: 48px;
   background: var(--panneau);
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 8px;
   border-radius: 20px;
   transition: background-color 400ms ease;
@@ -193,7 +193,7 @@ main[data-ecran="wiki-course-bilan"] .tv-haut {
 }
 
 .wc-verdict {
-  font-size: 64px;
+  font-size: 56px;
 }
 
 .wc-colonnes {
@@ -211,19 +211,18 @@ main[data-ecran="wiki-course-bilan"] .tv-haut {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  overflow: hidden;
+  gap: 10px;
 }
 
 .wc-parcours li {
-  padding: 8px 24px;
+  padding: 4px 24px;
   background: var(--panneau);
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 20px;
 }
 
 .wc-parcours li.arrive {
-  border-color: var(--juste);
+  background: #DDF5E5;
 }
 
 .wc-entete-parcours {
@@ -244,7 +243,7 @@ main[data-ecran="wiki-course-bilan"] .tv-haut {
 
 .wc-points {
   font-weight: 700;
-  color: var(--juste);
+  color: var(--texte-juste);
 }
 
 .wc-parcours li:not(.arrive) .wc-points {

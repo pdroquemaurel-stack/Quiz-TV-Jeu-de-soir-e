@@ -4,8 +4,8 @@ Demandée par Paul le 29/12/2026 et faite en autonomie : les choix sont ceux de 
 
 ## Ce que voit l'hôte
 
-- **Hors d'une partie** (salle d'attente, roue, explication, podium, plateau, cérémonie) : un bouton 👥 en haut de son téléphone ouvre la liste des joueurs, chacun avec « Exclure ».
-- **Pendant une partie** : la même liste, depuis le menu de pause (« Exclure un joueur »). L'en-tête est déjà plein, et la pause laisse le temps de confirmer.
+- **Hors d'une partie** (salle d'attente, roue, explication, podium, plateau, cérémonie) : « Menu » en haut de son téléphone, puis « Exclure un joueur », ouvre la liste des joueurs, chacun avec « Exclure ».
+- **Pendant une partie** : la même liste, depuis « Menu » ou depuis le menu de pause, qui laisse le temps de confirmer.
 - Une confirmation à chaque fois. Si le jeu n'a plus assez de joueurs, elle prévient qu'on passera au podium.
 - Un joueur déconnecté peut être exclu aussi. L'hôte ne peut pas s'exclure.
 

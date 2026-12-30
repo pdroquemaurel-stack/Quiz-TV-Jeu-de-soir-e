@@ -4,8 +4,11 @@
   <meta charset="utf-8">
   <title>Quiz TV</title>
   <link rel="preload" href="/commun/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/commun/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/commun/theme.css">
+  <link rel="stylesheet" href="/commun/surfaces.css">
   <link rel="stylesheet" href="/commun/commun.css">
+  <link rel="stylesheet" href="/commun/decor.css">
   <link rel="stylesheet" href="/tv/tv.css">
   <!-- Après tv.css, dans cet ordre : le bluff réutilise des classes de Qui de nous ? et de Même réponse. -->
   <link rel="stylesheet" href="/tv/modes/estimation.css">
@@ -46,19 +49,21 @@
   <div id="scene" class="scene">
     <!-- Affiché au chargement, tant que le serveur ne répond pas (réveil de Render). -->
     <main data-ecran="connexion">
-      <h1 class="titre">Quiz TV</h1>
+      <h1 class="logo"><img src="/commun/logo.svg" alt="">Quiz TV</h1>
       <p class="attente">Connexion au serveur… Il se réveille. Prenez un siège.</p>
+      <p class="points-attente" aria-hidden="true"><i></i><i></i><i></i></p>
     </main>
 
     <main data-ecran="lobby" hidden>
       <section class="carte-rejoindre rebond">
+        <h2>Rejoignez la partie</h2>
         <img id="qr" class="qr" alt="QR code pour rejoindre">
         <p class="url" id="url"></p>
-        <p class="code">Code <strong id="code"></strong></p>
+        <p class="code" id="code"></p>
       </section>
       <section class="joueurs">
-        <h1 class="titre">Quiz TV</h1>
-        <ul class="etiquettes" id="liste-joueurs"></ul>
+        <h1 class="logo"><img src="/commun/logo.svg" alt="">Quiz TV</h1>
+        <ul class="places" id="liste-joueurs"></ul>
         <div class="mode-tv">
           <p class="nom-mode" id="nom-mode"></p>
           <p class="regle-mode" id="regle-mode"></p>
@@ -601,7 +606,7 @@
       <div class="bt-scene">
         <div class="bt-disque"><span class="bt-etiquette-disque">?</span></div>
         <p class="consigne-vote">Maître du jeu : <span id="bt-maitre-relais" class="bt-nom-maitre"></span></p>
-        <p class="bt-maitre">La musique démarre depuis son téléphone. Quand il aura trouvé le bouton.</p>
+        <p class="attente">La musique démarre depuis son téléphone. Quand il aura trouvé le bouton.</p>
         <p class="bt-maitre" id="bt-chargement-relais" hidden></p>
       </div>
     </main>
@@ -672,25 +677,27 @@
       </div>
       <ol class="explication-cartes" id="explication-cartes"></ol>
       <p class="explication-options" id="explication-options" hidden></p>
-      <ul class="etiquettes" id="explication-prets"></ul>
+      <ul class="etiquettes presence" id="explication-prets"></ul>
       <div class="barnabe" id="barnabe-explication" hidden></div>
     </main>
 
     <main data-ecran="podium" hidden>
-      <h1 class="titre">Partie terminée. Enfin.</h1>
-      <p class="plus-designe" id="plus-designe" hidden></p>
+      <div class="podium-tete">
+        <h1 class="titre">Partie terminée. Enfin.</h1>
+        <p class="plus-designe" id="plus-designe" hidden></p>
+        <p class="attente"></p>
+      </div>
       <div class="podium">
-        <div class="marche marche-2"><ul class="noms" id="podium-2"></ul><div class="socle">2</div></div>
-        <div class="marche marche-1"><ul class="noms" id="podium-1"></ul><div class="socle">1</div></div>
-        <div class="marche marche-3"><ul class="noms" id="podium-3"></ul><div class="socle">3</div></div>
+        <div class="marche marche-2"><ul class="noms" id="podium-2"></ul><div class="socle"><b>2</b><span></span></div></div>
+        <div class="marche marche-1"><ul class="noms" id="podium-1"></ul><div class="socle"><b>1</b><span></span></div></div>
+        <div class="marche marche-3"><ul class="noms" id="podium-3"></ul><div class="socle"><b>3</b><span></span></div></div>
       </div>
-      <!-- Les prix du quiz remplacent le classement au bout de quelques secondes. -->
-      <div class="bas-podium">
+      <!-- À droite : la suite du classement. Les prix du quiz la remplacent au bout de quelques secondes. -->
+      <div class="cote-podium">
         <ul class="prix-podium" id="prix-podium" hidden></ul>
-        <ol class="classement" id="classement-podium"></ol>
+        <ol class="classement reste-podium" id="classement-podium"></ol>
+        <div class="barnabe" id="barnabe-podium" hidden></div>
       </div>
-      <p class="attente">Voici le classement. Certains devraient s'asseoir. Points globaux ensuite.</p>
-      <div class="barnabe" id="barnabe-podium" hidden></div>
     </main>
 
     <main data-ecran="tableau" hidden>
@@ -852,6 +859,7 @@
   <script src="/tv/extraits.js"></script>
   <script src="/commun/nuancier.js"></script>
   <script src="/tv/planche-nuancier.js"></script>
+  <script src="/commun/decor.js"></script>
   <script src="/commun/animaux.js"></script>
   <script src="/commun/reactions.js"></script>
   <script src="/tv/tv.js"></script>

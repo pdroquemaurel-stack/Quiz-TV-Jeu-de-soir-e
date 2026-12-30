@@ -97,7 +97,7 @@ function afficherResultatLegende(vue) {
   choixAffichesLegende = '';
   const resultat = document.getElementById('lg-resultat');
   resultat.textContent = texteResultatLegende(vue);
-  resultat.classList.toggle('juste', vue.gagnant);
+  resultat.classList.toggle('juste', vue.points > 0);
   document.getElementById('lg-score').textContent = vue.score;
   document.getElementById('lg-rang').textContent = texteRang(vue.rang);
   document.getElementById('lg-suivant').hidden = !vue.estHote;

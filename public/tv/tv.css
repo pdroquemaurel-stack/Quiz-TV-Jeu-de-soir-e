@@ -30,21 +30,34 @@ main > * {
   margin: 0;
 }
 
+main > .attente,
+main > .consigne-vote {
+  align-self: center;
+}
+
+.consigne-vote,
+.discret {
+  text-wrap: balance;
+}
+
 .titre {
   font-size: 72px;
 }
 
-/* Texte foncé qui ne descend pas sous 60 % : il reste lisible (4,6:1) tout au long du clignotement. */
 .attente {
-  font-size: 48px;
+  max-width: 1480px;
+  font-size: 44px;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--texte-doux);
   animation: clignoter-lisible 2.4s ease-in-out infinite;
 }
 
 @keyframes clignoter-lisible {
-  50% { opacity: 0.6; }
+  50% { opacity: 0.7; }
 }
 
-/* Contour épais et relief par une bordure basse plus large (pas d'ombre). */
+/* Le relief : une bordure basse plus sombre (pas d'ombre ni de contour). */
 .carte-rejoindre,
 .question,
 .reponses li,
@@ -52,7 +65,7 @@ main > * {
 .classement li,
 .socle,
 .qr-coin {
-  border: 6px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 14px;
 }
 
@@ -61,65 +74,134 @@ main > * {
 main[data-ecran="lobby"] {
   flex-direction: row;
   align-items: center;
-  gap: 80px;
+  gap: 72px;
+  padding: 48px 72px;
 }
 
 .carte-rejoindre {
-  width: 680px;
-  padding: 40px;
-  border-radius: 40px;
+  width: 640px;
+  padding: 36px 40px 40px;
+  border-radius: 48px;
   background: var(--panneau);
   text-align: center;
 }
 
-.carte-rejoindre .qr {
-  display: block;
-  width: 560px;
-  height: 560px;
-  margin: 0 auto;
+.carte-rejoindre h2 {
+  margin: 0;
+  font-size: 52px;
 }
 
-.carte-rejoindre p {
-  margin: 16px 0 0;
+.carte-rejoindre .qr {
+  display: block;
+  width: 500px;
+  height: 500px;
+  margin: 8px auto 0;
 }
 
 .url {
+  margin: 0;
   font-size: 40px;
+  line-height: 1.15;
   color: var(--texte-doux);
   overflow-wrap: anywhere;
 }
 
 .code {
-  font-size: 56px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 22px 0 0;
 }
 
-.code strong {
-  font-size: 120px;
-  letter-spacing: 16px;
-  color: var(--accent);
+.lettre-code {
+  width: 122px;
+  padding: 8px 0 4px;
+  font-size: 104px;
+  line-height: 1.1;
+  background: var(--or);
+  border-bottom: 10px solid var(--relief);
+  border-radius: 24px;
 }
 
 .joueurs {
   flex: 1;
+  min-width: 0;
   align-self: stretch;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 24px;
+  gap: 32px;
 }
 
-/* Espacements serrés et sans marges : 10 joueurs, le mode, le format et les réglages
-   du quiz tiennent dans les 1080 px. */
-.joueurs > .titre,
 .joueurs > .attente {
   margin: 0;
 }
 
-.joueurs .etiquettes {
+.logo {
+  font-size: 110px;
+}
+
+/* Les joueurs à leur place, cinq par rangée. */
+.places {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 16px;
-  font-size: 56px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px 12px;
+}
+
+.places li {
+  position: relative;
+  min-width: 0;
+  height: 204px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.places .pastille {
+  width: 150px;
+  height: 150px;
+}
+
+.places .pseudo {
+  max-width: 100%;
+  font-size: 40px;
+  line-height: 1.25;
+}
+
+.places .libre::before {
+  content: "";
+  width: 116px;
+  height: 108px;
+  margin-bottom: 62px;
+  border: 6px dashed rgba(255, 255, 255, 0.34);
+  border-radius: 50%;
+}
+
+.places .libre {
+  animation: none;
+}
+
+.badge-hote {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0 16px;
+  font-size: 40px;
+  line-height: 48px;
+  color: #fff;
+  background: var(--action);
+  border-radius: 24px;
+}
+
+/* Le jeu choisi, son format et ses réglages. */
+.mode-tv {
+  padding: 18px 32px;
+  background: var(--voile-clair);
+  border-radius: 32px;
 }
 
 .mode-tv p {
@@ -128,17 +210,19 @@ main[data-ecran="lobby"] {
 
 .nom-mode {
   font-size: 56px;
+  line-height: 1.15;
   color: var(--accent);
 }
 
 .regle-mode,
 .minimum-mode {
   font-size: 40px;
+  line-height: 1.2;
   color: var(--texte-doux);
 }
 
 .minimum-mode {
-  color: var(--rate);
+  color: var(--texte-rate);
 }
 
 .prochain-mode {
@@ -170,26 +254,73 @@ main[data-ecran="lobby"] {
   background: var(--panneau);
 }
 
-.etiquettes .couronne {
-  width: 0.9em;
-  height: 0.9em;
+/* Qui a répondu, qui manque : en couleur avec une coche, ou estompé. */
+.etiquettes.presence {
+  gap: 16px;
+  align-items: center;
+}
+
+.etiquettes.presence li {
+  position: relative;
+  padding: 0 28px 0 0;
+  gap: 14px;
+  font-size: 44px;
+  color: var(--texte-etape, #fff);
+  background: none;
+  border: 0;
+  opacity: 0.4;
+}
+
+.etiquettes.presence li.fait {
+  opacity: 1;
+}
+
+.presence .pastille {
+  width: 96px;
+  height: 96px;
+}
+
+.presence li.fait::after {
+  content: "";
+  position: absolute;
+  top: 56px;
+  left: 60px;
+  width: 44px;
+  height: 44px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--juste) var(--coche) center / 28px no-repeat;
+  -webkit-mask: none;
+  mask: none;
+  --coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23fff' d='M8 54 L22 40 L40 58 L78 16 L92 30 L40 86 Z'/%3E%3C/svg%3E");
+}
+
+.etiquettes.presence.tetes li {
+  padding: 0;
+}
+
+.presence.tetes .pastille {
+  width: 112px;
+  height: 112px;
+}
+
+.presence.tetes .pseudo {
+  display: none;
+}
+
+.presence.tetes li.fait::after {
+  top: 70px;
+  left: 74px;
 }
 
 .nouveau {
   animation: rebondir 450ms cubic-bezier(0.3, 1.6, 0.6, 1) both;
 }
 
-/* Pastille sans pseudo à côté, avec l'initiale : taille fixe, quel que soit le texte autour. */
-.pastille.initiale {
-  width: 56px;
-  height: 56px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-width: 4px;
-  font-size: 40px;
-  line-height: 1;
-  color: var(--couleur-initiale);
+/* Tête sans pseudo à côté : taille fixe, quel que soit le texte autour. */
+.pastille.isolee {
+  width: 60px;
+  height: 60px;
 }
 
 /* Joueur déconnecté : assez contrasté pour être lu (4,5:1), et marqué d'une icône pause
@@ -203,7 +334,7 @@ main[data-ecran="lobby"] {
   flex: none;
   width: 0.8em;
   height: 0.8em;
-  background: var(--texte);
+  background: var(--nuit);
   -webkit-mask: var(--masque-pause) center / contain no-repeat;
   mask: var(--masque-pause) center / contain no-repeat;
   --masque-pause: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='14' y='8' width='26' height='84' rx='6'/%3E%3Crect x='60' y='8' width='26' height='84' rx='6'/%3E%3C/svg%3E");
@@ -228,11 +359,11 @@ main[data-ecran="quiz-transition"] .numero {
   text-align: center;
   font-size: 140px;
   line-height: 1.1;
-  color: var(--accent);
+  color: var(--nuit);
   background: var(--panneau);
-  border: 8px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 18px;
-  border-radius: 48px;
+  border-radius: 56px;
   animation: glisser 700ms 200ms cubic-bezier(0.3, 1.3, 0.6, 1) both;
 }
 
@@ -250,28 +381,28 @@ main[data-ecran="quiz-transition"] .numero {
 }
 
 .numero {
+  flex: none;
   margin: 0;
-  padding: 6px 30px;
-  font-size: 48px;
+  padding: 6px 32px;
+  font-size: 44px;
+  white-space: nowrap;
   color: #fff;
-  background: var(--accent);
-  border: 5px solid var(--contour);
-  border-radius: 16px;
-  transform: rotate(-3deg);
+  background: var(--voile-clair);
+  border-radius: 40px;
 }
 
 .barre-temps {
   flex: 1;
-  height: 28px;
+  height: 24px;
   overflow: hidden;
-  border: 4px solid var(--contour);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--piste);
 }
 
 .barre-temps-remplie {
   height: 100%;
-  background: var(--accent);
+  border-radius: 12px;
+  background: var(--or);
 }
 
 /* Durée posée en JavaScript à partir du temps restant envoyé par le serveur. */
@@ -289,7 +420,7 @@ main[data-ecran="quiz-transition"] .numero {
   justify-content: center;
   font-size: 72px;
   background: var(--panneau);
-  border: 6px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 14px;
   border-radius: 50%;
 }
@@ -302,23 +433,24 @@ main[data-ecran="quiz-transition"] .numero {
 }
 
 .chrono.urgent {
-  background: var(--accent);
+  background: var(--action);
   color: #fff;
   animation: trembler 500ms ease-in-out infinite;
 }
 
-/* La plus longue question de la banque tient sur 2 lignes à 64 px. */
+/* La plus longue question de la banque tient sur 2 lignes à 68 px. */
 .question {
-  height: 220px;
+  height: 240px;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0 60px;
   text-align: center;
-  font-size: 64px;
+  text-wrap: balance;
+  font-size: 68px;
   line-height: 1.15;
   background: var(--panneau);
-  border-radius: 32px;
+  border-radius: 44px;
 }
 
 .reponses {
@@ -330,19 +462,19 @@ main[data-ecran="quiz-transition"] .numero {
 }
 
 .reponses li {
-  height: 150px;
+  height: 162px;
   display: flex;
   align-items: center;
   gap: 32px;
-  padding: 0 40px;
+  padding: 0 36px;
   font-size: 56px;
   line-height: 1.1;
-  border-radius: 28px;
+  border-radius: 36px;
 }
 
 .reponses .forme {
-  width: 76px;
-  height: 76px;
+  width: 72px;
+  height: 72px;
 }
 
 .reponses .texte {
@@ -358,7 +490,7 @@ main[data-ecran="quiz-transition"] .numero {
   justify-content: center;
   padding: 16px;
   background: var(--panneau);
-  border: 6px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 14px;
   border-radius: 32px;
 }
@@ -428,15 +560,13 @@ main[data-ecran="quiz-transition"] .numero {
 .reponses li:nth-child(3) { animation-delay: 350ms; }
 .reponses li:nth-child(4) { animation-delay: 450ms; }
 
-/* 10 joueurs sur 2 lignes au plus, à gauche du petit QR code du coin.
-   Un pseudo trop long est coupé avec « … ». */
+/* Une rangée, à gauche du petit QR code du coin. */
 .ont-repondu {
   margin-top: auto;
   padding-right: 220px;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
+/* Un pseudo trop long est coupé avec « … ». */
 .pseudo {
   min-width: 0;
   overflow: hidden;
@@ -446,25 +576,26 @@ main[data-ecran="quiz-transition"] .numero {
 
 .qr-coin {
   position: absolute;
-  right: 40px;
-  bottom: 40px;
-  padding: 10px 10px 4px;
-  border-width: 5px;
-  border-bottom-width: 12px;
-  border-radius: 20px;
+  right: 28px;
+  bottom: 24px;
+  padding: 10px 10px 0;
+  border-width: 0;
+  border-bottom-width: 8px;
+  border-radius: 22px;
   background: var(--panneau);
   text-align: center;
 }
 
 .qr-coin .qr {
   display: block;
-  width: 140px;
-  height: 140px;
+  width: 132px;
+  height: 132px;
 }
 
 .qr-coin p {
   margin: 0;
-  letter-spacing: 6px;
+  line-height: 1.1;
+  letter-spacing: 4px;
 }
 
 /* ---------- Révélation ---------- */
@@ -479,7 +610,7 @@ main[data-ecran="quiz-revelation"] .question {
 }
 
 main[data-ecran="quiz-revelation"] .reponses li {
-  height: 130px;
+  height: 126px;
   font-size: 48px;
   line-height: 1;
   animation: none;
@@ -541,7 +672,7 @@ main[data-ecran="quiz-revelation"] .reponses .forme {
 }
 
 .reponses .bonne {
-  border-width: 10px;
+  border-width: 0;
   border-bottom-width: 18px;
   animation: rebondir 550ms cubic-bezier(0.3, 1.6, 0.6, 1) both;
 }
@@ -553,7 +684,7 @@ main[data-ecran="quiz-revelation"] .reponses .forme {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 5px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 40px;
   background: var(--panneau);
   color: var(--texte);
@@ -567,17 +698,15 @@ main[data-ecran="quiz-revelation"] .reponses .forme {
 
 /* ---------- Classement (révélation et podium) ---------- */
 
-/* Lecture en colonnes : 1 à 5 à gauche, 6 à 10 à droite. */
+/* Deux colonnes, lues de haut en bas (--rangees : libererLeCoin dans tv.js). */
 .classement {
   list-style: none;
   padding: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: repeat(5, auto);
+  grid-template-rows: repeat(var(--rangees, 5), auto);
   grid-auto-flow: column;
-  gap: 8px 40px;
-  /* Place laissée au petit QR code du coin. */
-  padding-right: 220px;
+  gap: 10px 32px;
   font-size: 40px;
 }
 
@@ -585,19 +714,36 @@ main[data-ecran="quiz-revelation"] .reponses .forme {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 0 20px;
-  border-width: 4px;
-  border-bottom-width: 8px;
+  padding: 2px 20px;
+  border-width: 0;
+  border-bottom-width: 6px;
   border-radius: 20px;
   background: var(--panneau);
 }
 
+.classement li.en-tete {
+  background: #FFF0C2;
+}
+
+.classement .pastille {
+  width: 1.25em;
+  height: 1.25em;
+}
+
 .classement .rang {
-  min-width: 70px;
+  min-width: 50px;
+  color: var(--texte-doux);
 }
 
 .classement .pseudo {
   flex: 1;
+}
+
+/* Peu de joueurs : des lignes plus hautes. */
+.classement.aere li {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  font-size: 46px;
 }
 
 /* Interligne fixe : le « ✗ », dessiné par une police de secours, ne doit pas grandir la ligne. */
@@ -612,7 +758,8 @@ main[data-ecran="quiz-revelation"] .reponses .forme {
 }
 
 .gain.zero {
-  background: var(--texte-doux);
+  color: var(--texte-doux);
+  background: none;
 }
 
 /* Changement de rang depuis la manche précédente : la forme compte autant que la couleur. */
@@ -623,11 +770,11 @@ main[data-ecran="quiz-revelation"] .reponses .forme {
 }
 
 .fleche.monte {
-  color: var(--juste);
+  color: var(--texte-juste);
 }
 
 .fleche.descend {
-  color: var(--rate);
+  color: var(--texte-rate);
 }
 
 /* À la révélation, le classement arrive après la bonne réponse. */
@@ -649,23 +796,41 @@ main[data-ecran="quiz-revelation"] .classement {
 /* ---------- Podium ---------- */
 
 main[data-ecran="podium"] {
-  align-items: center;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 660px;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 16px 64px;
+  padding-bottom: 0;
 }
 
+main[data-ecran="podium"][hidden] {
+  display: none;
+}
+
+.podium-tete .titre,
+.podium-tete p {
+  margin: 0;
+}
+
+/* Les trois marches, posées au bas de l'écran. */
 .podium {
-  height: 400px;
+  grid-column: 1;
+  min-height: 0;
   display: flex;
   align-items: flex-end;
-  gap: 32px;
+  justify-content: center;
+  gap: 14px;
 }
 
 .marche {
-  width: 520px;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 640px;
+  max-height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   animation: rebondir 600ms cubic-bezier(0.3, 1.6, 0.6, 1) both;
 }
 
@@ -677,51 +842,168 @@ main[data-ecran="podium"] {
 /* Les ex æquo partagent la même marche. */
 .noms {
   list-style: none;
+  flex-shrink: 0;
+  max-width: 100%;
   margin: 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 24px;
+  gap: 4px 20px;
   font-size: 48px;
+  line-height: 1.15;
 }
 
 .noms li {
+  min-width: 0;
+  max-width: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
+}
+
+.noms .pseudo {
+  max-width: 100%;
+}
+
+.noms .pastille {
+  width: 190px;
+  height: 190px;
+}
+
+.marche-1 .noms .pastille {
+  width: 260px;
+  height: 260px;
+}
+
+/* À deux, côte à côte ; à trois ou plus, en liste. */
+.noms.duo .pastille,
+.marche-1 .noms.duo .pastille {
+  width: 130px;
+  height: 130px;
+}
+
+.noms.duo {
+  flex-wrap: nowrap;
+  font-size: 40px;
+}
+
+.noms.nombreux {
+  font-size: 40px;
+}
+
+.noms.nombreux li {
+  flex-direction: row;
+  gap: 10px;
+}
+
+.noms.nombreux .pastille,
+.marche-1 .noms.nombreux .pastille {
+  width: 72px;
+  height: 72px;
+}
+
+.marche-1 .pastille {
+  animation: sauter 700ms ease-in-out 3.2s 4;
+}
+
+@keyframes sauter {
+  50% { transform: translateY(-26px); }
 }
 
 .socle {
   width: 100%;
+  min-height: 170px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 96px;
-  border-radius: 24px 24px 0 0;
-  background: var(--panneau);
+  border: 0;
+  border-radius: 36px 36px 0 0;
+  color: var(--nuit);
 }
 
-.marche-1 .socle { height: 200px; background: var(--choix-2); }
-.marche-2 .socle { height: 150px; }
-.marche-3 .socle { height: 110px; }
+.socle b {
+  font-size: 120px;
+  line-height: 1;
+}
+
+.socle span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 40px;
+}
+
+.socle .gain {
+  padding: 0 24px;
+}
+
+.marche-1 .socle { height: 400px; background: linear-gradient(#FFD65C, #FFB000); }
+.marche-2 .socle { height: 310px; background: linear-gradient(#F4F2FC, #CBC7E0); }
+.marche-3 .socle { height: 250px; background: linear-gradient(#FFBE90, #E88645); }
 
 .marche.vide {
-  visibility: hidden;
+  display: none;
 }
 
-/* Le classement et les prix se partagent la même place, l'un après l'autre. */
-.bas-podium {
-  width: 100%;
+/* La suite du classement et les prix se partagent la même place, l'un après l'autre. */
+.cote-podium {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  min-height: 0;
+  padding-bottom: 40px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 24px;
 }
 
-.bas-podium > * {
+.cote-podium > ul,
+.cote-podium > ol {
   grid-area: 1 / 1;
 }
 
-main[data-ecran="podium"] .classement {
+.cote-podium .barnabe {
+  grid-row: 2;
+}
+
+.reste-podium {
+  margin: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
+  grid-auto-flow: row;
+  align-content: center;
+  gap: 14px;
   animation: apparaitre 400ms 3.5s both;
+}
+
+.reste-podium li {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-bottom-width: 10px;
+  border-radius: 28px;
+}
+
+/* Tout le monde sur le podium : Barnabé prend la colonne. */
+.reste-podium:empty ~ .barnabe {
+  grid-row: 1 / 3;
+  align-self: center;
+  flex-direction: column;
+}
+
+.reste-podium:empty ~ .barnabe p::before {
+  display: none;
+}
+
+.reste-podium:empty ~ .barnabe svg {
+  width: 400px;
+  height: 384px;
+}
+
+.prix-podium:not([hidden]) ~ .barnabe {
+  grid-row: 2;
 }
 
 /* Avec des prix (quiz), le classement s'efface à 11 s pour leur laisser la place. */
@@ -733,21 +1015,21 @@ main[data-ecran="podium"] .classement {
   to { opacity: 0; }
 }
 
-/* Prix de fin de partie : 2 colonnes, 2 lignes au plus. */
+/* Prix de fin de partie : quatre au plus. */
 .prix-podium {
   list-style: none;
   margin: 0;
-  padding: 0 220px 0 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-content: start;
-  gap: 20px 40px;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 16px;
 }
 
 .prix-podium li {
-  padding: 6px 24px;
-  border: 6px solid var(--contour);
-  border-bottom-width: 14px;
+  padding: 8px 28px 10px;
+  border: 0 solid var(--relief);
+  border-bottom-width: 10px;
   border-radius: 28px;
   background: var(--panneau);
   animation: rebondir 550ms cubic-bezier(0.3, 1.6, 0.6, 1) both;
@@ -761,9 +1043,11 @@ main[data-ecran="podium"] .classement {
 .haut-prix {
   margin: 0;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 24px;
+  column-gap: 24px;
   font-size: 40px;
+  line-height: 1.15;
 }
 
 .titre-prix {
@@ -781,7 +1065,8 @@ main[data-ecran="podium"] .classement {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 48px;
+  font-size: 44px;
+  line-height: 1.2;
 }
 
 /* La question piège tient sur 2 lignes, coupée avec « … » si elle est plus longue. */
@@ -794,9 +1079,6 @@ main[data-ecran="podium"] .classement {
   line-height: 1.2;
 }
 
-/* ---------- Sons : bandeau de déblocage et planches /tv?sons et /tv?extraits ---------- */
-
-/* Lus depuis le PC, pas à 3 mètres : ils peuvent rester petits. */
 /* ---------- Pause de l'hôte ---------- */
 
 /* !important : les barres de temps ont leur animation dans l'attribut style. */
@@ -813,18 +1095,19 @@ main[data-ecran="podium"] .classement {
   align-items: center;
   justify-content: center;
   gap: 24px;
-  background: rgba(255, 241, 204, 0.92);
+  background: rgba(20, 8, 60, 0.88);
   text-align: center;
 }
 
 .pause-titre {
   margin: 0;
-  padding: 24px 96px;
-  border: 6px solid var(--contour);
-  border-bottom-width: 14px;
-  border-radius: 32px;
+  padding: 20px 110px 28px;
+  border: 0 solid var(--relief);
+  border-bottom-width: 18px;
+  border-radius: 56px;
   background: var(--panneau);
   font-size: 160px;
+  line-height: 1.1;
 }
 
 /* ---------- Connexion au serveur ---------- */
@@ -832,7 +1115,28 @@ main[data-ecran="podium"] .classement {
 main[data-ecran="connexion"] {
   align-items: center;
   justify-content: center;
+  gap: 48px;
 }
+
+main[data-ecran="connexion"] .logo {
+  font-size: 190px;
+}
+
+.points-attente {
+  display: flex;
+  gap: 24px;
+}
+
+.points-attente i {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--or);
+  animation: clignoter 1.2s ease-in-out infinite;
+}
+
+.points-attente i:nth-child(2) { animation-delay: 200ms; }
+.points-attente i:nth-child(3) { animation-delay: 400ms; }
 
 /* Coupure pendant la soirée : l'écran en cours reste visible, le bandeau prévient. */
 .bandeau-connexion {
@@ -844,24 +1148,26 @@ main[data-ecran="connexion"] {
   padding: 16px;
   text-align: center;
   background: var(--rate);
-  color: var(--panneau);
+  color: #fff;
   font-size: 48px;
 }
 
 .bandeau-son {
   position: absolute;
   left: 50%;
-  bottom: 24px;
+  bottom: 14px;
   transform: translateX(-50%);
   margin: 0;
-  padding: 8px 28px;
-  border: 4px solid var(--contour);
+  padding: 6px 32px;
+  white-space: nowrap;
   border-radius: 999px;
-  background: var(--panneau);
-  color: var(--texte-doux);
+  background: var(--nuit);
+  color: var(--accent);
   font-size: 40px;
-  opacity: 0.85;
+  line-height: 1.2;
 }
+
+/* ---------- Planches /tv?sons et /tv?extraits : lues depuis le PC, elles peuvent rester petites ---------- */
 
 .planche-sons {
   position: absolute;
@@ -957,15 +1263,14 @@ main[data-ecran="connexion"] {
 }
 
 .planche-nuancier .alerte-logo {
-  color: var(--rate);
+  color: var(--texte-rate);
   font-weight: bold;
 }
 
 /* ---------- Format, tableau des points globaux et grand gagnant ---------- */
 
 .format-tv {
-  margin-top: 12px;
-  font-size: 44px;
+  font-size: 40px;
 }
 
 main[data-ecran="tableau"],
@@ -996,8 +1301,4 @@ main[data-ecran="grandGagnant"] {
   gap: 24px;
   font-size: 120px;
   color: var(--accent);
-}
-
-.noms .medaille {
-  font-size: 40px;
 }

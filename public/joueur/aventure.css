@@ -1,17 +1,8 @@
 /* La grande expédition sur le téléphone (docs/aventure.md). */
 
-.score-entete {
-  margin-right: auto;
-  padding: 2px 12px;
-  white-space: nowrap;
-  background: var(--panneau);
-  border: 3px solid var(--contour);
-  border-radius: 20px;
-}
-
 #ma-pastille {
-  width: 44px;
-  height: 44px;
+  width: 50px;
+  height: 50px;
 }
 
 /* Le pseudo est déjà en haut de la manette : la place sert aux boutons. */
@@ -19,22 +10,25 @@
   display: none;
 }
 
+/* Ce qu'il y a à faire : une pastille dorée quand c'est au joueur, discrète quand il regarde. */
 .consigne {
-  margin: 8px 20px 0;
-  padding: 4px 12px;
-  text-align: center;
+  align-self: center;
+  margin: 10px 20px 0;
+  padding: 4px 18px;
+  font-size: 18px;
   color: var(--texte-doux);
-}
-
-.consigne.a-toi {
-  color: #fff;
-  background: var(--texte);
+  background: var(--piste);
   border-radius: 20px;
 }
 
+.consigne.a-toi {
+  color: var(--nuit);
+  background: var(--or);
+}
+
 .coucou-animal {
-  width: 120px;
-  height: 120px;
+  width: 104px;
+  height: 104px;
   padding: 0;
   border: 0;
   background: none;
@@ -63,18 +57,18 @@
   min-width: 0;
   padding: 4px;
   background: var(--panneau);
-  border: 3px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 6px;
   border-radius: 16px;
 }
 
 .bouton-animal.choisi {
-  background: var(--piste);
-  border-color: var(--accent);
+  background: #FFF0C2;
+  outline: 4px solid var(--or);
 }
 
 .bouton-animal:disabled {
-  opacity: 0.25;
+  opacity: 0.3;
 }
 
 .outils-roue {
@@ -90,10 +84,26 @@
   width: 100%;
 }
 
-.outils-roue summary {
+/* Ce qui est replié : une ligne discrète, avec sa flèche. */
+.outils-roue summary,
+.jeu-a-la-main summary,
+.ambiance-pause summary {
   padding: 10px;
   text-align: center;
+  font-size: 19px;
   color: var(--texte-doux);
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.outils-roue summary::after,
+.jeu-a-la-main summary::after,
+.ambiance-pause summary::after {
+  content: ' ▾';
 }
 
 .jeu-a-la-main {
@@ -101,27 +111,42 @@
   max-width: 420px;
 }
 
-.jeu-a-la-main summary {
-  padding: 10px;
-  text-align: center;
-  color: var(--texte-doux);
-}
-
 /* Le contenu reste centré comme quand il était directement dans l'écran. */
-.jeu-a-la-main .etape-mode,
-.jeu-a-la-main > .bouton {
+.jeu-a-la-main .etape-mode {
   margin-left: auto;
   margin-right: auto;
 }
 
-.jeu-a-la-main > .bouton {
-  display: block;
-  width: 100%;
-  margin-top: 12px;
+/* Les options du jeu choisi et « Lancer », collés en bas pendant que les jeux défilent. */
+.barre-lancer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: grid;
+  gap: 8px;
+  margin: 0 -20px -20px;
+  padding: 12px 20px 16px;
+  background: var(--fond);
+  border-radius: 24px 24px 0 0;
 }
 
-.jeu-a-la-main > .bouton[hidden] {
+/* L'hôte choisit un jeu : la roue et la liste d'abord, son animal tout en bas. */
+.choix-du-jeu #est-hote,
+.choix-du-jeu #coucou,
+.choix-du-jeu #format-choisi {
   display: none;
+}
+
+.choix-du-jeu #mon-animal,
+.choix-du-jeu #animaux,
+.choix-du-jeu .choix-accessoires,
+.choix-du-jeu #changer-format-attente {
+  order: 3;
+}
+
+.choix-du-jeu .outils-roue,
+.choix-du-jeu .jeu-a-la-main {
+  order: 0;
 }
 
 .liste-roue {
@@ -149,11 +174,16 @@
 }
 
 .choix-accessoires {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
   width: 100%;
   max-width: 420px;
+}
+
+.choix-accessoires .bouton-animal {
+  width: 66px;
 }
 
 .nouvel-accessoire {
@@ -174,43 +204,49 @@
   gap: 8px;
   width: 100%;
   max-width: 420px;
-  margin-bottom: 8px;
-  padding-bottom: 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .filtres-modes .filtre {
   flex: none;
-  min-height: 44px;
-  padding: 2px 14px;
-  font-size: 17px;
-  border-width: 3px;
-  border-bottom-width: 6px;
+  min-height: 40px;
+  padding: 2px 13px;
+  font-size: 16px;
+  border-width: 0;
+  border-radius: 20px;
+}
+
+/* Trois jeux par ligne : la liste entière se parcourt en deux gestes. */
+.choix-modes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .choix-modes .bouton-mode {
   position: relative;
-  min-height: 118px;
+  min-height: 112px;
   justify-content: flex-start;
-  padding-top: 8px;
+  padding: 6px 4px 4px;
+  font-size: 16px;
 }
 
 .image-jeu {
-  font-size: 38px;
+  font-size: 34px;
   line-height: 1.2;
 }
 
 .choix-modes .bouton-mode small {
-  margin-top: 2px;
-  font-size: 14px;
+  margin-top: auto;
+  font-size: 13px;
 }
 
 .choix-modes .bouton-mode.choisi::after {
   content: '✓';
   position: absolute;
   top: 4px;
-  right: 10px;
+  right: 8px;
 }
 
 /* ---------- Accueil ---------- */
@@ -220,6 +256,11 @@
   justify-content: center;
   width: 100%;
   overflow: hidden;
+}
+
+/* Ils dépassent du haut de la carte. */
+main > .parade {
+  margin-bottom: -22px;
 }
 
 .parade svg {
@@ -237,14 +278,8 @@
   50% { transform: translateY(-12px) rotate(4deg); }
 }
 
-.titre-accueil {
-  margin: 0;
-  font-size: 68px;
-  color: var(--accent);
-}
-
-main > .accroche {
-  margin-bottom: 14px;
+main[data-ecran="rejoindre"] .carte {
+  position: relative;
 }
 
 .lien {
@@ -271,10 +306,9 @@ main > .accroche {
   height: 56px;
   padding: 0;
   font-size: 30px;
-  background: var(--panneau);
-  border: 3px solid var(--contour);
-  border-bottom-width: 6px;
-  border-radius: 16px;
+  background: var(--voile-clair);
+  border: 0;
+  border-radius: 20px;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -295,8 +329,8 @@ main > .accroche {
   margin: 0;
   text-align: center;
   font-size: 84px;
-  color: var(--juste);
-  -webkit-text-stroke: 3px var(--contour);
+  color: var(--texte-juste);
+  -webkit-text-stroke: 12px var(--nuit);
   paint-order: stroke;
   opacity: 0;
   pointer-events: none;
@@ -324,14 +358,26 @@ main > .accroche {
 }
 
 #annonce-titre {
-  color: #fff;
-  background: var(--accent);
+  margin-bottom: 0;
+  padding: 0;
+  font-size: 44px;
+  color: var(--accent);
+  background: none;
+  border: 0;
+}
+
+main[data-ecran="avant_jeu"] .onglet-options {
+  margin-top: 12px;
 }
 
 /* Jeu unique ou aventure. */
-.choix-type:not(.choisi) {
-  color: var(--texte);
+.choix-type {
+  color: var(--nuit);
   background: var(--panneau);
+}
+
+.choix-type.choisi {
+  background: var(--choisi);
 }
 
 .choix-type small {

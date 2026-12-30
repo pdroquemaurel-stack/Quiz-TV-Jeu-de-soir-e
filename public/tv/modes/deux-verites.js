@@ -13,7 +13,7 @@ modesTv['deux-verites'] = {
   },
   vote(salle, nouvelleEtape) {
     const { passage, total, auteur, phrases, ontRepondu } = salle.etatMode;
-    afficherReponses(voteDv, salle, nouvelleEtape, `${passage}/${total}`, ontRepondu);
+    afficherReponses(voteDv, salle, nouvelleEtape, `${passage}/${total}`, ontRepondu, salle.joueurs.filter((joueur) => joueur.pseudo !== auteur));
     voteDv.titre.textContent = `Quel est le mensonge de ${auteur} ?`;
     // Une phrase longue tient sur une ligne, en plus petit : la place des réponses est comptée.
     voteDv.phrases.classList.toggle('longues', Math.max(...phrases.map((phrase) => phrase.length)) > 55);

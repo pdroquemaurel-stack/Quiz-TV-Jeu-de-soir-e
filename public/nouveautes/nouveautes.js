@@ -1,10 +1,26 @@
 // Visite guidée des nouveautés (/nouveautes) : flèches ← →. Les écrans sont ceux des
 // répétitions générales de la TV et du téléphone, dans deux cadres.
-// /nouveautes/?avant montre la visite précédente, celle de la grande mise à jour de décembre.
+// Les visites précédentes : /nouveautes/?chantiers (sept chantiers), /nouveautes/?avant (décembre).
 
 // tv et tel : clés de commun/demo-etats.json. scene : bouton de la répétition de l'expédition.
+const pagesPlateau = [
+  { chapitre: '1. Le plateau télé', titre: 'Quiz TV a une nouvelle allure', scene: 'Arrivée', legende: 'Un logo, des projecteurs, des fonds sombres : les couleurs des réponses et les animaux ressortent. Les règles n’ont pas changé.' },
+  { chapitre: '1. Le plateau télé', titre: 'Un choix de jeu qui se lit de loin', scene: 'Roue', legende: 'La roue, l’explication, la carte et la cérémonie partagent le même décor.' },
+  { chapitre: '1. Le plateau télé', titre: 'Le podium', scene: 'Podium', legende: 'Les animaux montent sur les marches, avec leur vrai score.' },
+
+  { chapitre: '2. Une couleur par famille', titre: 'Bleu : culture', tv: 'quiz-question', tel: 'quiz-repondre', legende: 'En bas, les animaux : une coche pour ceux qui ont répondu, pâles pour ceux qu’on attend.' },
+  { chapitre: '2. Une couleur par famille', titre: 'Orange : vitesse', tv: 'vrai-faux-question', tel: 'vrai-faux-repondre', legende: 'Vrai ou faux, La rafale, Plus ou moins, Petit bac…' },
+  { chapitre: '2. Une couleur par famille', titre: 'Violet : bluff', tv: 'menteur-encheres', tel: 'menteur-jouer', legende: 'Le bluff, Undercover, Menteur, Le village endormi…' },
+  { chapitre: '2. Une couleur par famille', titre: 'Rose : rire', tv: 'rebus-question', tel: 'rebus-deviner', legende: 'Même réponse, Qui de nous ?, La légende, Rébus d’emojis…' },
+  { chapitre: '2. Une couleur par famille', titre: 'Vert et turquoise : dessin, musique, images', tv: 'nuancier-choix', tel: 'nuancier-nuancier', legende: 'Dessine et devine, Blind test, Nuancier, Cherche & trouve…' },
+
+  { chapitre: '3. Le téléphone', titre: 'Ce qu’il faut faire, en doré', tv: 'defi-encheres-encheres', tel: 'defi-encheres-encheres', legende: '« À toi de jouer » quand il faut toucher l’écran, « Regarde la TV » sinon.' },
+  { chapitre: '3. Le téléphone', titre: 'Son animal réagit au résultat', tv: 'quiz-revelation', tel: 'quiz-resultat', legende: 'Content ou dépité, avec son score et son rang en dessous.' },
+  { chapitre: '3. Le téléphone', titre: 'Un seul menu pour l’hôte', scene: 'Arrivée', tel: 'quiz-attente_question', legende: 'Pause, exclusion et fin de partie sont derrière « Menu ». Dernière page : → revient au début. Les visites précédentes : /nouveautes/?chantiers et /nouveautes/?avant.', arrivee: () => { cadreTelephone.document.getElementById('menu-hote').hidden = false; } },
+];
+
 const pagesChantiers = [
-  { chapitre: '1. Exclure un joueur', titre: 'L’hôte choisit qui sort', scene: 'Arrivée', tel: 'quiz-attente_question', legende: 'Bouton 👥 en salle d’attente et entre les jeux, menu de pause pendant une partie. Le jeu continue sans attendre l’absent.', arrivee: () => montrerExclusion(false) },
+  { chapitre: '1. Exclure un joueur', titre: 'L’hôte choisit qui sort', scene: 'Arrivée', tel: 'quiz-attente_question', legende: 'Dans le menu de l’hôte, en haut de son téléphone. Le jeu continue sans attendre l’absent.', arrivee: () => montrerExclusion(false) },
   { chapitre: '1. Exclure un joueur', titre: 'Une confirmation avant', scene: 'Arrivée', tel: 'quiz-attente_question', legende: 'Le téléphone exclu revient à l’écran de connexion, avec un message. Il ne se reconnecte pas tout seul, mais peut rejoindre à neuf.', arrivee: () => montrerExclusion(true) },
   { chapitre: '2. Compteurs de contenu', titre: 'Combien de questions reste-t-il ?', legende: 'Dans admin.html : choisis le dossier data, la page compte tout, avec le détail par catégorie ou par niveau.', images: ['/nouveautes/compteurs.jpg'], colonnes: 1 },
 
@@ -66,7 +82,9 @@ const pagesDeDecembre = [
   { chapitre: 'Contenu : Qui suis-je ?', titre: '448 personnages, tous avec photo', tv: 'qui-suis-je-jeu', tel: 'qui-suis-je-repondre', legende: 'Contre 211 avant. C’est la dernière page : → revient au début.' },
 ];
 
-const pages = new URLSearchParams(location.search).has('avant') ? pagesDeDecembre : pagesChantiers;
+const adresse = new URLSearchParams(location.search);
+const visitesPassees = adresse.has('avant') ? pagesDeDecembre : pagesChantiers;
+const pages = adresse.has('avant') || adresse.has('chantiers') ? visitesPassees : pagesPlateau;
 
 const $ = (id) => document.getElementById(id);
 const cadreTv = $('tv').firstElementChild.contentWindow;
@@ -160,6 +178,7 @@ function chargerMaison() {
 function montrer(index) {
   courante = (index + pages.length) % pages.length;
   const page = pages[courante];
+  changerMonde(mondeDuJeu(Object.values(MONDES).flat().find((mode) => page.tv?.startsWith(`${mode}-`))));
   $('chapitre').textContent = page.chapitre;
   $('titre').textContent = page.titre;
   $('legende').textContent = page.legende;
@@ -177,6 +196,7 @@ function montrer(index) {
   $('tv').hidden = enGalerie;
   $('telephone').hidden = !page.tel;
   cadreTelephone.fermerExclusion();
+  cadreTelephone.document.getElementById('menu-hote').hidden = true;
   if (enGalerie) remplirGalerie(page);
   if (page.scene) cadreTv.montrerScene(page.scene);
   if (page.tv) cadreTv.montrerEcranDeJeu(page.tv);
@@ -200,10 +220,10 @@ function remplirGalerie({ images, cartes, colonnes, pleines }) {
 function ajusterCadres() {
   const { width, height } = $('scenes').getBoundingClientRect();
   const avecTelephone = !$('telephone').hidden;
-  const hauteurTelephone = Math.min(height, 780);
-  const largeurTelephone = avecTelephone ? hauteurTelephone / 2 + 28 : 0;
+  const hauteurTelephone = Math.min(height - 12, 780);
+  const largeurTelephone = avecTelephone ? hauteurTelephone / 2 + 52 : 0;
   poser($('telephone'), 390, 780, hauteurTelephone / 780);
-  poser($('tv'), 1920, 1080, Math.min((width - largeurTelephone) / 1928, height / 1088));
+  poser($('tv'), 1920, 1080, Math.min((width - largeurTelephone) / 1928, (height - 12) / 1080));
 }
 
 function poser(cadre, largeur, hauteur, echelle) {

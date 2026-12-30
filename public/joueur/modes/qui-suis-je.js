@@ -120,6 +120,7 @@ function afficherBilanQsj(vue) {
   const resultat = document.getElementById('qsj-resultat');
   resultat.textContent = texteResultatQsj(vue);
   resultat.classList.toggle('juste', vue.estActif && vue.points > 0);
+  resultat.classList.toggle('neutre', !vue.estActif);
   document.getElementById('qsj-liste-trouves').textContent = nombre ? `Trouvés : ${vue.trouves.join(', ')}` : '';
   document.getElementById('qsj-liste-passes').textContent = vue.passes.length ? `Passés : ${vue.passes.join(', ')}` : '';
   document.getElementById('qsj-non-trouve').textContent = vue.nonTrouve ? `Pas trouvé : ${vue.nonTrouve}` : '';

@@ -1,0 +1,37 @@
+/* Le studio : une lumière qui descend, trois projecteurs et un sol éclairé (decor.js). Tout est
+   immobile ; seul un changement de monde fond d'une couleur à l'autre, en opacité, pour le stick. */
+.decor {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(110% 85% at 50% 0, var(--monde-haut), var(--monde-bas));
+}
+
+.decor svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.decor.ancien {
+  animation: fondre 700ms ease-out both;
+}
+
+@keyframes fondre {
+  to { opacity: 0; }
+}
+
+/* ---------- La marque ---------- */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.24em;
+  margin: 0;
+  line-height: 1;
+}
+
+.logo img {
+  width: 1.5em;
+  height: auto;
+}

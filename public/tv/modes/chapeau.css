@@ -32,7 +32,7 @@
 .ch-trouves {
   font-size: 120px;
   font-weight: 700;
-  color: var(--juste);
+  color: var(--texte-juste);
 }
 
 .ch-restants {
@@ -125,13 +125,17 @@ main[data-ecran="chapeau-finManche"] .tv-haut {
   gap: 16px 24px;
 }
 
+main[data-ecran="chapeau-bilan"] .ch-mots-trouves {
+  margin: auto 0;
+}
+
 .ch-mots-trouves li {
   padding: 8px 28px;
   font-size: 56px;
   font-weight: 600;
   color: #fff;
   background: var(--juste);
-  border: 5px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 24px;
 }
 

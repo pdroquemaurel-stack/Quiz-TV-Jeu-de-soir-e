@@ -25,7 +25,7 @@ function afficherRechercheCompte(salle, nouvelleEtape) {
 // Une ligne : pastille, résultat, écart, points de la manche.
 function ligneResultatCompte(joueur, ligne) {
   const element = document.createElement('li');
-  element.append(pastilleInitiale(joueur));
+  element.append(pastilleIsolee(joueur));
   if (!ligne) {
     element.classList.add('sans-proposition');
     element.append(texte('lceb-ecart', 'pas de proposition'));

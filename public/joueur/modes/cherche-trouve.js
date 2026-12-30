@@ -93,6 +93,7 @@ function afficherRechercheCt(vue) {
   else if (vue.rates) etat += ` · ${vue.rates} raté${vue.rates > 1 ? 's' : ''}`;
   document.getElementById('ct-etat-joueur').textContent = etat;
   document.getElementById('ct-resultat-joueur').hidden = true;
+  document.querySelector('.ct-scene').classList.remove('reduite');
   if (nouvelleManche) {
     // Nouvelle manche : toute la scène, sans le cercle de la manche d'avant.
     ouvrirSceneCt(vue.scene, () => {
@@ -119,6 +120,7 @@ function afficherRevelationCt(vue) {
   document.getElementById('rang-ct').textContent = texteRang(vue.rang);
   document.getElementById('ct-suivant').hidden = !vue.estHote;
   document.getElementById('ct-resultat-joueur').hidden = false;
+  document.querySelector('.ct-scene').classList.add('reduite');
   if (nouvelleRevelation) {
     ouvrirSceneCt(vue.scene, () => montrerDetailCt(visionneuseJoueurCt.visionneuse, vue.position, 260));
   }

@@ -13,7 +13,7 @@ function animerLobby(salle) {
   const absent = salle.joueurs.find((joueur) => !joueur.connecte);
   const arrivant = salle.joueurs.find((joueur) => joueur.id === dernierArrivant);
   const main = document.querySelector('main[data-ecran="lobby"]');
-  main.classList.toggle('charge', salle.joueurs.length > 4);
+  main.classList.toggle('charge', salle.joueurs.length > 5);
   if (absent) faireParler('barnabe-lobby', salle, 'deconnexion', absent.id, valeursDe(absent));
   else if (arrivant) faireParler('barnabe-lobby', salle, 'arrivee', arrivant.id, valeursDe(arrivant));
   else faireParler('barnabe-lobby', salle, 'salleVide', 'vide');
@@ -43,11 +43,11 @@ function quartier(index, total) {
 // Le nom suit le rayon : lisible quelle que soit sa longueur.
 function dessinerRoue(quartiers) {
   if (quartiers.length === 1) {
-    return `<circle r="400" fill="${TEINTES_ROUE[0]}" stroke="${CONTOUR}" stroke-width="10"/><text y="-200" class="nom-quartier">${quartiers[0].nom}</text>`;
+    return `<circle r="400" fill="${TEINTES_ROUE[0]}" stroke="#fff" stroke-width="8"/><text y="-200" class="nom-quartier">${quartiers[0].nom}</text>`;
   }
-  return quartiers.map(({ nom }, index) => `<path d="${quartier(index, quartiers.length)}" fill="${TEINTES_ROUE[index % TEINTES_ROUE.length]}" stroke="${CONTOUR}" stroke-width="10"/>`
+  return quartiers.map(({ nom }, index) => `<path d="${quartier(index, quartiers.length)}" fill="${TEINTES_ROUE[index % TEINTES_ROUE.length]}" stroke="#fff" stroke-width="8"/>`
     + `<g transform="rotate(${(index * 360) / quartiers.length - 90})"><text x="232" y="14" class="nom-quartier">${nom.replace(/^Le défi des /, '').replace('Le compte est bon', 'Le compte').replace('Mot le plus long', 'Mot long')}</text></g>`).join('')
-    + `<circle r="52" fill="#fff" stroke="${CONTOUR}" stroke-width="10"/>`;
+    + `<circle r="62" fill="#fff"/><circle r="36" fill="#F03A7E"/>`;
 }
 
 function afficherRoue(salle) {
@@ -84,18 +84,7 @@ function afficherExplication(salle) {
     carte.textContent = regle;
     return carte;
   }));
-  document.querySelector('main[data-ecran="explication"]').classList.toggle('charge', salle.joueurs.length > 5);
-  document.getElementById('explication-prets').replaceChildren(...salle.joueurs
-    .filter((joueur) => joueur.connecte)
-    .map((joueur) => {
-      const element = document.createElement('li');
-      const pret = annonce.prets.includes(joueur.id);
-      const tete = pastille(joueur.couleur);
-      if (pret) tete.classList.add('ravi');
-      element.classList.toggle('pret', pret);
-      element.append(tete, texte('pseudo', pret ? `${joueur.pseudo} ✓` : joueur.pseudo));
-      return element;
-    }));
+  remplirPresence(document.getElementById('explication-prets'), salle.joueurs.filter((joueur) => joueur.connecte), annonce.prets);
   const options = document.getElementById('explication-options');
   options.hidden = !salle.reglages;
   if (salle.reglages) options.textContent = `${salle.reglages.titre} : ${salle.reglages.resume}`;
@@ -132,7 +121,8 @@ function pupitre(salle, ligne) {
   const score = texte('score', ligne.pointsGlobaux);
   score.dataset.depart = ligne.pointsGlobaux - gain;
   score.dataset.arrivee = ligne.pointsGlobaux;
-  face.append(texte('pseudo', ligne.pseudo), score, texte('gain', gain > 0 ? `+${gain}` : '+0'));
+  face.append(texte('pseudo', ligne.pseudo), score);
+  if (gain > 0) face.append(texte('gain', `+${gain}`));
   element.append(candidat, face);
   griserSiDeconnecte(element, ligne);
   return element;

@@ -45,6 +45,8 @@ function lancerDemo() {
   const barre = document.createElement('div');
   barre.className = 'planche-sons';
   let courante = 0;
+  // Pas de salle, donc pas de QR code : le logo à sa place.
+  for (const image of document.querySelectorAll('.qr')) image.addEventListener('error', () => { image.src = '/commun/logo.svg'; });
   const montrer = (index) => {
     document.querySelector('.planche-barnabe')?.remove();
     courante = (index + scenes.length) % scenes.length;

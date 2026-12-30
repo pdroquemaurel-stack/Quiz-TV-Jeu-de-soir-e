@@ -156,7 +156,7 @@ function texteDebatPb(vue) {
 }
 
 function afficherValidationPb(vue) {
-  document.getElementById('pb-debat').textContent = `Débat : ${texteDebatPb(vue)} · Regarde la TV`;
+  document.getElementById('pb-debat').textContent = `Débat : ${texteDebatPb(vue)}`;
   const carte = document.getElementById('pb-ma-reponse');
   carte.classList.toggle('juste', Boolean(vue.maReponse?.acceptee));
   carte.classList.toggle('sans-reponse', !vue.maReponse);

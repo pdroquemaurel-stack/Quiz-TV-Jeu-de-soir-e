@@ -46,7 +46,7 @@ function texteVerdict(groupes, unanimite) {
   return `${enTete.join(' et ')} !`;
 }
 
-// Libellé en gros, joueurs du groupe en pastilles à initiale (5 au plus, puis « +N »), points gagnés.
+// Libellé en gros, joueurs du groupe en têtes seules (5 au plus, puis « +N »), points gagnés.
 // Les pseudos sont dans le classement, à droite : à 40 px, ils ne tiendraient pas dans la carte.
 function carteGroupe(groupe, joueurDe) {
   const element = document.createElement('li');

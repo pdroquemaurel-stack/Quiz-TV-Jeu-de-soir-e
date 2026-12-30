@@ -25,7 +25,7 @@ function afficherRechercheMot(salle, nouvelleEtape) {
 // Une ligne : pastille, mot en tuiles, longueur, ✓ ou ✗ et sa raison, points de la manche.
 function ligneMot(joueur, ligne) {
   const element = document.createElement('li');
-  element.append(pastilleInitiale(joueur));
+  element.append(pastilleIsolee(joueur));
   if (!ligne) {
     element.classList.add('sans-mot');
     element.append(texte('mlpl-verdict', 'pas de mot'));
