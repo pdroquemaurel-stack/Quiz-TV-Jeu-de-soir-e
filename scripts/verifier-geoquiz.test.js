@@ -3,6 +3,15 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { MIN_PAR_DIFFICULTE, verifierGeoquiz } from './verifier-geoquiz.js';
 
+function photo(numero, modifications = {}) {
+  return {
+    image: `https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Photo_${numero}.jpg/1920px-Photo_${numero}.jpg`,
+    auteur: 'Une photographe',
+    licence: 'CC BY-SA 4.0',
+    ...modifications,
+  };
+}
+
 function lieu(numero, modifications = {}) {
   return {
     id: `l${numero}`,
@@ -10,10 +19,8 @@ function lieu(numero, modifications = {}) {
     pays: 'France',
     lat: 48.8584,
     lng: 2.2945,
-    image: `https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Photo_${numero}.jpg/1920px-Photo_${numero}.jpg`,
-    auteur: 'Une photographe',
-    licence: 'CC BY-SA 4.0',
     difficulte: 1 + (numero % 3),
+    photos: [photo(numero), photo(`${numero}b`)],
     ...modifications,
   };
 }
@@ -56,11 +63,11 @@ test('géoquiz : champ en trop ou manquant', () => {
   erreurAttendue(sansPays, [], 'pays vide');
 });
 
-test('géoquiz : nom, pays, auteur ou licence vides', () => {
+test('géoquiz : nom ou pays vides, auteur ou licence de photo vides', () => {
   erreurAttendue(pack({ nom: '  ' }), [], 'nom vide');
   erreurAttendue(pack({ pays: '' }), [], 'pays vide');
-  erreurAttendue(pack({ auteur: '' }), [], 'auteur vide');
-  erreurAttendue(pack({ licence: '' }), [], 'licence vide');
+  erreurAttendue(pack({ photos: [photo(1), photo(2, { auteur: '' })] }), [], 'photo 2 : auteur vide');
+  erreurAttendue(pack({ photos: [photo(1, { licence: '' })] }), [], 'licence vide');
 });
 
 test('géoquiz : coordonnées hors bornes ou qui ne sont pas des nombres', () => {
@@ -72,9 +79,16 @@ test('géoquiz : coordonnées hors bornes ou qui ne sont pas des nombres', () =>
 });
 
 test('géoquiz : image hors de Wikimedia ou en http', () => {
-  erreurAttendue(pack({ image: 'https://example.com/photo.jpg' }), [], 'image');
-  erreurAttendue(pack({ image: 'http://upload.wikimedia.org/a.jpg' }), [], 'image');
-  assert.deepEqual(verifierGeoquiz(pack({ image: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/A.jpg' }), []), []);
+  erreurAttendue(pack({ photos: [photo(1, { image: 'https://example.com/photo.jpg' })] }), [], 'image');
+  erreurAttendue(pack({ photos: [photo(1, { image: 'http://upload.wikimedia.org/a.jpg' })] }), [], 'image');
+  assert.deepEqual(verifierGeoquiz(pack({ photos: [photo(1, { image: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/A.jpg' })] }), []), []);
+});
+
+test('géoquiz : au moins une photo par lieu, jamais deux fois la même', () => {
+  erreurAttendue(pack({ photos: [] }), [], 'au moins une photo');
+  erreurAttendue(pack({ photos: undefined }), [], 'au moins une photo');
+  erreurAttendue(pack({ photos: [photo(1), photo(1)] }), [], 'photo en double');
+  erreurAttendue(pack({ photos: [photo(1, { largeur: 1920 })] }), [], 'champ(s) en trop : largeur');
 });
 
 test('géoquiz : difficulté hors de 1, 2, 3', () => {

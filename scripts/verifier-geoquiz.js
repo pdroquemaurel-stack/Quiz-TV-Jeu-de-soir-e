@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-const CHAMPS = ['id', 'nom', 'pays', 'lat', 'lng', 'image', 'auteur', 'licence', 'difficulte'];
+const CHAMPS = ['id', 'nom', 'pays', 'lat', 'lng', 'difficulte', 'photos'];
+const CHAMPS_PHOTO = ['image', 'auteur', 'licence'];
 const HOTE_IMAGES = /^https:\/\/(upload|thumb)\.wikimedia\.org\//;
 const NOMS_DIFFICULTES = { 1: 'faciles', 2: 'moyens', 3: 'difficiles' };
 // Une partie de 10 manches demande 4 faciles, 4 moyens et 2 difficiles : on garde de la marge
@@ -16,21 +17,38 @@ function nombreEntre(valeur, min, max) {
   return typeof valeur === 'number' && Number.isFinite(valeur) && valeur >= min && valeur <= max;
 }
 
+function erreursChampsEnTrop(objet, champs) {
+  const enTrop = Object.keys(objet).filter((champ) => !champs.includes(champ));
+  return enTrop.length ? [`champ(s) en trop : ${enTrop.join(', ')}`] : [];
+}
+
+function erreursPhoto(photo) {
+  if (typeof photo !== 'object' || photo === null) return ['ce n\'est pas un objet'];
+  const erreurs = erreursChampsEnTrop(photo, CHAMPS_PHOTO);
+  if (typeof photo.image !== 'string' || !HOTE_IMAGES.test(photo.image)) {
+    erreurs.push('image doit être une adresse https de upload.wikimedia.org ou thumb.wikimedia.org');
+  }
+  if (!texteNonVide(photo.auteur)) erreurs.push('auteur vide ou absent');
+  if (!texteNonVide(photo.licence)) erreurs.push('licence vide ou absente');
+  return erreurs;
+}
+
+function erreursPhotos(photos) {
+  if (!Array.isArray(photos) || photos.length === 0) return ['photos doit être une liste d\'au moins une photo'];
+  const erreurs = photos.flatMap((photo, i) => erreursPhoto(photo).map((erreur) => `photo ${i + 1} : ${erreur}`));
+  if (new Set(photos.map((photo) => photo?.image)).size < photos.length) erreurs.push('photo en double');
+  return erreurs;
+}
+
 function erreursLieu(lieu) {
-  const enTrop = Object.keys(lieu).filter((champ) => !CHAMPS.includes(champ));
-  const erreurs = enTrop.length ? [`champ(s) en trop : ${enTrop.join(', ')}`] : [];
+  const erreurs = erreursChampsEnTrop(lieu, CHAMPS);
   if (typeof lieu.id !== 'string' || !/^l\d+$/.test(lieu.id)) erreurs.push('id doit être au format l + chiffres');
   if (!texteNonVide(lieu.nom)) erreurs.push('nom vide ou absent');
   if (!texteNonVide(lieu.pays)) erreurs.push('pays vide ou absent');
   if (!nombreEntre(lieu.lat, -90, 90)) erreurs.push('lat doit être un nombre entre -90 et 90');
   if (!nombreEntre(lieu.lng, -180, 180)) erreurs.push('lng doit être un nombre entre -180 et 180');
-  if (typeof lieu.image !== 'string' || !HOTE_IMAGES.test(lieu.image)) {
-    erreurs.push('image doit être une adresse https de upload.wikimedia.org ou thumb.wikimedia.org');
-  }
-  if (!texteNonVide(lieu.auteur)) erreurs.push('auteur vide ou absent');
-  if (!texteNonVide(lieu.licence)) erreurs.push('licence vide ou absente');
   if (![1, 2, 3].includes(lieu.difficulte)) erreurs.push('difficulte doit valoir 1, 2 ou 3');
-  return erreurs;
+  return [...erreurs, ...erreursPhotos(lieu.photos)];
 }
 
 // Nombre de lieux jouables (non exclus) par difficulté : { 1: …, 2: …, 3: … }.

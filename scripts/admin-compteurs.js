@@ -42,9 +42,12 @@ const COMPTEURS = {
     details: [{ titre: 'Par catégorie (une chanson peut en avoir plusieurs)', cle: (e, _, playlists) => categoriesDeChanson(e, playlists) }],
   },
   geoquiz: {
-    fichiers: ['geoquiz.json', 'geoquiz-exclus.json'], unite: 'lieux',
+    fichiers: ['geoquiz.json', 'geoquiz-exclus.json', 'geoquiz-photos.json'], unite: 'lieux',
     elements: (lieux, exclus) => lieux.filter((lieu) => !exclus.includes(lieu.id)),
-    details: [parNiveau(TROIS_NIVEAUX, 'difficulte')],
+    details: [
+      parNiveau(TROIS_NIVEAUX, 'difficulte'),
+      { titre: 'Photos par lieu', cle: (lieu) => `${lieu.photos.length} photo${lieu.photos.length > 1 ? 's' : ''}` },
+    ],
   },
   'mot-le-plus-long': { fichiers: ['mots.txt'], unite: 'mots au dictionnaire', details: [{ titre: 'Par longueur', cle: (mot) => `${mot.length} lettres` }] },
   'le-compte-est-bon': { sansContenu: 'Les nombres sont tirés par le serveur à chaque manche.' },

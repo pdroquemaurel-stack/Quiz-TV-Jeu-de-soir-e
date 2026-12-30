@@ -254,12 +254,13 @@ test('secret : pendant la devinette, ni la TV ni les téléphones ne reçoivent 
   enregistrerReponse(salle, b.id, { lat: 56.5, lng: 78.5, valide: false });
   const tv = vueTv(salle);
   assert.equal(contientLeLieu(tv, lieu), false);
-  assert.deepEqual(Object.keys(tv.photo).sort(), ['auteur', 'image', 'licence']);
+  assert.deepEqual(tv.photos, lieu.photos, 'toutes les photos du lieu, pour le diaporama');
+  assert.deepEqual(Object.keys(tv.photos[0]).sort(), ['auteur', 'image', 'licence']);
   assert.equal(JSON.stringify(tv).includes('12.5'), false, 'pas de pin sur la TV');
   for (const joueur of [a, b]) {
     const vue = vueJoueur(salle, joueur);
     assert.equal(contientLeLieu(vue, lieu), false);
-    assert.equal(JSON.stringify(vue).includes(lieu.image), false, 'pas de photo sur le téléphone');
+    assert.equal(JSON.stringify(vue).includes('wikimedia'), false, 'pas de photo sur le téléphone');
   }
   assert.equal(JSON.stringify(vueJoueur(salle, b)).includes('12.5'), false, 'pas le pin des autres');
   assert.equal(JSON.stringify(vueJoueur(salle, a)).includes('56.5'), false, 'pas le pin des autres');
@@ -293,7 +294,7 @@ test('vue TV de la révélation : lieu, résultats, photo suivante', () => {
   const tv = vueTv(salle);
   assert.equal(tv.lieu.nom, lieuCourant(salle).nom);
   assert.deepEqual(tv.resultats.map((l) => l.id), [a.id]);
-  assert.equal(tv.photoSuivante.image, salle.etatMode.questions[1].image);
+  assert.equal(tv.photoSuivante.image, salle.etatMode.questions[1].photos[0].image);
   assert.equal(tv.classement[0].points, tv.resultats[0].points);
   suivant(salle);
   reveler(salle);

@@ -106,8 +106,9 @@ data/bluff.json
 data/legende.json
 data/blind-test.json   # catalogue du blind test : ids Deezer, métadonnées et playlists d'origine, aucun son
 data/playlists-blind-test.json # playlists Deezer importées : id → nom et catégorie du blind test
-data/geoquiz.json      # lieux du GéoQuiz : coordonnées, photo Wikimedia, auteur, licence
+data/geoquiz.json      # lieux du GéoQuiz : coordonnées, photos Wikimedia du diaporama, auteurs, licences
 data/geoquiz-exclus.json # ids de lieux exclus à la main (photos inutilisables)
+data/geoquiz-photos.json # diaporamas réglés à la main dans la page d'aperçu : id du lieu → fichiers de Commons, dans l'ordre
 data/mots.txt          # dictionnaire du Mot le plus long, un mot par ligne (Lexique 3.83, CC BY-SA 4.0)
 data/nuancier.json     # logos du Nuancier : fichier, question, couleur cible, id des formes de la zone
 data/defi-encheres.json # défis du Défi des enchères : id et sujet
@@ -136,7 +137,8 @@ scripts/telecharger-gifs.py  # complète data/legende.json depuis Imgflip (Pytho
 scripts/verifier-blind-test.js
 scripts/importer-deezer.js   # complète data/blind-test.json depuis des playlists Deezer, chacune avec sa catégorie
 scripts/categoriser-blind-test.js # rattache les chansons du blind test aux playlists d'où elles viennent
-scripts/construire-geoquiz.py  # construit data/geoquiz.json depuis Wikidata et Commons (Python + requests)
+scripts/construire-geoquiz.py  # construit data/geoquiz.json depuis Wikidata, Wikipédia et Commons (Python + requests)
+scripts/apercu-geoquiz-modele.html # modèle de la page où régler le diaporama de chaque lieu
 scripts/verifier-geoquiz.js
 scripts/construire-mots.js   # construit data/mots.txt depuis Lexique 3.83
 scripts/verifier-mots.js
@@ -182,7 +184,7 @@ docs/sons.md       # mini-spec des sons (tranche 16)
 - `node scripts/importer-deezer.js "<id de playlist>[=<catégorie>]" […]` : ajoute les chansons de playlists Deezer publiques au catalogue du blind test et note chaque playlist avec sa catégorie (par défaut son titre)
 - `node scripts/categoriser-blind-test.js` : relit les playlists de `data/playlists-blind-test.json` et rattache à chaque chanson du catalogue les playlists où elle se trouve, sans rien changer d'autre ; liste celles à ranger à la main
 - `node scripts/verifier-blind-test.js` : vérifie `blind-test.json` ; avec `--deezer`, liste en plus les extraits devenus indisponibles
-- `py scripts/construire-geoquiz.py` (après `pip install requests`) : reconstruit le pack de lieux du GéoQuiz et la page d'aperçu `scripts/apercu-geoquiz.html` (non commitée) ; les exclus de `data/geoquiz-exclus.json` sont gardés
+- `py scripts/construire-geoquiz.py` (après `pip install requests`) : reconstruit le pack de lieux du GéoQuiz et la page d'aperçu `scripts/apercu-geoquiz.html` (non commitée), où retirer des photos du diaporama de chaque lieu dans Chrome ou Edge ; ces réglages et les exclus sont gardés
 - `node scripts/verifier-geoquiz.js` : vérifie `geoquiz.json` et `geoquiz-exclus.json`
 - `node scripts/construire-mots.js [<Lexique383.tsv>]` : reconstruit `data/mots.txt` depuis Lexique 3.83, téléchargé par le script ou lu dans le fichier donné
 - `node scripts/verifier-mots.js` : vérifie `mots.txt`

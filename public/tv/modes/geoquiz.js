@@ -7,52 +7,99 @@ const ZOOM_MAX_GQ = 10;
 // Le classement arrive après 5 s (geoquiz.css) : la carte se recadre alors à droite de lui.
 const DELAI_CLASSEMENT_GQ_MS = 5000;
 const LARGEUR_CLASSEMENT_GQ = 1100;
+// Durée d'une photo du diaporama : 4 photos passent en 24 s, avant la fin du chrono le plus court (30 s).
+const DUREE_PHOTO_GQ_MS = 6000;
+const DUREE_FONDU_GQ_MS = 800; // transition de .gq-diapo dans geoquiz.css
 
 const formatKmTv = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
-const photoGq = document.getElementById('gq-photo');
+const diaporamaGq = document.getElementById('gq-diaporama');
 const photoAbsenteGq = document.getElementById('gq-photo-absente');
 
 let carteGq = null;
 let calqueGq = null;
 let minuteurRecadrageGq = null;
+// Première photo du diaporama en cours, ou null : un nouveau diaporama arrête le précédent.
+let diaporamaEnCoursGq = null;
 
-// ---------- Devinette : la photo en plein écran ----------
+// ---------- Devinette : le diaporama des photos en plein écran ----------
 
+const attendreGq = (ms) => new Promise((suite) => { setTimeout(suite, ms); });
+
+// L'image une fois prête à s'afficher sans à-coup, ou null si elle est introuvable.
+async function chargerPhotoGq({ image }) {
+  const element = new Image();
+  element.className = 'gq-diapo';
+  element.alt = '';
+  element.src = image;
+  try {
+    await element.decode();
+    return element;
+  } catch {
+    return null;
+  }
+}
+
+// Fondu : la nouvelle photo apparaît par-dessus l'ancienne, retirée ensuite.
 // Une photo en hauteur est montrée entière (sur fond sombre), une photo en largeur remplit l'écran.
-photoGq.addEventListener('load', () => {
-  photoGq.classList.toggle('portrait', photoGq.naturalHeight > photoGq.naturalWidth);
+function montrerPhotoGq(element) {
+  const anciennes = [...diaporamaGq.children];
+  element.classList.toggle('portrait', element.naturalHeight > element.naturalWidth);
+  diaporamaGq.append(element);
+  setTimeout(() => anciennes.forEach((ancienne) => ancienne.remove()), DUREE_FONDU_GQ_MS);
+}
+
+// Fait défiler les photos en boucle, sans crédit : un nom d'auteur donnerait un indice. La suivante se charge pendant que
+// l'actuelle est à l'écran ; une photo introuvable est sautée.
+async function lancerDiaporamaGq(photos) {
+  const cle = photos[0].image;
+  // Il s'arrête aussi quand la devinette quitte l'écran (l'hôte termine la partie).
+  const arrete = () => {
+    if (diaporamaEnCoursGq === cle && diaporamaGq.closest('main').hidden) diaporamaEnCoursGq = null;
+    return diaporamaEnCoursGq !== cle;
+  };
+  diaporamaEnCoursGq = cle;
+  diaporamaGq.replaceChildren();
   photoAbsenteGq.hidden = true;
-});
-
-photoGq.addEventListener('error', () => {
-  photoAbsenteGq.hidden = false;
-});
-
-function texteCredit(photo) {
-  return `Photo : ${photo.auteur}, ${photo.licence}, Wikimedia Commons`;
+  let finPhotoA = 0;
+  let echecs = 0;
+  for (let i = 0; echecs < photos.length; i = (i + 1) % photos.length) {
+    const element = await chargerPhotoGq(photos[i]);
+    if (arrete()) return;
+    if (!element) {
+      echecs += 1;
+      continue;
+    }
+    echecs = 0;
+    await attendreGq(Math.max(0, finPhotoA - Date.now()));
+    if (arrete()) return;
+    montrerPhotoGq(element);
+    if (photos.length === 1) return;
+    finPhotoA = Date.now() + DUREE_PHOTO_GQ_MS;
+  }
+  photoAbsenteGq.hidden = diaporamaGq.children.length > 0;
 }
 
 function afficherDevinetteGeoquiz(salle, nouvelleEtape) {
-  const { numero, total, photo, ontRepondu } = salle.etatMode;
-  if (nouvelleEtape) {
-    document.getElementById('gq-numero-devinette').textContent = `Manche ${numero}/${total}`;
-    document.getElementById('gq-credit-devinette').textContent = texteCredit(photo);
-  }
-  if (photoGq.getAttribute('src') !== photo.image) {
-    photoAbsenteGq.hidden = true;
-    photoGq.src = photo.image;
-  }
+  const { numero, total, photos, ontRepondu } = salle.etatMode;
+  if (nouvelleEtape) document.getElementById('gq-numero-devinette').textContent = `Manche ${numero}/${total}`;
+  if (diaporamaEnCoursGq !== photos[0].image) lancerDiaporamaGq(photos);
   afficherAttenteReponses(salle, nouvelleEtape, {
     barre: 'gq-barre-temps', chrono: 'gq-chrono', pastilles: 'gq-ont-repondu',
   }, ontRepondu);
 }
 
-// Pendant la révélation, la photo de la manche suivante est déjà téléchargée.
+// Pendant la révélation, la première photo de la manche suivante est déjà téléchargée.
 function prechargerPhotoGeoquiz(photoSuivante) {
   if (photoSuivante) new Image().src = photoSuivante.image;
 }
 
 // ---------- Révélation : la carte des pins ----------
+
+// Les licences demandent de citer les auteurs : tous les crédits du diaporama, une fois le lieu connu.
+function texteCredits(photos) {
+  const credits = [...new Set(photos.map(({ auteur, licence }) => `${auteur} (${licence})`))];
+  return `Photo${photos.length > 1 ? 's' : ''} : ${credits.join(', ')}, Wikimedia Commons`;
+}
 
 function creerCarteGeoquiz(cle) {
   carteGq = L.map('gq-carte', {
@@ -120,12 +167,13 @@ const CADRAGE_PLEIN_GQ = { paddingTopLeft: [160, 220], paddingBottomRight: [160,
 const CADRAGE_A_COTE_GQ = { paddingTopLeft: [LARGEUR_CLASSEMENT_GQ + 60, 220], paddingBottomRight: [120, 160], maxZoom: 6 };
 
 function afficherRevelationGeoquiz(salle, nouvelleEtape) {
-  const { numero, total, lieu, photo, cleCarte, photoSuivante } = salle.etatMode;
+  const { numero, total, lieu, photos, cleCarte, photoSuivante } = salle.etatMode;
+  diaporamaEnCoursGq = null;
   if (nouvelleEtape) {
     sonner('revelation');
     document.getElementById('gq-numero-revelation').textContent = `Manche ${numero}/${total}`;
     document.getElementById('gq-lieu').replaceChildren(texte('gq-nom-lieu', lieu.nom), texte('gq-pays', ` · ${lieu.pays}`));
-    document.getElementById('gq-credit-revelation').textContent = texteCredit(photo);
+    document.getElementById('gq-credit-revelation').textContent = texteCredits(photos);
     dessinerCarteGq(salle, cleCarte);
   }
   prechargerPhotoGeoquiz(photoSuivante);

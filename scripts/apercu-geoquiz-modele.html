@@ -1,0 +1,214 @@
+<!doctype html>
+<!-- Modèle de la page d'aperçu du GéoQuiz : scripts/construire-geoquiz.py y met ses lieux
+     et écrit scripts/apercu-geoquiz.html. C'est cette dernière qu'il faut ouvrir. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>GéoQuiz : régler les diaporamas</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f4f4f4; color: #222; }
+  header { position: sticky; top: 0; z-index: 1; padding: 12px 16px; background: #fff; box-shadow: 0 1px 6px #0003; }
+  header p { margin: 0 0 8px; }
+  .outils { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  button, select, input[type=search] { font: inherit; padding: 6px 12px; }
+  #enregistrer { background: #1a7f4b; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+  .erreur { color: #b3261e; }
+  main { padding: 16px; display: grid; gap: 16px; }
+  .lieu { background: #fff; border-radius: 10px; padding: 12px; }
+  .lieu.exclu { background: #f3d9d7; }
+  .lieu.exclu .photos { opacity: .35; }
+  .entete { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-bottom: 8px; }
+  .entete b { font-size: 18px; }
+  .entete label { margin-left: auto; cursor: pointer; }
+  .photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  figure { margin: 0; font-size: 12px; overflow-wrap: anywhere; }
+  .choisir { display: block; width: 100%; padding: 0; border: 5px solid transparent; border-radius: 8px; background: #ddd; cursor: pointer; }
+  .choisir[aria-pressed=true] { border-color: #1a7f4b; }
+  .choisir[aria-pressed=false] img { opacity: .3; }
+  .choisir { position: relative; }
+  .rang { position: absolute; top: 6px; left: 6px; padding: 2px 10px; border-radius: 6px; background: #1a7f4b; color: #fff; font-size: 16px; }
+  .rang:empty { display: none; }
+  .choisir img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3px; }
+</style>
+</head>
+<body>
+<header>
+  <p>La TV fait défiler les photos au cadre vert, dans l'ordre des numéros. Un clic <b>retire</b> une photo,
+    un autre la remet à la fin. Tes choix restent dans ce navigateur ; « Enregistrer » les met dans le jeu.</p>
+  <div class="outils">
+    <select id="difficulte" aria-label="Difficulté">
+      <option value="">Toutes les difficultés</option>
+      <option value="1">Faciles</option>
+      <option value="2">Moyens</option>
+      <option value="3">Difficiles</option>
+    </select>
+    <input id="recherche" type="search" placeholder="Lieu ou pays" aria-label="Lieu ou pays">
+    <span id="compte"></span>
+    <button id="enregistrer">Enregistrer dans le projet</button>
+    <span id="rapport" role="status"></span>
+  </div>
+</header>
+<main id="lieux"></main>
+<script>
+  const DONNEES = /*DONNEES*/null;
+  const NIVEAUX = { 1: 'facile', 2: 'moyen', 3: 'difficile' };
+  // Les choix en cours, propres à cette construction du pack.
+  const CLE = `geoquiz-apercu-${DONNEES.version}`;
+  const { choix, exclus } = JSON.parse(localStorage.getItem(CLE)) ?? { choix: DONNEES.choix, exclus: DONNEES.exclus };
+  let dossierProjet = null;
+
+  // Les photos du diaporama, dans l'ordre : toutes, sauf réglage à la main.
+  function diaporama(lieu) {
+    const choisies = (choix[lieu.id] ?? [])
+      .map((fichier) => lieu.photos.find((photo) => photo.fichier === fichier))
+      .filter(Boolean);
+    return choisies.length ? choisies : lieu.photos;
+  }
+
+  // Retire la photo ou la remet à la fin. Il en reste toujours une : sinon, on exclut le lieu.
+  function basculer(lieu, photo) {
+    const photos = diaporama(lieu);
+    const restantes = photos.includes(photo) ? photos.filter((p) => p !== photo) : [...photos, photo];
+    if (restantes.length) choix[lieu.id] = restantes.map((p) => p.fichier);
+  }
+
+  function memoriser() {
+    localStorage.setItem(CLE, JSON.stringify({ choix, exclus }));
+    compter();
+  }
+
+  function compter() {
+    const jouables = DONNEES.lieux.filter((lieu) => !exclus.includes(lieu.id)).length;
+    document.getElementById('compte').textContent = `${jouables} lieux dans le jeu, ${DONNEES.lieux.length - jouables} exclus`;
+  }
+
+  function creer(balise, texte = '', proprietes = {}) {
+    return Object.assign(document.createElement(balise), { textContent: texte }, proprietes);
+  }
+
+  // Wikimedia refuse les images demandées trop vite : on réessaie, cinq fois au plus.
+  function vignette(photo) {
+    const image = creer('img', '', { loading: 'lazy', src: photo.apercu, alt: photo.fichier });
+    let essais = 0;
+    image.addEventListener('error', () => {
+      essais += 1;
+      if (essais <= 5) setTimeout(() => { image.src = photo.apercu; }, essais * 5000);
+    });
+    return image;
+  }
+
+  function carteDuLieu(lieu) {
+    const carte = creer('section', '', { className: 'lieu' });
+    const entete = creer('div', '', { className: 'entete' });
+    const etiquette = creer('label');
+    const caseExclu = creer('input', '', { type: 'checkbox', checked: exclus.includes(lieu.id) });
+    etiquette.append(caseExclu, ' Exclure ce lieu');
+    entete.append(creer('b', lieu.nom), creer('span', `${lieu.pays} · ${NIVEAUX[lieu.difficulte]}`), etiquette);
+
+    const photos = creer('div', '', { className: 'photos' });
+    const boutons = lieu.photos.map((photo) => {
+      const figure = creer('figure');
+      const bouton = creer('button', '', { type: 'button', className: 'choisir' });
+      bouton.append(vignette(photo), creer('span', '', { className: 'rang' }));
+      const legende = creer('figcaption', `${photo.labels ? '★ ' : ''}${photo.fichier} `);
+      legende.append(creer('a', 'voir en grand', { href: photo.image, target: '_blank', rel: 'noopener' }));
+      figure.append(bouton, legende);
+      photos.append(figure);
+      bouton.addEventListener('click', () => {
+        basculer(lieu, photo);
+        memoriser();
+        rafraichir();
+      });
+      return bouton;
+    });
+
+    function rafraichir() {
+      const photos = diaporama(lieu);
+      boutons.forEach((bouton, i) => {
+        const rang = photos.indexOf(lieu.photos[i]) + 1;
+        bouton.setAttribute('aria-pressed', rang > 0);
+        bouton.querySelector('.rang').textContent = rang || '';
+      });
+      carte.classList.toggle('exclu', exclus.includes(lieu.id));
+    }
+
+    caseExclu.addEventListener('change', () => {
+      if (caseExclu.checked) exclus.push(lieu.id);
+      else exclus.splice(exclus.indexOf(lieu.id), 1);
+      memoriser();
+      rafraichir();
+    });
+    rafraichir();
+    carte.append(entete, photos);
+    return carte;
+  }
+
+  const cartes = DONNEES.lieux.map((lieu) => ({ lieu, carte: carteDuLieu(lieu) }));
+  document.getElementById('lieux').append(...cartes.map(({ carte }) => carte));
+
+  function filtrer() {
+    const difficulte = document.getElementById('difficulte').value;
+    const texte = document.getElementById('recherche').value.trim().toLowerCase();
+    for (const { lieu, carte } of cartes) {
+      carte.hidden = (difficulte !== '' && String(lieu.difficulte) !== difficulte)
+        || !`${lieu.nom} ${lieu.pays}`.toLowerCase().includes(texte);
+    }
+  }
+  document.getElementById('difficulte').addEventListener('change', filtrer);
+  document.getElementById('recherche').addEventListener('input', filtrer);
+  compter();
+
+  // ---------- Enregistrement ----------
+
+  // Même écriture que le script Python : « clé: valeur » et « , » avec une espace.
+  function enTexte(valeur) {
+    if (Array.isArray(valeur)) return `[${valeur.map(enTexte).join(', ')}]`;
+    if (typeof valeur !== 'object') return JSON.stringify(valeur);
+    return `{${Object.entries(valeur).map(([cle, v]) => `"${cle}": ${enTexte(v)}`).join(', ')}}`;
+  }
+
+  function ligneDuLieu(lieu) {
+    const photos = diaporama(lieu).map(({ image, auteur, licence }) => ({ image, auteur, licence }));
+    return `  ${enTexte({ ...lieu, photos })}`;
+  }
+
+  function fichiersAEcrire() {
+    return {
+      'geoquiz.json': `[\n${DONNEES.lieux.map(ligneDuLieu).join(',\n')}\n]\n`,
+      'geoquiz-photos.json': `${JSON.stringify(choix, null, 2)}\n`,
+      'geoquiz-exclus.json': `${JSON.stringify(exclus)}\n`,
+    };
+  }
+
+  async function ecrireFichier(dossier, nom, texte) {
+    const fichier = await dossier.getFileHandle(nom, { create: true });
+    const flux = await fichier.createWritable();
+    await flux.write(texte);
+    await flux.close();
+  }
+
+  document.getElementById('enregistrer').addEventListener('click', async () => {
+    const rapport = document.getElementById('rapport');
+    rapport.className = 'erreur';
+    if (!window.showDirectoryPicker) {
+      rapport.textContent = 'Ce navigateur ne sait pas écrire dans un dossier : utilise Chrome ou Edge.';
+      return;
+    }
+    try {
+      dossierProjet ??= await showDirectoryPicker({ mode: 'readwrite' });
+      const data = await dossierProjet.getDirectoryHandle('data');
+      await data.getFileHandle('geoquiz.json'); // le bon dossier contient déjà ce fichier
+      for (const [nom, texte] of Object.entries(fichiersAEcrire())) await ecrireFichier(data, nom, texte);
+      rapport.className = '';
+      rapport.textContent = 'Enregistré. Lance ensuite node scripts/verifier-geoquiz.js.';
+    } catch (erreur) {
+      if (erreur.name === 'AbortError') return;
+      dossierProjet = null;
+      rapport.textContent = erreur.name === 'NotFoundError'
+        ? 'Ce dossier n\'est pas celui du projet : choisis celui qui contient data et scripts.'
+        : `Enregistrement impossible : ${erreur.message}`;
+    }
+  });
+</script>
+</body>
+</html>

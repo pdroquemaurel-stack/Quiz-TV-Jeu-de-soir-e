@@ -1,4 +1,4 @@
-// Mode GéoQuiz (docs/modes/geoquiz.md) : la TV montre la photo d'un lieu réel,
+// Mode GéoQuiz (docs/modes/geoquiz.md) : la TV fait défiler les photos d'un lieu réel,
 // chacun pose un pin sur une carte du monde, le plus proche marque le plus.
 import { readFileSync } from 'node:fs';
 import {
@@ -9,7 +9,7 @@ import {
 
 export const id = 'geoquiz';
 export const nom = 'GéoQuiz';
-export const regleCourte = 'Où a été prise la photo ? Pose ton pin sur la carte : plus tu es près, plus tu marques.';
+export const regleCourte = 'Où ont été prises ces photos ? Pose ton pin sur la carte : plus tu es près, plus tu marques.';
 export const joueursMin = 2;
 // Reprise après une pause de l'hôte : toutes les heures de etatMode avancent d'autant.
 export { decalerHeures } from './commun.js';
@@ -221,7 +221,7 @@ function vueLieu(lieu) {
   return { nom: lieu.nom, pays: lieu.pays, lat: lieu.lat, lng: lieu.lng };
 }
 
-// Ce que reçoit la TV : la photo, mais ni le lieu ni les pins avant la révélation.
+// Ce que reçoit la TV : les photos, mais ni le lieu ni les pins avant la révélation.
 export function vueTv(salle) {
   const phase = phaseEnCours(salle);
   if (phase === 'devinette') return vueManche(salle);
@@ -232,12 +232,11 @@ export function vueTv(salle) {
 
 function vueManche(salle) {
   const { phase, questions, indexQuestion, reponses } = salle.etatMode;
-  const { image, auteur, licence } = questionCourante(salle);
   return {
     phase,
     numero: indexQuestion + 1,
     total: questions.length,
-    photo: { image, auteur, licence },
+    photos: questionCourante(salle).photos.map(({ image, auteur, licence }) => ({ image, auteur, licence })),
     ontRepondu: Object.keys(reponses),
     tempsRestantMs: tempsRestantMs(salle, echeance),
   };
@@ -252,13 +251,13 @@ function vueRevelation(salle) {
     sansReponse: attendus.filter((joueurId) => !reponses[joueurId]),
     classement: classement(salle),
   };
-  // Pour que la TV précharge la photo de la manche suivante.
+  // Pour que la TV précharge la première photo de la manche suivante.
   const suivante = questions[indexQuestion + 1];
-  if (suivante) vue.photoSuivante = { image: suivante.image };
+  if (suivante) vue.photoSuivante = { image: suivante.photos[0].image };
   return vue;
 }
 
-// Écran du téléphone : jamais la photo, jamais le lieu avant la révélation,
+// Écran du téléphone : jamais les photos, jamais le lieu avant la révélation,
 // jamais le pin d'un autre joueur.
 export function vueJoueur(salle, joueur) {
   if (!participe(salle, joueur.id)) return { ecran: 'attente_question' };

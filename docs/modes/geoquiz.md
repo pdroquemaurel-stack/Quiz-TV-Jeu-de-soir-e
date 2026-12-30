@@ -2,6 +2,8 @@
 
 > **Retours du 28/12/2026** : le barème en vigueur est celui de « Barèmes » dans `docs/spec.md`, et les points globaux vont à tous selon le rang dans le jeu.
 
+> **Nouvelles photos (30/12/2026)** : le premier pack comptait 368 villes sur 500 lieux et 152 photos trop petites pour la TV. La sélection est refaite, et la TV fait défiler jusqu'à 4 photos par lieu, réglées dans la page d'aperçu (voir « Contenu » et « Écrans »). Là où cette mini-spec parle de « la photo » d'un lieu, lire « les photos ».
+
 Mini-spec de la tranche 26. Elle a été validée le 28/09/2026 (voir « Choix validés » à la fin). Elle complète `docs/spec.md` et s'appuie sur le socle multi-modes (`docs/modes/estimation.md`) et sur `docs/sons.md`.
 
 > **Tranche 27** : le nombre de manches (3, 5 ou 10) et le temps pour poser son pin (30, 60 ou 90 s) sont des options de l'hôte, choisies dans l'onglet « Options » de la salle d'attente (voir « Options de l'hôte » dans `docs/spec.md`). Les valeurs données ici sont celles par défaut.
@@ -116,7 +118,7 @@ Pourquoi un brouillon envoyé à chaque tap : le pin doit être validé à la fi
 | Information | Qui la reçoit, et quand |
 |---|---|
 | Coordonnées, nom et pays du lieu | **Personne avant la révélation**, ni la TV ni les téléphones. |
-| Photo (URL) et crédit | La TV seulement, dès la devinette. Les téléphones ne chargent aucune photo (rien à télécharger en 4G). |
+| Photos (URL) et crédits | La TV seulement ; elle n'affiche les crédits qu'à la révélation. Les téléphones ne chargent aucune photo (rien à télécharger en 4G). |
 | Pin d'un joueur (brouillon ou validé) | Personne avant la révélation, sauf le joueur lui-même. La TV sait seulement qui a validé. |
 | Distances, points | À la révélation. |
 
@@ -127,7 +129,7 @@ Les vues sont construites champ par champ, jamais en recopiant le lieu. Des test
 
 | Phase | Contenu |
 |---|---|
-| `devinette` | `phase`, `numero`, `total`, `photo: { image, auteur, licence }`, `ontRepondu` (liste d'`id`), `tempsRestantMs` |
+| `devinette` | `phase`, `numero`, `total`, `photos: [{ image, auteur, licence }]`, `ontRepondu` (liste d'`id`), `tempsRestantMs` |
 | `revelation` | Idem, plus `lieu: { nom, pays, lat, lng }`, `resultats: [{ id, lat, lng, km, points }]` triés par distance, `sansReponse` (attendus sans pin), `photoSuivante` (pour le préchargement, absente après la dernière), puis `classement` |
 | podium | `classement` |
 
@@ -152,12 +154,12 @@ Les vues sont construites champ par champ, jamais en recopiant le lieu. Des test
 
 ### TV (1920×1080)
 
-- **Devinette** : photo en plein écran (`object-fit: cover` sur un fond sombre, `contain` si l'image est plus haute que large), en haut « Manche 2/5 » et le chrono avec sa barre, en bas les pastilles des joueurs qui ont validé (`afficherAttenteReponses` de `tv.js`) et le crédit de la photo.
+- **Devinette** : diaporama des photos du lieu en plein écran, 6 s chacune, en boucle et en fondu, **sans crédit** : un nom d'auteur donnerait un indice (demande de Paul du 30/12/2026). La suivante se charge pendant que l'actuelle est affichée ; une photo introuvable est sautée. Image en `object-fit: cover` sur un fond sombre, `contain` si elle est plus haute que large, en haut « Manche 2/5 » et le chrono avec sa barre, en bas les pastilles des joueurs qui ont validé (`afficherAttenteReponses` de `tv.js`).
 - **Révélation** :
   1. carte plein écran : le vrai lieu (marqueur vert, grand), le pin de chaque joueur (disque à sa couleur avec ses initiales), une ligne pointillée de chaque pin vers le vrai lieu, cadrage sur l'ensemble (zoom 6 au plus) ; en haut, le nom du lieu et le pays ;
   2. après 5 s, le classement de la manche arrive à droite par-dessus la carte : rang, joueur, distance, points de la manche, puis le classement général (flèches ▲▼ communes) ;
-  3. en bas, le crédit de la photo, toujours visible.
-- **Crédit** : « Photo : <auteur>, <licence>, Wikimedia Commons », à 40 px (règle de lisibilité de la TV), sur une ou deux lignes, coupé par « … » au-delà.
+  3. en bas, le crédit de toutes les photos du diaporama, toujours visible (les licences l'exigent).
+- **Crédit** (révélation seulement) : « Photos : <auteur> (<licence>), …, Wikimedia Commons », à 40 px (règle de lisibilité de la TV), sur quatre lignes au plus, coupé par « … » au-delà.
 
 ### La carte (Leaflet)
 
@@ -186,22 +188,24 @@ Tic-tac des 5 dernières secondes et podium : communs.
 
 ### Fichiers
 
-- `scripts/construire-geoquiz.py` (Python + `requests`, comme `telecharger-gifs.py`), **jamais exécuté par le serveur** :
-  1. interroge le SPARQL de Wikidata (`https://query.wikidata.org/sparql`, User-Agent explicite « QuizTV-GeoQuiz/1.0 (contact) »), une requête par type pour éviter les délais dépassés : lieux avec coordonnées (P625), image (P18), pays (P17) et un nom en français, parmi les types jouables : sites du patrimoine mondial, monuments, attractions touristiques, montagnes, lacs, chutes d'eau, villes, ponts, lieux de culte, châteaux, îles ;
-  2. classe par notoriété (nombre de sitelinks) ;
-  3. attribue la difficulté selon les sitelinks : plus de 80 → 1 (facile), 30 à 80 → 2 (moyen), 10 à 29 → 3 (difficile ; en dessous de 10, trop obscur) ;
-  4. remplit un **quota par difficulté** : 250 faciles, 150 moyens, 100 difficiles, soit 500 lieux. Les 500 lieux les plus connus ont tous plus de 80 sitelinks : sans quotas, il n'y aurait que des faciles (constaté au premier lancement, quotas choisis par Paul le 28/09/2026). Wikidata est donc interrogé par type et par difficulté ;
-  5. plafonne à **12 lieux par pays**, répartis au prorata des quotas : 6 faciles, 4 moyens, 2 difficiles au plus ;
-  6. demande à l'API de Commons (`imageinfo` + `extmetadata`) une miniature de **1 920 px** de large (Commons ne sert que des largeurs standard, … 1 280, 1 920… : 1 600 serait arrondi à 1 920, qui est aussi la largeur de la TV ; environ 300 à 600 Ko), l'auteur (texte, sans HTML) et la licence courte. **Les images sans licence libre (CC BY, CC BY-SA, CC0, domaine public) sont écartées**, ainsi que les PNG et SVG (presque toujours des cartes ou des logos) ;
-  7. écrit `data/geoquiz.json` et la page d'aperçu `scripts/apercu-geoquiz.html`.
-- `data/geoquiz.json` : `[{ id, nom, pays, lat, lng, image, auteur, licence, difficulte }]`. Id : `l` + numéro Wikidata (`l243` pour la tour Eiffel, Q243), sans collision avec les autres banques dans `questionsVues`.
-- `scripts/apercu-geoquiz.html` : page de vignettes (photo, nom, pays, difficulté), une case à cocher par lieu. Les cases cochées au chargement sont celles de `geoquiz-exclus.json` au moment de la génération. Un bouton affiche la liste JSON des ids cochés, à coller dans `data/geoquiz-exclus.json`. Page générée, non commitée (ajoutée au `.gitignore`).
-- `data/geoquiz-exclus.json` : liste d'ids exclus à la main (`["l243", …]`), **lue par le serveur** au démarrage. Un lieu exclu n'est jamais tiré. Relancer le script ne l'écrase pas.
-- `scripts/verifier-geoquiz.js` : vérifie les deux fichiers.
+- `scripts/construire-geoquiz.py` (Python + `requests`), **jamais exécuté par le serveur** :
+  1. interroge le SPARQL de Wikidata, une requête par type et par difficulté : lieux avec coordonnées, image, pays et un nom en français, parmi les sites du patrimoine mondial, monuments, attractions, sites archéologiques, ponts, lieux de culte, châteaux et palais, tours et gratte-ciel, montagnes, volcans et chutes d'eau. Une liste écrite à la main, `INCONTOURNABLES` (tour Eiffel, Big Ben, Machu Picchu…), passe avant tous les autres ;
+  2. attribue la difficulté selon le nombre de versions de Wikipédia qui ont un article : plus de 50 → 1 (facile), 25 à 50 → 2 (moyen), 10 à 24 → 3 (difficile) ;
+  3. lit les fiches Wikidata et écarte, sauf pour les incontournables : les lieux habités (ville, village, île), les lieux démolis (mais pas les ruines), et les zones trop vastes (parcs nationaux, réserves, lacs, deltas, forêts), dont les photos montrent des animaux ou un paysage quelconque. Les lieux de mémoire tragiques (Auschwitz…) sont toujours écartés ;
+  4. cherche les photos de chaque lieu : celles qui portent un label de Commons (« image remarquable », « image de qualité »), l'image de Wikidata, celles des articles Wikipédia français et anglais, puis, s'il y en a moins de 4, d'autres photos de Commons qui montrent ce lieu ;
+  5. écarte les photos sans auteur ou sans licence libre (CC BY, CC BY-SA, CC0, domaine public), les PNG et SVG, celles de **moins de 1 920 px** de large (la largeur de la TV), les panoramas très allongés et, d'après leur nom et leurs catégories, les vues satellite ou aériennes, les montages, les images anciennes, les dessins, les objets de musée et les portraits ;
+  6. note les autres et en garde 4 : l'image principale de Wikidata ou de Wikipédia vaut plus qu'un label, qui garantit une belle photo mais pas un lieu reconnaissable (constaté le 30/12/2026 : un ferry pour la statue de la Liberté) ; un intérieur, un détail ou une photo en hauteur passe après ;
+  7. remplit un quota par difficulté (250, 150, 100), les plus connus d'abord, avec au plus 6, 4 et 2 lieux par pays et un quart de montagnes, volcans et cascades ;
+  8. écrit `data/geoquiz.json` et la page d'aperçu. Les réponses de Wikimedia sont gardées un jour dans le dossier temporaire : relancer le script après un réglage est rapide.
+- `data/geoquiz.json` : `[{ id, nom, pays, lat, lng, difficulte, photos: [{ image, auteur, licence }] }]`, les photos dans l'ordre du diaporama. Id : `l` + numéro Wikidata (`l243` pour la tour Eiffel, Q243), sans collision avec les autres banques dans `questionsVues`.
+- `scripts/apercu-geoquiz.html` : jusqu'à 4 photos par lieu, celles du diaporama encadrées en vert et numérotées. Un clic retire une photo, un autre la remet à la fin (il en reste toujours une) ; une case exclut le lieu. Les choix en cours restent dans le navigateur ; « Enregistrer dans le projet » (Chrome ou Edge) écrit `geoquiz.json`, `geoquiz-photos.json` et `geoquiz-exclus.json`. Page générée, non commitée ; son modèle est `scripts/apercu-geoquiz-modele.html`.
+- `data/geoquiz-photos.json` : diaporamas réglés à la main, `{ "l243": ["<fichier de Commons>", …] }`, dans l'ordre. Un lieu absent garde toutes ses photos. Lu par le script seulement.
+- `data/geoquiz-exclus.json` : liste d'ids exclus à la main (`["l243", …]`), **lue par le serveur** au démarrage. Un lieu exclu n'est jamais tiré.
+- `scripts/verifier-geoquiz.js` : vérifie le pack et les exclus.
 
 ### Relance du script
 
-Le script réécrit `data/geoquiz.json` en entier. Les ids exclus restent exclus (ils sont dans un fichier à part). Il s'arrête sur une erreur réseau claire plutôt que d'écrire un pack incomplet.
+Le script réécrit `data/geoquiz.json` en entier, avec les diaporamas réglés à la main, tant que le script propose encore ces photos. Les exclus restent exclus. Il s'arrête sur une erreur réseau claire plutôt que d'écrire un pack incomplet.
 
 
 ## Cas limites
@@ -215,7 +219,7 @@ Le script réécrit `data/geoquiz.json` en entier. Les ids exclus restent exclus
 | Pin hors du monde (tap sur une copie de la carte) | Longitude ramenée entre −180 et 180. |
 | Coordonnées invalides (texte, `NaN`, latitude 95) | Ignorées par le serveur, sans message. |
 | Aucun joueur n'a posé de pin | Révélation normale : le vrai lieu seul, personne ne marque. |
-| Photo introuvable ou lente sur la TV | « Photo indisponible » avec le crédit ; la manche continue, l'hôte peut attendre la fin ou tout le monde valider. |
+| Photo introuvable ou lente sur la TV | « Photo indisponible » ; la manche continue, l'hôte peut attendre la fin ou tout le monde valider. |
 | L'hôte termine pendant une devinette | Podium avec les scores actuels, la manche en cours n'est pas comptée. |
 | Plus assez de lieux inédits | On réautorise les plus anciens, comme au quiz. |
 | Tuiles de la carte lentes | La carte s'affiche quand même (fond gris), les pins restent placés. |
@@ -258,7 +262,7 @@ Avec `node:test` et, pour les chronos, `mock.timers`.
 **Temps 1 (contenu)**
 
 1. `pip install requests` si besoin, puis `py scripts/construire-geoquiz.py` : le script affiche l'avancement (types, lieux, pays, images) puis « 500 lieux écrits ».
-2. Ouvrir `scripts/apercu-geoquiz.html` dans le navigateur : 500 vignettes avec nom, pays, difficulté. Cocher les photos inutilisables (plan, logo, intérieur anonyme, nom écrit sur la photo…), cliquer « Liste des exclus », coller le résultat dans `data/geoquiz-exclus.json`.
+2. Ouvrir `scripts/apercu-geoquiz.html` dans Chrome ou Edge : jusqu'à 4 photos par lieu, celles du diaporama encadrées en vert. Cliquer celles à retirer, exclure les lieux inutilisables, puis « Enregistrer dans le projet » et choisir le dossier du projet.
 3. `node scripts/verifier-geoquiz.js` : nombre de lieux par difficulté, de pays et d'exclus, sans erreur. `npm test` passe.
 
 **Temps 2 (serveur)** : `npm test` passe (tests GéoQuiz et tous les autres).
@@ -274,7 +278,7 @@ Avec `node:test` et, pour les chronos, `mock.timers`.
 
 **Temps 4 (TV)**, TV dans un onglet en 1920×1080 avec le son, puis sur Render avec de vrais téléphones :
 
-1. Photo plein écran, « Manche 1/5 », chrono et barre, crédit en bas ; « ding » à la manche, « tic » à chaque validation, tic-tac sur les 5 dernières secondes.
+1. Photo plein écran, « Manche 1/5 », chrono et barre, aucun crédit ; « ding » à la manche, « tic » à chaque validation, tic-tac sur les 5 dernières secondes.
 2. Secret : dans les outils de développement de la TV (messages Socket.IO), aucune coordonnée ni nom du lieu pendant la devinette.
 3. Révélation : carte avec le vrai lieu, pins aux couleurs et initiales des joueurs, lignes pointillées ; après 5 s, le classement de la manche ; nom, pays et crédit lisibles depuis le canapé.
 4. Partie complète de 5 manches : difficulté croissante, aucun lieu répété, podium et médailles comme les autres modes ; une partie de chaque autre mode se déroule comme avant.
@@ -290,5 +294,5 @@ Tranchés par Paul le 28/09/2026 :
 3. **Manches** : 3, 5 ou 10 au choix de l'hôte, 5 par défaut.
 4. **Rythme** : devinette 60 s, révélation 20 s puis manche suivante automatique, l'hôte pouvant passer plus tôt.
 5. **Difficulté** : plusieurs difficultés dans une même partie, dans l'ordre croissant.
-6. **Crédit** de la photo visible sur la TV dès la devinette.
-7. **Types de lieux** : ceux de la demande, plus châteaux et îles.
+6. **Crédit** des photos sur la TV à la révélation seulement, pour ne pas donner d'indice (choix de Paul du 30/12/2026 ; il était visible dès la devinette).
+7. **Types de lieux** : ceux de la demande, plus châteaux et îles. *(Remplacé le 30/12/2026 : ni villes, ni îles, ni lacs, ni parcs nationaux, voir « Contenu ».)*

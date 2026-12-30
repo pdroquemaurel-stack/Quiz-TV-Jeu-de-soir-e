@@ -42,7 +42,7 @@ test('avec les vrais fichiers, chaque jeu a du contenu et ses répartitions tomb
 
 test('les éléments écartés à la main ne comptent pas', () => {
   assert.equal(compterJeu('legende', { 'legende.json': [{ garder: true }, { garder: false }] }).nombre, 1);
-  assert.equal(compterJeu('geoquiz', { 'geoquiz.json': [{ id: 'a', difficulte: 1 }, { id: 'b', difficulte: 1 }], 'geoquiz-exclus.json': ['a'] }).nombre, 1);
+  assert.equal(compterJeu('geoquiz', { 'geoquiz.json': [{ id: 'a', difficulte: 1, photos: [{}] }, { id: 'b', difficulte: 1, photos: [{}] }], 'geoquiz-exclus.json': ['a'], 'geoquiz-photos.json': {} }).nombre, 1);
 });
 
 test('une chanson de deux catégories compte dans les deux, une chanson sans playlist est à part', () => {

@@ -543,16 +543,16 @@ const JEUX = [
   {
     id: 'geoquiz', nom: 'GéoQuiz', icone: '🌍', resume: 'Placer une photo sur la carte',
     joueurs: '2 à 10', options: '3, <strong>5</strong> ou 10 manches ; 30, <strong>60</strong> ou 90 s pour poser son pin',
-    fichiers: [['data/geoquiz.json', 'les 500 lieux (construit par le script)'], ['data/geoquiz-exclus.json', 'les lieux exclus à la main']],
+    fichiers: [['data/geoquiz.json', 'les 500 lieux (construit par le script)'], ['data/geoquiz-photos.json', 'les diaporamas réglés à la main'], ['data/geoquiz-exclus.json', 'les lieux exclus à la main']],
     ajouter: [
       'Le pack se <strong>reconstruit en entier</strong> depuis Wikidata avec le script Python (commande ci-dessous). Les quotas (250 faciles, 150 moyens, 100 difficiles, 12 lieux par pays au plus) se règlent dans <code>DIFFICULTES</code>, en haut de <code>scripts/construire-geoquiz.py</code>.',
-      'Le script crée aussi une page d\'aperçu : <a href="scripts/apercu-geoquiz.html">scripts/apercu-geoquiz.html</a> (existe seulement après l\'avoir lancé).',
+      'Le script crée aussi une page d\'aperçu : <a href="scripts/apercu-geoquiz.html">scripts/apercu-geoquiz.html</a> (existe seulement après l\'avoir lancé). Elle montre jusqu\'à 4 photos par lieu : la TV les fait défiler.',
     ],
     corriger: [
-      'Exclure un lieu (photo inutilisable, lieu trop obscur) : cherche son nom avec Ctrl+F dans <code>geoquiz.json</code>, copie son id (<code>l243</code>), et ajoute-le dans <code>geoquiz-exclus.json</code> : <code>["l243", "l90"]</code>.',
-      'Ou, dans la page d\'aperçu : coche les lieux à exclure, puis clique le bouton qui donne la liste à coller dans <code>geoquiz-exclus.json</code>.',
+      'Retirer une photo ou exclure un lieu : dans la page d\'aperçu (Chrome ou Edge), clique la photo à retirer ou coche « Exclure ce lieu », puis « Enregistrer dans le projet » et choisis le dossier du projet.',
+      'Exclure un lieu sans la page d\'aperçu : cherche son nom avec Ctrl+F dans <code>geoquiz.json</code>, copie son id (<code>l243</code>), et ajoute-le dans <code>geoquiz-exclus.json</code> : <code>["l243", "l90"]</code>.',
     ],
-    regles: ['Les exclus restent exclus même après une reconstruction.', 'Il faut au moins 10 lieux par difficulté une fois les exclus retirés.'],
+    regles: ['Les diaporamas réglés à la main et les exclus sont gardés après une reconstruction.', 'Il faut au moins 10 lieux par difficulté une fois les exclus retirés.'],
     exemple: `["l243", "l90"]`,
     commandes: [
       ['py scripts/construire-geoquiz.py', 'Reconstruit data/geoquiz.json et la page d\'aperçu. Demande une connexion Internet (bloquée sur le PC du travail ?).'],
