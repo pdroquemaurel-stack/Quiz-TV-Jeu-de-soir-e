@@ -78,7 +78,6 @@
     <p id="attente-hote" class="discret">L'hôte va lancer la partie. Un jour.</p>
     <p class="mode-choisi discret"></p>
     <p id="format-choisi" class="discret"></p>
-    <button id="changer-format-attente" class="lien bouton-changer-format" hidden>Changer de format</button>
     <p class="reglages-choisis discret" hidden></p>
     <p id="mon-animal" class="discret"></p>
     <div id="animaux" class="choix-animaux outils-manette"></div>
@@ -831,7 +830,6 @@
       </div>
     </details>
     <button id="bouton-ceremonie" class="bouton secondaire en-bas" hidden>Finir la soirée</button>
-    <button class="bouton secondaire en-bas bouton-changer-format" hidden>Changer de format</button>
   </main>
 
   <main data-ecran="grandGagnant" hidden>
@@ -842,7 +840,6 @@
     <p id="mon-titre" class="mon-titre rebond"></p>
     <p id="raison-titre" class="discret"></p>
     <button id="bouton-nouvelle-aventure" class="bouton en-bas" hidden>Nouvelle aventure</button>
-    <button class="bouton secondaire en-bas bouton-changer-format" hidden>Changer de format</button>
   </main>
 
   <!-- Confirmation avant d'arrêter la partie, contre les appuis accidentels. -->
@@ -944,6 +941,7 @@
   <div id="menu-hote" class="voile" hidden>
     <div class="carte boite">
       <p class="gros-texte">Menu de l'hôte</p>
+      <button id="changer-format" class="bouton">Changer de format<small>Jeu unique ou aventure</small></button>
       <button id="bouton-pause" class="bouton">Mettre en pause</button>
       <button id="bouton-joueurs" class="bouton secondaire">Exclure un joueur</button>
       <button id="bouton-terminer" class="bouton secondaire">Terminer la partie</button>

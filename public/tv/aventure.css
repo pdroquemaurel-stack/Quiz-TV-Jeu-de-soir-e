@@ -301,6 +301,14 @@ main[data-ecran="tableau"] .attente {
   animation: rebondir 500ms both;
 }
 
+.pupitres li.deja-la {
+  animation: none;
+}
+
+.pupitres li.coucou {
+  animation: coucou 700ms ease-in-out;
+}
+
 .pupitres .candidat {
   width: 190px;
   height: 190px;

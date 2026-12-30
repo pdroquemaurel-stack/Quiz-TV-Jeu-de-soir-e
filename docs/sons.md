@@ -205,7 +205,8 @@ Le son d'une étape ne joue qu'à son arrivée, jamais à chaque état reçu pen
 
 Les navigateurs refusent de jouer un son tant que l'utilisateur n'a pas interagi avec la page.
 
-- **Navigateur (celui du PC, ou celui du stick en soirée tant que l'APK est en réserve)** : tant que le son est bloqué, la TV affiche un petit bandeau discret « Cliquez pour activer le son » en bas de l'écran, sans masquer le QR code ni le code de la salle. Un clic n'importe où sur la page ou une touche du clavier débloque le son et fait disparaître le bandeau. Sur le stick, c'est la touche OK de la télécommande qui doit le débloquer : à vérifier pendant la soirée test (tranche 10). Si le navigateur autorise le son d'emblée, le bandeau n'apparaît jamais.
+- **Navigateur (celui du PC, ou celui du stick en soirée tant que l'APK est en réserve)** : tant que le son est bloqué, la TV affiche un petit bandeau discret (« Un clic ou une touche de la télécommande, et j'aurai du son. ») en bas de l'écran, sans masquer le QR code ni le code de la salle. Un clic n'importe où sur la page ou une touche du clavier débloque le son et fait disparaître le bandeau. Sur le stick, c'est la touche OK de la télécommande qui doit le débloquer : à vérifier pendant la soirée test (tranche 10). Si le navigateur autorise le son d'emblée, le bandeau n'apparaît jamais.
+- **Ne plus avoir à appuyer** : la page ne peut pas contourner cette règle, mais le navigateur a un réglage par site. Dans Chrome ou Edge, sur la page `/tv` : l'icône à gauche de l'adresse, « Paramètres du site », « Son », « Autoriser » (« Automatique » ne suffit pas). À faire une fois par navigateur et par adresse. Mesuré le 29/12/2026 dans Chrome sur PC : le son part dès l'ouverture, sans appui. Selon le navigateur du stick, ce réglage peut être absent.
 - **APK (tranche 9, en réserve)** : la coquille Kotlin autorise la WebView à jouer du son sans geste (`mediaPlaybackRequiresUserGesture = false`). Si le son reste bloqué malgré tout, le bandeau s'affiche et la touche OK de la télécommande le débloque (elle arrive à la page comme une touche du clavier).
 - Les sons demandés pendant que le son est bloqué sont simplement perdus, sauf la musique, qui démarre au déblocage si l'on est encore en salle d'attente.
 
@@ -256,7 +257,7 @@ Sur Render, TV dans un onglet du PC en 1920×1080 avec le son du PC allumé, jou
 
 **Temps 2 (branchement)**
 
-1. **Déblocage.** Ouvrir `/tv` dans un nouvel onglet : le bandeau « Cliquez pour activer le son » est visible (sauf si le navigateur autorise déjà le son). Un clic : la musique démarre, le bandeau disparaît.
+1. **Déblocage.** Ouvrir `/tv` dans un nouvel onglet : le bandeau du son est visible (sauf si le navigateur autorise déjà le son). Un clic : la musique démarre, le bandeau disparaît.
 2. **Salle d'attente.** Chaque joueur qui rejoint fait un « pop ». Couper un joueur 5 s (`?dev`) : pas de « pop » à son retour. Au lancement, la musique s'arrête en fondu et le jingle joue, sans « ding » par-dessus.
 3. **Partie de quiz.** « Ding » à chaque question, « tic » à chaque réponse, tic-tac sur les 5 dernières secondes (même si des réponses arrivent pendant ce temps), « tadam » à la révélation, fanfare au podium.
 4. **Estimation et Qui de nous ?** Mêmes sons que le quiz, à leurs étapes.

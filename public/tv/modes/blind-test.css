@@ -303,6 +303,15 @@ main[data-ecran="blind-test-relais"] .bt-disque {
   font-size: 40px;
 }
 
+/* Un long titre passe sur deux lignes. */
+.bt-titre-ligne {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  line-height: 1.1;
+}
+
 .bt-artiste-ligne {
   color: var(--texte-doux);
 }

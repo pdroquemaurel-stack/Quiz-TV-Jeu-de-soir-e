@@ -57,6 +57,26 @@ const modesTv = {};
 
 let intervalleChrono = null;
 
+// Un texte trop large pour son cadre rétrécit jusqu'à y tenir, sans passer sous les 40 px lisibles
+// à 3 mètres (docs/spec.md).
+function reduireTexte(element) {
+  element.style.fontSize = '';
+  let taille = parseFloat(getComputedStyle(element).fontSize);
+  while (element.scrollWidth > element.clientWidth && taille > 40) {
+    taille = Math.max(40, taille - 4);
+    element.style.fontSize = `${taille}px`;
+  }
+}
+
+// Les textes coupés d'une liste passent sur plusieurs lignes, sauf si l'écran n'a plus la place :
+// ils restent alors coupés avec « … ».
+function deplierTextes(liste, cadre) {
+  liste.classList.remove('deplie');
+  const hauteurMax = Math.max(cadre.scrollHeight, cadre.clientHeight);
+  liste.classList.add('deplie');
+  if (cadre.scrollHeight > hauteurMax) liste.classList.remove('deplie');
+}
+
 // Étape affichée (« partie:question:3 »…). Tant qu'elle ne change pas, on ne reconstruit
 // pas la question et les réponses, pour ne pas rejouer leurs animations d'arrivée.
 let etapeAffichee = '';
@@ -118,10 +138,15 @@ function afficherEtat(etatRecu) {
     afficherCeremonie(salle);
   } else if (salle.etat === 'annonce') {
     afficherAnnonce(salle);
+  } else if (salle.formatValide) {
+    // Le format est choisi : les joueurs prennent place derrière leur pupitre.
+    afficherEcran('tableau');
+    afficherPlateauDepart(salle);
+    animerLobby(salle, 'tableau');
   } else {
     afficherEcran('lobby');
     afficherLobby(salle);
-    animerLobby(salle);
+    animerLobby(salle, 'lobby');
   }
   libererLeCoin(salle);
   resserrerListes();
@@ -196,14 +221,15 @@ function libererLeCoin(salle) {
   const ecran = document.querySelector('main:not([hidden])');
   const classement = ecran.querySelector('.classement');
   const pleinEcran = Boolean(classement || ecran.querySelector('.td-classement, .pb-cartes'));
-  document.getElementById('qr-coin').hidden = salle.etat === 'lobby' || salle.etat === 'grandGagnant' || pleinEcran;
+  // La salle d'attente a son QR code géant, jusqu'au choix du format.
+  document.getElementById('qr-coin').hidden = (salle.etat === 'lobby' && !salle.formatValide) || salle.etat === 'grandGagnant' || pleinEcran;
   if (!classement) return;
   const lignes = classement.children.length;
   classement.style.setProperty('--rangees', Math.ceil(lignes / 2));
   classement.classList.toggle('aere', lignes <= 6);
 }
 
-// Petit QR code dans un coin pendant la partie, pour les retardataires.
+// Petit QR code dans un coin dès que le format est choisi, pour les retardataires.
 function afficherQrCoin(salle) {
   document.getElementById('code-coin').textContent = salle.code;
   afficherQr(document.getElementById('qr-coin-image'), salle.code);
@@ -243,31 +269,11 @@ function afficherLobby(salle) {
     liste.append(libre);
   }
   if (arrivees > 0) sonner('arrivee');
-  afficherModeChoisi(salle.modeChoisi);
-  document.getElementById('format-tv').textContent = texteFormat(salle.format);
-  document.getElementById('format-tv').hidden = false;
-  const reglages = document.getElementById('reglages-tv');
-  reglages.hidden = !salle.reglages;
-  if (salle.reglages) reglages.textContent = `${salle.reglages.titre} : ${salle.reglages.resume}`;
-  // Première étape de l'hôte : ni le format ni le mode ne sont encore choisis.
-  if (!salle.formatValide) {
-    document.getElementById('nom-mode').textContent = 'L\'hôte choisit le format. Laissons-le réfléchir.';
-    for (const id of ['regle-mode', 'minimum-mode', 'reglages-tv', 'format-tv']) document.getElementById(id).hidden = true;
-  }
 }
 
 function texteFormat(format) {
   if (format.type === 'petite') return 'Jeu unique';
   return `Aventure — ${format.jeux} jeux, durée ${format.duree}`;
-}
-
-function afficherModeChoisi(mode) {
-  document.getElementById('nom-mode').textContent = mode.nom;
-  document.getElementById('regle-mode').textContent = mode.regleCourte;
-  document.getElementById('regle-mode').hidden = false;
-  const minimum = document.getElementById('minimum-mode');
-  minimum.textContent = `${mode.joueursMin} joueurs minimum. Le compte n'y est pas.`;
-  minimum.hidden = mode.assezDeJoueurs;
 }
 
 function etiquetteJoueur(joueur, estHote) {
@@ -474,6 +480,20 @@ function afficherTableau(salle) {
   document.getElementById('departage').hidden = !salle.departage;
   document.getElementById('prochain-mode').textContent = salle.modeChoisi.nom;
   completerTableau(salle);
+}
+
+// Salle d'attente, une fois le format choisi : le plateau, avant même le premier jeu. Le jeu
+// n'est pas annoncé ici : la roue et l'explication s'en chargent.
+function afficherPlateauDepart(salle) {
+  const { assezDeJoueurs, joueursMin } = salle.modeChoisi;
+  document.getElementById('sous-titre-tableau').textContent = assezDeJoueurs
+    ? texteFormat(salle.format)
+    : `${joueursMin} joueurs minimum. Le compte n'y est pas.`;
+  document.getElementById('departage').hidden = true;
+  afficherPlateau(salle);
+  const ecran = document.querySelector('main[data-ecran="tableau"]');
+  ecran.querySelector('.prochain-mode').hidden = true;
+  document.getElementById('attente-plateau').textContent = 'L\'hôte choisit le jeu. Un jour.';
 }
 
 // Avec le gain de la manche : flèche de changement de rang, et score qui monte

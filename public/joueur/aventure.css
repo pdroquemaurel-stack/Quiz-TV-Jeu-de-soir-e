@@ -139,8 +139,7 @@ summary::-webkit-details-marker {
 
 .choix-du-jeu #mon-animal,
 .choix-du-jeu #animaux,
-.choix-du-jeu .choix-accessoires,
-.choix-du-jeu #changer-format-attente {
+.choix-du-jeu .choix-accessoires {
   order: 3;
 }
 
@@ -380,14 +379,11 @@ main[data-ecran="avant_jeu"] .onglet-options {
   background: var(--choisi);
 }
 
-.choix-type small {
+.choix-type small,
+#changer-format small {
   display: block;
   font-size: 16px;
   line-height: 1.2;
-}
-
-#changer-format-attente {
-  padding: 8px 16px;
 }
 
 .reglage-aventure {

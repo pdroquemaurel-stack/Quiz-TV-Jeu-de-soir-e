@@ -29,7 +29,8 @@ function lancerDemo() {
   };
   const annonce = { jeu: jeux[1], quartiers: jeux, prets: ['j0', 'j2'], parRoue: true, tempsRestantMs: 20000 };
   const scenes = [
-    ['Arrivée', { etat: 'lobby' }],
+    ['Arrivée', { etat: 'lobby', formatValide: false }],
+    ['Pupitres', { etat: 'lobby' }],
     ['Roue', { etat: 'annonce', annonceVue: { ...annonce, etape: 'roue', numero: 1 } }],
     ['Explication', { etat: 'annonce', annonceVue: { ...annonce, etape: 'explication', numero: 1 } }],
     ['Plateau', { etat: 'tableau' }],

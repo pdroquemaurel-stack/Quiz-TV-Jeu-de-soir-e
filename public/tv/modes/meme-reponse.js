@@ -23,7 +23,9 @@ function afficherResultatsMemeReponse(salle, nouvelleEtape) {
     sonner(unanimite ? 'victoire' : 'revelation');
     document.getElementById('mr-numero-resultats').textContent = `Question ${numero}/${total}`;
     document.getElementById('mr-texte-resultats').textContent = question.texte;
-    document.getElementById('mr-verdict').textContent = texteVerdict(groupes, unanimite);
+    const verdict = document.getElementById('mr-verdict');
+    verdict.textContent = texteVerdict(groupes, unanimite);
+    reduireTexte(verdict);
   }
   const ensemble = groupes.filter((groupe) => groupe.taille >= 2);
   const seuls = groupes.filter((groupe) => groupe.taille === 1);
@@ -35,6 +37,8 @@ function afficherResultatsMemeReponse(salle, nouvelleEtape) {
   document.getElementById('mr-classement').replaceChildren(
     ...classement.map((ligne) => ligneClassement(ligne, true)),
   );
+  const reponses = document.getElementById('mr-groupes').parentElement;
+  deplierTextes(reponses, reponses.parentElement);
 }
 
 // « Unanimes. Inquiétant. », « Fraise ! », « Fraise et Cerise ! », « Chacun pour soi. », « Aucune réponse. Soit. ».

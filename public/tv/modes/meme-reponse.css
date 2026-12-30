@@ -18,6 +18,7 @@ main[data-ecran="meme-reponse-resultats"] .question {
   font-size: 40px;
 }
 
+/* Bornée à sa colonne : une longue réponse ne pousse pas les cartes sous le classement. */
 .mr-reponses {
   min-width: 0;
   display: grid;
@@ -60,6 +61,12 @@ main[data-ecran="meme-reponse-resultats"] .question {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.mr-reponses.deplie :is(.libelle, .reponse-seule) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.1;
 }
 
 .mr-groupes .etiquettes {

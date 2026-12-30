@@ -180,7 +180,7 @@ main[data-ecran="qui-suis-je-bilan"] .tv-haut {
   gap: 24px;
 }
 
-/* Les trouvés en vignettes : 4 par ligne, 2 lignes au plus. */
+/* Les trouvés en vignettes : 4 par ligne, 2 lignes au plus, un nom sur deux lignes au plus. */
 .qsj-vignettes {
   margin: 0;
   padding: 0;
@@ -217,6 +217,7 @@ main[data-ecran="qui-suis-je-bilan"] .tv-haut {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
+  overflow-wrap: anywhere;
   text-align: center;
   font-size: 40px;
   line-height: 1.1;

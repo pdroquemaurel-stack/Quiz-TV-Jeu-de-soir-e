@@ -16,7 +16,7 @@ const pagesPlateau = [
 
   { chapitre: '3. Le téléphone', titre: 'Ce qu’il faut faire, en doré', tv: 'defi-encheres-encheres', tel: 'defi-encheres-encheres', legende: '« À toi de jouer » quand il faut toucher l’écran, « Regarde la TV » sinon.' },
   { chapitre: '3. Le téléphone', titre: 'Son animal réagit au résultat', tv: 'quiz-revelation', tel: 'quiz-resultat', legende: 'Content ou dépité, avec son score et son rang en dessous.' },
-  { chapitre: '3. Le téléphone', titre: 'Un seul menu pour l’hôte', scene: 'Arrivée', tel: 'quiz-attente_question', legende: 'Pause, exclusion et fin de partie sont derrière « Menu ». Dernière page : → revient au début. Les visites précédentes : /nouveautes/?chantiers et /nouveautes/?avant.', arrivee: () => { cadreTelephone.document.getElementById('menu-hote').hidden = false; } },
+  { chapitre: '3. Le téléphone', titre: 'Un seul menu pour l’hôte', scene: 'Arrivée', tel: 'quiz-attente_question', legende: 'Pause, format, exclusion et fin de partie sont derrière « Menu ». Dernière page : → revient au début. Les visites précédentes : /nouveautes/?chantiers et /nouveautes/?avant.', arrivee: () => { cadreTelephone.document.getElementById('menu-hote').hidden = false; } },
 ];
 
 const pagesChantiers = [

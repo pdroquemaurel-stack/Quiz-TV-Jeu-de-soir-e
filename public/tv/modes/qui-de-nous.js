@@ -32,9 +32,11 @@ function afficherResultatsQuiDeNous(salle, nouvelleEtape) {
   );
 }
 
-// « Paul ! », « Paul et Léa ! », ou « Aucun vote. Prudent. ».
+// « Paul ! », « Paul et Léa ! », « 5 ex æquo ! » s'ils sont trop nombreux pour le cadre (les barres
+// les montrent en couleur), ou « Aucun vote. Prudent. ».
 function afficherElus(joueurs) {
   const cadre = document.getElementById('qdn-elus');
+  cadre.style.fontSize = '';
   if (joueurs.length === 0) {
     cadre.replaceChildren('Aucun vote. Prudent.');
     return;
@@ -45,6 +47,10 @@ function afficherElus(joueurs) {
     morceaux.push(pastille(joueur.couleur), ` ${joueur.pseudo}`);
   });
   cadre.replaceChildren(...morceaux, ' !');
+  reduireTexte(cadre);
+  if (cadre.scrollWidth <= cadre.clientWidth) return;
+  cadre.style.fontSize = '';
+  cadre.replaceChildren(`${joueurs.length} ex æquo !`);
 }
 
 // Pastille, pseudo, barre proportionnelle au nombre de votes, nombre de votes.

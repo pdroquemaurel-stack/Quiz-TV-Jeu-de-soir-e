@@ -164,7 +164,11 @@ modesTv['village-endormi'] = {
       raconterVe(distributionVe, salle, { titre: adaptee ? 'Cartes adaptées au nombre de joueurs' : 'Regardez votre carte, cachez votre écran', moment: 'villageCartes' });
       distribuerVe(cases);
     }
-    for (const element of distributionVe.table.children) element.classList.toggle('vue', ontVu.includes(element.dataset.id));
+    for (const element of distributionVe.table.children) {
+      element.classList.toggle('vue', ontVu.includes(element.dataset.id));
+      // Exclu par l'hôte avant la nuit : sa place reste, barrée, pour ne pas redistribuer les autres.
+      element.classList.toggle('exclu', !vivants.includes(element.dataset.id));
+    }
   },
   nuit(salle, nouvelleEtape) {
     const { nuit, moment } = salle.etatMode;

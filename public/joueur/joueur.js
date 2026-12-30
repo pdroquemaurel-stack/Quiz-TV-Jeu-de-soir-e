@@ -176,9 +176,7 @@ document.getElementById('bouton-nouvelle-aventure').addEventListener('click', ()
 
 document.getElementById('bouton-suivant-fin').addEventListener('click', envoyerSuivant);
 
-for (const bouton of document.querySelectorAll('.bouton-changer-format')) {
-  bouton.addEventListener('click', () => socket.emit('hote:changerFormat'));
-}
+document.getElementById('changer-format').addEventListener('click', () => socket.emit('hote:changerFormat'));
 
 // Format reçu du serveur, que l'hôte modifie. Les bornes sont vérifiées par le serveur :
 // ici, elles ne servent qu'à griser − et +.
@@ -353,6 +351,10 @@ function afficherEntete(vue) {
   if (!vue.peutTerminer) confirmation.hidden = true;
   afficherPause(vue);
   afficherExclusion(vue);
+  // « Changer de format » n'est là que quand le serveur l'accepte : au choix du jeu, au tableau
+  // et à la cérémonie.
+  document.getElementById('changer-format').hidden = !vue.estHote || vue.peutTerminer
+    || !(['tableau', 'grandGagnant'].includes(vue.ecran) || (vue.ecran === 'attente' && vue.formatValide));
   boutonMenu.hidden = [...menuHote.querySelectorAll('.bouton')].every((bouton) => bouton.hidden);
   if (boutonMenu.hidden || vue.pause) menuHote.hidden = true;
 }
@@ -429,7 +431,6 @@ function afficherAttente(vue) {
   document.getElementById('etape-mode').hidden = !etapeMode;
   // Une fois au choix du jeu, son animal et la phrase de bienvenue laissent la place aux jeux.
   document.querySelector('main[data-ecran="attente"]').classList.toggle('choix-du-jeu', etapeMode);
-  document.getElementById('changer-format-attente').hidden = !etapeMode;
   const boutonLancer = document.getElementById('bouton-lancer');
   boutonLancer.hidden = !etapeMode;
   boutonLancer.disabled = !vue.assezDeJoueurs;
@@ -633,7 +634,6 @@ function afficherTableau(vue) {
   boutonRejouer.textContent = vue.format.type === 'aventure' ? 'Partie suivante' : 'Rejouer';
   boutonRejouer.hidden = !vue.estHote;
   boutonRejouer.disabled = !vue.assezDeJoueurs;
-  afficherChangerFormat('tableau', vue);
   afficherModes('tableau', vue);
   afficherChoixManuel('tableau', vue.estHote, vue);
   afficherReglages(vue);
@@ -648,11 +648,6 @@ function afficherGrandGagnant(vue) {
   const boutonNouvelle = document.getElementById('bouton-nouvelle-aventure');
   boutonNouvelle.hidden = !vue.estHote;
   boutonNouvelle.disabled = !vue.assezDeJoueurs;
-  afficherChangerFormat('grandGagnant', vue);
-}
-
-function afficherChangerFormat(nomEcran, vue) {
-  document.querySelector(`main[data-ecran="${nomEcran}"] .bouton-changer-format`).hidden = !vue.estHote;
 }
 
 function textePoints(points) {

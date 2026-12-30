@@ -214,17 +214,6 @@ main[data-ecran="lobby"] {
   color: var(--accent);
 }
 
-.regle-mode,
-.minimum-mode {
-  font-size: 40px;
-  line-height: 1.2;
-  color: var(--texte-doux);
-}
-
-.minimum-mode {
-  color: var(--texte-rate);
-}
-
 .prochain-mode {
   font-size: 48px;
 }
@@ -1268,10 +1257,6 @@ main[data-ecran="connexion"] .logo {
 }
 
 /* ---------- Format, tableau des points globaux et grand gagnant ---------- */
-
-.format-tv {
-  font-size: 40px;
-}
 
 main[data-ecran="tableau"],
 main[data-ecran="grandGagnant"] {
