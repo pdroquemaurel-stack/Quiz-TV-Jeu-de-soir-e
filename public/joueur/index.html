@@ -22,7 +22,7 @@
     <span id="ma-pastille" class="pastille"></span>
     <span id="mon-pseudo-entete" class="pseudo-entete"></span>
     <strong id="mon-score" class="score-entete"></strong>
-    <button id="bouton-joueurs" class="bouton-terminer" aria-label="Joueurs de la salle" hidden>👥</button>
+    <button id="bouton-menu" class="bouton-terminer" hidden>☰ Menu</button>
     <button id="bouton-pause" class="bouton-terminer" aria-label="Pause" hidden>⏸</button>
     <button id="bouton-terminer" class="bouton-terminer" hidden>Terminer</button>
   </header>
@@ -76,7 +76,6 @@
     <p id="attente-hote" class="discret">L'hôte va lancer la partie. Un jour.</p>
     <p class="mode-choisi discret"></p>
     <p id="format-choisi" class="discret"></p>
-    <button id="changer-format-attente" class="lien bouton-changer-format" hidden>Changer de format</button>
     <p class="reglages-choisis discret" hidden></p>
     <p id="mon-animal" class="discret"></p>
     <div id="animaux" class="choix-animaux outils-manette"></div>
@@ -848,7 +847,6 @@
       <button id="bouton-rejouer" class="bouton en-bas" hidden></button>
     </details>
     <button id="bouton-ceremonie" class="bouton secondaire en-bas" hidden>Finir la soirée</button>
-    <button class="bouton secondaire en-bas bouton-changer-format" hidden>Changer de format</button>
   </main>
 
   <main data-ecran="grandGagnant" hidden>
@@ -859,7 +857,6 @@
     <p id="mon-titre" class="mon-titre rebond"></p>
     <p id="raison-titre" class="discret"></p>
     <button id="bouton-nouvelle-aventure" class="bouton en-bas" hidden>Nouvelle aventure</button>
-    <button class="bouton secondaire en-bas bouton-changer-format" hidden>Changer de format</button>
   </main>
 
   <!-- Confirmation avant d'arrêter la partie, contre les appuis accidentels. -->
@@ -973,6 +970,16 @@
         <button id="ouvrir-joueurs" class="bouton secondaire">Exclure un joueur</button>
         <button id="terminer-pause" class="bouton secondaire">Terminer la partie</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Menu de l'hôte hors d'une partie. Pendant, c'est celui de la pause. -->
+  <div id="panneau-menu" class="voile" hidden>
+    <div class="carte boite">
+      <p class="gros-texte">Menu</p>
+      <button id="changer-format" class="bouton">Changer de format<small>Jeu unique ou aventure</small></button>
+      <button id="ouvrir-joueurs-menu" class="bouton secondaire">Exclure un joueur</button>
+      <button id="fermer-menu" class="bouton secondaire">Fermer</button>
     </div>
   </div>
 

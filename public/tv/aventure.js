@@ -6,22 +6,24 @@
 let dernierArrivant = null;
 let idsConnus = [];
 
-function animerLobby(salle) {
+// Barnabé accueille les arrivants, sur l'écran du QR code puis sur le plateau (« tableau »).
+function animerLobby(salle, ecran) {
   const nouveaux = salle.joueurs.filter((joueur) => !idsConnus.includes(joueur.id));
   if (nouveaux.length) dernierArrivant = nouveaux.at(-1).id;
   idsConnus = salle.joueurs.map((joueur) => joueur.id);
   const absent = salle.joueurs.find((joueur) => !joueur.connecte);
   const arrivant = salle.joueurs.find((joueur) => joueur.id === dernierArrivant);
-  const main = document.querySelector('main[data-ecran="lobby"]');
-  main.classList.toggle('charge', salle.joueurs.length > 4);
-  if (absent) faireParler('barnabe-lobby', salle, 'deconnexion', absent.id, valeursDe(absent));
-  else if (arrivant) faireParler('barnabe-lobby', salle, 'arrivee', arrivant.id, valeursDe(arrivant));
-  else faireParler('barnabe-lobby', salle, 'salleVide', 'vide');
+  const main = document.querySelector(`main[data-ecran="${ecran}"]`);
+  const barnabe = `barnabe-${ecran}`;
+  if (ecran === 'lobby') main.classList.toggle('charge', salle.joueurs.length > 4);
+  if (absent) faireParler(barnabe, salle, 'deconnexion', absent.id, valeursDe(absent));
+  else if (arrivant) faireParler(barnabe, salle, 'arrivee', arrivant.id, valeursDe(arrivant));
+  else faireParler(barnabe, salle, 'salleVide', 'vide');
   main.querySelector('.attente').hidden = salle.animateur === 'bavard';
 }
 
 socket.on('tv:coucou', (joueurId) => {
-  const etiquette = document.querySelector(`#liste-joueurs li[data-id="${joueurId}"]`);
+  const etiquette = document.querySelector(`main:not([hidden]) :is(#liste-joueurs li, #pupitres li)[data-id="${joueurId}"]`);
   if (!etiquette) return;
   etiquette.classList.remove('nouveau', 'coucou');
   void etiquette.offsetWidth;
@@ -117,36 +119,47 @@ function afficherAnnonce(salle) {
 // ---------- Le plateau ----------
 
 let plateauDessine = '';
+let etapeDuPlateau = '';
 
 // Un candidat derrière son pupitre : son animal, son nom, ses points et ce qu'il vient de gagner.
 function pupitre(salle, ligne) {
-  const gain = salle.gainsPartie?.[ligne.id] ?? 0;
+  // En salle d'attente, rien n'est encore gagné : ni gain, ni déçu.
+  const enAttente = salle.etat === 'lobby';
+  const gain = enAttente ? 0 : salle.gainsPartie?.[ligne.id] ?? 0;
   const element = document.createElement('li');
+  element.dataset.id = ligne.id;
   element.style.setProperty('--couleur', `var(--joueur-${ligne.couleur})`);
   element.classList.toggle('en-tete', ligne.rang === 1 && ligne.pointsGlobaux > 0);
   const candidat = document.createElement('div');
   candidat.className = 'candidat';
-  candidat.innerHTML = animalSvg(ligne.couleur, gain > 0 ? 'ravi' : 'depite');
+  candidat.innerHTML = animalSvg(ligne.couleur, gain > 0 || enAttente ? 'ravi' : 'depite');
   const face = document.createElement('div');
   face.className = 'face';
   const score = texte('score', ligne.pointsGlobaux);
   score.dataset.depart = ligne.pointsGlobaux - gain;
   score.dataset.arrivee = ligne.pointsGlobaux;
-  face.append(texte('pseudo', ligne.pseudo), score, texte('gain', gain > 0 ? `+${gain}` : '+0'));
+  face.append(texte('pseudo', ligne.pseudo), score);
+  if (!enAttente) face.append(texte('gain', `+${gain}`));
   element.append(candidat, face);
   griserSiDeconnecte(element, ligne);
   return element;
 }
 
 // Les pupitres ne sont reconstruits que si quelque chose change : le compteur n'est pas relancé
-// par une simple rediffusion.
+// par une simple rediffusion. Sur un plateau déjà affiché, seuls les nouveaux arrivent en rebond.
 function afficherPlateau(salle) {
-  const cle = JSON.stringify([salle.code, salle.numeroPartie, salle.tableau.map((l) => [l.id, l.pointsGlobaux, l.connecte, l.couleur])]);
+  const etape = `${salle.code}:${salle.etat}:${salle.numeroPartie}`;
+  const cle = JSON.stringify([etape, salle.tenues, salle.tableau.map((l) => [l.id, l.pointsGlobaux, l.connecte, l.couleur])]);
   if (cle === plateauDessine) return;
   plateauDessine = cle;
   const liste = document.getElementById('pupitres');
   liste.classList.toggle('serre', salle.tableau.length > 5);
+  const dejaLa = etape === etapeDuPlateau ? [...liste.children].map((element) => element.dataset.id) : null;
+  etapeDuPlateau = etape;
   liste.replaceChildren(...salle.tableau.map((ligne) => pupitre(salle, ligne)));
+  if (!dejaLa) return;
+  for (const element of liste.children) element.classList.toggle('deja-la', dejaLa.includes(element.dataset.id));
+  if (salle.etat === 'lobby' && liste.querySelector('li:not(.deja-la)')) sonner('arrivee');
 }
 
 // Barnabé, en présentateur : un mot sur le premier, et une fois sur deux sur le dernier.
@@ -169,7 +182,9 @@ function completerTableau(salle) {
   afficherPlateau(salle);
   commenterPlateau(salle);
   const muet = salle.animateur !== 'bavard';
-  document.querySelector('main[data-ecran="tableau"] .attente').hidden = !muet;
+  const attente = document.getElementById('attente-plateau');
+  attente.textContent = 'L\'hôte peut relancer. Il le fera, je le connais.';
+  attente.hidden = !muet;
   document.querySelector('main[data-ecran="tableau"] .prochain-mode').hidden = !muet;
 }
 

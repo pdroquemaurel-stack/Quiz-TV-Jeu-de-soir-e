@@ -156,7 +156,9 @@ function boutonManette(classe, contenu, action) {
   return bouton;
 }
 
+// Le choix de l'animal disparaît une fois qu'il est figé (peutChoisirAnimal, server/salles.js).
 function afficherAnimaux(vue) {
+  element('animaux').hidden = !vue.peutChoisirAnimal;
   element('animaux').replaceChildren(...ANIMAUX.map(({ nom }, index) => {
     const numero = index + 1;
     const bouton = boutonManette('bouton-animal', '', () => socket.emit('joueur:animal', numero));

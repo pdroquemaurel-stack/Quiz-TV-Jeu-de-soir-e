@@ -132,10 +132,15 @@ function afficherEtat(salle) {
     afficherCeremonie(salle);
   } else if (salle.etat === 'annonce') {
     afficherAnnonce(salle);
+  } else if (salle.formatValide) {
+    // Le format est choisi : les joueurs prennent place derrière leur pupitre.
+    afficherEcran('tableau');
+    afficherPlateauDepart(salle);
+    animerLobby(salle, 'tableau');
   } else {
     afficherEcran('lobby');
     afficherLobby(salle);
-    animerLobby(salle);
+    animerLobby(salle, 'lobby');
   }
   resserrerListes();
   if (nouvelleEtape) {
@@ -203,9 +208,9 @@ function jouerSonsCommuns(salle, etatPrecedent, nouvelleEtape) {
   }
 }
 
-// Petit QR code dans un coin pendant la partie, pour les retardataires.
+// Petit QR code dans un coin dès que le format est choisi, pour les retardataires.
 function afficherQrCoin(salle) {
-  document.getElementById('qr-coin').hidden = salle.etat === 'lobby';
+  document.getElementById('qr-coin').hidden = salle.etat === 'lobby' && !salle.formatValide;
   document.getElementById('code-coin').textContent = salle.code;
   afficherQr(document.getElementById('qr-coin-image'), salle.code);
 }
@@ -236,31 +241,11 @@ function afficherLobby(salle) {
     salle.joueurs.map((joueur) => etiquetteJoueur(joueur, joueur.id === salle.hoteId)),
   );
   if (arrivees > 0) sonner('arrivee');
-  afficherModeChoisi(salle.modeChoisi);
-  document.getElementById('format-tv').textContent = texteFormat(salle.format);
-  document.getElementById('format-tv').hidden = false;
-  const reglages = document.getElementById('reglages-tv');
-  reglages.hidden = !salle.reglages;
-  if (salle.reglages) reglages.textContent = `${salle.reglages.titre} : ${salle.reglages.resume}`;
-  // Première étape de l'hôte : ni le format ni le mode ne sont encore choisis.
-  if (!salle.formatValide) {
-    document.getElementById('nom-mode').textContent = 'L\'hôte choisit le format. Laissons-le réfléchir.';
-    for (const id of ['regle-mode', 'minimum-mode', 'reglages-tv', 'format-tv']) document.getElementById(id).hidden = true;
-  }
 }
 
 function texteFormat(format) {
   if (format.type === 'petite') return 'Jeu unique';
   return `Aventure — ${format.jeux} jeux, durée ${format.duree}`;
-}
-
-function afficherModeChoisi(mode) {
-  document.getElementById('nom-mode').textContent = mode.nom;
-  document.getElementById('regle-mode').textContent = mode.regleCourte;
-  document.getElementById('regle-mode').hidden = false;
-  const minimum = document.getElementById('minimum-mode');
-  minimum.textContent = `${mode.joueursMin} joueurs minimum. Le compte n'y est pas.`;
-  minimum.hidden = mode.assezDeJoueurs;
 }
 
 function etiquetteJoueur(joueur, estHote) {
@@ -450,6 +435,20 @@ function afficherTableau(salle) {
   document.getElementById('departage').hidden = !salle.departage;
   document.getElementById('prochain-mode').textContent = salle.modeChoisi.nom;
   completerTableau(salle);
+}
+
+// Salle d'attente, une fois le format choisi : le plateau, avant même le premier jeu. Le jeu
+// n'est pas annoncé ici : la roue et l'explication s'en chargent.
+function afficherPlateauDepart(salle) {
+  const { assezDeJoueurs, joueursMin } = salle.modeChoisi;
+  document.getElementById('sous-titre-tableau').textContent = assezDeJoueurs
+    ? texteFormat(salle.format)
+    : `${joueursMin} joueurs minimum. Le compte n'y est pas.`;
+  document.getElementById('departage').hidden = true;
+  afficherPlateau(salle);
+  const ecran = document.querySelector('main[data-ecran="tableau"]');
+  ecran.querySelector('.prochain-mode').hidden = true;
+  document.getElementById('attente-plateau').textContent = 'L\'hôte choisit le jeu. Un jour.';
 }
 
 // Avec le gain de la manche : flèche de changement de rang, et score qui monte

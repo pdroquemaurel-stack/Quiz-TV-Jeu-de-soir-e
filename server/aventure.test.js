@@ -6,7 +6,7 @@ import {
   relancerRoue, retenirAnnonce, tournerRoue, DUREE_ROUE_MS,
 } from './annonce.js';
 import {
-  ajouterJoueur, avancerAnnonce, choisirAnimal, choisirMode, reglerMode, configurerFormat, creerSalle, demarrerPartie, fermerSalle, nouvelleAventure,
+  ajouterJoueur, avancerAnnonce, changerFormat, choisirAnimal, choisirMode, reglerMode, configurerFormat, creerSalle, demarrerPartie, fermerSalle, nouvelleAventure,
   ouvrirCeremonie, passerApresPodium, salles, synchroniserMinuteur, terminerPartie, validerFormat,
 } from './salles.js';
 import { passerAuPodium } from './medailles.js';
@@ -163,6 +163,29 @@ test('animal : un libre seulement, en salle d\'attente', () => {
   assert.equal(a.couleur, 8);
   salle.etat = 'partie';
   assert.equal(choisirAnimal(salle, a, 9), false);
+});
+
+test('animal : figé au choix du format, sauf un seul choix pour qui n\'en a pas fait', () => {
+  const salle = creerSalle();
+  const [hote, choisi, indecis] = ['Hote', 'Choisi', 'Indecis'].map((pseudo) => ajouterJoueur(salle, pseudo, `s-${pseudo}`).joueur);
+  assert.ok(choisirAnimal(salle, choisi, 8));
+  assert.ok(choisirAnimal(salle, choisi, 9));
+  validerFormat(salle);
+  assert.equal(choisirAnimal(salle, hote, 10), false);
+  assert.equal(choisirAnimal(salle, choisi, 10), false);
+  assert.equal(vueJoueur(salle, choisi).peutChoisirAnimal, false);
+  assert.equal(vueJoueur(salle, indecis).peutChoisirAnimal, true);
+  assert.ok(choisirAnimal(salle, indecis, 10));
+  assert.equal(choisirAnimal(salle, indecis, 7), false);
+
+  const { joueur: tardif } = ajouterJoueur(salle, 'Tardif', 's-tardif');
+  assert.equal(vueJoueur(salle, tardif).peutChoisirAnimal, true);
+  demarrerPartie(salle);
+  // De retour au choix du format en cours de soirée, personne ne change d'animal.
+  salle.etat = 'tableau';
+  assert.ok(changerFormat(salle));
+  for (const joueur of salle.joueurs) assert.equal(choisirAnimal(salle, joueur, 7), false);
+  fermerSalle(salle);
 });
 
 test('cérémonie : un titre différent pour chacun, puis tout repart de zéro', () => {

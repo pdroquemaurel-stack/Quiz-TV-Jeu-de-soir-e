@@ -4,7 +4,7 @@
 
 // tv et tel : clés de commun/demo-etats.json. scene : bouton de la répétition de l'expédition.
 const pagesChantiers = [
-  { chapitre: '1. Exclure un joueur', titre: 'L’hôte choisit qui sort', scene: 'Arrivée', tel: 'quiz-attente_question', legende: 'Bouton 👥 en salle d’attente et entre les jeux, menu de pause pendant une partie. Le jeu continue sans attendre l’absent.', arrivee: () => montrerExclusion(false) },
+  { chapitre: '1. Exclure un joueur', titre: 'L’hôte choisit qui sort', scene: 'Arrivée', tel: 'quiz-attente_question', legende: 'Dans le ☰ Menu en salle d’attente et entre les jeux, menu de pause pendant une partie. Le jeu continue sans attendre l’absent.', arrivee: () => montrerExclusion(false) },
   { chapitre: '1. Exclure un joueur', titre: 'Une confirmation avant', scene: 'Arrivée', tel: 'quiz-attente_question', legende: 'Le téléphone exclu revient à l’écran de connexion, avec un message. Il ne se reconnecte pas tout seul, mais peut rejoindre à neuf.', arrivee: () => montrerExclusion(true) },
   { chapitre: '2. Compteurs de contenu', titre: 'Combien de questions reste-t-il ?', legende: 'Dans admin.html : choisis le dossier data, la page compte tout, avec le détail par catégorie ou par niveau.', images: ['/nouveautes/compteurs.jpg'], colonnes: 1 },
 

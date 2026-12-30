@@ -7,7 +7,7 @@ import { rangDe } from './modes/commun.js';
 import { attribuerTitres } from './aventure.js';
 import { modes, modesAVenir } from './modes/index.js';
 import { joueursPresents } from './presents.js';
-import { assezDeJoueurs, exclusionTermine, modeDe, modeDisponible } from './salles.js';
+import { assezDeJoueurs, exclusionTermine, modeDe, modeDisponible, peutChoisirAnimal } from './salles.js';
 
 // Tous les modes pour le sélecteur de l'hôte : les jouables, puis ceux à venir.
 function listeModes(salle) {
@@ -97,6 +97,7 @@ export function vueJoueur(salle, joueur) {
     pointsGlobaux: joueur.pointsGlobaux,
     accessoires: joueur.accessoires ?? [],
     accessoire: joueur.accessoire ?? null,
+    peutChoisirAnimal: peutChoisirAnimal(salle, joueur),
     animauxPris: salle.joueurs.filter((autre) => autre !== joueur).map((autre) => autre.couleur),
   };
   if (estHote) {

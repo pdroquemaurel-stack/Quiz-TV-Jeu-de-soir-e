@@ -157,6 +157,7 @@ export function configurerFormat(salle, format) {
 export function validerFormat(salle) {
   if (salle.etat !== 'lobby' || salle.formatValide) return false;
   salle.formatValide = true;
+  for (const joueur of salle.joueurs) if (joueur.id === salle.hoteId || joueur.animalChoisi) joueur.animalFige = true;
   const aventure = salle.format.type === 'aventure';
   // Une nouvelle aventure part de zéro ; en changer les réglages en cours de route garde les points.
   if (aventure && !salle.aventureEnCours) nouvelleAventure(salle);
@@ -188,6 +189,7 @@ export function reglerMode(salle, donnees) {
 export function demarrerPartie(salle) {
   salle.etat = 'partie';
   salle.numeroPartie++;
+  for (const joueur of salle.joueurs) joueur.animalFige = true;
   salle.medaillesPartie = {};
   salle.pause = null;
   salle.annonce = null;
@@ -307,11 +309,19 @@ function couleurPourNouveauJoueur(salle) {
   return libre ?? absent.couleur;
 }
 
-// Un animal par couleur : en salle d'attente, le joueur prend un animal libre.
+// L'animal est figé quand l'hôte valide le format. Un joueur qui n'a pas encore choisi (arrivé
+// après, ou pris de court) garde un seul choix, jusqu'au premier jeu.
+export function peutChoisirAnimal(salle, joueur) {
+  return salle.etat === 'lobby' && !joueur.animalFige;
+}
+
+// Un animal par couleur : le joueur prend un animal libre.
 export function choisirAnimal(salle, joueur, numero) {
-  if (salle.etat !== 'lobby' || !COULEURS_JOUEURS.includes(numero)) return false;
+  if (!peutChoisirAnimal(salle, joueur) || !COULEURS_JOUEURS.includes(numero)) return false;
   if (salle.joueurs.some((autre) => autre !== joueur && autre.couleur === numero)) return false;
   joueur.couleur = numero;
+  joueur.animalChoisi = true;
+  joueur.animalFige = salle.formatValide;
   return true;
 }
 
