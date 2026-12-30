@@ -10,11 +10,22 @@ function ajouterEcran(nom, html, classe = '') {
   ecran.innerHTML = html;
   const scene = document.getElementById('scene');
   if (scene) scene.insertBefore(ecran, document.getElementById('qr-coin'));
-  else document.body.append(ecran);
+  else document.getElementById('reactions').before(ecran);
   // L'élément data-champ="texte" de cet écran : champ.texte.
   const champ = {};
   for (const element of ecran.querySelectorAll('[data-champ]')) champ[element.dataset.champ] = element;
   return champ;
+}
+
+// Espaces insécables devant « ? », « ! », « : » et dans les guillemets : aucun signe seul à la ligne.
+const insecables = (texte) => texte.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+
+function typographier(ecran) {
+  const textes = document.createTreeWalker(ecran, NodeFilter.SHOW_TEXT);
+  while (textes.nextNode()) {
+    const corrige = insecables(textes.currentNode.nodeValue);
+    if (corrige !== textes.currentNode.nodeValue) textes.currentNode.nodeValue = corrige;
+  }
 }
 
 // Un élément avec une classe, un texte et des enfants.
@@ -46,29 +57,37 @@ function remplirHaut(champ, texteNumero, tempsRestantMs, nouvelleEtape) {
 // À mettre dans l'écran : HAUT_TV et ETIQUETTES_TV.
 const ETIQUETTES_TV = '<ul class="etiquettes ont-repondu" data-champ="pastilles"></ul>';
 
-function afficherReponses(champ, salle, nouvelleEtape, texteNumero, ontRepondu) {
+function afficherReponses(champ, salle, nouvelleEtape, texteNumero, ontRepondu, concernes = salle.joueurs) {
   if (nouvelleEtape) {
     sonner('etape');
     champ.pastilles.replaceChildren();
   }
   remplirHaut(champ, texteNumero, salle.etatMode.tempsRestantMs, nouvelleEtape);
-  const etiquettes = salle.joueurs.filter((joueur) => ontRepondu.includes(joueur.id)).map((joueur) => etiquetteJoueur(joueur, false));
-  if (remplirEtiquettes(champ.pastilles, etiquettes) > 0) sonner('reponse');
+  if (remplirPresence(champ.pastilles, concernes, ontRepondu) > 0) sonner('reponse');
 }
 
 // ---------- Téléphone ----------
 
-// Le résultat d'une manche : une carte (verte si `juste`), un détail, le rang, « Suivant » pour l'hôte.
+// Le score et le rang du joueur, en deux tuiles.
+const BILAN_JOUEUR = '<div class="bilan-joueur"><p>Score<strong data-champ="score"></strong></p><p>Rang<strong data-champ="rang"></strong></p></div>';
+
+function remplirBilan(champ, vue) {
+  champ.score.textContent = vue.score;
+  champ.rang.textContent = texteRang(vue.rang);
+}
+
+// Le résultat d'une manche : une carte (verte si `juste`, sans couleur si `neutre`), un détail, le rang, « Suivant » pour l'hôte.
 // Renvoie la fonction qui remplit l'écran.
 function ecranResultat(nom) {
   const champ = ajouterEcran(nom, `<div class="carte-resultat" data-champ="carte"></div><p class="gros-texte" data-champ="detail"></p>
-    <p data-champ="rang"></p><button class="bouton en-bas" data-champ="suivant">Suivant</button>`);
+    ${BILAN_JOUEUR}<button class="bouton en-bas" data-champ="suivant">Suivant</button>`);
   champ.suivant.addEventListener('click', envoyerSuivant);
-  return (vue, { titre, juste = false, detail = '' }) => {
+  return (vue, { titre, juste = false, neutre = false, detail = '' }) => {
     champ.carte.textContent = titre;
     champ.carte.classList.toggle('juste', juste);
+    champ.carte.classList.toggle('neutre', neutre);
     champ.detail.textContent = detail;
-    champ.rang.textContent = `${texteRang(vue.rang)} · ${vue.score} points`;
+    remplirBilan(champ, vue);
     champ.suivant.hidden = !vue.estHote;
   };
 }

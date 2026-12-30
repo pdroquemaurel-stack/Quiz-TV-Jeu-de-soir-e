@@ -5,7 +5,7 @@
 .ve-ecran:not([hidden]) ~ #qr-coin { display: none; }
 .ve-ecran > * { position: relative; }
 .ve-ecran.nuit { --texte: #FFF8E2; background: linear-gradient(#120B3A, #4A2E86); }
-.ve-ecran.jour { background: linear-gradient(#8FD6F5, #E6F7FF); }
+.ve-ecran.jour { --texte: #1B1035; background: linear-gradient(#8FD6F5, #E6F7FF); }
 
 .ve-decor { position: absolute; inset: 0; }
 .ve-decor svg { display: block; width: 100%; height: 100%; }
@@ -20,10 +20,10 @@
 
 .ve-haut { display: flex; align-items: center; gap: 28px; min-height: 124px; }
 .ve-haut .numero, .ve-haut .chrono { --texte: #1B1035; color: var(--texte); }
-.ve-haut .numero { color: #fff; }
+.ve-haut .numero { color: #fff; background: rgba(27, 16, 53, 0.6); }
 
 .ve-compo { flex: 1; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 12px; list-style: none; }
-.ve-compo li { padding: 0 20px; font-size: 40px; line-height: 1.3; color: #1B1035; background: #fff; border: 4px solid var(--contour); border-radius: 30px; }
+.ve-compo li { padding: 0 20px; font-size: 40px; line-height: 1.3; color: #1B1035; background: #fff; border: 0 solid var(--relief); border-radius: 30px; }
 
 .ve-centre { flex: 1 1 0 !important; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 60px; }
 .ve-recit { flex: 1; max-width: 1500px; display: flex; flex-direction: column; gap: 14px; }
@@ -34,7 +34,7 @@
 .ve-revelees { display: flex; gap: 30px; }
 .ve-revelees figure { margin: 0; text-align: center; }
 .ve-revelees .ve-carte { width: 270px; }
-.ve-revelees figcaption { max-width: 270px; overflow: hidden; font-size: 44px; white-space: nowrap; text-overflow: ellipsis; }
+.ve-revelees figcaption { max-width: 270px; margin-top: 8px; padding: 0 16px; color: #1B1035; background: #fff; border-radius: 20px; overflow: hidden; font-size: 44px; white-space: nowrap; text-overflow: ellipsis; }
 
 /* ---------- Une carte ---------- */
 
@@ -48,14 +48,14 @@
 /* ---------- Les joueurs ---------- */
 
 .ve-joueurs { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px 20px; list-style: none; }
-.ve-joueurs li { position: relative; display: flex; align-items: center; gap: 12px; height: 124px; padding: 6px 14px; color: #1B1035; background: #fff; border: 5px solid var(--contour); border-radius: 26px; }
+.ve-joueurs li { position: relative; display: flex; align-items: center; gap: 12px; height: 124px; padding: 6px 14px; color: #1B1035; background: #fff; border: 0 solid var(--relief); border-radius: 26px; }
 .ve-joueurs .pseudo { min-width: 0; overflow: hidden; font-size: 42px; white-space: nowrap; text-overflow: ellipsis; }
 .ve-joueurs li.mort { color: #fff; background: #4A4360; }
 .ve-joueurs li.mort .pseudo { text-decoration: line-through; }
 .ve-animal { flex: none; width: 96px; }
 .ve-animal svg { display: block; }
 .ve-mini { flex: none; width: 74px; }
-.ve-fait { position: absolute; top: -18px; right: -8px; width: 56px; font-size: 40px; line-height: 50px; text-align: center; color: #fff; background: var(--juste); border: 4px solid var(--contour); border-radius: 50%; }
+.ve-fait { position: absolute; top: -18px; right: -8px; width: 56px; font-size: 40px; line-height: 50px; text-align: center; color: #fff; background: var(--juste); border: 0 solid var(--relief); border-radius: 50%; }
 .ve-voix { position: absolute; top: -30px; right: 0; left: 0; display: flex; justify-content: flex-end; }
 .ve-voix .pastille { width: 50px; height: 50px; margin-left: -8px; }
 

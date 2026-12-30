@@ -112,7 +112,8 @@ function afficherResultatNuancier(vue) {
   resultat.textContent = aRepondu
     ? `${vue.ressemblance} % de ressemblance`
     : 'Pas de réponse, 0 point. Le daltonisme a bon dos.';
-  resultat.classList.toggle('juste', aRepondu && vue.ressemblance >= 90);
+  resultat.classList.toggle('juste', aRepondu && vue.ressemblance >= 75);
+  resultat.classList.toggle('neutre', vue.ressemblance >= 40 && vue.ressemblance < 75);
   document.getElementById('nuancier-points').textContent = aRepondu ? `+${vue.points}` : '';
   document.getElementById('score-nuancier').textContent = vue.score;
   document.getElementById('rang-nuancier').textContent = texteRang(vue.rang);

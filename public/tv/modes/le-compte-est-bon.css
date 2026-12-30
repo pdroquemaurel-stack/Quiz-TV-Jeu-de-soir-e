@@ -13,7 +13,7 @@
   line-height: 1;
   color: var(--texte);
   background: var(--panneau);
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 8px;
   border-radius: 12px;
 }
@@ -32,8 +32,8 @@
   font-size: 220px;
   line-height: 1.1;
   color: #fff;
-  background: var(--accent);
-  border: 6px solid var(--contour);
+  background: var(--action);
+  border: 0 solid var(--relief);
   border-bottom-width: 16px;
   border-radius: 40px;
 }
@@ -49,7 +49,7 @@
   min-width: 200px;
   height: 170px;
   font-size: 110px;
-  border-width: 6px;
+  border-width: 0;
   border-bottom-width: 16px;
   border-radius: 28px;
 }
@@ -72,8 +72,8 @@ main[data-ecran="le-compte-est-bon-revelation"] .tv-haut {
   margin-right: 24px;
   padding: 0 24px;
   color: #fff;
-  background: var(--accent);
-  border: 4px solid var(--contour);
+  background: var(--action);
+  border: 0 solid var(--relief);
   border-bottom-width: 8px;
   border-radius: 16px;
 }
@@ -91,8 +91,7 @@ main[data-ecran="le-compte-est-bon-revelation"] .tv-haut {
 .lceb-resultats {
   list-style: none;
   margin: 0;
-  /* Place laissée au petit QR code du coin. */
-  padding: 0 220px 0 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -119,8 +118,9 @@ main[data-ecran="le-compte-est-bon-revelation"] .tv-haut {
 
 .lceb-resultats .gagnant .lceb-resultat-tv {
   padding: 0 12px;
+  color: var(--nuit);
   background: var(--choix-2);
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 12px;
 }
 
@@ -131,7 +131,7 @@ main[data-ecran="le-compte-est-bon-revelation"] .tv-haut {
 }
 
 .lceb-ecart.exact {
-  color: var(--juste);
+  color: var(--texte-juste);
 }
 
 .lceb-resultats .sans-proposition {
@@ -141,7 +141,6 @@ main[data-ecran="le-compte-est-bon-revelation"] .tv-haut {
 /* Le calcul du meilleur et la solution de l'ordinateur, côte à côte. */
 .lceb-calculs {
   align-self: start;
-  padding-right: 220px;
   display: flex;
   justify-content: center;
   gap: 60px;
@@ -152,7 +151,7 @@ main[data-ecran="le-compte-est-bon-revelation"] .tv-haut {
   min-width: 560px;
   padding: 24px 40px;
   background: var(--panneau);
-  border: 5px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 12px;
   border-radius: 28px;
 }
@@ -173,7 +172,6 @@ main[data-ecran="le-compte-est-bon-revelation"] .tv-haut {
 }
 
 .lceb-classement {
-  align-self: start;
   margin: 0;
   animation: apparaitre 400ms 14.4s both;
 }
@@ -186,4 +184,14 @@ main[data-ecran="le-compte-est-bon-revelation"] .tv-haut {
 
 .sans-delai .lceb-classement {
   animation-delay: 0s !important;
+}
+
+/* Le classement a l'écran pour lui : lignes hautes, au milieu. */
+.lceb-classement {
+  align-self: center;
+}
+
+.lceb-classement li {
+  padding: 14px 28px;
+  font-size: 50px;
 }

@@ -3,10 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Quiz TV — Joueur</title>
+  <meta name="theme-color" content="#6A35D9">
+  <title>Quiz TV</title>
   <link rel="preload" href="/commun/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/commun/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/commun/theme.css">
+  <link rel="stylesheet" href="/commun/surfaces.css">
   <link rel="stylesheet" href="/commun/commun.css">
+  <link rel="stylesheet" href="/commun/decor.css">
   <link rel="stylesheet" href="/joueur/joueur.css">
   <link rel="stylesheet" href="/joueur/nouveaux-modes.css">
   <link rel="stylesheet" href="/joueur/aventure.css">
@@ -20,19 +24,17 @@
 
   <header id="entete" class="entete" hidden>
     <span id="ma-pastille" class="pastille"></span>
-    <span id="mon-pseudo-entete" class="pseudo-entete"></span>
-    <strong id="mon-score" class="score-entete"></strong>
-    <button id="bouton-menu" class="bouton-terminer" hidden>☰ Menu</button>
-    <button id="bouton-pause" class="bouton-terminer" aria-label="Pause" hidden>⏸</button>
-    <button id="bouton-terminer" class="bouton-terminer" hidden>Terminer</button>
+    <p class="identite"><span id="mon-pseudo-entete" class="pseudo-entete"></span><small id="mon-score"></small></p>
+    <button id="bouton-menu" class="bouton-menu" hidden>Menu</button>
   </header>
   <p id="consigne" class="consigne" hidden></p>
 
   <main data-ecran="rejoindre">
-    <div id="parade" class="parade" aria-hidden="true"></div>
-    <h1 class="titre titre-accueil">Quiz TV</h1>
+    <h1 class="logo"><img src="/commun/logo.svg" alt="">Quiz TV</h1>
     <p class="accroche" id="accroche">Regarde la TV : le code est dessus.</p>
+    <div id="parade" class="parade" aria-hidden="true"></div>
     <form id="formulaire" class="carte">
+      <p id="code-salle" class="code-salle" hidden></p>
       <label id="saisie-code">Code de la salle
         <input id="code" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" required>
       </label>
@@ -83,7 +85,7 @@
     <div id="outils-roue-attente" class="outils-roue outils-manette en-bas" hidden>
       <button class="bouton tourner">🎡 Tourner la roue</button>
       <details>
-        <summary>Jeux de la roue, Barnabé et volume</summary>
+        <summary>Réglages de la roue et du son</summary>
         <div class="liste-roue"></div>
         <div class="reglages-ambiance"></div>
       </details>
@@ -93,18 +95,20 @@
       <summary hidden>Choisir le jeu à la main</summary>
       <!-- Hôte, étape 2 : le mode, ses options, puis « Lancer la partie ». -->
       <div id="etape-mode" class="etape-mode en-bas" hidden>
-        <p class="titre-etape">Mode de jeu</p>
+        <p class="titre-etape">On joue à quoi ?</p>
         <div class="filtres-modes" hidden></div>
         <div class="choix-modes"></div>
+      </div>
+      <!-- Toujours visible en bas de l'écran : pas besoin de dérouler tous les jeux pour lancer. -->
+      <div class="barre-lancer">
         <div class="onglet-options">
-          <p class="titre-onglet">Options</p>
           <button class="bouton-mode bouton-reglages" hidden>
-            <span class="resume-reglages"></span><small>Changer</small>
+            <span class="resume-reglages"></span><small>Changer les options</small>
           </button>
           <p class="sans-option discret" hidden>Pas d'option. Moins de choix, moins d'erreurs.</p>
         </div>
+        <button id="bouton-lancer" class="bouton" hidden>Lancer la partie</button>
       </div>
-      <button id="bouton-lancer" class="bouton en-bas" hidden>Lancer la partie</button>
     </details>
   </main>
 
@@ -134,20 +138,17 @@
 
   <main data-ecran="attente_question" hidden>
     <p class="gros-texte">La prochaine question arrive. Garde ton calme.</p>
-    <p class="discret">Regarde la TV</p>
   </main>
 
   <main data-ecran="quiz-reponse_envoyee" hidden>
     <div id="choix-envoye" class="choix choix-envoye rebond"><span class="forme"></span></div>
     <p class="gros-texte">Réponse envoyée. Pas de retour possible.</p>
-    <p class="discret">Regarde la TV</p>
   </main>
 
   <main data-ecran="quiz-resultat" hidden>
     <p id="resultat" class="carte-resultat rebond"></p>
     <p id="plus-rapide-resultat" class="plus-rapide-resultat" hidden>⚡ Le plus rapide. Presque trop.</p>
-    <p>Score : <strong id="score-resultat"></strong></p>
-    <p>Rang : <strong id="rang-resultat"></strong></p>
+    <div class="bilan-joueur"><p>Score<strong id="score-resultat"></strong></p><p>Rang<strong id="rang-resultat"></strong></p></div>
     <button id="bouton-suivant" class="bouton en-bas" hidden>Suivant</button>
   </main>
 
@@ -164,14 +165,12 @@
   <main data-ecran="estimation-reponse_envoyee" hidden>
     <p class="gros-texte">Réponse envoyée. On verra bien.</p>
     <p id="nombre-envoye" class="nombre-envoye rebond"></p>
-    <p class="discret">Regarde la TV</p>
   </main>
 
   <main data-ecran="estimation-resultat" hidden>
     <p id="resultat-estimation" class="carte-resultat rebond"></p>
     <p id="detail-estimation" class="discret"></p>
-    <p>Score : <strong id="score-estimation"></strong></p>
-    <p>Rang : <strong id="rang-estimation"></strong></p>
+    <div class="bilan-joueur"><p>Score<strong id="score-estimation"></strong></p><p>Rang<strong id="rang-estimation"></strong></p></div>
     <button id="bouton-suivant-estimation" class="bouton en-bas" hidden>Suivant</button>
   </main>
 
@@ -188,14 +187,12 @@
   <main data-ecran="nuancier-couleur_validee" class="ecran-nuancier" hidden>
     <div id="nuancier-logo-valide" class="logo-nuancier"></div>
     <p id="nuancier-attente" class="gros-texte"></p>
-    <p class="discret">Regarde la TV</p>
   </main>
 
   <main data-ecran="nuancier-resultat" hidden>
     <p id="nuancier-ressemblance" class="carte-resultat rebond"></p>
     <p id="nuancier-points" class="discret"></p>
-    <p>Score : <strong id="score-nuancier"></strong> · Rang : <strong id="rang-nuancier"></strong></p>
-    <p class="discret">Regarde la TV</p>
+    <div class="bilan-joueur"><p>Score<strong id="score-nuancier"></strong></p><p>Rang<strong id="rang-nuancier"></strong></p></div>
     <button id="bouton-suivant-nuancier" class="bouton en-bas" hidden>Suivant</button>
   </main>
 
@@ -234,8 +231,7 @@
   <main data-ecran="defi-encheres-resultat" hidden>
     <p id="de-resultat" class="carte-resultat rebond"></p>
     <p id="de-detail-resultat" class="discret"></p>
-    <p>Score : <strong id="score-de"></strong> · Rang : <strong id="rang-de"></strong></p>
-    <p class="discret">Regarde la TV</p>
+    <div class="bilan-joueur"><p>Score<strong id="score-de"></strong></p><p>Rang<strong id="rang-de"></strong></p></div>
     <button id="bouton-suivant-de" class="bouton en-bas" hidden>Suivant</button>
   </main>
 
@@ -286,8 +282,7 @@
     <p id="qsj-liste-trouves" class="discret"></p>
     <p id="qsj-liste-passes" class="discret"></p>
     <p id="qsj-non-trouve" class="discret"></p>
-    <p>Score : <strong id="score-qsj"></strong> · Rang : <strong id="rang-qsj"></strong></p>
-    <p class="discret">Regarde la TV</p>
+    <div class="bilan-joueur"><p>Score<strong id="score-qsj"></strong></p><p>Rang<strong id="rang-qsj"></strong></p></div>
     <button id="bouton-suivant-qsj" class="bouton en-bas" hidden>Suivant</button>
   </main>
 
@@ -300,22 +295,22 @@
     <button id="bouton-valider-pin" class="bouton" disabled>Valider</button>
   </main>
 
-  <main data-ecran="geoquiz-pin_valide" class="ecran-carte" hidden>
+  <main data-ecran="geoquiz-pin_valide" class="ecran-carte pour-voir" hidden>
     <p id="geoquiz-attente" class="bandeau-carte"></p>
     <div class="emplacement-carte"></div>
   </main>
 
-  <main data-ecran="geoquiz-resultat" class="ecran-carte" hidden>
+  <main data-ecran="geoquiz-resultat" class="ecran-carte pour-voir" hidden>
     <div class="emplacement-carte"></div>
     <p id="geoquiz-lieu" class="lieu-geoquiz"></p>
     <p id="geoquiz-points" class="carte-resultat rebond"></p>
     <p id="geoquiz-distance" class="discret"></p>
-    <p>Score : <strong id="score-geoquiz"></strong> · Rang : <strong id="rang-geoquiz"></strong></p>
+    <div class="bilan-joueur"><p>Score<strong id="score-geoquiz"></strong></p><p>Rang<strong id="rang-geoquiz"></strong></p></div>
     <button id="bouton-suivant-geoquiz" class="bouton" hidden>Suivant</button>
   </main>
 
   <main data-ecran="mot-le-plus-long-recherche" hidden>
-    <p class="discret"><span id="mlpl-manche"></span> · Regarde la TV</p>
+    <p class="discret"><span id="mlpl-manche"></span></p>
     <div id="mlpl-mot" class="mlpl-mot"></div>
     <div id="mlpl-tuiles" class="mlpl-tuiles"></div>
     <div class="mlpl-actions">
@@ -336,12 +331,12 @@
     <p id="mlpl-validite" class="mlpl-validite"></p>
     <p id="mlpl-points" class="carte-resultat rebond"></p>
     <p id="mlpl-meilleur" class="discret"></p>
-    <p>Score : <strong id="score-mlpl"></strong> · Rang : <strong id="rang-mlpl"></strong></p>
+    <div class="bilan-joueur"><p>Score<strong id="score-mlpl"></strong></p><p>Rang<strong id="rang-mlpl"></strong></p></div>
     <button id="bouton-suivant-mlpl" class="bouton en-bas" hidden>Suivant</button>
   </main>
 
   <main data-ecran="le-compte-est-bon-recherche" class="ecran-lceb" hidden>
-    <p class="discret"><span id="lceb-manche"></span> · Regarde la TV</p>
+    <p class="discret"><span id="lceb-manche"></span></p>
     <p class="lceb-cible">Cible <strong id="lceb-cible"></strong></p>
     <ol id="lceb-calcul" class="lceb-calcul"></ol>
     <div id="lceb-cases" class="lceb-cases"></div>
@@ -374,7 +369,7 @@
     <p id="lceb-points" class="carte-resultat rebond"></p>
     <p class="discret">La solution de l'ordinateur</p>
     <ol id="lceb-solution" class="lceb-calcul"></ol>
-    <p>Score : <strong id="score-lceb"></strong> · Rang : <strong id="rang-lceb"></strong></p>
+    <div class="bilan-joueur"><p>Score<strong id="score-lceb"></strong></p><p>Rang<strong id="rang-lceb"></strong></p></div>
     <button id="bouton-suivant-lceb" class="bouton en-bas" hidden>Suivant</button>
   </main>
 
@@ -413,7 +408,7 @@
   <main data-ecran="petit-bac-bilan" hidden>
     <p id="pb-points" class="carte-resultat rebond"></p>
     <ul id="pb-liste-bilan" class="pb-liste"></ul>
-    <p>Score : <strong id="score-pb"></strong> · Rang : <strong id="rang-pb"></strong></p>
+    <div class="bilan-joueur"><p>Score<strong id="score-pb"></strong></p><p>Rang<strong id="rang-pb"></strong></p></div>
     <button id="bouton-suivant-pb" class="bouton en-bas" hidden>Suivant</button>
   </main>
 
@@ -426,15 +421,13 @@
     <p class="gros-texte">Tu as voté pour</p>
     <span id="pastille-vote" class="pastille grande-pastille rebond"></span>
     <p id="pseudo-vote" class="nombre-envoye"></p>
-    <p class="discret">Regarde la TV</p>
   </main>
 
   <main data-ecran="qui-de-nous-resultat" hidden>
     <p id="resultat-qdn" class="carte-resultat rebond"></p>
     <p id="elus-qdn" class="gros-texte"></p>
     <p id="votes-recus-qdn" class="discret"></p>
-    <p>Score : <strong id="score-qdn"></strong></p>
-    <p>Rang : <strong id="rang-qdn"></strong></p>
+    <div class="bilan-joueur"><p>Score<strong id="score-qdn"></strong></p><p>Rang<strong id="rang-qdn"></strong></p></div>
     <button id="bouton-suivant-qdn" class="bouton en-bas" hidden>Suivant</button>
   </main>
 
@@ -444,7 +437,7 @@
     <p class="uc-manche discret"></p>
     <div class="bloc-mot"><p class="mot-secret" hidden></p><button class="bouton secondaire voir-mot">Voir mon mot</button></div>
     <p class="discret">Décris ton mot à voix haute quand c'est ton tour. L'ordre est sur la TV. Sans le dire, évidemment.</p>
-    <button class="bouton en-bas bouton-hote-uc" hidden></button>
+    <button class="bouton en-bas bouton-hote-uc pour-voir" hidden></button>
   </main>
 
   <main data-ecran="undercover-voter" hidden>
@@ -453,27 +446,26 @@
     <div class="bloc-mot"><p class="mot-secret" hidden></p><button class="bouton secondaire voir-mot">Voir mon mot</button></div>
   </main>
 
-  <main data-ecran="undercover-vote_envoye" hidden>
+  <main data-ecran="undercover-vote_envoye" class="pour-voir" hidden>
     <p class="gros-texte">Tu as voté contre</p>
     <span id="uc-pastille-vote" class="pastille grande-pastille rebond"></span>
     <p id="uc-pseudo-vote" class="nombre-envoye"></p>
-    <p class="discret">Regarde la TV</p>
     <div class="bloc-mot"><p class="mot-secret" hidden></p><button class="bouton secondaire voir-mot">Voir mon mot</button></div>
   </main>
 
   <main data-ecran="undercover-elimine" hidden>
-    <p class="carte-resultat rebond">Tu es éliminé. Ça arrive aux meilleurs.</p>
+    <p class="carte-resultat neutre rebond">Tu es éliminé. Ça arrive aux meilleurs.</p>
     <p id="uc-role-elimine" class="gros-texte"></p>
     <p id="uc-mot-elimine" class="discret"></p>
     <p class="discret">Regarde la suite sur la TV, en spectateur.</p>
-    <button class="bouton en-bas bouton-hote-uc" hidden></button>
+    <button class="bouton en-bas bouton-hote-uc pour-voir" hidden></button>
   </main>
 
-  <main data-ecran="undercover-elimination" hidden>
+  <main data-ecran="undercover-elimination" class="pour-voir" hidden>
     <p id="uc-verdict" class="gros-texte rebond"></p>
     <p id="uc-detail" class="discret"></p>
     <div class="bloc-mot"><p class="mot-secret" hidden></p><button class="bouton secondaire voir-mot">Voir mon mot</button></div>
-    <button class="bouton en-bas bouton-hote-uc" hidden></button>
+    <button class="bouton en-bas bouton-hote-uc pour-voir" hidden></button>
   </main>
 
   <main data-ecran="undercover-deviner" hidden>
@@ -482,22 +474,20 @@
     <input id="uc-champ-mot" class="champ-mot" type="text" maxlength="30" autocomplete="off" autocapitalize="off" enterkeyhint="done" aria-label="Le mot des civils">
     <p id="uc-resultat-devinette" class="carte-resultat rebond" hidden></p>
     <button id="uc-valider-mot" class="bouton en-bas" disabled>Valider</button>
-    <button class="bouton en-bas bouton-hote-uc" hidden></button>
+    <button class="bouton en-bas bouton-hote-uc pour-voir" hidden></button>
   </main>
 
   <main data-ecran="undercover-fin_manche" hidden>
     <p id="uc-resultat-manche" class="carte-resultat rebond"></p>
     <p id="uc-role-fin" class="gros-texte"></p>
     <p id="uc-mots-fin" class="discret"></p>
-    <p>Score : <strong id="uc-score"></strong></p>
-    <p>Rang : <strong id="uc-rang"></strong></p>
-    <button class="bouton en-bas bouton-hote-uc" hidden></button>
+    <div class="bilan-joueur"><p>Score<strong id="uc-score"></strong></p><p>Rang<strong id="uc-rang"></strong></p></div>
+    <button class="bouton en-bas bouton-hote-uc pour-voir" hidden></button>
   </main>
 
   <main data-ecran="undercover-attente_manche" hidden>
     <p class="gros-texte">Tu joues à la prochaine manche. Patience.</p>
-    <p class="discret">Regarde la TV</p>
-    <button class="bouton en-bas bouton-hote-uc" hidden></button>
+    <button class="bouton en-bas bouton-hote-uc pour-voir" hidden></button>
   </main>
 
   <main data-ecran="meme-reponse-repondre" hidden>
@@ -510,15 +500,13 @@
   <main data-ecran="meme-reponse-reponse_envoyee" hidden>
     <p class="gros-texte">Tu as répondu</p>
     <p id="mr-texte-envoye" class="nombre-envoye rebond"></p>
-    <p class="discret">Regarde la TV</p>
   </main>
 
   <main data-ecran="meme-reponse-resultat" hidden>
     <p id="mr-resultat" class="carte-resultat rebond"></p>
     <p id="mr-en-tete" class="gros-texte" hidden>Réponse la plus donnée. Tu es très… normal.</p>
     <p id="mr-rattachement" class="discret"></p>
-    <p>Score : <strong id="mr-score"></strong></p>
-    <p>Rang : <strong id="mr-rang"></strong></p>
+    <div class="bilan-joueur"><p>Score<strong id="mr-score"></strong></p><p>Rang<strong id="mr-rang"></strong></p></div>
     <button id="mr-suivant" class="bouton en-bas" hidden>Suivant</button>
   </main>
 
@@ -533,7 +521,6 @@
   <main data-ecran="bluff-bluff_envoye" hidden>
     <p class="gros-texte">Ton bluff</p>
     <p id="bl-bluff-envoye" class="nombre-envoye rebond"></p>
-    <p class="discret">Regarde la TV</p>
   </main>
 
   <main data-ecran="bluff-voter" hidden>
@@ -545,14 +532,12 @@
   <main data-ecran="bluff-vote_envoye" hidden>
     <p class="gros-texte">Tu as choisi</p>
     <p id="bl-vote-envoye" class="nombre-envoye rebond"></p>
-    <p class="discret">Regarde la TV</p>
   </main>
 
   <main data-ecran="bluff-resultat" hidden>
     <p id="bl-verite" class="carte-resultat rebond"></p>
     <p id="bl-bluff" class="gros-texte"></p>
-    <p>Score : <strong id="bl-score"></strong></p>
-    <p>Rang : <strong id="bl-rang"></strong></p>
+    <div class="bilan-joueur"><p>Score<strong id="bl-score"></strong></p><p>Rang<strong id="bl-rang"></strong></p></div>
     <button id="bl-suivant" class="bouton en-bas" hidden>Suivant</button>
   </main>
 
@@ -567,7 +552,6 @@
   <main data-ecran="legende-titre_envoye" hidden>
     <p class="gros-texte">Ton titre</p>
     <p id="lg-titre-envoye" class="nombre-envoye texte-long rebond"></p>
-    <p class="discret">Regarde la TV</p>
   </main>
 
   <main data-ecran="legende-voter" hidden>
@@ -578,13 +562,11 @@
   <main data-ecran="legende-vote_envoye" hidden>
     <p class="gros-texte">Tu as choisi</p>
     <p id="lg-vote-envoye" class="nombre-envoye texte-long rebond"></p>
-    <p class="discret">Regarde la TV</p>
   </main>
 
   <main data-ecran="legende-resultat" hidden>
     <p id="lg-resultat" class="carte-resultat rebond"></p>
-    <p>Score : <strong id="lg-score"></strong></p>
-    <p>Rang : <strong id="lg-rang"></strong></p>
+    <div class="bilan-joueur"><p>Score<strong id="lg-score"></strong></p><p>Rang<strong id="lg-rang"></strong></p></div>
     <button id="lg-suivant" class="bouton en-bas" hidden>Suivant</button>
   </main>
 
@@ -647,8 +629,7 @@
     <p id="bt-chanson-resultat" class="gros-texte"></p>
     <p id="bt-qui-resultat" class="discret"></p>
     <ul id="bt-liste-resultat" class="bt-liste-resultat" hidden></ul>
-    <p>Score : <strong id="bt-score"></strong></p>
-    <p>Rang : <strong id="bt-rang"></strong></p>
+    <div class="bilan-joueur"><p>Score<strong id="bt-score"></strong></p><p>Rang<strong id="bt-rang"></strong></p></div>
     <button id="bt-suivant" class="bouton en-bas" hidden>Suivant</button>
   </main>
 
@@ -695,7 +676,7 @@
   <main data-ecran="wiki-course-bilan" hidden>
     <p id="wc-resultat" class="carte-resultat rebond"></p>
     <p id="wc-parcours" class="discret"></p>
-    <p>Score : <strong id="score-wc"></strong> · Rang : <strong id="rang-wc"></strong></p>
+    <div class="bilan-joueur"><p>Score<strong id="score-wc"></strong></p><p>Rang<strong id="rang-wc"></strong></p></div>
     <button id="bouton-suivant-wc" class="bouton en-bas" hidden>Suivant</button>
   </main>
 
@@ -770,7 +751,7 @@
     <p id="ch-resultat" class="carte-resultat rebond"></p>
     <p id="ch-mots-trouves" class="discret"></p>
     <p id="ch-scores" class="gros-texte"></p>
-    <p>Score : <strong id="score-ch"></strong> · Rang : <strong id="rang-ch"></strong></p>
+    <div class="bilan-joueur"><p>Score<strong id="score-ch"></strong></p><p>Rang<strong id="rang-ch"></strong></p></div>
     <button id="ch-suivant" class="bouton en-bas" hidden>Suivant</button>
   </main>
 
@@ -801,7 +782,7 @@
     </div>
     <div class="ct-resultat-joueur" id="ct-resultat-joueur" hidden>
       <p id="ct-resultat-texte" class="carte-resultat"></p>
-      <p>Score : <strong id="score-ct"></strong> · Rang : <strong id="rang-ct"></strong></p>
+      <div class="bilan-joueur"><p>Score<strong id="score-ct"></strong></p><p>Rang<strong id="rang-ct"></strong></p></div>
       <button id="ct-suivant" class="bouton" hidden>Suivant</button>
     </div>
   </main>
@@ -809,7 +790,7 @@
   <main data-ecran="fin" hidden>
     <p class="gros-texte">Partie terminée</p>
     <p id="rang-fin" class="rang-fin rebond"></p>
-    <p>Ton score : <strong id="score-fin"></strong></p>
+    <p><strong id="score-fin"></strong></p>
     <p id="medaille-fin" class="medaille-fin rebond"></p>
     <div id="nouvel-accessoire" class="nouvel-accessoire rebond" hidden></div>
     <button id="bouton-suivant-fin" class="bouton en-bas" hidden>Suivant</button>
@@ -823,7 +804,7 @@
     <div id="outils-roue-tableau" class="outils-roue outils-manette en-bas" hidden>
       <button class="bouton tourner">🎡 Tourner la roue</button>
       <details>
-        <summary>Jeux de la roue, Barnabé et volume</summary>
+        <summary>Réglages de la roue et du son</summary>
         <div class="liste-roue"></div>
         <div class="reglages-ambiance"></div>
       </details>
@@ -836,15 +817,17 @@
       <div class="etape-mode en-bas">
         <div class="filtres-modes" hidden></div>
         <div class="choix-modes" hidden></div>
+      </div>
+      <!-- Toujours visible en bas de l'écran : pas besoin de dérouler tous les jeux pour lancer. -->
+      <div class="barre-lancer">
         <div class="onglet-options" hidden>
-          <p class="titre-onglet">Options</p>
           <button class="bouton-mode bouton-reglages" hidden>
-            <span class="resume-reglages"></span><small>Changer</small>
+            <span class="resume-reglages"></span><small>Changer les options</small>
           </button>
           <p class="sans-option discret" hidden>Pas d'option. Moins de choix, moins d'erreurs.</p>
         </div>
+        <button id="bouton-rejouer" class="bouton" hidden></button>
       </div>
-      <button id="bouton-rejouer" class="bouton en-bas" hidden></button>
     </details>
     <button id="bouton-ceremonie" class="bouton secondaire en-bas" hidden>Finir la soirée</button>
   </main>
@@ -954,6 +937,18 @@
     </div>
   </div>
 
+  <!-- Tout ce que l'hôte peut faire en plus, derrière un seul bouton de l'en-tête. -->
+  <div id="menu-hote" class="voile" hidden>
+    <div class="carte boite">
+      <p class="gros-texte">Menu de l'hôte</p>
+      <button id="changer-format" class="bouton">Changer de format<small>Jeu unique ou aventure</small></button>
+      <button id="bouton-pause" class="bouton">Mettre en pause</button>
+      <button id="bouton-joueurs" class="bouton secondaire">Exclure un joueur</button>
+      <button id="bouton-terminer" class="bouton secondaire">Terminer la partie</button>
+      <button class="lien">Fermer</button>
+    </div>
+  </div>
+
   <!-- Pause de l'hôte : le jeu reste figé dessous. Le menu n'est que pour l'hôte. -->
   <nav id="reactions" class="reactions" aria-label="Réagir sur la TV" hidden></nav>
   <p id="gain-direct" class="gain-direct" aria-hidden="true"></p>
@@ -970,16 +965,6 @@
         <button id="ouvrir-joueurs" class="bouton secondaire">Exclure un joueur</button>
         <button id="terminer-pause" class="bouton secondaire">Terminer la partie</button>
       </div>
-    </div>
-  </div>
-
-  <!-- Menu de l'hôte hors d'une partie. Pendant, c'est celui de la pause. -->
-  <div id="panneau-menu" class="voile" hidden>
-    <div class="carte boite">
-      <p class="gros-texte">Menu</p>
-      <button id="changer-format" class="bouton">Changer de format<small>Jeu unique ou aventure</small></button>
-      <button id="ouvrir-joueurs-menu" class="bouton secondaire">Exclure un joueur</button>
-      <button id="fermer-menu" class="bouton secondaire">Fermer</button>
     </div>
   </div>
 
@@ -1018,6 +1003,7 @@
   </div>
 
   <script src="/socket.io/socket.io.js"></script>
+  <script src="/commun/decor.js"></script>
   <script src="/commun/animaux.js"></script>
   <script src="/commun/reactions.js"></script>
   <script src="/joueur/joueur.js"></script>

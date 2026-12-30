@@ -17,58 +17,78 @@
 }
 
 .barnabe p {
+  position: relative;
   flex: 1;
   margin: 0;
   padding: 16px 32px;
   font-size: 40px;
   line-height: 1.2;
   background: var(--panneau);
-  border: 6px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 36px;
 }
 
-/* La lettre reste lisible sur la tête de l'animal. */
-.pastille.initiale {
-  align-items: flex-end;
-  text-shadow: -3px -3px 0 var(--contour), 3px -3px 0 var(--contour), -3px 3px 0 var(--contour), 3px 3px 0 var(--contour);
-  color: #fff;
-}
-
-/* Au podium, la place est comptée : Barnabé se fait petit. */
-main[data-ecran="podium"] .barnabe svg {
-  width: 116px;
-  height: 118px;
-  margin: -34px 0 -16px;
-}
-
-main[data-ecran="podium"] .barnabe p {
-  padding-top: 4px;
-  padding-bottom: 4px;
+/* La queue de sa bulle, tournée vers lui. */
+.barnabe p::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -20px;
+  margin-top: -16px;
+  border: 16px solid transparent;
+  border-right: 22px solid var(--panneau);
+  border-left: 0;
 }
 
 /* ---------- Salle d'attente ---------- */
 
-/* À partir de 5 joueurs, la colonne se resserre pour que Barnabé tienne. */
-main[data-ecran="lobby"].charge .joueurs {
-  gap: 12px;
+main[data-ecran="lobby"] .barnabe svg {
+  width: 210px;
+  height: 201px;
 }
 
-main[data-ecran="lobby"].charge .joueurs > .titre {
-  display: none;
-}
-
-main[data-ecran="lobby"].charge .etiquettes {
-  gap: 10px;
+main[data-ecran="lobby"] .barnabe p {
   font-size: 44px;
 }
 
-main[data-ecran="lobby"].charge .etiquettes li {
-  padding-top: 2px;
-  padding-bottom: 2px;
+/* À partir de 6 joueurs, deux rangées : le reste se resserre. */
+main[data-ecran="lobby"].charge .joueurs {
+  gap: 20px;
+}
+
+main[data-ecran="lobby"].charge .logo {
+  font-size: 72px;
+}
+
+main[data-ecran="lobby"].charge .barnabe svg {
+  width: 150px;
+  height: 144px;
+}
+
+main[data-ecran="lobby"].charge .barnabe p {
+  padding: 10px 32px;
+  font-size: 40px;
 }
 
 main[data-ecran="lobby"].charge .nom-mode {
-  font-size: 44px;
+  font-size: 48px;
+}
+
+main[data-ecran="lobby"].charge .mode-tv {
+  padding: 10px 32px;
+}
+
+main[data-ecran="lobby"].charge .places {
+  gap: 8px 12px;
+}
+
+main[data-ecran="lobby"].charge .places li {
+  height: 180px;
+}
+
+main[data-ecran="lobby"].charge .places .pastille {
+  width: 128px;
+  height: 128px;
 }
 
 .coucou {
@@ -102,7 +122,7 @@ main[data-ecran="roue"] {
   left: 390px;
   z-index: 1;
   border: 40px solid transparent;
-  border-top: 80px solid var(--contour);
+  border-top: 90px solid var(--or);
 }
 
 #roue {
@@ -111,13 +131,15 @@ main[data-ecran="roue"] {
   left: 20px;
   width: 820px;
   height: 820px;
+  border: 14px solid var(--or);
+  border-radius: 50%;
   transition: transform 3.6s cubic-bezier(0.15, 0.75, 0.15, 1);
 }
 
 .nom-quartier {
   font-size: 40px;
   text-anchor: middle;
-  fill: var(--contour);
+  fill: var(--nuit);
 }
 
 .roue-texte {
@@ -154,9 +176,8 @@ main[data-ecran="explication"] {
   margin: 0;
   padding: 10px 40px;
   text-align: center;
-  font-size: 44px;
-  background: var(--panneau);
-  border: 5px solid var(--contour);
+  font-size: 40px;
+  background: var(--voile-clair);
   border-radius: 40px;
 }
 
@@ -166,17 +187,11 @@ main[data-ecran="explication"] {
   gap: 48px;
 }
 
-/* Beaucoup de joueurs : Barnabé laisse la place à leurs étiquettes. */
-main[data-ecran="explication"].charge .barnabe {
-  display: none;
-}
-
 main[data-ecran="explication"] .barnabe {
   max-width: 1300px;
 }
 
 #explication-prets {
-  max-width: 1480px;
   justify-content: center;
 }
 
@@ -208,7 +223,7 @@ main[data-ecran="explication"] .barnabe {
   overflow-wrap: break-word;
   line-height: 1.2;
   background: var(--panneau);
-  border: 6px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 14px;
   border-radius: 40px;
   animation: rebondir 500ms both;
@@ -228,9 +243,13 @@ main[data-ecran="explication"] .barnabe {
 .explication-cartes li::before {
   content: counter(etape);
   display: block;
-  margin-bottom: 20px;
-  font-size: 90px;
-  color: var(--accent);
+  width: 110px;
+  margin: 0 auto 20px;
+  font-size: 72px;
+  line-height: 110px;
+  color: var(--nuit);
+  background: var(--or);
+  border-radius: 50%;
 }
 
 /* En répétition générale, les boutons restent en bas et il n'y a pas de salle à rejoindre. */
@@ -311,7 +330,7 @@ main[data-ecran="tableau"] .attente {
   height: 250px;
   padding: 18px 12px 0;
   color: #fff;
-  background: var(--texte);
+  background: linear-gradient(#4B31A8, #2B1870);
   border-top: 18px solid var(--couleur);
   clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%);
 }
@@ -336,8 +355,8 @@ main[data-ecran="tableau"] .attente {
 }
 
 .pupitres .en-tete .face {
-  color: var(--texte);
-  background: var(--choix-2);
+  color: var(--nuit);
+  background: linear-gradient(#FFD65C, #FFB000);
 }
 
 /* Plus de 5 joueurs : deux rangées, pupitres plus bas. */
@@ -406,9 +425,19 @@ main[data-ecran="grandGagnant"] {
   margin: 0;
 }
 
+/* Le vainqueur devant son soleil. */
 #ceremonie-champion {
-  width: 420px;
-  height: 420px;
+  position: relative;
+  width: 440px;
+  height: 440px;
+}
+
+#ceremonie-champion::before {
+  content: "";
+  position: absolute;
+  inset: -110px;
+  z-index: -1;
+  background: radial-gradient(circle, rgba(255, 201, 60, 0.75), rgba(255, 201, 60, 0) 68%);
 }
 
 #ceremonie-champion svg,
@@ -435,7 +464,7 @@ main[data-ecran="grandGagnant"] {
   height: 126px;
   padding: 4px 12px;
   background: var(--panneau);
-  border: 5px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 28px;
   animation: rebondir 500ms both;
 }
@@ -566,8 +595,8 @@ main[data-ecran="grandGagnant"] {
   text-align: center;
   font-size: 150px;
   color: #fff;
-  background: var(--accent);
-  border: solid var(--contour);
+  background: var(--action);
+  border: solid var(--or);
   border-width: 12px 0;
   opacity: 0;
   pointer-events: none;
@@ -581,31 +610,6 @@ main[data-ecran="grandGagnant"] {
   0% { opacity: 1; transform: translateX(-2100px) rotate(-4deg); }
   45%, 55% { opacity: 1; transform: rotate(-4deg); }
   100% { opacity: 1; transform: translateX(2100px) rotate(-4deg); }
-}
-
-/* ---------- Podium : les animaux montent sur les marches ---------- */
-
-main[data-ecran="podium"] .noms:not(.nombreux) li {
-  flex-direction: column;
-  gap: 0;
-  line-height: 1.1;
-}
-
-main[data-ecran="podium"] .noms:not(.nombreux) .pastille {
-  width: 116px;
-  height: 116px;
-}
-
-main[data-ecran="podium"] .noms .medaille {
-  display: none;
-}
-
-main[data-ecran="podium"] .marche-1 .pastille {
-  animation: sauter 700ms ease-in-out 3.2s 4;
-}
-
-@keyframes sauter {
-  50% { transform: translateY(-26px); }
 }
 
 /* ---------- Réactions des téléphones ---------- */

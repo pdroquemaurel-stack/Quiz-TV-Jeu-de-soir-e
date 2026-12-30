@@ -72,8 +72,8 @@ main[data-ecran="cherche-trouve-revelation"] .tv-haut {
 .ct-visionneuse {
   flex: 1;
   min-width: 0;
-  background: var(--contour);
-  border: 6px solid var(--contour);
+  background: var(--nuit);
+  border: 0 solid var(--relief);
   border-radius: 24px;
   overflow: hidden;
 }
@@ -101,12 +101,12 @@ main[data-ecran="cherche-trouve-revelation"] .tv-haut {
   padding: 4px 20px;
   font-size: 40px;
   background: var(--panneau);
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 18px;
 }
 
 .ct-resultats li.trouve {
-  border-color: var(--juste);
+  background: #DDF5E5;
 }
 
 .ct-resultats .pseudo {
@@ -124,7 +124,7 @@ main[data-ecran="cherche-trouve-revelation"] .tv-haut {
 
 .ct-points {
   font-weight: 700;
-  color: var(--juste);
+  color: var(--texte-juste);
 }
 
 main[data-ecran="cherche-trouve-revelation"] .classement-colonne {

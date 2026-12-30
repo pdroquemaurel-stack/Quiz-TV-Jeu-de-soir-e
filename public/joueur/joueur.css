@@ -15,12 +15,14 @@ main {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 20px;
+  padding: 16px 20px 20px;
   text-align: center;
+  animation: apparaitre 220ms ease-out;
 }
 
 main > p {
   margin: 0;
+  text-wrap: balance;
 }
 
 /* Deux cales centrent le contenu dans l'espace laissé au-dessus du bouton du bas. */
@@ -34,17 +36,14 @@ main::after {
   order: 1;
 }
 
-.titre {
-  margin: 0 0 16px;
-  font-size: 56px;
-}
-
 .gros-texte {
-  font-size: 32px;
+  font-size: 30px;
   line-height: 1.2;
 }
 
 .discret {
+  font-size: 19px;
+  line-height: 1.3;
   color: var(--texte-doux);
 }
 
@@ -56,12 +55,12 @@ main::after {
   color: inherit;
 }
 
-/* Contour épais et relief par une bordure basse plus large (pas d'ombre). */
+/* Le relief : une bordure basse, plus sombre que la surface (pas d'ombre). */
 .carte,
 .bouton,
 .choix,
 .carte-resultat {
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 10px;
 }
 
@@ -83,7 +82,7 @@ main::after {
   border-radius: 24px;
   font-size: 28px;
   color: #fff;
-  background: var(--accent);
+  background: var(--action);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -95,9 +94,18 @@ main::after {
 }
 
 .bouton:disabled {
-  opacity: 0.4;
+  color: var(--texte-scene-doux);
+  background: var(--voile-clair);
   transform: none;
   border-bottom-width: 10px;
+}
+
+/* Sur une carte blanche, et pendant l'envoi : la couleur reste, atténuée. */
+.carte .bouton:disabled,
+.bouton.envoi-en-cours {
+  color: #fff;
+  background: var(--action);
+  opacity: 0.55;
 }
 
 /* Retour immédiat à l'appui, en attendant la réponse du serveur :
@@ -113,12 +121,14 @@ main::after {
 .appuye {
   transform: translateY(6px);
   border-bottom-width: 4px;
-  outline: 6px solid var(--contour);
+  outline: 5px solid #fff;
   outline-offset: 3px;
 }
 
 .bouton.danger { background: var(--rate); }
 .bouton.secondaire { background: var(--panneau); color: var(--texte); }
+.carte .bouton.secondaire { background: #E9E2F6; }
+.carte .bouton-mode:not(.choisi) { background: var(--champ); }
 
 /* Sous le pouce. */
 .en-bas {
@@ -152,7 +162,7 @@ main::after {
   line-height: 1.1;
   color: var(--texte);
   background: var(--panneau);
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 8px;
   border-radius: 18px;
   cursor: pointer;
@@ -169,12 +179,7 @@ main::after {
 }
 
 .bouton-mode.choisi {
-  color: #fff;
-  background: var(--accent);
-}
-
-.bouton-mode.choisi small {
-  color: #fff;
+  background: var(--choisi);
 }
 
 .bouton-mode:active:not(:disabled) {
@@ -183,7 +188,7 @@ main::after {
 }
 
 .bouton-mode:disabled {
-  opacity: 0.4;
+  opacity: 0.5;
   cursor: default;
 }
 
@@ -208,14 +213,57 @@ textarea {
   padding: 0 16px;
   font-size: 28px;
   color: var(--texte);
-  background: var(--fond);
-  border: 4px solid var(--contour);
+  background: var(--champ);
+  border: 0 solid var(--relief);
   border-radius: 18px;
 }
 
+input::placeholder {
+  color: #8E84A8;
+}
+
+input:focus,
+textarea:focus {
+  outline: 4px solid var(--or);
+  outline-offset: 0;
+}
+
+/* Comme les quatre tuiles de la TV. */
 #code {
+  height: 84px;
+  padding: 0 0 0 14px;
+  font-size: 48px;
+  text-align: center;
   text-transform: uppercase;
-  letter-spacing: 10px;
+  letter-spacing: 14px;
+}
+
+.code-salle {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.code-salle span {
+  width: 60px;
+  padding: 6px 0;
+  text-align: center;
+  font-size: 40px;
+  line-height: 1.15;
+  color: var(--nuit);
+  background: var(--or);
+  border-bottom: 6px solid rgba(27, 16, 53, 0.22);
+  border-radius: 14px;
+}
+
+main[data-ecran="rejoindre"] .logo {
+  font-size: 50px;
+}
+
+main[data-ecran="rejoindre"] label {
+  font-size: 18px;
+  color: var(--texte-doux);
 }
 
 .erreur {
@@ -231,25 +279,40 @@ textarea {
 .entete {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 16px 0;
-  font-size: 24px;
+  gap: 12px;
+  padding: 12px 16px 0;
+}
+
+.identite {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.identite small {
+  display: block;
+  font-size: 17px;
+  color: var(--texte-doux);
 }
 
 .pseudo-entete {
-  flex: 1;
+  display: block;
+  font-size: 24px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.bouton-terminer {
-  padding: 8px 14px;
-  font-size: 18px;
-  color: var(--texte);
-  background: var(--panneau);
-  border: 3px solid var(--contour);
-  border-radius: 14px;
+.bouton-menu {
+  min-height: 48px;
+  padding: 0 18px;
+  font-size: 19px;
+  color: #fff;
+  background: var(--voile-clair);
+  border: 0;
+  border-radius: 24px;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .grande-pastille {
@@ -257,10 +320,8 @@ textarea {
   margin: 12px 0;
 }
 
-#est-hote {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+#est-hote .couronne {
+  vertical-align: -0.1em;
 }
 
 /* ---------- Répondre : 4 boutons sur tout l'écran ---------- */
@@ -302,16 +363,136 @@ main[data-ecran="quiz-repondre"] {
 .carte-resultat {
   width: 100%;
   max-width: 420px;
-  margin-bottom: 16px;
-  padding: 28px 16px;
+  margin-bottom: 12px;
+  padding: 26px 16px 20px;
   border-radius: 28px;
-  font-size: 36px;
+  font-size: 32px;
+  line-height: 1.2;
+  text-wrap: balance;
   color: #fff;
   background: var(--rate);
 }
 
 .carte-resultat.juste {
   background: var(--juste);
+}
+
+.carte-resultat.neutre {
+  background: var(--voile-clair);
+  border-bottom-width: 0;
+}
+
+/* L'animal du joueur, en grand (aventure.js) : posé sur la carte de résultat, ou seul s'il attend. */
+.tete-joueur {
+  font-size: 128px;
+  margin-bottom: 8px;
+}
+
+.tete-joueur.petite {
+  font-size: 88px;
+}
+
+.tete-joueur.sur-carte {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -30px;
+}
+
+/* L'écran ne tenait pas en hauteur (aventure.js). */
+.serre {
+  gap: 6px;
+  padding-top: 8px;
+  padding-bottom: 12px;
+}
+
+.serre .gros-texte {
+  font-size: 25px;
+}
+
+.serre .carte-resultat {
+  margin-bottom: 4px;
+  padding: 12px 14px 8px;
+  font-size: 26px;
+}
+
+.serre .bilan-joueur {
+  margin-top: 2px;
+}
+
+.serre .bilan-joueur p {
+  padding: 5px;
+  font-size: 15px;
+}
+
+.serre .bilan-joueur strong {
+  font-size: 26px;
+}
+
+.serre .discret,
+.serre .lceb-calcul {
+  font-size: 17px;
+}
+
+.serre .ve-appui {
+  width: 21vh;
+}
+
+.serre .mlpl-tuiles {
+  max-width: 250px;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+.serre .tete-joueur.sur-carte {
+  margin-bottom: -20px;
+}
+
+.serre .planche-dessin canvas {
+  max-width: 44vh;
+}
+
+.serre .de-gros-bouton {
+  min-height: 110px;
+}
+
+.serre > .bouton {
+  min-height: 60px;
+  font-size: 25px;
+}
+
+.serre .candidats {
+  gap: 6px;
+}
+
+.serre .bouton-candidat {
+  min-height: 50px;
+  border-bottom-width: 6px;
+}
+
+/* Le score et le rang, en deux tuiles. */
+.bilan-joueur {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.bilan-joueur p {
+  margin: 0;
+  padding: 10px;
+  font-size: 17px;
+  color: var(--texte-doux);
+  background: var(--voile-clair);
+  border-radius: 20px;
+}
+
+.bilan-joueur strong {
+  display: block;
+  font-size: 34px;
+  line-height: 1.1;
+  color: var(--texte);
 }
 
 .plus-rapide-resultat {
@@ -337,8 +518,7 @@ main[data-ecran="quiz-repondre"] {
   z-index: 2;
   text-align: center;
   color: #fff;
-  background: var(--accent);
-  border-bottom: 4px solid var(--contour);
+  background: var(--action);
 }
 
 .point {
@@ -357,7 +537,20 @@ main[data-ecran="quiz-repondre"] {
   display: flex;
   align-items: flex-end;
   padding: 16px;
-  background: rgba(27, 16, 53, 0.6);
+  background: rgba(12, 5, 32, 0.72);
+  animation: apparaitre 180ms ease-out;
+}
+
+/* Un panneau plus haut que l'écran défile, au lieu de sortir par le haut. */
+.voile > .boite {
+  width: 100%;
+  max-width: 460px;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+#menu-pause {
+  width: 100%;
 }
 
 .boite {
@@ -395,10 +588,10 @@ main[data-ecran="quiz-repondre"] {
 .bouton-exclure {
   min-height: 48px;
   padding: 0 14px;
-  border: 2px solid var(--rate);
-  border-radius: 12px;
-  background: none;
-  color: inherit;
+  border: 0;
+  border-radius: 14px;
+  background: #FDE4E6;
+  color: var(--texte-rate);
   font: inherit;
   font-size: 18px;
 }
@@ -492,7 +685,7 @@ main[data-ecran="quiz-repondre"] {
   font-size: 24px;
   color: var(--texte);
   background: var(--panneau);
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 10px;
   border-radius: 22px;
   cursor: pointer;
@@ -540,7 +733,7 @@ main[data-ecran="quiz-repondre"] {
   text-align: left;
   color: var(--texte);
   background: var(--panneau);
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 8px;
   border-radius: 18px;
   cursor: pointer;
@@ -558,7 +751,7 @@ main[data-ecran="quiz-repondre"] {
   font-size: 22px;
   text-align: center;
   color: #fff;
-  background: var(--contour);
+  background: var(--nuit);
   border-radius: 10px;
 }
 
@@ -585,8 +778,9 @@ main[data-ecran="quiz-repondre"] {
   line-height: 1.1;
   color: var(--accent);
   background: var(--panneau);
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 24px;
+  overflow-wrap: anywhere;
 }
 
 .mot-secret.mister-white {
@@ -658,14 +852,11 @@ main[data-ecran="quiz-repondre"] {
 
 .onglet-options {
   width: 100%;
-  padding: 10px 12px 2px;
-  border: 3px solid var(--texte);
-  border-radius: 16px;
-  background: var(--panneau);
 }
 
 .titre-onglet {
   margin: 0 0 8px;
+  font-size: 19px;
   font-weight: 600;
 }
 
@@ -678,7 +869,8 @@ main[data-ecran="quiz-repondre"] {
 .bouton-reglages {
   width: 100%;
   max-width: 420px;
-  margin-bottom: 8px;
+  font-size: 18px;
+  line-height: 1.2;
 }
 
 .bouton-reglages[hidden] {
@@ -688,20 +880,23 @@ main[data-ecran="quiz-repondre"] {
 /* Le panneau défile si le téléphone est trop petit pour les 12 boutons. */
 /* Seul le panneau défile en hauteur ; en largeur, ce sont les rangées d'options. */
 .boite-reglages {
-  width: 100%;
-  max-width: 420px;
-  max-height: calc(100vh - 32px);
   overflow-x: hidden;
-  overflow-y: auto;
 }
 
-/* Une rangée d'options sur une ligne, qui se partagent la largeur. Si elles ne tiennent
-   pas, la rangée seule défile vers la droite. */
+/* « OK » reste à portée de pouce, même quand les options défilent. */
+#fermer-reglages {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  flex: none;
+  box-shadow: 0 0 0 10px var(--panneau), 0 24px 0 10px var(--panneau);
+}
+
+/* Les options se partagent la largeur, et passent à la ligne si elles ne tiennent pas. */
 .choix-reglages {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 6px;
 }
 
 .choix-reglages .bouton-mode {
@@ -714,7 +909,6 @@ main[data-ecran="quiz-repondre"] {
 .choix-reglages.grille {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  overflow-x: visible;
 }
 
 .choix-reglages.grille .bouton-mode {
@@ -722,7 +916,8 @@ main[data-ecran="quiz-repondre"] {
 }
 
 .titre-option {
-  margin: 14px 0 6px;
+  margin: 10px 0 6px;
+  font-size: 19px;
   font-weight: 600;
 }
 
@@ -736,7 +931,7 @@ main[data-ecran="quiz-repondre"] {
 .curseur {
   width: 100%;
   height: 40px;
-  accent-color: var(--accent);
+  accent-color: var(--action);
 }
 
 .medaille-fin {
@@ -772,7 +967,7 @@ main[data-ecran="quiz-repondre"] {
   gap: 14px;
   padding: 10px;
   background: var(--panneau);
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 16px;
 }
 
@@ -803,10 +998,21 @@ main[data-ecran="quiz-repondre"] {
   font-size: 22px;
 }
 
+/* Le maître du jeu désigne deux fois : des noms plus serrés, pour moins défiler. */
+main[data-ecran^="blind-test-maitre"] .candidats {
+  gap: 8px;
+}
+
+main[data-ecran^="blind-test-maitre"] .bouton-candidat {
+  min-height: 54px;
+  padding: 4px 10px;
+  font-size: 21px;
+  border-bottom-width: 6px;
+}
+
 /* Le joueur coché : même couleur que les réglages choisis. */
 .bouton-candidat.choisi {
-  color: #fff;
-  background: var(--accent);
+  background: var(--choisi);
 }
 
 .bouton-candidat.bt-personne {
@@ -815,7 +1021,7 @@ main[data-ecran="quiz-repondre"] {
 }
 
 .bouton-candidat.bt-personne.choisi {
-  color: #fff;
+  color: var(--texte);
 }
 
 /* Mix : la chanson, et « Personne » à sa droite tant qu'elle joue. */
@@ -841,7 +1047,7 @@ main[data-ecran="quiz-repondre"] {
   font-size: 17px;
   color: var(--texte-doux);
   background: transparent;
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 18px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -849,7 +1055,7 @@ main[data-ecran="quiz-repondre"] {
 
 .bt-bouton-personne.a-confirmer {
   color: #fff;
-  background: var(--accent);
+  background: var(--action);
 }
 
 /* Mix : « Titre, Artiste, Les deux », puis Annuler et Valider côte à côte. */
@@ -908,7 +1114,7 @@ main.ecran-carte::after {
 
 .carte-geoquiz {
   flex: 1;
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 20px;
   overflow: hidden;
   background: #E8EEF1;
@@ -931,7 +1137,7 @@ main[data-ecran="geoquiz-resultat"] .carte-resultat {
   display: block;
   width: 34px;
   height: 34px;
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 50% 50% 50% 0;
   background: var(--couleur);
   transform: rotate(-45deg);
@@ -955,7 +1161,7 @@ main[data-ecran="geoquiz-resultat"] .carte-resultat {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 3px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 8px;
   font-size: 26px;
   font-weight: bold;
@@ -963,8 +1169,13 @@ main[data-ecran="geoquiz-resultat"] .carte-resultat {
 }
 
 .mlpl-case.vide {
-  border-style: dashed;
-  background: transparent;
+  background: rgba(10, 4, 40, 0.38);
+}
+
+/* Le mot est joué : plus de cases à remplir. */
+main[data-ecran="mot-le-plus-long-mot_valide"] .vide,
+main[data-ecran="mot-le-plus-long-resultat"] .vide {
+  display: none;
 }
 
 .mlpl-tuiles {
@@ -978,12 +1189,12 @@ main[data-ecran="geoquiz-resultat"] .carte-resultat {
 
 .mlpl-tuile {
   aspect-ratio: 1;
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 10px;
   border-radius: 16px;
   font-size: 40px;
   font-weight: bold;
-  color: var(--texte);
+  color: var(--nuit);
   background: var(--choix-2);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -1015,11 +1226,11 @@ main[data-ecran="geoquiz-resultat"] .carte-resultat {
 
 .mlpl-validite {
   font-size: 26px;
-  color: var(--rate);
+  color: var(--texte-rate);
 }
 
 .mlpl-validite.juste {
-  color: var(--juste);
+  color: var(--texte-juste);
 }
 
 /* ---------- Le compte est bon ---------- */
@@ -1063,7 +1274,7 @@ main.ecran-lceb {
 .lceb-case,
 .lceb-operations button {
   min-height: 64px;
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 10px;
   border-radius: 16px;
   font-size: 32px;
@@ -1075,13 +1286,13 @@ main.ecran-lceb {
 }
 
 .lceb-case.resultat {
+  color: var(--nuit);
   background: var(--choix-2);
 }
 
 .lceb-case.vide {
-  border-style: dashed;
-  border-bottom-width: 4px;
-  background: transparent;
+  border-bottom-width: 0;
+  background: rgba(10, 4, 40, 0.38);
 }
 
 .lceb-case.choisie,
@@ -1143,7 +1354,7 @@ main.ecran-lceb .mlpl-actions .bouton {
 }
 
 .lceb-titre.juste {
-  color: var(--juste);
+  color: var(--texte-juste);
 }
 
 /* ---------- Petit bac ---------- */
@@ -1176,7 +1387,6 @@ main.ecran-pb .en-bas {
   width: calc(100% + 32px);
   margin: 0 -16px;
   padding: 10px 16px;
-  border-bottom: 4px solid var(--contour);
   background: var(--fond);
 }
 
@@ -1191,11 +1401,11 @@ main.ecran-pb .en-bas {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 16px;
   font-size: 44px;
   font-weight: bold;
-  color: var(--texte);
+  color: var(--nuit);
   background: var(--choix-2);
 }
 
@@ -1210,7 +1420,7 @@ main.ecran-pb .en-bas {
   min-width: 110px;
   min-height: 60px;
   padding: 8px 14px;
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 8px;
   border-radius: 18px;
   font-size: 24px;
@@ -1256,7 +1466,7 @@ main.ecran-pb .en-bas {
   width: 100%;
   min-height: 56px;
   padding: 8px 12px;
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 14px;
   font-size: 24px;
   color: var(--texte);
@@ -1272,7 +1482,7 @@ main.ecran-pb .en-bas {
 .pb-aide {
   min-height: 0;
   font-size: 16px;
-  color: #B56400;
+  color: var(--accent);
 }
 
 .pb-liste {
@@ -1286,9 +1496,9 @@ main.ecran-pb .en-bas {
   text-align: left;
 }
 
-.pb-liste .acceptee { color: var(--juste); }
+.pb-liste .acceptee { color: var(--texte-juste); }
 .pb-liste .refusee strong { text-decoration: line-through; }
-.pb-liste .refusee { color: var(--rate); }
+.pb-liste .refusee { color: var(--texte-rate); }
 
 #pb-ma-reponse {
   overflow-wrap: anywhere;
@@ -1314,7 +1524,7 @@ main.ecran-pb .en-bas {
   gap: 10px;
   min-height: 56px;
   padding: 6px 12px;
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 14px;
   font-size: 20px;
   text-align: left;
@@ -1327,9 +1537,9 @@ main.ecran-pb .en-bas {
 .pb-ligne.refusee { background: var(--rate); }
 
 .pb-ligne.vide {
+  --texte-doux: var(--texte-scene-doux);
   color: var(--texte-doux);
-  background: var(--panneau);
-  border-style: dashed;
+  background: rgba(10, 4, 40, 0.38);
 }
 
 .pb-pseudo {
@@ -1378,10 +1588,10 @@ main.ecran-nuancier::after {
 }
 
 .logo-nuancier {
-  flex: 1;
+  flex: 1 1 0px;
   min-height: 140px;
   padding: 12px;
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 20px;
   background: var(--panneau);
   /* Logo introuvable : le nom de la marque à sa place. */
@@ -1401,7 +1611,7 @@ main.ecran-nuancier::after {
   width: 100%;
   height: 52px;
   margin: 0;
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 16px;
   /* Glisser le curseur ne fait pas défiler la page. */
   touch-action: none;
@@ -1412,7 +1622,7 @@ main.ecran-nuancier::after {
   appearance: none;
   width: 28px;
   height: 60px;
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 10px;
   background: var(--panneau);
 }
@@ -1420,7 +1630,7 @@ main.ecran-nuancier::after {
 .curseur-couleur::-moz-range-thumb {
   width: 20px;
   height: 52px;
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 10px;
   background: var(--panneau);
 }
@@ -1452,7 +1662,7 @@ main.ecran-nuancier .en-bas {
 }
 
 .de-gros-bouton {
-  min-height: 180px;
+  min-height: 164px;
   font-size: 56px;
 }
 
@@ -1530,7 +1740,6 @@ main[data-ecran="wiki-course-course"]::after {
   flex-direction: column;
   gap: 8px;
   background: var(--fond);
-  border-bottom: 4px solid var(--contour);
 }
 
 .wc-ligne-bandeau {
@@ -1577,8 +1786,7 @@ main[data-ecran="wiki-course-course"]::after {
 }
 
 .bouton.wc-retour.choisi {
-  background: var(--accent);
-  color: #fff;
+  background: var(--choisi);
 }
 
 .wc-etat {
@@ -1588,7 +1796,7 @@ main[data-ecran="wiki-course-course"]::after {
 }
 
 .wc-etat.refus {
-  color: var(--rate);
+  color: var(--texte-rate);
   font-weight: 600;
 }
 
@@ -1607,10 +1815,17 @@ main[data-ecran="wiki-course-course"]::after {
 }
 
 .wc-article {
+  padding: 6px 16px;
+  background: var(--panneau);
+  border-radius: 22px;
   font-size: 20px;
   line-height: 1.5;
   overflow-wrap: anywhere;
   transition: opacity 200ms ease;
+}
+
+.wc-article:empty {
+  display: none;
 }
 
 .wc-article h3 {
@@ -1640,7 +1855,7 @@ main[data-ecran="wiki-course-course"]::after {
 .wc-lien.choisi {
   padding: 3px 4px;
   color: #fff;
-  background: var(--accent);
+  background: var(--action);
   border-radius: 6px;
   text-decoration: none;
 }
@@ -1667,7 +1882,7 @@ main[data-ecran="wiki-course-course"]::after {
   font-weight: 400;
   line-height: 1.4;
   background: var(--panneau);
-  border: 3px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 12px;
 }
 
@@ -1675,9 +1890,8 @@ main[data-ecran="wiki-course-course"]::after {
 
 .wc-section {
   margin: 6px 0;
-  border: 3px solid var(--contour);
   border-radius: 14px;
-  background: var(--panneau);
+  background: var(--champ);
 }
 
 .wc-section summary {
@@ -1719,8 +1933,7 @@ main[data-ecran="wiki-course-course"]::after {
 
 /* Les sous-sections, plus discrètes, dans leur section. */
 .wc-section .wc-section {
-  border-width: 2px;
-  background: var(--fond);
+  background: #E6DFF5;
 }
 
 .wc-section .wc-section summary {
@@ -1739,9 +1952,9 @@ main[data-ecran="wiki-course-course"]::after {
   width: 100%;
   max-height: 34vh;
   object-fit: contain;
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 20px;
-  background: var(--contour);
+  background: var(--nuit);
 }
 
 .qsj-photo-joueur figcaption {
@@ -1827,7 +2040,6 @@ main[data-ecran="cherche-trouve-recherche"]::after {
   gap: 12px;
   padding: 8px 14px;
   text-align: left;
-  border-bottom: 4px solid var(--contour);
 }
 
 .ct-paire {
@@ -1873,10 +2085,16 @@ main[data-ecran="cherche-trouve-recherche"]::after {
   height: 68dvh;
 }
 
+/* À la révélation, le résultat tient sous la scène. */
+.ct-scene.reduite {
+  height: 30vh;
+  height: 30dvh;
+}
+
 .ct-visionneuse-joueur {
   width: 100%;
   height: 100%;
-  background: var(--contour);
+  background: var(--nuit);
   /* Le navigateur ne fait ni défiler ni zoomer la page : les gestes vont à la scène. */
   touch-action: none;
 }
@@ -1893,7 +2111,7 @@ main[data-ecran="cherche-trouve-recherche"]::after {
   font-weight: 700;
   color: #fff;
   background: var(--rate);
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 20px;
   pointer-events: none;
 }
@@ -1919,7 +2137,6 @@ main[data-ecran="cherche-trouve-recherche"]::after {
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  border-top: 4px solid var(--contour);
 }
 
 .ct-resultat-joueur .carte-resultat {

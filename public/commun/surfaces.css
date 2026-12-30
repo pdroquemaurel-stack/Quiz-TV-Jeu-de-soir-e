@@ -1,0 +1,23 @@
+/* Les surfaces claires, à la TV et au téléphone : le texte y redevient foncé, pour elles et tout
+   ce qu'elles contiennent. Un nouvel écran avec une carte blanche ajoute sa classe ici.
+   Chargé avant les autres feuilles, qui peuvent donc encore choisir une couleur. */
+.carte, .carte-rejoindre, .question, .chrono, .nombre, .bulle, .qr-coin, .image-question, .barnabe p,
+.etiquettes li, .classement li, .titres li, .prix-podium li, .explication-cartes li, .pause-titre,
+.reste-podium li, .planche-sons button, .planche-sons ol, .planche-sons select, .planche-barnabe .gestes button, .planche-nuancier .carte-logo,
+.bt-carte, .bt-liste-mix li, .bl-propositions li, .bl-cartes > li, .ch-equipe, .ct-resultats li, .ds-propositions li,
+.unite-attendue, .estimations li, .so-ligne, .do-ligne, .do-element, .dv-phrase, .mi-mot.rate, .lceb-plaque-tv,
+.lceb-calcul-tv, .lg-cartes > li, .mr-groupes > li, .mt-enchere, .mt-joueur, .mlpl-meilleur, .mlpl-mots li:not(.gagnant) .mlpl-tuile-tv,
+.nuancier-logo, .nuancier-resultats li, .pb-categories-tv li, .pb-onglets li, .pb-cartes .vide, .pm-carte, .barres-votes li,
+.ra-grille.trois i, .si-ligne, .td-bulle, .td-vignette, .uc-ordre li, .wc-carte-cible, .wc-ligne, .wc-parcours li,
+.bouton-animal, .choix-type:not(.choisi), .bouton.secondaire, .bouton-mode, .champ-nombre, .bouton-candidat,
+.bouton-proposition, .mot-secret, .champ-mot, .bt-chanson, .mlpl-case, .lceb-case, .lceb-operations button,
+.pb-bandeau.apres-stop .pb-stop, .pb-champ, #pb-ma-reponse.sans-reponse, .pb-ligne.vide, .logo-nuancier, .wc-extrait-cible,
+.wc-article, .wc-section, .planche-dessin button, .dv-ligne button, .mi-carte, .ra-case, .ve-pas, input, textarea, select {
+  --texte: var(--nuit);
+  --texte-doux: #655A7C;
+  --accent: #D42A6A;
+  --texte-juste: #11783A;
+  --texte-rate: #CF1F2B;
+  --piste: #E8E1F5;
+  color: var(--texte);
+}

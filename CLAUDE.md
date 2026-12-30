@@ -86,8 +86,8 @@ public/
   tv/musiques/      # six morceaux de Kevin MacLeod (CC BY 4.0, CREDITS.txt), un par ambiance
   tv/extraits.js    # lecture des extraits Deezer, planche /tv?extraits
   tv/planche-nuancier.js # planche /tv?nuancier : les logos du Nuancier, masqués puis à la couleur cible
-  nouveautes/       # visite guidée des nouveautés (/nouveautes/), flèches ← → : TV et téléphone côte à côte, sur les répétitions générales ; /nouveautes/?avant : la visite précédente
-  commun/           # CSS et JS partagés, dont commun/nuancier.js (affichage des logos du Nuancier) et commun/cherche-trouve.js (visionneuse OpenSeadragon)
+  nouveautes/       # visite guidée des nouveautés (/nouveautes/), flèches ← → : TV et téléphone côte à côte, sur les répétitions générales ; les visites précédentes : /nouveautes/?chantiers et /nouveautes/?avant
+  commun/           # CSS et JS partagés, dont theme.css (couleurs, un monde par famille de jeux), surfaces.css (liste des surfaces claires, où le texte redevient foncé), decor.css et decor.js (projecteurs, monde de chaque mode), logo.svg, commun/nuancier.js (affichage des logos du Nuancier) et commun/cherche-trouve.js (visionneuse OpenSeadragon)
   cherche-trouve/   # scènes SVG de Cherche & trouve, écrites par scripts/construire-cherche-trouve.js
   gifs/             # vidéos MP4 de La légende (<id Imgflip>.mp4, 1 Mo max)
   logos/nuancier/   # logos SVG du Nuancier (Wikimedia Commons), passés dans scripts/prep-nuancier.html
@@ -201,8 +201,8 @@ docs/sons.md       # mini-spec des sons (tranche 16)
 Après la mini-spec `docs/modes/<mode>.md` validée :
 
 1. `server/modes/<mode>.js` : le contrat du registre (`id`, `nom`, `regleCourte`, `joueursMin`, `demarrerPartie`, `enregistrerReponse`, `verifierFinAnticipee`, `suivant`, `echeance`, `avancer`, `decalerHeures`, `vueTv`, `vueJoueur`, et `exclure` si un joueur a un rôle clé : voir `docs/exclure-un-joueur.md`), avec les aides de `modes/commun.js` (`questionCourante`, `questionSuivanteOuPodium`, `echeanceDePhase`, `tempsRestantMs`, `decalerHeures` pour la pause…), ses options de l'hôte (longueur et temps pour répondre, avec `creerOptions`) et ses tests.
-2. `server/modes/index.js` : le mode entre dans le registre. `server/fiches.js` : sa vignette sur le téléphone de l'hôte.
-3. TV : les écrans dans `public/tv/index.html`, `public/tv/modes/<mode>.js` (avec `afficherAttenteReponses` de `tv.js` pour les écrans d'attente) et `public/tv/modes/<mode>.css`, tous deux chargés par `tv/index.html`.
+2. `server/modes/index.js` : le mode entre dans le registre, et `public/commun/decor.js` (`MONDES`) lui donne sa couleur (un test le vérifie). `server/fiches.js` : sa vignette sur le téléphone de l'hôte.
+3. Une nouvelle carte blanche, sur la TV ou le téléphone, ajoute sa classe à `public/commun/surfaces.css` : son texte y devient foncé. TV : les écrans dans `public/tv/index.html`, `public/tv/modes/<mode>.js` (avec `afficherAttenteReponses` de `tv.js` pour les écrans d'attente) et `public/tv/modes/<mode>.css`, tous deux chargés par `tv/index.html`.
 4. Téléphone : les écrans dans `public/joueur/index.html`, `public/joueur/modes/<mode>.js`, et leurs styles dans `joueur.css`.
 5. Contenu : `data/<mode>.json` et `scripts/verifier-<mode>.js`, avec leurs tests.
 6. Barnabé : les trois cartes de règles du mode dans `data/animateur.json` (`regles`). Le téléphone ne doit avoir aucun écran `avant_jeu`.

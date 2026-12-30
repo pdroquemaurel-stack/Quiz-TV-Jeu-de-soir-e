@@ -19,13 +19,14 @@
 
 .td-bulle {
   max-width: 1500px;
+  text-wrap: balance;
   margin: 0;
   padding: 60px 90px;
   font-size: 104px;
   line-height: 1.2;
   text-align: center;
   background: var(--panneau);
-  border: 8px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 20px;
   border-radius: 60px;
 }
@@ -54,13 +55,13 @@
   flex-direction: column;
   justify-content: space-between;
   background: var(--panneau);
-  border: 6px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 14px;
   border-radius: 24px;
 }
 
 .td-vignette.votee {
-  border-color: var(--accent);
+  border-color: var(--action);
 }
 
 .td-vignette canvas {
@@ -105,13 +106,12 @@
   padding: 2px 22px;
   font-size: 48px;
   color: #fff;
-  background: var(--accent);
-  border: 5px solid var(--contour);
+  background: var(--action);
+  border: 0 solid var(--relief);
   border-radius: 30px;
 }
 
 main .td-classement {
-  padding-right: 220px;
   margin-top: auto;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

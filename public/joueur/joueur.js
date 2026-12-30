@@ -88,7 +88,11 @@ function demanderLeCode(oui) {
   document.getElementById('autre-code').hidden = oui;
   document.getElementById('accroche').textContent = oui
     ? 'Regarde la TV : le code est dessus.'
-    : `Salle ${codeUrl}. Il ne manque que toi.`;
+    : 'Il ne manque que toi.';
+  // Les quatre lettres de la TV, pour vérifier qu'on entre dans la bonne salle.
+  const code = document.getElementById('code-salle');
+  code.hidden = oui;
+  code.replaceChildren(...[...codeUrl].map((lettre) => Object.assign(document.createElement('span'), { textContent: lettre })));
 }
 
 demanderLeCode(codeUrl.length !== 4);
@@ -172,13 +176,7 @@ document.getElementById('bouton-nouvelle-aventure').addEventListener('click', ()
 
 document.getElementById('bouton-suivant-fin').addEventListener('click', envoyerSuivant);
 
-const panneauMenu = document.getElementById('panneau-menu');
-document.getElementById('bouton-menu').addEventListener('click', () => { panneauMenu.hidden = false; });
-document.getElementById('fermer-menu').addEventListener('click', () => { panneauMenu.hidden = true; });
-document.getElementById('changer-format').addEventListener('click', () => {
-  panneauMenu.hidden = true;
-  socket.emit('hote:changerFormat');
-});
+document.getElementById('changer-format').addEventListener('click', () => socket.emit('hote:changerFormat'));
 
 // Format reçu du serveur, que l'hôte modifie. Les bornes sont vérifiées par le serveur :
 // ici, elles ne servent qu'à griser − et +.
@@ -237,6 +235,12 @@ document.getElementById('bouton-terminer').addEventListener('click', () => {
   confirmation.hidden = false;
 });
 
+// Le menu de l'hôte : quel que soit le bouton touché, il se referme.
+const menuHote = document.getElementById('menu-hote');
+const boutonMenu = document.getElementById('bouton-menu');
+boutonMenu.addEventListener('click', () => { menuHote.hidden = false; });
+menuHote.addEventListener('click', () => { menuHote.hidden = true; });
+
 document.getElementById('bouton-pause').addEventListener('click', () => socket.emit('hote:pause'));
 document.getElementById('reprendre').addEventListener('click', () => socket.emit('hote:reprendre'));
 document.getElementById('ouvrir-scores').addEventListener('click', () => {
@@ -277,9 +281,9 @@ socket.on('erreur', (erreur) => {
   if (erreur.code === 'exclu') champCode.value = codeEnCours;
   document.getElementById('entete').hidden = true;
   document.getElementById('voile-pause').hidden = true;
+  menuHote.hidden = true;
   confirmation.hidden = true;
   panneauReglages.hidden = true;
-  panneauMenu.hidden = true;
   afficherEcran('rejoindre');
   const partieDisparue = erreur.code === 'salle_introuvable' && codeNonSaisi;
   if (partieDisparue) oublierCodeUrl();
@@ -314,6 +318,9 @@ const modesJoueur = {};
 
 socket.on('joueur:etat', (vue) => {
   habillerAnimaux(vue.tenues);
+  // Pendant que la roue tourne, la couleur ne doit pas trahir le jeu tiré.
+  const horsJeu = ['attente', 'fin', 'tableau', 'grandGagnant'].includes(vue.ecran) || vue.annonce?.etape === 'roue';
+  changerMonde(horsJeu ? 'soiree' : mondeDuJeu(vue.mode));
   boutonEntrer.disabled = false;
   etapeRecue = vue.etape;
   stockage.setItem('idJoueur', vue.id);
@@ -344,20 +351,12 @@ function afficherEntete(vue) {
   if (!vue.peutTerminer) confirmation.hidden = true;
   afficherPause(vue);
   afficherExclusion(vue);
-  afficherMenu(vue);
-}
-
-// ☰ Menu, pour l'hôte hors d'une partie. « Changer de format » n'y est que là où le serveur
-// l'accepte : au choix du jeu, au tableau et à la cérémonie.
-function afficherMenu(vue) {
-  const changerFormat = vue.estHote && !vue.peutTerminer
-    && (['tableau', 'grandGagnant'].includes(vue.ecran) || (vue.ecran === 'attente' && vue.formatValide));
-  const joueurs = Boolean(vue.joueursSalle?.length);
-  document.getElementById('changer-format').hidden = !changerFormat;
-  document.getElementById('ouvrir-joueurs-menu').hidden = !joueurs;
-  const bouton = document.getElementById('bouton-menu');
-  bouton.hidden = !vue.estHote || vue.peutTerminer || (!changerFormat && !joueurs);
-  if (bouton.hidden) panneauMenu.hidden = true;
+  // « Changer de format » n'est là que quand le serveur l'accepte : au choix du jeu, au tableau
+  // et à la cérémonie.
+  document.getElementById('changer-format').hidden = !vue.estHote || vue.peutTerminer
+    || !(['tableau', 'grandGagnant'].includes(vue.ecran) || (vue.ecran === 'attente' && vue.formatValide));
+  boutonMenu.hidden = [...menuHote.querySelectorAll('.bouton')].every((bouton) => bouton.hidden);
+  if (boutonMenu.hidden || vue.pause) menuHote.hidden = true;
 }
 
 // Par-dessus l'écran du jeu, qui reste tel quel pour la reprise.
@@ -430,6 +429,8 @@ function afficherAttente(vue) {
   const etapeFormat = vue.estHote && !vue.formatValide;
   const etapeMode = vue.estHote && vue.formatValide;
   document.getElementById('etape-mode').hidden = !etapeMode;
+  // Une fois au choix du jeu, son animal et la phrase de bienvenue laissent la place aux jeux.
+  document.querySelector('main[data-ecran="attente"]').classList.toggle('choix-du-jeu', etapeMode);
   const boutonLancer = document.getElementById('bouton-lancer');
   boutonLancer.hidden = !etapeMode;
   boutonLancer.disabled = !vue.assezDeJoueurs;
@@ -619,7 +620,7 @@ const MEDAILLES = { or: '🥇 Médaille d\'or', argent: '🥈 Médaille d\'argen
 
 function afficherFin(vue) {
   document.getElementById('rang-fin').textContent = texteRang(vue.rang);
-  document.getElementById('score-fin').textContent = vue.score;
+  document.getElementById('score-fin').textContent = textePoints(vue.score);
   let gain = 'Zéro point. Tu as participé, c\'est déjà ça.';
   if (vue.gain > 0) gain = vue.medaille ? `${MEDAILLES[vue.medaille]}, +${vue.gain} points` : `+${vue.gain} points`;
   document.getElementById('medaille-fin').textContent = gain;

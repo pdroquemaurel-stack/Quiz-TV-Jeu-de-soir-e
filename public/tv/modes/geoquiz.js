@@ -85,7 +85,7 @@ function pinCoteLieuGq(pin, lieu) {
 }
 
 function iconeJoueurGq(joueur) {
-  const element = pastilleInitiale(joueur);
+  const element = pastilleIsolee(joueur);
   element.classList.add('gq-pin-joueur');
   return L.divIcon({ className: 'gq-icone', html: element.outerHTML, iconSize: [72, 72], iconAnchor: [36, 36] });
 }

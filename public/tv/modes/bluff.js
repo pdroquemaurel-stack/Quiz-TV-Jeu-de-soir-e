@@ -104,7 +104,7 @@ function verdictBluff({ personneNaBluffe, tousOntTrouve, personneNaTrouve }) {
 }
 
 // Une ligne par carte : « Riz », +1000, de (P), a piégé (L)(S)+2.
-// Auteurs et piégés en pastilles à initiale : à 40 px, les pseudos ne tiendraient pas.
+// Auteurs et piégés en têtes seules : à 40 px, les pseudos ne tiendraient pas.
 function carteBluff(proposition, pastilles) {
   const element = document.createElement('li');
   element.append(

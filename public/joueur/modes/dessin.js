@@ -11,7 +11,7 @@ const devinerDs = ajouterEcran('dessin-deviner', `<p class="discret" data-champ=
 const trouveDs = ajouterEcran('dessin-trouve', `<div class="carte-resultat juste"><span data-champ="mot"></span></div>
   <p class="gros-texte" data-champ="points"></p><p class="discret">Garde le secret. Les autres cherchent encore.</p>`);
 const resultatDs = ajouterEcran('dessin-resultat', `<div class="carte-resultat" data-champ="carte"></div><p class="gros-texte" data-champ="mot"></p>
-  <p data-champ="rang"></p><button class="bouton en-bas" data-champ="suivant">Suivant</button>`);
+  ${BILAN_JOUEUR}<button class="bouton en-bas" data-champ="suivant">Suivant</button>`);
 
 const NIVEAUX_DS = { 1: 'Facile', 2: 'Moyen', 3: 'Difficile' };
 const plancheDs = new PlancheADessin(dessinerDs.planche, (operations) => socket.emit('direct', { operations }));
@@ -85,7 +85,7 @@ modesJoueur.dessin = {
     resultatDs.carte.textContent = texte;
     resultatDs.carte.classList.toggle('juste', gagne);
     resultatDs.mot.textContent = `C'était : ${vue.mot}`;
-    resultatDs.rang.textContent = `${texteRang(vue.rang)} · ${vue.score} points`;
+    remplirBilan(resultatDs, vue);
     resultatDs.suivant.hidden = !vue.estHote;
   },
 };

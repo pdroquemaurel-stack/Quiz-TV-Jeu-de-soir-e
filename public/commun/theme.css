@@ -1,15 +1,31 @@
-/* Ambiance « Pop et coloré ». Pour changer d'ambiance, on ne modifie que ce fichier. */
+/* Ambiance « Le plateau télé ». Pour changer d'ambiance, on ne modifie que ce fichier et decor.css.
+   Le texte est clair sur le plateau et foncé sur les surfaces claires (surfaces.css) : les mêmes
+   noms (--texte, --texte-doux, --accent…) y prennent une autre valeur. */
 :root {
-  --fond: #FFF1CC;
-  --pois: #F7DFA0;
-  --panneau: #FFFFFF;
-  --texte: #1B1035;
-  --texte-doux: #6B5F80;
+  /* Les couleurs qui ne changent jamais. */
+  --nuit: #1B1035;
   --contour: #1B1035;
-  --accent: #FF4F8B;
-  --piste: #F3D98C;
+  --panneau: #FFFFFF;
+  --champ: #F3EFFB;
+  --action: #F03A7E;
+  --or: #FFC01F;
+  /* Ce qui est choisi, parmi d'autres : jamais le rose, réservé aux actions. */
+  --choisi: #FFD45C;
   --juste: #17A34A;
-  --rate: #F2353F;
+  --rate: #E5323C;
+  /* Le bas d'une carte ou d'un bouton, plus sombre que sa couleur : le relief. */
+  --relief: rgba(27, 16, 53, 0.24);
+  --voile-clair: rgba(255, 255, 255, 0.16);
+
+  /* Sur le plateau. */
+  --texte-scene: #FFFFFF;
+  --texte-scene-doux: #E1DAF5;
+  --texte: var(--texte-scene);
+  --texte-doux: var(--texte-scene-doux);
+  --accent: #FFC93C;
+  --texte-juste: #7CF2A4;
+  --texte-rate: #FFB3B8;
+  --piste: rgba(10, 4, 40, 0.38);
 
   /* Réponses : ▲ ◆ ● ■, toujours avec leur forme. */
   --choix-0: #F2353F; --texte-choix-0: #FFFFFF;
@@ -17,16 +33,25 @@
   --choix-2: #FFC01F; --texte-choix-2: #1B1035;
   --choix-3: #17A34A; --texte-choix-3: #FFFFFF;
 
-  /* Joueurs : le serveur envoie le numéro (couleur: 3 → --joueur-3).
-     --texte-joueur-N : couleur de l'initiale dans la pastille (contraste 4,5:1 au moins). */
-  --joueur-1: #FF7A00; --texte-joueur-1: #1B1035;
-  --joueur-2: #FF4FA0; --texte-joueur-2: #1B1035;
-  --joueur-3: #8A4DFF; --texte-joueur-3: #FFFFFF;
-  --joueur-4: #00B4C6; --texte-joueur-4: #1B1035;
-  --joueur-5: #19C37D; --texte-joueur-5: #1B1035;
-  --joueur-6: #8BC000; --texte-joueur-6: #1B1035;
-  --joueur-7: #9A5B34; --texte-joueur-7: #FFFFFF;
-  --joueur-8: #2B3A8F; --texte-joueur-8: #FFFFFF;
-  --joueur-9: #3E9BFF; --texte-joueur-9: #1B1035;
-  --joueur-10: #117777; --texte-joueur-10: #FFFFFF;
+  /* Joueurs : le serveur envoie le numéro (couleur: 3 → --joueur-3). */
+  --joueur-1: #FF7A00;
+  --joueur-2: #FF4FA0;
+  --joueur-3: #8A4DFF;
+  --joueur-4: #00B4C6;
+  --joueur-5: #19C37D;
+  --joueur-6: #8BC000;
+  --joueur-7: #9A5B34;
+  --joueur-8: #2B3A8F;
+  --joueur-9: #3E9BFF;
+  --joueur-10: #117777;
 }
+
+/* Un monde par famille de jeux (decor.js) : la lumière du haut, puis l'ombre du bas.
+   Le haut reste assez sombre pour le texte doré. */
+:root, [data-monde="soiree"] { --monde-haut: #6A35D9; --monde-bas: #1E0F4F; --fond: #1E0F4F; }
+[data-monde="culture"] { --monde-haut: #3F43CC; --monde-bas: #12134A; --fond: #12134A; }
+[data-monde="vitesse"] { --monde-haut: #B93E1C; --monde-bas: #4B0D1B; --fond: #4B0D1B; }
+[data-monde="bluff"] { --monde-haut: #8A35CF; --monde-bas: #2A0A54; --fond: #2A0A54; }
+[data-monde="rire"] { --monde-haut: #C22F70; --monde-bas: #4C0C3D; --fond: #4C0C3D; }
+[data-monde="mots"] { --monde-haut: #0B7D68; --monde-bas: #05323A; --fond: #05323A; }
+[data-monde="musique"] { --monde-haut: #0B789A; --monde-bas: #0A2450; --fond: #0A2450; }

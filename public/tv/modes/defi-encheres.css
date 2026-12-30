@@ -21,8 +21,6 @@ main[data-ecran^="defi-encheres-"] .question {
   font-size: 300px;
   line-height: 1;
   color: var(--accent);
-  -webkit-text-stroke: 8px var(--contour);
-  paint-order: stroke fill;
 }
 
 /* À chaque surenchère : déplacement et échelle seulement (pas de filtre sur le stick). */
@@ -80,7 +78,7 @@ main[data-ecran="defi-encheres-encheres"] .attente {
   height: 48px;
   margin: 0 220px 0 0;
   overflow: hidden;
-  border: 6px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 24px;
   background: var(--piste);
 }
@@ -97,11 +95,11 @@ main[data-ecran="defi-encheres-encheres"] .attente {
   flex: 1;
   margin: 0;
   font-size: 80px;
-  color: var(--juste);
+  color: var(--texte-juste);
 }
 
 .de-verdict.rate {
-  color: var(--rate);
+  color: var(--texte-rate);
 }
 
 .de-detail {
@@ -110,4 +108,13 @@ main[data-ecran="defi-encheres-encheres"] .attente {
 
 main[data-ecran="defi-encheres-revelation"] .classement {
   animation: apparaitre 400ms 1s both;
+}
+
+main[data-ecran="defi-encheres-revelation"] .classement {
+  margin: auto 0;
+}
+
+main[data-ecran="defi-encheres-revelation"] .classement li {
+  padding: 14px 28px;
+  font-size: 50px;
 }

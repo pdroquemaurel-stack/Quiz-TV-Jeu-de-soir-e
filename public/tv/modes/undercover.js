@@ -49,7 +49,7 @@ function afficherDescriptionUndercover(salle, nouvelleEtape) {
 }
 
 function afficherVoteUndercover(salle, nouvelleEtape) {
-  const { departage, ontVote } = salle.etatMode;
+  const { departage, ontVote, elimines } = salle.etatMode;
   if (nouvelleEtape) {
     afficherNumeroUndercover('uc-numero-vote', salle.etatMode);
     const pseudos = (departage ?? []).map((id) => joueurUndercover(salle, id).pseudo);
@@ -59,7 +59,7 @@ function afficherVoteUndercover(salle, nouvelleEtape) {
   }
   afficherAttenteReponses(salle, nouvelleEtape, {
     barre: 'uc-barre-temps', chrono: 'uc-chrono', pastilles: 'uc-ont-vote',
-  }, ontVote);
+  }, ontVote, salle.joueurs.filter((joueur) => !elimines.some(({ id }) => id === joueur.id)));
 }
 
 const REVELATIONS = {

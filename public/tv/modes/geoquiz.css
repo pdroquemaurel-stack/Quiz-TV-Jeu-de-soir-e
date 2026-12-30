@@ -3,7 +3,7 @@
 
 .gq-ecran {
   position: relative;
-  background: var(--contour);
+  background: var(--nuit);
 }
 
 .gq-ecran > :not(.gq-photo, .gq-carte) {
@@ -37,9 +37,17 @@
   color: #fff;
 }
 
-/* Le chrono et les pastilles restent lisibles sur n'importe quelle photo. */
-.gq-ecran .barre-temps {
-  background: var(--panneau);
+/* Le haut et les joueurs restent lisibles sur n'importe quelle photo. */
+.gq-ecran .barre-temps,
+.gq-ecran .numero {
+  background: rgba(27, 16, 53, 0.72);
+}
+
+.gq-ecran .presence {
+  align-self: flex-start;
+  padding: 8px 28px;
+  background: rgba(27, 16, 53, 0.72);
+  border-radius: 70px;
 }
 
 /* Crédit obligatoire des photos Wikimedia : deux lignes au plus, coupées par « … ». */
@@ -90,7 +98,7 @@ main[data-ecran="geoquiz-revelation"] .numero {
   font-size: 64px;
   color: #fff;
   background: var(--juste);
-  border: 6px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 14px;
   border-radius: 32px;
 }
@@ -103,12 +111,13 @@ main[data-ecran="geoquiz-revelation"] .numero {
 
 .gq-pays {
   flex: none;
+  white-space: pre;
 }
 
 /* Le classement arrive à gauche après 5 s, la carte se recadre alors à sa droite
    (DELAI_CLASSEMENT_GQ_MS dans geoquiz.js). À gauche, il ne passe pas sous le QR code du coin. */
 .gq-classement {
-  width: 1100px;
+  width: 1120px;
   margin: 0;
   animation: apparaitre 400ms 5s both;
 }
@@ -123,23 +132,23 @@ main[data-ecran="geoquiz-revelation"] .gq-credit {
   margin-top: auto;
 }
 
-/* Pins de la carte : l'initiale du joueur dans sa couleur, et le vrai lieu en vert. */
+/* Pins de la carte : la tête du joueur, et le vrai lieu en vert. */
 .gq-icone {
   background: none;
   border: none;
 }
 
-.pastille.initiale.gq-pin-joueur {
+.pastille.isolee.gq-pin-joueur {
   width: 72px;
   height: 72px;
-  border: 5px solid var(--contour);
+  border: 0 solid var(--relief);
 }
 
 .gq-pin-lieu {
   display: block;
   width: 80px;
   height: 80px;
-  border: 6px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 50% 50% 50% 0;
   background: var(--juste);
   transform: rotate(-45deg);

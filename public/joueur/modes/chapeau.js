@@ -157,6 +157,7 @@ function afficherBilanCh(vue) {
   if (vue.finManche) titre = vue.derniereManche ? 'Le chapeau est vide ! Fin de la partie' : `Le chapeau est vide ! Fin de la manche ${vue.manche}`;
   resultat.textContent = titre;
   resultat.classList.toggle('juste', vue.points > 0 || vue.finManche);
+  resultat.classList.toggle('neutre', !vue.points && !vue.finManche);
   document.getElementById('ch-mots-trouves').textContent = nombre ? `Trouvés : ${vue.trouvesDuTour.join(', ')}` : '';
   document.getElementById('ch-scores').textContent = vue.equipes.map((equipe) => `${equipe.nom} ${equipe.score}`).join(' · ');
   document.getElementById('score-ch').textContent = vue.score;

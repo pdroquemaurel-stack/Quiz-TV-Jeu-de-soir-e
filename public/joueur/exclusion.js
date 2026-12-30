@@ -2,8 +2,8 @@
 // À tout moment de la soirée : le serveur envoie joueursSalle à l'hôte seul.
 const panneauJoueurs = document.getElementById('panneau-joueurs');
 const confirmationExclusion = document.getElementById('confirmation-exclusion');
-// Dans le ☰ Menu hors d'une partie (afficherMenu, joueur.js) ; pendant, dans le menu de pause.
-const boutonJoueurs = document.getElementById('ouvrir-joueurs-menu');
+// Dans le menu de l'hôte, et dans le menu de pause.
+const boutonJoueurs = document.getElementById('bouton-joueurs');
 const boutonJoueursPause = document.getElementById('ouvrir-joueurs');
 let joueurAExclure = null;
 
@@ -15,6 +15,7 @@ function fermerExclusion() {
 
 // À chaque état reçu : un joueur parti disparaît de la liste, et de la question en cours.
 function afficherExclusion({ joueursSalle = [], exclusionTermine }) {
+  boutonJoueurs.hidden = joueursSalle.length === 0;
   boutonJoueursPause.hidden = joueursSalle.length === 0;
   if (joueursSalle.length === 0) fermerExclusion();
   document.getElementById('liste-joueurs').replaceChildren(...joueursSalle.map(ligneJoueurSalle));
@@ -46,12 +47,7 @@ function ligneJoueurSalle(joueur) {
   return ligne;
 }
 
-for (const bouton of [boutonJoueurs, boutonJoueursPause]) {
-  bouton.addEventListener('click', () => {
-    document.getElementById('panneau-menu').hidden = true;
-    panneauJoueurs.hidden = false;
-  });
-}
+for (const bouton of [boutonJoueurs, boutonJoueursPause]) bouton.addEventListener('click', () => { panneauJoueurs.hidden = false; });
 document.getElementById('fermer-joueurs').addEventListener('click', fermerExclusion);
 document.getElementById('annuler-exclusion').addEventListener('click', () => {
   joueurAExclure = null;

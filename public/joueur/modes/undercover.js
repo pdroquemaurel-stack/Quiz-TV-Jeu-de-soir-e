@@ -101,7 +101,7 @@ function afficherEliminationUc(vue) {
   const { elimine, departage, devinette } = vue;
   if (devinette && !devinette.resultatConnu) {
     verdict.textContent = `${devinette.misterWhite} cherche le mot des civils…`;
-    detail.textContent = 'Regarde la TV';
+    detail.textContent = 'Un mot, une seule chance.';
   } else if (devinette) {
     verdict.textContent = devinette.proposition
       ? `${devinette.misterWhite} propose « ${devinette.proposition} »`

@@ -84,8 +84,7 @@ modesTv.rafale = {
     jeuRa.numero.textContent = `Défi ${numero}/${total}`;
     jeuRa.consigne.textContent = consigne;
     jeuRa.cadre.style.visibility = tempsRestantMs === null ? 'hidden' : '';
-    const etiquettes = salle.joueurs.filter((joueur) => ontRepondu.includes(joueur.id)).map((joueur) => etiquetteJoueur(joueur, false));
-    if (remplirEtiquettes(jeuRa.pastilles, etiquettes) > 0 && !nouvelleEtape) sonner('reponse');
+    if (remplirPresence(jeuRa.pastilles, salle.joueurs, ontRepondu) > 0 && !nouvelleEtape) sonner('reponse');
     if (!nouvelleEtape) return;
     sonner('lancement');
     if (tempsRestantMs !== null) viderBarreTemps(jeuRa.barre, tempsRestantMs);

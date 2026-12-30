@@ -34,7 +34,6 @@ main.ecran-dessin::after {
   width: 100%;
   max-width: 62vh;
   aspect-ratio: 4 / 3;
-  border: 4px solid var(--contour);
   border-radius: 14px;
   background: #fff;
   touch-action: none;
@@ -66,13 +65,13 @@ main.ecran-dessin::after {
   justify-content: center;
   font-size: 24px;
   background: var(--panneau);
-  border: 3px solid var(--contour);
+  border: 0;
   border-radius: 12px;
 }
 
 .planche-dessin button.choisi {
-  outline: 4px solid var(--accent);
-  outline-offset: 1px;
+  outline: 4px solid var(--or);
+  outline-offset: 2px;
 }
 
 .epaisseurs-dessin i {
@@ -80,7 +79,7 @@ main.ecran-dessin::after {
   height: var(--taille);
   border-radius: 50%;
   background: var(--encre);
-  border: 1px solid var(--contour);
+  border: 0 solid var(--relief);
 }
 
 /* ---------- Dessine et devine ---------- */
@@ -104,7 +103,7 @@ main.ecran-dessin::after {
 }
 
 .ds-choix.niveau-1 { background: var(--juste); }
-.ds-choix.niveau-2 { background: var(--choix-2); color: var(--texte); }
+.ds-choix.niveau-2 { background: var(--choix-2); color: var(--nuit); }
 
 .ds-masque-tel {
   font-size: 34px;
@@ -133,6 +132,7 @@ main.ecran-dessin::after {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   font-size: 19px;
   line-height: 1.2;
 }
@@ -146,7 +146,7 @@ main.ecran-dessin::after {
   width: 100%;
   max-width: 420px;
   aspect-ratio: 4 / 3;
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 14px;
   background: #fff;
 }
@@ -208,7 +208,7 @@ main.ecran-dessin::after {
   gap: 10px;
 }
 
-.dv-erreur { min-height: 1.3em; color: var(--rate); }
+.dv-erreur { min-height: 1.3em; color: var(--texte-rate); }
 
 .so-essais {
   margin: 0;
@@ -218,11 +218,11 @@ main.ecran-dessin::after {
   color: var(--texte-doux);
 }
 
-.so-essais .juste { color: var(--juste); }
+.so-essais .juste { color: var(--texte-juste); }
 
 .do-bouton {
   display: grid;
-  grid-template-columns: 40px 1fr;
+  grid-template-columns: 40px 1fr 40px;
   align-items: center;
   font-size: 20px;
   line-height: 1.15;
@@ -249,7 +249,7 @@ main.ecran-dessin::after {
   padding: 0;
   font-size: 18px;
   background: var(--panneau);
-  border: 3px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 16px;
 }
 
@@ -261,7 +261,7 @@ main.ecran-dessin::after {
   padding: 14px;
   text-align: center;
   background: var(--panneau);
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 10px;
   border-radius: 24px;
 }
@@ -301,7 +301,7 @@ main.ecran-dessin::after {
   font-size: 19px;
   color: #fff;
   background: var(--juste);
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 18px;
 }
 
@@ -337,11 +337,11 @@ main.ecran-plein::after { display: none; }
 .ra-zone.suite { grid-template-columns: repeat(3, 1fr); }
 
 .ra-gros {
-  height: 62vh;
+  height: 58vh;
   font-size: 46px;
   color: #fff;
-  background: var(--accent);
-  border: 6px solid var(--contour);
+  background: var(--action);
+  border: 0 solid var(--relief);
   border-bottom-width: 16px;
   border-radius: 40px;
 }
@@ -349,11 +349,14 @@ main.ecran-plein::after { display: none; }
 .ra-gros.vert { background: var(--juste); }
 .ra-gros.rouge { background: var(--rate); }
 .ra-calcul { font-size: 56px; line-height: 1.2; text-align: center; }
+/* Le mot de L'encre, sur du noir : sa couleur doit se lire sans hésiter. */
+.ra-zone.couleur .ra-calcul { padding: 10px; background: var(--nuit); border-radius: 24px; }
 .ra-choix { min-height: 110px; font-size: 40px; }
 
 .ra-pad {
   height: 150px;
-  border: 5px solid var(--contour);
+  max-height: 21vh;
+  border: 0 solid var(--relief);
   border-bottom-width: 12px;
   border-radius: 28px;
 }
@@ -365,7 +368,7 @@ main.ecran-plein::after { display: none; }
   padding: 0;
   font-size: 38px;
   background: var(--panneau);
-  border: 3px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 16px;
 }
 
@@ -390,7 +393,7 @@ main.ecran-plein::after { display: none; }
   align-items: center;
   justify-content: center;
   font-size: 76px;
-  border: 5px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 12px;
   border-radius: 30px;
 }
@@ -412,7 +415,7 @@ button.si-pad:active { transform: scale(0.95); filter: brightness(1.2); }
 .rb-emojis { margin: 0; font-size: clamp(36px, 15vw, 64px); line-height: 1.25; text-align: center; }
 .rb-indice { min-height: 28px; margin: 0; font-size: 21px; letter-spacing: 4px; word-spacing: 8px; text-align: center; white-space: pre-wrap; overflow-wrap: anywhere; }
 .rb-dernier { min-height: 48px; margin: 0; font-size: 18px; text-align: center; overflow-wrap: anywhere; }
-.rb-dernier.presque { color: var(--juste); font-weight: 600; }
+.rb-dernier.presque { color: var(--texte-juste); font-weight: 600; }
 
 /* ---------- Le village endormi ---------- */
 
@@ -431,13 +434,14 @@ button.si-pad:active { transform: scale(0.95); filter: brightness(1.2); }
 .ve-memo { color: var(--accent); }
 
 /* La nuit : la même pénombre pour tous. */
-main[data-ecran="village-endormi-nuit"] { --texte: #FFF8E2; --texte-doux: #C9BEE8; color: var(--texte); background: linear-gradient(#120B3A, #3A2570); }
+main[data-ecran="village-endormi-nuit"] { --texte: #FFF8E2; --texte-doux: #C9BEE8; color: var(--texte); }
+main[data-ecran="village-endormi-nuit"]::before { content: ''; position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: -1; background: rgba(8, 4, 34, 0.68); }
 
 .ve-grille { width: 100%; max-width: 420px; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-.ve-case { position: relative; min-width: 0; min-height: 54px; padding: 4px 8px; display: flex; align-items: center; gap: 8px; font-size: 18px; color: #1B1035; background: #fff; border: 3px solid var(--contour); border-radius: 16px; -webkit-tap-highlight-color: transparent; }
+.ve-case { position: relative; min-width: 0; min-height: 54px; padding: 4px 8px; display: flex; align-items: center; gap: 8px; font-size: 18px; color: #1B1035; background: #fff; border: 0 solid var(--relief); border-radius: 16px; -webkit-tap-highlight-color: transparent; }
 .ve-case span:not(.pastille) { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ve-case .pastille { width: 34px; height: 34px; }
-.ve-case.choisi { background: #FFC01F; }
+.ve-case.choisi { background: var(--choisi); }
 .ve-case .ve-marque { position: absolute; top: -6px; right: -3px; width: 22px; height: 22px; }
 .ve-confirmation { min-height: 26px; margin: 0; font-size: 18px; }
 .ve-curieux { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
@@ -446,8 +450,8 @@ main[data-ecran="village-endormi-nuit"] { --texte: #FFF8E2; --texte-doux: #C9BEE
 
 .ve-ligne { display: grid; grid-template-columns: 1fr 44px 28px 44px; align-items: center; gap: 6px; font-size: 18px; text-align: left; }
 .ve-ligne b { text-align: center; }
-.ve-pas { height: 40px; padding: 0; font-size: 24px; line-height: 1; color: var(--texte); background: var(--panneau); border: 3px solid var(--contour); border-radius: 12px; }
+.ve-pas { height: 40px; padding: 0; font-size: 24px; line-height: 1; color: var(--texte); background: var(--panneau); border: 0 solid var(--relief); border-radius: 12px; }
 .ve-pas:disabled { opacity: 0.35; }
 #ve-choix-cartes { width: 100%; display: grid; gap: 5px; }
 #ve-etat-cartes { margin: 8px 0; font-size: 16px; line-height: 1.25; }
-#ve-etat-cartes.refus { color: var(--rate); }
+#ve-etat-cartes.refus { color: var(--texte-rate); }

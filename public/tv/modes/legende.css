@@ -5,8 +5,8 @@
 .lg-cadre {
   position: relative;
   overflow: hidden;
-  background: var(--contour);
-  border: 6px solid var(--contour);
+  background: var(--nuit);
+  border: 0 solid var(--relief);
   border-radius: 24px;
 }
 
@@ -95,7 +95,7 @@ main[data-ecran="legende-revelation"] .lg-cadre {
   font-size: 56px;
   color: #fff;
   background: var(--juste);
-  border: 5px solid var(--contour);
+  border: 0 solid var(--relief);
   border-radius: 20px;
   animation: rebondir 450ms cubic-bezier(0.3, 1.6, 0.6, 1) both;
 }
@@ -120,8 +120,7 @@ main[data-ecran="legende-revelation"] .mr-ligne {
   font-size: 56px;
   line-height: 1.15;
   color: #fff;
-  background: var(--accent);
-  border-top: 5px solid var(--contour);
+  background: var(--action);
   animation: apparaitre 400ms both;
 }
 
@@ -153,7 +152,7 @@ main[data-ecran="legende-revelation"] .classement-colonne {
 
 .lg-autres {
   justify-content: center;
-  color: var(--texte-doux);
+  color: var(--texte-scene-doux) !important;
   background: none !important;
   border: none !important;
 }
@@ -164,11 +163,11 @@ main[data-ecran="legende-revelation"] .classement-colonne {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 4px;
+  gap: 8px;
 }
 
 .lg-cartes > li {
-  height: 58px;
+  height: 68px;
   min-width: 0;
   display: flex;
   align-items: center;
@@ -176,7 +175,7 @@ main[data-ecran="legende-revelation"] .classement-colonne {
   padding: 0 16px 0 6px;
   white-space: nowrap;
   background: var(--panneau);
-  border: 4px solid var(--contour);
+  border: 0 solid var(--relief);
   border-bottom-width: 8px;
   border-radius: 18px;
   animation: rebondir 450ms cubic-bezier(0.3, 1.6, 0.6, 1) both;
@@ -200,9 +199,9 @@ main[data-ecran="legende-revelation"] .classement-colonne {
   min-width: 56px;
   text-align: center;
   font-size: 40px;
-  color: #fff;
-  background: var(--contour);
-  border-radius: 12px;
+  color: var(--nuit);
+  background: var(--or);
+  border-radius: 14px;
 }
 
 .lg-cartes .gagnant {

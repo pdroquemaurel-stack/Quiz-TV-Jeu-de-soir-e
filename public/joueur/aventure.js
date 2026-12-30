@@ -32,19 +32,19 @@ let scorePrecedent = null;
 function afficherManette(vue) {
   const global = vue.pointsGlobaux !== undefined;
   const score = global ? vue.pointsGlobaux : vue.score;
-  element('mon-score').textContent = global ? `★ ${score}` : score;
-  const tete = element('ma-pastille');
+  element('mon-score').textContent = vue.ecran === 'attente' ? `Salle ${codeEnCours}` : `${global ? '★ ' : ''}${textePoints(score)}`;
+  const petiteTete = element('ma-pastille');
   if (!global) {
     if (scorePrecedent !== null && vue.score !== scorePrecedent) {
-      tete.classList.toggle('ravi', vue.score > scorePrecedent);
+      petiteTete.classList.toggle('ravi', vue.score > scorePrecedent);
       montrerGain(vue.score - scorePrecedent);
     }
     scorePrecedent = vue.score;
   } else {
-    tete.classList.toggle('ravi', vue.ecran === 'grandGagnant' || (vue.ecran === 'fin' && vue.gain > 0));
+    petiteTete.classList.toggle('ravi', vue.ecran === 'grandGagnant' || (vue.ecran === 'fin' && vue.gain > 0));
     scorePrecedent = null;
   }
-  tete.classList.toggle('depite', vue.ecran === 'fin' && vue.gain === 0);
+  petiteTete.classList.toggle('depite', vue.ecran === 'fin' && vue.gain === 0);
 }
 
 // Une phrase qui dit quoi faire : d'après ce que l'écran affiché permet de toucher.
@@ -56,14 +56,59 @@ function afficherConsigne() {
     element('reactions').hidden = true;
     return;
   }
-  const aToi = [...ecran.querySelectorAll('button, input, canvas, .leaflet-container')]
+  const aToi = vueRecue.ecran !== 'revelation' && [...ecran.querySelectorAll('button, input, textarea, canvas, .leaflet-container')]
     .some((controle) => !controle.disabled && controle.offsetParent !== null
-      && !/suivant|coucou/i.test(controle.id) && !controle.closest('.outils-manette, .pour-voir'));
+      && !/suivant|coucou/i.test(`${controle.id} ${controle.dataset.champ}`) && !controle.closest('.outils-manette, .pour-voir'));
   consigne.textContent = aToi ? 'À toi de jouer' : 'Regarde la TV';
   consigne.classList.toggle('a-toi', aToi);
   consigne.hidden = false;
+  typographier(ecran);
   // Les mains libres, on peut réagir : pendant un jeu, et devant les résultats.
   element('reactions').hidden = aToi || ['attente', 'avant_jeu'].includes(vueRecue.ecran) || vueRecue.pause;
+  resserrer(ecran);
+  poserTete(ecran, aToi);
+}
+
+const deborde = () => document.documentElement.scrollHeight > document.documentElement.clientHeight;
+
+// Un écran un peu trop haut pour ce téléphone passe en version serrée plutôt que de défiler.
+// Il le reste jusqu'au prochain écran, et rien ne bouge pendant qu'on écrit.
+let ecranMesure = null;
+
+function resserrer(ecran) {
+  if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  tete.remove();
+  if (ecran !== ecranMesure) ecran.classList.remove('serre');
+  ecranMesure = ecran;
+  if (deborde()) ecran.classList.add('serre');
+}
+
+// Son animal en grand : content ou dépité au-dessus d'un résultat, tranquille quand il n'y a
+// qu'à attendre. Sans lui si l'écran a déjà une image, ou si la place manque.
+const DEJA_ILLUSTRE = '.choix-envoye, .grande-pastille, .logo-nuancier, .emplacement-carte, .ve-appui, .si-pads, .mt-main, .ct-scene, .ra-zone, .qsj-photo-joueur:not([hidden]), .carte-resultat';
+const tete = Object.assign(document.createElement('span'), { className: 'pastille tete-joueur' });
+
+function poserTete(ecran, aToi) {
+  const carte = ecran.querySelector('.bilan-joueur') && !ecran.querySelector('.emplacement-carte, .ct-scene')
+    ? ecran.querySelector('.carte-resultat') : null;
+  const attend = !aToi && !ecran.querySelector(DEJA_ILLUSTRE)
+    && !['attente', 'avant_jeu', 'tableau', 'grandGagnant'].includes(ecran.dataset.ecran);
+  if (!carte && !attend) {
+    tete.remove();
+    return;
+  }
+  const fin = ecran.dataset.ecran === 'fin';
+  tete.style.setProperty('--couleur', `var(--joueur-${vueRecue.couleur})`);
+  tete.classList.toggle('sur-carte', Boolean(carte));
+  tete.classList.toggle('ravi', carte ? carte.classList.contains('juste') : fin && vueRecue.gain > 0);
+  tete.classList.toggle('depite', carte ? !carte.matches('.juste, .neutre') : fin && !vueRecue.gain);
+  if (tete.parentElement !== ecran) {
+    if (carte) carte.before(tete);
+    else ecran.prepend(tete);
+  }
+  tete.classList.remove('petite');
+  tete.classList.toggle('petite', deborde());
+  if (deborde()) tete.remove();
 }
 
 // Les points gagnés jaillissent au milieu du téléphone, quel que soit le jeu.
@@ -168,7 +213,7 @@ function afficherAnimaux(vue) {
     bouton.disabled = vue.animauxPris.includes(numero);
     return bouton;
   }));
-  element('mon-animal').textContent = `Tu es ${nomAnimal(vue.couleur)}. Touche-toi sur la photo pour saluer.`;
+  element('mon-animal').textContent = `Tu es ${nomAnimal(vue.couleur)}. Touche ta tête pour saluer.`;
   element('coucou').innerHTML = animalSvg(vue.couleur, 'ravi');
 }
 

@@ -40,7 +40,7 @@ La fermeture après 30 min sans aucune connexion (ni TV ni joueur) peut arriver 
 
 1. **Création de la salle.** À l'ouverture de l'app, la TV demande une salle au serveur. Elle affiche un grand QR code, le code de salle en 4 lettres et la liste des joueurs (vide).
 2. **Arrivée des joueurs.** Chaque joueur scanne le QR code (ou tape le code), saisit un pseudo et apparaît sur la TV avec sa couleur. Le premier arrivé devient l'hôte (couronne sur la TV).
-3. **Lancement.** En deux étapes (tranche 27). L'hôte choisit d'abord le format, « Jeu unique » (on passe tout de suite à la suite) ou « Aventure » (il règle le nombre de jeux et leur durée, puis « Lancer l'aventure »), voir « Format et médailles ». Rien n'est présélectionné. Il choisit ensuite le mode et ses options (pour le quiz, les thèmes et la difficulté des questions), puis voit un bouton « Lancer la partie », actif dès que le mode a assez de joueurs connectés, et « Changer de format », dans le « ☰ Menu » en haut du téléphone, pour revenir à la première étape.
+3. **Lancement.** En deux étapes (tranche 27). L'hôte choisit d'abord le format, « Jeu unique » (on passe tout de suite à la suite) ou « Aventure » (il règle le nombre de jeux et leur durée, puis « Lancer l'aventure »), voir « Format et médailles ». Rien n'est présélectionné. Il choisit ensuite le mode et ses options (pour le quiz, les thèmes et la difficulté des questions), puis voit un bouton « Lancer la partie », actif dès que le mode a assez de joueurs connectés, et « Changer de format », dans le « Menu » en haut du téléphone, pour revenir à la première étape.
 4. **Question.** La TV annonce d'abord « Question 5/10 » et la catégorie pendant 2,5 s (les téléphones affichent « Regarde la TV »), puis affiche la question, les 4 réponses (couleur + forme), le chrono de 20 s et qui a déjà répondu. Les téléphones affichent 4 gros boutons. Un joueur répond une seule fois, sans changer d'avis.
 5. **Révélation.** Dès que tous les joueurs attendus ont répondu (voir « Fin anticipée »), ou à la fin du chrono, la TV montre la bonne réponse, le nombre de réponses par choix, qui a eu juste, la réponse la plus rapide (« ⚡ Léa en 1,8 s »), puis le classement : les scores montent et une flèche ▲▼ montre qui a gagné ou perdu des places. Chaque téléphone affiche « Bonne réponse, +740 », « Raté » ou « Pas de réponse ».
 6. **Enchaînement.** Passage automatique après 8 s. L'hôte peut accélérer avec « Suivant ».
@@ -159,7 +159,7 @@ Les options se règlent en salle d'attente et au tableau, après une partie (ong
 
 ### Pause (tous les modes, tranche 42)
 
-- L'hôte peut mettre le jeu en pause à tout moment d'une partie (bouton « Pause » de son téléphone, à côté de « Terminer »). Pas au podium ni au tableau, qui attendent déjà l'hôte.
+- L'hôte peut mettre le jeu en pause à tout moment d'une partie (« Menu » en haut de son téléphone, puis « Mettre en pause »). Pas au podium ni au tableau, qui attendent déjà l'hôte.
 - Les chronos du serveur s'arrêtent et reprennent là où ils en étaient : à la reprise, le mode décale toutes ses heures de la durée de la pause (`decalerHeures` du contrat du registre), réponses déjà reçues comprises, pour que les points de rapidité restent justes. Le code commun ne lit jamais `etatMode`.
 - Pendant la pause, aucune réponse ni « Suivant » n'est pris, et un joueur qui se déconnecte ne fait pas avancer la manche : c'est vérifié à la reprise. « Terminer la partie » reste possible.
 - La TV affiche « Pause » par-dessus l'écran du jeu, figé : chrono et barres de temps arrêtés, extraits du Blind test et vidéo de La légende en pause, aucun son. Les téléphones affichent « Pause » par-dessus leur écran ; celui de l'hôte a le menu : « Reprendre », « Modifier les scores », « Terminer la partie ».
@@ -382,21 +382,21 @@ Principe : l'information est sur la TV, le téléphone ne montre que ce qu'il fa
 | Écran | Contenu |
 |---|---|
 | Rejoindre | Code pré-rempli depuis le QR code, champ pseudo, bouton « Entrer », messages d'erreur |
-| Attente | « Tu es dans la salle », sa couleur. Pour l'hôte, deux étapes (tranche 27) : d'abord « On joue comment ? » en haut de l'écran, avant les animaux : « Jeu unique » / « Aventure », sans présélection (et en aventure le nombre de jeux, leur durée et « Lancer l'aventure ») ; ensuite le format en rappel (« Changer de format » est dans le « ☰ Menu » en haut de l'écran), un bouton par mode (grisé s'il manque des joueurs ; « Bientôt » pour un mode annoncé mais pas encore codé, listé dans `modesAVenir` du registre des modes, vide aujourd'hui : l'affichage « Bientôt » est gardé pour les prochains modes), dessous l'onglet « Options » : le résumé des réglages du mode choisi avec « Changer » (en quiz « Questions : Tous les thèmes · Tous niveaux », qui ouvre le choix des thèmes et des niveaux, à cocher ou décocher, avec le nombre de questions jamais vues), ou « Pas d'option pour ce mode », puis « Lancer la partie » (inactif sous le minimum du mode choisi). Pour les autres, une fois le format validé : le format, « Mode : … » et en quiz les questions choisies |
+| Attente | « Tu es dans la salle », sa couleur. Pour l'hôte, deux étapes (tranche 27) : d'abord « On joue comment ? » en haut de l'écran, avant les animaux : « Jeu unique » / « Aventure », sans présélection (et en aventure le nombre de jeux, leur durée et « Lancer l'aventure ») ; ensuite le format en rappel (« Changer de format » est dans le « Menu » en haut de l'écran), un bouton par mode (grisé s'il manque des joueurs ; « Bientôt » pour un mode annoncé mais pas encore codé, listé dans `modesAVenir` du registre des modes, vide aujourd'hui : l'affichage « Bientôt » est gardé pour les prochains modes), dessous l'onglet « Options » : le résumé des réglages du mode choisi avec « Changer » (en quiz « Questions : Tous les thèmes · Tous niveaux », qui ouvre le choix des thèmes et des niveaux, à cocher ou décocher, avec le nombre de questions jamais vues), ou « Pas d'option pour ce mode », puis « Lancer la partie » (inactif sous le minimum du mode choisi). Pour les autres, une fois le format validé : le format, « Mode : … » et en quiz les questions choisies |
 | Répondre | 4 gros boutons couleur + forme, sans texte, qui occupent tout l'écran |
 | Réponse envoyée | « Réponse envoyée, regarde la TV » avec le bouton choisi |
 | Résultat | « Bonne réponse, +740 », « Raté » ou « Pas de réponse », rang actuel. Le bouton touché est marqué dès l'appui, avant la réponse du serveur. Pour l'hôte : bouton « Suivant » |
 | Fin | Rang final, score, médaille et points globaux gagnés (« 🥇 Médaille d'or, +3 » ou « Pas de médaille cette fois »). Pour l'hôte : « Suivant » |
-| Tableau | Rang et points globaux. Pour l'hôte : les boutons de mode, l'onglet « Options » du mode choisi (tranche 27), « Partie suivante » (aventure) ou « Rejouer » (petite partie), inactif sous le minimum du mode choisi, et « Changer de format » dans le « ☰ Menu ». Pour les autres : « Mode : … » |
-| Grand gagnant | « Tu gagnes l'aventure ! » ou « X gagne l'aventure », rang et points globaux. Pour l'hôte : « Nouvelle aventure », et « Changer de format » dans le « ☰ Menu » |
+| Tableau | Rang et points globaux. Pour l'hôte : les boutons de mode, l'onglet « Options » du mode choisi (tranche 27), « Partie suivante » (aventure) ou « Rejouer » (petite partie), inactif sous le minimum du mode choisi, et « Changer de format » dans le « Menu ». Pour les autres : « Mode : … » |
+| Grand gagnant | « Tu gagnes l'aventure ! » ou « X gagne l'aventure », rang et points globaux. Pour l'hôte : « Nouvelle aventure », et « Changer de format » dans le « Menu » |
 | En attente de la prochaine question | Pour un joueur arrivé en cours de manche |
 | Reconnexion | Bandeau « Reconnexion… » quand la connexion saute |
 
 ### Couleurs
 
-Ambiance « Pop et coloré » (choisie à la tranche 7) : fond crème à pois, gros contours foncés, relief par une bordure basse épaisse, police Fredoka hébergée dans le dépôt. Toutes les couleurs sont des variables dans `public/commun/theme.css` : changer d'ambiance revient à modifier ce seul fichier. Les réponses ne sont jamais identifiées par la couleur seule : la forme (dessinée en SVG) les distingue toujours.
+Ambiance « Le plateau télé » (tranche 58, à la place de « Pop et coloré ») : fonds sombres et projecteurs, cartes blanches en relief sans contour, texte clair sur le plateau et foncé sur les cartes, police Fredoka hébergée dans le dépôt. Toutes les couleurs sont des variables dans `public/commun/theme.css` ; le décor est dans `decor.css` et `decor.js`, et `surfaces.css` liste les cartes claires. Les réponses ne sont jamais identifiées par la couleur seule : la forme (dessinée en SVG) les distingue toujours.
 
-Fond `#FFF1CC`, texte et contours `#1B1035`, accent `#FF4F8B`.
+Un monde de couleur par famille de jeux (culture bleu, vitesse orange, bluff violet, rire rose, mots vert, musique et images turquoise), violet hors des jeux. Rose `#F03A7E` pour les actions seulement, doré `#FFC01F` pour ce qui est choisi ou à faire, vert et rouge pour juste et faux.
 
 Réponses :
 
@@ -407,7 +407,7 @@ Réponses :
 | ● | Jaune `#FFC01F` (forme et texte foncés) |
 | ■ | Vert `#17A34A` |
 
-Joueurs, attribués dans cet ordre (première couleur libre). Le serveur n'envoie que le numéro. Sur la TV, une pastille qui n'a pas le pseudo à côté porte l'initiale du joueur (blanche ou foncée selon la couleur, `--texte-joueur-N`) : les joueurs restent distinguables pour un daltonien. Un joueur déconnecté est à 60 % d'opacité, avec une icône pause.
+Joueurs, attribués dans cet ordre (première couleur libre). Le serveur n'envoie que le numéro. Chaque couleur a son animal (`docs/aventure.md`) : les joueurs restent distinguables pour un daltonien. Un joueur déconnecté est à 60 % d'opacité, avec une icône pause.
 
 | # | Couleur |
 |---|---|
@@ -759,6 +759,11 @@ Demandés par Paul le 29/12/2026 et codés en autonomie sur la branche `soiree-g
 - **55. Mode « Rébus d'emojis ».** ✅ Codée le 29/12/2026. Mini-spec : `docs/modes/rebus.md`.
 - **56. Barnabé redessiné.** ✅ Codée le 29/12/2026. Nouveau hibou en volume, huit expressions, neuf gestes, respiration et clignements irréguliers. Voir `docs/soiree-vivante.md`.
 - **57. Mode « Le village endormi ».** ✅ Codée le 29/12/2026. Mini-spec : `docs/modes/village-endormi.md`.
+- **58. Refonte visuelle « Le plateau télé ».** ✅ Codée le 30/12/2026, à valider par Paul sur le stick et les téléphones. Aucune règle, aucun score, aucun chrono ne change, et le serveur n'est pas touché. Direction choisie parmi trois (`docs/propositions/refonte-visuelle.html`).
+  - TV : logo, projecteurs, un monde de couleur par famille de jeux ; en bas des questions, les animaux disent qui a répondu.
+  - Téléphone : en-tête avec l'animal, le pseudo et les points ; un seul bouton « Menu » pour l'hôte ; « À toi de jouer » en doré ; l'animal réagit au résultat ; trois jeux par ligne, « Lancer la partie » toujours visible ; un écran trop haut se resserre au lieu de défiler.
+  - `admin.html` et la visite guidée (`/nouveautes/`) reprennent la même identité.
+  - *Test : sur le stick, une partie courte de quatre jeux de familles différentes, à regarder à 3 mètres. Aucune saccade au changement de couleur, tous les textes lisibles.*
 
 ### En réserve
 
